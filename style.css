@@ -28,6 +28,26 @@ body {
   font: 1.0625rem/1.65 system-ui, sans-serif;
 }
 
+.resvasyon-theme {
+  --background: #faf6f0;
+  --surface: #fffcf8;
+  --text: #281c20;
+  --muted: #65555a;
+  --line: #e2d5cf;
+  --accent: #702638;
+}
+
+@media (prefers-color-scheme: dark) {
+  .resvasyon-theme {
+    --background: #1c1417;
+    --surface: #261d21;
+    --text: #f9edef;
+    --muted: #cebbc0;
+    --line: #504047;
+    --accent: #f0b1bd;
+  }
+}
+
 .wrap { width: min(100% - 2rem, 48rem); margin-inline: auto; }
 
 .site-header { border-bottom: 1px solid var(--line); }
