@@ -84,14 +84,25 @@ async function main() {
   ensure(map(apps) && Object.keys(apps).length > 0, 'No policy bundles are configured.');
   ensure(map(records), 'Approval records must be a JSON object.');
 
-  for (const [id, paths] of Object.entries(apps)) {
+  if (command !== 'validate') ensure(Object.hasOwn(apps, app), `No policy bundle is configured for ${app}.`);
+  const bundleIds = command === 'validate' ? Object.keys(apps) : [app];
+  for (const id of bundleIds) {
+    const paths = apps[id];
     ensure(/^[a-z][a-z0-9-]+$/.test(id) && Array.isArray(paths) && paths.length > 0,
       `Invalid policy bundle for ${id}.`);
     ensure(new Set(paths).size === paths.length &&
       paths.every((path) => /^[a-z0-9-]+\/[a-z0-9.-]+\.html$/.test(path)), `Invalid policy paths for ${id}.`);
     await Promise.all(paths.map(local));
   }
-  for (const [id, record] of Object.entries(records)) {
+  if (command === 'digest') {
+    console.log(await fingerprint(apps[app], local, true));
+    return;
+  }
+
+  const approvalIds = command === 'validate' ? Object.keys(records) : [app];
+  for (const id of approvalIds) {
+    ensure(Object.hasOwn(records, id), `Release blocked: ${id} has no approved policy record.`);
+    const record = records[id];
     ensure(Object.hasOwn(apps, id) && record && /^[a-f0-9]{64}$/.test(record.digest) &&
       Number.isSafeInteger(record.pullRequest) && record.pullRequest > 0, `Invalid approval record for ${id}.`);
     const digest = await fingerprint(apps[id], local, true);
@@ -99,16 +110,9 @@ async function main() {
   }
 
   if (command === 'validate') {
-    console.log(`Validated ${Object.keys(apps).length} policy bundles and ${Object.keys(records).length} approval records.`);
+    console.log(`Policy bundles validated: ${bundleIds.length}. Approval records validated: ${approvalIds.length}.`);
     return;
   }
-  ensure(Object.hasOwn(apps, app), `No policy bundle is configured for ${app}.`);
-  if (command === 'digest') {
-    console.log(await fingerprint(apps[app], local, true));
-    return;
-  }
-
-  ensure(Object.hasOwn(records, app), `Release blocked: ${app} has no approved policy record.`);
   const record = records[app];
   await requireReviewedRecord(app, record);
   const digest = await fingerprint(apps[app], async (path) => {
