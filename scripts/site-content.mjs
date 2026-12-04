@@ -33,7 +33,7 @@ export const content = {
     home: {
       path: '',
       label: 'Ana sayfa',
-      title: 'AM0 Devs',
+      title: 'Uygulamalar ve oyunlar geliştiriyoruz.',
       description: 'Birlikte yazılım geliştiriyor ve çalışmalarımızı GitHub’da paylaşıyoruz.',
       action: 'Çalışmalarımızı incele',
     },
@@ -47,11 +47,12 @@ export const content = {
     projects: {
       path: 'projeler',
       label: 'Projeler',
-      title: 'Herkese açık çalışmalar',
-      description: 'GitHub organizasyonumuzda yayımladığımız çalışmaları inceleyebilirsin.',
-      website: 'Ekip, çalışmalar ve uygulama belgelerini bir araya getiren AM0 Devs sitesi.',
-      policies: 'Uygulamaların gizlilik politikaları, kullanım koşulları ve diğer belgeleri.',
-      action: 'GitHub deposu',
+      title: 'Projelerimiz',
+      description: 'AM0 Devs’in geliştirdiği mobil uygulamalar ve oyunlar.',
+      labels: { all: 'Tümü', apps: 'Uygulamalar', games: 'Oyunlar' },
+      filter: 'Proje türü',
+      play: 'Google Play’de aç',
+      documents: 'Uygulama belgeleri',
     },
     team: {
       path: 'ekip',
@@ -88,7 +89,7 @@ export const content = {
     home: {
       path: 'en',
       label: 'Home',
-      title: 'AM0 Devs',
+      title: 'We build apps and games.',
       description: 'We build software together and share our work on GitHub.',
       action: 'Explore our work',
     },
@@ -102,11 +103,12 @@ export const content = {
     projects: {
       path: 'en/projects',
       label: 'Projects',
-      title: 'Our public work',
-      description: 'Explore the work published in our GitHub organization.',
-      website: 'The AM0 Devs website brings together our team, our work, and our app documents.',
-      policies: 'Privacy policies, terms of use, and other documents for our apps.',
-      action: 'GitHub repository',
+      title: 'Our projects',
+      description: 'Mobile apps and games developed by AM0 Devs.',
+      labels: { all: 'All', apps: 'Apps', games: 'Games' },
+      filter: 'Project type',
+      play: 'Open in Google Play',
+      documents: 'App documents',
     },
     team: {
       path: 'en/team',

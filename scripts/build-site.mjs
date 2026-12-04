@@ -3,11 +3,14 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { content, documents, github, linkedin } from './site-content.mjs';
+import { projects } from './projects.mjs';
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 const output = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
-const stylesheet = await readFile(join(repoRoot, 'am0.css'));
+const stylesheet = await readFile(join(repoRoot, 'brand.css'));
 const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 10);
+const projectScript = await readFile(join(repoRoot, 'brand/projects.js'));
+const scriptVersion = createHash('sha256').update(projectScript).digest('hex').slice(0, 10);
 const pages = ['home', 'about', 'projects', 'team', 'documents', 'contact'];
 const languageNames = { tr: 'Türkçe', en: 'English' };
 const href = (root, path) => path ? `${root}${path}/` : root;
@@ -18,16 +21,38 @@ function pageContent(key, copy, root, language) {
   switch (key) {
     case 'home':
       return `<div class="hero-copy">
+        <p class="hero-brand">AM0 Devs</p>
         <h1>${page.title}</h1>
         <p class="lead">${page.description}</p>
         <a class="button" href="${href(root, copy.projects.path)}">${page.action}</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-ring"></span>
+        <div class="hero-logo"><img src="${root}brand/am0.png" width="460" height="460" alt=""></div>
       </div>`;
     case 'about':
       return `<div class="section-note"><p>${page.detail}</p><a href="${github}">GitHub</a> <a href="${linkedin}">LinkedIn</a></div>`;
     case 'projects':
-      return `<div class="project-grid">
-        <article class="project"><h2>AM0 Devs</h2><p>${page.website}</p><a href="${github}/am0-devs.github.io">${page.action}</a></article>
-        <article class="project"><h2>App Policies</h2><p>${page.policies}</p><a href="${github}/app-policies">${page.action}</a></article>
+      return `<div class="project-filters" role="group" aria-label="${page.filter}" hidden>
+        ${Object.entries(page.labels).map(([type, label]) => `<button type="button" data-filter="${type}" aria-pressed="${type === 'all'}">${label}</button>`).join('')}
+      </div>
+      <div class="project-grid">
+        ${projects.map((project) => {
+          const play = project.android ? `<a class="button" href="https://play.google.com/store/apps/details?id=${project.android}&amp;hl=${language}" aria-label="${project.name} · ${page.play}">${page.play}</a>` : '';
+          const docs = project.documents ? `<a class="button secondary" href="${root}${project.documents}" aria-label="${project.name} · ${page.documents}">${page.documents}</a>` : '';
+          const actions = play || docs ? `<div class="project-links">${play}${docs}</div>` : '';
+          const visual = project.icon
+            ? `<img src="${root}brand/${project.icon}" alt="" width="96" height="96" loading="lazy">`
+            : '<span class="answer-sheet" aria-hidden="true"></span>';
+          return `<article class="project" data-project-type="${project.type}">
+          <div class="project-art ${project.accent}">${visual}</div>
+          <div class="project-copy">
+            <h2>${project.name}</h2>
+            <p>${project[language]}</p>${actions ? `
+            ${actions}` : ''}
+          </div>
+        </article>`;
+        }).join('')}
       </div>`;
     case 'team':
       return `<div class="team-grid">
@@ -78,18 +103,20 @@ function render(language, key) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fcfcfa">
+  <meta name="theme-color" content="#181312">
   <meta name="description" content="${page.description}">
   <title>${isHome ? 'AM0 Devs' : `${page.label} | AM0 Devs`}</title>
-  <link rel="stylesheet" href="${root}am0.css?v=${stylesheetVersion}">
+  <link rel="icon" href="${root}brand/am0.png" type="image/png">
+  <link rel="stylesheet" href="${root}brand.css?v=${stylesheetVersion}">${key === 'projects' ? `
+  <script defer src="${root}brand/projects.js?v=${scriptVersion}"></script>` : ''}
   <link rel="alternate" hreflang="tr" href="${href(root, content.tr[key].path)}">
   <link rel="alternate" hreflang="en" href="${href(root, content.en[key].path)}">
 </head>
-<body>
+<body${isHome ? ' class="page-home"' : ''}>
   <a class="skip" href="#main">${copy.skip}</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="wordmark" aria-label="AM0 Devs · ${copy.home.label}" href="${href(root, copy.home.path)}"${isHome ? ' aria-current="page"' : ''}>AM0<span>Devs</span></a>
+      <a class="wordmark" aria-label="AM0 Devs · ${copy.home.label}" href="${href(root, copy.home.path)}"${isHome ? ' aria-current="page"' : ''}><img src="${root}brand/am0.png" alt="" width="32" height="32"><span>AM0 Devs</span></a>
       <nav class="menu desktop-menu" aria-label="${copy.nav}">
         ${navigation}
       </nav>
