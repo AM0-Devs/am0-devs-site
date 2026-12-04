@@ -1,10 +1,13 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { content, documents, github, linkedin } from './site-content.mjs';
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 const output = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
+const stylesheet = await readFile(join(repoRoot, 'am0.css'));
+const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 10);
 const pages = ['home', 'about', 'projects', 'team', 'documents', 'contact'];
 const languageNames = { tr: 'Türkçe', en: 'English' };
 const href = (root, path) => path ? `${root}${path}/` : root;
@@ -18,8 +21,7 @@ function pageContent(key, copy, root, language) {
         <h1>${page.title}</h1>
         <p class="lead">${page.description}</p>
         <a class="button" href="${href(root, copy.projects.path)}">${page.action}</a>
-      </div>
-      <div class="art" aria-hidden="true"><div class="orbit"></div><div class="disc"></div><div class="spark"></div></div>`;
+      </div>`;
     case 'about':
       return `<div class="section-note"><p>${page.detail}</p><a href="${github}">GitHub</a> <a href="${linkedin}">LinkedIn</a></div>`;
     case 'projects':
@@ -45,10 +47,10 @@ function pageContent(key, copy, root, language) {
       return `<div class="document-list">${documents.map(({ app, items }) => {
         const links = [...items].sort((first, second) => priority[first[2]] - priority[second[2]]);
         return `
-        <section class="document-row">
-          <h2>${app}</h2>
-          <ul>${links.map(([path, kind, lang]) => `<li><a href="${root}${path}"${lang === 'tr-en' ? '' : ` hreflang="${lang}"`}>${page.kinds[kind]} <span>${lang === 'tr-en' ? 'TR / EN' : lang.toUpperCase()}</span></a></li>`).join('')}</ul>
-        </section>`;
+        <details class="document-row">
+          <summary><h2>${app}</h2><span class="disclosure-icon" aria-hidden="true"></span></summary>
+          <ul>${links.map(([path, kind, lang]) => `<li><a href="${root}${path}"${lang === 'tr-en' ? '' : ` hreflang="${lang}"`}><span>${page.kinds[kind]}</span><span class="document-language">${lang === 'tr-en' ? 'TR / EN' : lang.toUpperCase()}</span></a></li>`).join('')}</ul>
+        </details>`;
       }).join('')}
       </div>`;
     }
@@ -76,10 +78,10 @@ function render(language, key) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f4ee">
+  <meta name="theme-color" content="#fcfcfa">
   <meta name="description" content="${page.description}">
   <title>${isHome ? 'AM0 Devs' : `${page.label} | AM0 Devs`}</title>
-  <link rel="stylesheet" href="${root}site.css">
+  <link rel="stylesheet" href="${root}am0.css?v=${stylesheetVersion}">
   <link rel="alternate" hreflang="tr" href="${href(root, content.tr[key].path)}">
   <link rel="alternate" hreflang="en" href="${href(root, content.en[key].path)}">
 </head>
@@ -88,23 +90,23 @@ function render(language, key) {
   <header class="masthead">
     <div class="wrap masthead-inner">
       <a class="wordmark" aria-label="AM0 Devs · ${copy.home.label}" href="${href(root, copy.home.path)}"${isHome ? ' aria-current="page"' : ''}>AM0<span>Devs</span></a>
-      <nav class="menu" aria-label="${copy.nav}">
+      <nav class="menu desktop-menu" aria-label="${copy.nav}">
         ${navigation}
       </nav>
       <nav class="languages" aria-label="${copy.languages}">
         ${languageLinks}
       </nav>
+      <details class="mobile-menu">
+        <summary>${copy.menu}</summary>
+        <nav class="menu" aria-label="${copy.nav}">
+          ${navigation}
+        </nav>
+      </details>
     </div>
   </header>
   <main id="main" class="wrap ${isHome ? 'hero' : 'inner'}" tabindex="-1">
     ${isHome ? '' : `<header class="page-title"><h1>${page.title}</h1><p class="lead">${page.description}</p></header>\n    `}${pageContent(key, copy, root, language)}
   </main>
-  <footer>
-    <div class="wrap footer-inner">
-      <a href="${href(root, copy.home.path)}">AM0 Devs</a>
-      <div><a href="${github}">GitHub</a><a href="${linkedin}">LinkedIn</a></div>
-    </div>
-  </footer>
 </body>
 </html>
 `;

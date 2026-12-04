@@ -6,7 +6,7 @@ output=.firebase-public
 rm -rf "$output"
 mkdir "$output"
 node scripts/build-site.mjs "$output"
-cp site.css style.css app-ads.txt "$output/"
+cp am0.css style.css app-ads.txt "$output/"
 
 for app in okulnet resvasyon sprout tiltmatch-premium tiltmatch-tournament; do
   mkdir "$output/$app"

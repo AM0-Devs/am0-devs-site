@@ -28,12 +28,13 @@ export const content = {
   tr: {
     skip: 'İçeriğe geç',
     nav: 'Ana menü',
+    menu: 'Menü',
     languages: 'Site dili',
     home: {
       path: '',
       label: 'Ana sayfa',
-      title: 'Birlikte yazılım geliştiriyoruz.',
-      description: 'AM0 Devs, yazılım geliştirmek ve çalışmalarını paylaşmak için bir araya gelen bir ekip.',
+      title: 'AM0 Devs',
+      description: 'Birlikte yazılım geliştiriyor ve çalışmalarımızı GitHub’da paylaşıyoruz.',
       action: 'Çalışmalarımızı incele',
     },
     about: {
@@ -64,7 +65,7 @@ export const content = {
       path: 'belgeler',
       label: 'Belgeler',
       title: 'Uygulama belgeleri',
-      description: 'Gizlilik politikalarını, kullanım koşullarını ve diğer belgeleri uygulamaya göre bulabilirsin.',
+      description: 'Belgeleri görmek için ilgili uygulamayı aç.',
       kinds: {
         privacy: 'Gizlilik politikası', terms: 'Kullanım koşulları', kvkk: 'KVKK aydınlatma metni',
         purchase: 'Satın alma koşulları', refund: 'İade politikası', deletion: 'Hesap ve veri silme',
@@ -82,12 +83,13 @@ export const content = {
   en: {
     skip: 'Skip to content',
     nav: 'Main navigation',
+    menu: 'Menu',
     languages: 'Site language',
     home: {
       path: 'en',
       label: 'Home',
-      title: 'We build software together.',
-      description: 'AM0 Devs is a team that builds software and shares its work.',
+      title: 'AM0 Devs',
+      description: 'We build software together and share our work on GitHub.',
       action: 'Explore our work',
     },
     about: {
@@ -118,7 +120,7 @@ export const content = {
       path: 'en/documents',
       label: 'Documents',
       title: 'App documents',
-      description: 'Find privacy policies, terms of use, and other documents by app.',
+      description: 'Open an app to see its documents.',
       kinds: {
         privacy: 'Privacy policy', terms: 'Terms of use', kvkk: 'KVKK privacy notice',
         purchase: 'Purchase terms', refund: 'Refund policy', deletion: 'Account and data deletion',
