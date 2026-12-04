@@ -2,8 +2,9 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { content, documents, email, github, linkedin, profiles } from './site-content.mjs';
+import { content, documents, email, github, linkedin } from './site-content.mjs';
 import { projects } from './projects.mjs';
+import { profiles } from './team.mjs';
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 const output = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
@@ -24,11 +25,14 @@ function pageContent(key, copy, root, language) {
         <p class="hero-brand">AM0 Devs</p>
         <h1>${page.title}</h1>
         <p class="lead">${page.description}</p>
-        <a class="button" href="${href(root, copy.projects.path)}">${page.action}</a>
+        <div class="action-row hero-actions">
+          <a class="button" href="${href(root, copy.projects.path)}">${page.action}</a>
+          <a class="button secondary" href="${href(root, copy.team.path)}">${copy.team.label}</a>
+        </div>
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="hero-ring"></span>
-        <img class="hero-logo" src="${root}brand/am0.png" width="460" height="460" alt="">
+        <img class="hero-logo" src="${root}brand/am0-mark.svg" width="700" height="590" alt="">
       </div>`;
     case 'about':
       return `<section class="about-feature">
@@ -42,7 +46,7 @@ function pageContent(key, copy, root, language) {
             <a class="button secondary" href="${href(root, copy.team.path)}">${copy.team.label}</a>
           </div>
         </div>
-        <div class="about-art" aria-hidden="true"><img src="${root}brand/am0.png" width="460" height="460" alt=""></div>
+        <div class="about-art" aria-hidden="true"><img src="${root}brand/am0-mark.svg" width="700" height="590" alt=""></div>
       </section>`;
     case 'projects':
       return `<div class="project-filters" role="group" aria-label="${page.filter}" hidden>
@@ -68,17 +72,21 @@ function pageContent(key, copy, root, language) {
       </div>`;
     case 'team':
       return `<ul class="team-grid">
-        ${profiles.map(({ name, handle, photo, role }) => `<li>
+        ${profiles.map((profile) => {
+          const { name, handle, photo } = profile;
+          return `<li>
           <a class="profile-card" href="https://github.com/${handle}">
             <img src="${root}brand/team/${photo}" width="112" height="112" alt="" loading="lazy">
             <strong>${name}</strong>
             <span class="profile-handle">@${handle}</span>
-            <span class="profile-role">${page[role]}</span>
+            <span class="profile-role">${profile[language]}</span>
           </a>
-        </li>`).join('')}
+        </li>`;
+        }).join('')}
       </ul>`;
     case 'documents': {
       const priority = { [language]: 0, 'tr-en': 1, [language === 'tr' ? 'en' : 'tr']: 2 };
+      const languageDisplay = new Intl.DisplayNames([language], { type: 'language' });
       return `<div class="document-list">${documents.map(({ app, icon, draft, items }) => {
         const byKind = new Map();
         for (const [path, kind, lang] of items) {
@@ -93,12 +101,12 @@ function pageContent(key, copy, root, language) {
             <h2>${app}</h2>${draft ? `<span class="draft-badge">${page.draft}</span>` : ''}
           </header>
           <ul>${Array.from(byKind, ([kind, translations]) => {
-            const links = translations.sort((first, second) => priority[first.lang] - priority[second.lang]);
+            const links = translations.sort((first, second) => (priority[first.lang] ?? 3) - (priority[second.lang] ?? 3));
             return `<li>
               <span>${page.kinds[kind]}</span>
               <div>${links.map(({ path, lang }) => {
                 const label = lang === 'tr-en' ? 'TR / EN' : lang.toUpperCase();
-                const name = lang === 'tr-en' ? 'Türkçe / English' : languageNames[lang];
+                const name = lang === 'tr-en' ? 'Türkçe / English' : languageDisplay.of(lang);
                 return `<a href="${root}${path}"${lang === 'tr-en' ? '' : ` hreflang="${lang}"`} aria-label="${app} · ${page.kinds[kind]} · ${name}">${label}</a>`;
               }).join('')}</div>
             </li>`;
@@ -142,7 +150,7 @@ function render(language, key) {
   <meta name="theme-color" content="#181312">
   <meta name="description" content="${page.description}">
   <title>${isHome ? 'AM0 Devs' : `${page.label} | AM0 Devs`}</title>
-  <link rel="icon" href="${root}brand/am0.png" type="image/png">
+  <link rel="icon" href="${root}brand/am0-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${root}brand.css?v=${stylesheetVersion}">${key === 'projects' ? `
   <script defer src="${root}brand/projects.js?v=${scriptVersion}"></script>` : ''}
   <link rel="alternate" hreflang="tr" href="${href(root, content.tr[key].path)}">
@@ -152,7 +160,7 @@ function render(language, key) {
   <a class="skip" href="#main">${copy.skip}</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="wordmark" aria-label="AM0 Devs · ${copy.home.label}" href="${href(root, copy.home.path)}"${isHome ? ' aria-current="page"' : ''}><img src="${root}brand/am0.png" alt="" width="32" height="32"><span>AM0 Devs</span></a>
+      <a class="wordmark" aria-label="AM0 Devs · ${copy.home.label}" href="${href(root, copy.home.path)}"${isHome ? ' aria-current="page"' : ''}><img src="${root}brand/am0-mark.svg" alt="" width="36" height="36"><span>AM0 Devs</span></a>
       <nav class="menu desktop-menu" aria-label="${copy.nav}">
         ${navigation}
       </nav>
@@ -170,6 +178,15 @@ function render(language, key) {
   <main id="main" class="wrap ${isHome ? 'hero' : 'inner'}" tabindex="-1">
     ${isHome || key === 'about' ? '' : `<header class="page-title"><h1>${page.title}</h1><p class="lead">${page.description}</p></header>\n    `}${pageContent(key, copy, root, language)}
   </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="${href(root, copy.home.path)}">AM0 Devs</a>
+      <nav aria-label="${copy.footer}">
+        <a href="${href(root, copy.documents.path)}">${copy.documents.label}</a>
+        <a href="${href(root, copy.contact.path)}">${copy.contact.label}</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
 `;

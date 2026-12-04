@@ -2,6 +2,12 @@
 
 [AM0 Devs](https://am0-devs.github.io/app-policies/) Türkçe ve İngilizce statik sayfalardan oluşur. Türkçe ana sayfa kökte, İngilizce ana sayfa `en/` dizinindedir. Her sayfanın dil menüsü karşılık gelen sayfayı açar.
 
+## GitHub depoları
+
+- [app-policies](https://github.com/AM0-Devs/app-policies) siteyi, proje ve ekip verilerini, uygulama belgelerini ve Firebase Hosting hazırlığını barındırır.
+- [am0-devs.github.io](https://github.com/AM0-Devs/am0-devs.github.io) ana alan adından siteye yönlendirir ve kök `app-ads.txt` dosyasını sunar.
+- [.github](https://github.com/AM0-Devs/.github) organizasyon profilini barındırır. Ekip rolleri güncellendiğinde bu profil ile `scripts/team.mjs` birlikte güncellenir.
+
 ## Siteyi güncelleme
 
 Sayfa metinleri ve belge bağlantıları `scripts/site-content.mjs` dosyasındadır.

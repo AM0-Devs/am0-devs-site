@@ -2,12 +2,9 @@ export const github = 'https://github.com/AM0-Devs';
 export const linkedin = 'https://www.linkedin.com/groups/19180009/';
 export const email = 'am0.d3vs.info@gmail.com';
 
-export const profiles = [
-  { name: 'Egehan Kara', handle: 'egehankara', photo: 'egehan.png', role: 'member' },
-  { name: 'Ahmet Asan', handle: 'Ahmet-Asan', photo: 'ahmet.png', role: 'contributor' },
-  { name: 'Mehmet Akif Uğur', handle: 'MehmetAkifUgur', photo: 'mehmet.jpg', role: 'contributor' },
-  { name: 'Ömer Faruk Kaya', handle: 'Omerkyy', photo: 'omer.jpg', role: 'contributor' },
-];
+const tiltMatchPrivacyTranslations = ['ar', 'fa', 'el', 'es', 'de', 'ru', 'fr', 'it', 'pt'].map(
+  (language) => [`tiltmatch-tournament/privacy-policy.html#${language}`, 'privacy', language]
+);
 
 export const documents = [
   { app: 'ResVasyon', icon: 'resvasyon.png', draft: true, items: [
@@ -22,12 +19,23 @@ export const documents = [
     ['sprout/kullanici-sozlesmesi.html', 'terms', 'tr'],
     ['sprout/terms-of-use.html', 'terms', 'en'],
   ] },
-  { app: 'OkulNet', icon: 'okulnet.png', items: [['okulnet/privacy-policy.html', 'privacy', 'en']] },
-  { app: 'TiltMatch Premium', icon: 'tiltmatch.png', items: [['tiltmatch-premium/privacy-policy.html', 'privacy', 'tr-en']] },
+  { app: 'OkulNet', icon: 'okulnet.png', items: [
+    ['okulnet/privacy-policy.html', 'privacy', 'en'],
+    ['okulnet/gizlilik.html', 'privacyDraft', 'tr'],
+    ['okulnet/privacy-notice-draft.html', 'privacyDraft', 'en'],
+  ] },
+  { app: 'TiltMatch Premium', icon: 'tiltmatch.png', items: [
+    ['tiltmatch-premium/privacy-policy.html', 'privacy', 'tr-en'],
+    ...tiltMatchPrivacyTranslations,
+  ] },
   { app: 'TiltMatch Tournament', icon: 'tiltmatch.png', items: [
     ['tiltmatch-tournament/privacy-policy.html', 'privacy', 'tr-en'],
+    ...tiltMatchPrivacyTranslations,
+    ['tiltmatch-tournament/satin-alma-kosullari-v1.0.html', 'purchase', 'tr'],
     ['tiltmatch-tournament/purchase-terms-v1.0.html', 'purchase', 'en'],
+    ['tiltmatch-tournament/iade-politikasi.html', 'refund', 'tr'],
     ['tiltmatch-tournament/refund-policy.html', 'refund', 'en'],
+    ['tiltmatch-tournament/hesap-ve-veri-silme.html', 'deletion', 'tr'],
     ['tiltmatch-tournament/account-and-data-deletion.html', 'deletion', 'en'],
   ] },
 ];
@@ -38,11 +46,12 @@ export const content = {
     nav: 'Ana menü',
     menu: 'Menü',
     languages: 'Site dili',
+    footer: 'Alt menü',
     home: {
       path: '',
       label: 'Ana sayfa',
       title: 'Uygulamalar ve oyunlar geliştiriyoruz.',
-      description: 'Birlikte yazılım geliştiriyor ve çalışmalarımızı GitHub’da paylaşıyoruz.',
+      description: 'Okul yönetiminden belge taramaya, günlük ihtiyaçlar için yazılım geliştiriyoruz.',
       action: 'Çalışmalarımızı incele',
     },
     about: {
@@ -65,10 +74,8 @@ export const content = {
     team: {
       path: 'ekip',
       label: 'Ekip',
-      title: 'Ekip ve katkılar',
-      description: 'GitHub’daki ekip profilleri ve uygulama belgelerine katkıda bulunan kişiler.',
-      member: 'Ekip üyesi',
-      contributor: 'Belge katkıları',
+      title: 'Ekibimiz',
+      description: 'AM0 Devs ekibi ve GitHub organizasyon profilimizde yer alan görevleri.',
     },
     documents: {
       path: 'belgeler',
@@ -77,7 +84,7 @@ export const content = {
       description: 'Gizlilik, kullanım koşulları ve diğer belgeler. Her satırda belgenin mevcut dillerini görebilirsin.',
       draft: 'Taslak',
       kinds: {
-        privacy: 'Gizlilik politikası', terms: 'Kullanım koşulları', kvkk: 'KVKK aydınlatma metni',
+        privacy: 'Gizlilik politikası', privacyDraft: 'Gizlilik bildirimi (taslak)', terms: 'Kullanım koşulları', kvkk: 'KVKK aydınlatma metni',
         purchase: 'Satın alma koşulları', refund: 'İade politikası', deletion: 'Hesap ve veri silme',
       },
     },
@@ -96,11 +103,12 @@ export const content = {
     nav: 'Main navigation',
     menu: 'Menu',
     languages: 'Site language',
+    footer: 'Footer links',
     home: {
       path: 'en',
       label: 'Home',
       title: 'We build apps and games.',
-      description: 'We build software together and share our work on GitHub.',
+      description: 'We develop software for everyday needs, from school management to document scanning.',
       action: 'Explore our work',
     },
     about: {
@@ -123,10 +131,8 @@ export const content = {
     team: {
       path: 'en/team',
       label: 'Team',
-      title: 'Team and contributors',
-      description: 'Public team profiles and the people who contribute to our app documentation.',
-      member: 'Team member',
-      contributor: 'Documentation contributor',
+      title: 'Our team',
+      description: 'Meet the AM0 Devs team and the roles listed on our GitHub organization profile.',
     },
     documents: {
       path: 'en/documents',
@@ -135,7 +141,7 @@ export const content = {
       description: 'Privacy notices, terms, and other app documents, with the available languages listed for each.',
       draft: 'Draft',
       kinds: {
-        privacy: 'Privacy policy', terms: 'Terms of use', kvkk: 'KVKK privacy notice',
+        privacy: 'Privacy policy', privacyDraft: 'Privacy notice (draft)', terms: 'Terms of use', kvkk: 'KVKK privacy notice',
         purchase: 'Purchase terms', refund: 'Refund policy', deletion: 'Account and data deletion',
       },
     },
