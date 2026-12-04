@@ -1,22 +1,30 @@
 export const github = 'https://github.com/AM0-Devs';
 export const linkedin = 'https://www.linkedin.com/groups/19180009/';
+export const email = 'am0.d3vs.info@gmail.com';
+
+export const profiles = [
+  { name: 'Egehan Kara', handle: 'egehankara', photo: 'egehan.png', role: 'member' },
+  { name: 'Ahmet Asan', handle: 'Ahmet-Asan', photo: 'ahmet.png', role: 'contributor' },
+  { name: 'Mehmet Akif Uğur', handle: 'MehmetAkifUgur', photo: 'mehmet.jpg', role: 'contributor' },
+  { name: 'Ömer Faruk Kaya', handle: 'Omerkyy', photo: 'omer.jpg', role: 'contributor' },
+];
 
 export const documents = [
-  { app: 'ResVasyon', items: [
+  { app: 'ResVasyon', icon: 'resvasyon.png', draft: true, items: [
     ['resvasyon/gizlilik.html', 'privacy', 'tr'],
     ['resvasyon/privacy-policy.html', 'privacy', 'en'],
     ['resvasyon/kvkk-aydinlatma-metni.html', 'kvkk', 'tr'],
     ['resvasyon/kvkk-privacy-notice.html', 'kvkk', 'en'],
   ] },
-  { app: 'Sprout', items: [
+  { app: 'Sprout', icon: 'sprout.png', items: [
     ['sprout/gizlilik.html', 'privacy', 'tr'],
     ['sprout/privacy-policy.html', 'privacy', 'en'],
     ['sprout/kullanici-sozlesmesi.html', 'terms', 'tr'],
     ['sprout/terms-of-use.html', 'terms', 'en'],
   ] },
-  { app: 'OkulNet', items: [['okulnet/privacy-policy.html', 'privacy', 'en']] },
-  { app: 'TiltMatch Premium', items: [['tiltmatch-premium/privacy-policy.html', 'privacy', 'tr-en']] },
-  { app: 'TiltMatch Tournament', items: [
+  { app: 'OkulNet', icon: 'okulnet.png', items: [['okulnet/privacy-policy.html', 'privacy', 'en']] },
+  { app: 'TiltMatch Premium', icon: 'tiltmatch.png', items: [['tiltmatch-premium/privacy-policy.html', 'privacy', 'tr-en']] },
+  { app: 'TiltMatch Tournament', icon: 'tiltmatch.png', items: [
     ['tiltmatch-tournament/privacy-policy.html', 'privacy', 'tr-en'],
     ['tiltmatch-tournament/purchase-terms-v1.0.html', 'purchase', 'en'],
     ['tiltmatch-tournament/refund-policy.html', 'refund', 'en'],
@@ -40,9 +48,9 @@ export const content = {
     about: {
       path: 'hakkimizda',
       label: 'Hakkımızda',
-      title: 'Hakkımızda',
+      title: 'Yazılımı birlikte geliştiriyoruz.',
       description: 'AM0 Devs, yazılım geliştirmek ve çalışmalarını paylaşmak için bir araya gelen bir ekip.',
-      detail: 'Herkese açık çalışmalarımızı GitHub’da yayımlıyoruz. LinkedIn grubumuz toplulukla bağlantı kurduğumuz yer.',
+      detail: 'Okul yönetiminden alışkanlık takibine kadar farklı ihtiyaçlara yönelik uygulamalar geliştiriyoruz. Çalışmalarımızı GitHub’da paylaşıyor, topluluğumuzla LinkedIn’de bir araya geliyoruz.',
     },
     projects: {
       path: 'projeler',
@@ -58,15 +66,16 @@ export const content = {
       path: 'ekip',
       label: 'Ekip',
       title: 'Ekip ve katkılar',
-      description: 'GitHub’da herkese açık ekip üyeliği ve projelere yapılan katkılar.',
-      members: 'Herkese açık ekip üyeliği',
-      contributors: 'Uygulama belgelerine katkıda bulunanlar',
+      description: 'GitHub’daki ekip profilleri ve uygulama belgelerine katkıda bulunan kişiler.',
+      member: 'Ekip üyesi',
+      contributor: 'Belge katkıları',
     },
     documents: {
       path: 'belgeler',
       label: 'Belgeler',
       title: 'Uygulama belgeleri',
-      description: 'Belgeleri görmek için ilgili uygulamayı aç.',
+      description: 'Gizlilik, kullanım koşulları ve diğer belgeler. Her satırda belgenin mevcut dillerini görebilirsin.',
+      draft: 'Taslak',
       kinds: {
         privacy: 'Gizlilik politikası', terms: 'Kullanım koşulları', kvkk: 'KVKK aydınlatma metni',
         purchase: 'Satın alma koşulları', refund: 'İade politikası', deletion: 'Hesap ve veri silme',
@@ -76,9 +85,10 @@ export const content = {
       path: 'iletisim',
       label: 'İletişim',
       title: 'Bizimle iletişime geç',
-      description: 'Toplulukla tanışmak ve çalışmalarımızı takip etmek için bize LinkedIn ve GitHub’dan ulaşabilirsin.',
-      linkedin: 'LinkedIn grubunu aç',
-      github: 'GitHub organizasyonunu aç',
+      description: 'Uygulamalarımız, geri bildirim veya iş birliği için bize e-posta ile ulaşabilirsin.',
+      email: 'E-posta',
+      linkedin: 'Topluluk grubumuz',
+      github: 'Organizasyon ve projeler',
     },
   },
   en: {
@@ -96,9 +106,9 @@ export const content = {
     about: {
       path: 'en/about',
       label: 'About',
-      title: 'About us',
+      title: 'We build software together.',
       description: 'AM0 Devs is a team that builds software and shares its work.',
-      detail: 'We publish our public work on GitHub and connect with the community through our LinkedIn group.',
+      detail: 'Our work spans school management, habit tracking, and more. We share our work on GitHub and connect with our community on LinkedIn.',
     },
     projects: {
       path: 'en/projects',
@@ -114,15 +124,16 @@ export const content = {
       path: 'en/team',
       label: 'Team',
       title: 'Team and contributors',
-      description: 'Public GitHub membership and contributions to our projects.',
-      members: 'Public team membership',
-      contributors: 'App documentation contributors',
+      description: 'Public team profiles and the people who contribute to our app documentation.',
+      member: 'Team member',
+      contributor: 'Documentation contributor',
     },
     documents: {
       path: 'en/documents',
       label: 'Documents',
       title: 'App documents',
-      description: 'Open an app to see its documents.',
+      description: 'Privacy notices, terms, and other app documents, with the available languages listed for each.',
+      draft: 'Draft',
       kinds: {
         privacy: 'Privacy policy', terms: 'Terms of use', kvkk: 'KVKK privacy notice',
         purchase: 'Purchase terms', refund: 'Refund policy', deletion: 'Account and data deletion',
@@ -132,9 +143,10 @@ export const content = {
       path: 'en/contact',
       label: 'Contact',
       title: 'Get in touch',
-      description: 'Find our community and follow our work on LinkedIn and GitHub.',
-      linkedin: 'Open the LinkedIn group',
-      github: 'Open the GitHub organization',
+      description: 'Email us about our apps, feedback, or working together.',
+      email: 'Email',
+      linkedin: 'Our community group',
+      github: 'Organization and projects',
     },
   },
 };

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { content, documents, github, linkedin } from './site-content.mjs';
+import { content, documents, email, github, linkedin, profiles } from './site-content.mjs';
 import { projects } from './projects.mjs';
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -28,10 +28,22 @@ function pageContent(key, copy, root, language) {
       </div>
       <div class="hero-art" aria-hidden="true">
         <span class="hero-ring"></span>
-        <div class="hero-logo"><img src="${root}brand/am0.png" width="460" height="460" alt=""></div>
+        <img class="hero-logo" src="${root}brand/am0.png" width="460" height="460" alt="">
       </div>`;
     case 'about':
-      return `<div class="section-note"><p>${page.detail}</p><a href="${github}">GitHub</a> <a href="${linkedin}">LinkedIn</a></div>`;
+      return `<section class="about-feature">
+        <div class="about-copy">
+          <p class="section-label">AM0 Devs</p>
+          <h1>${page.title}</h1>
+          <p class="lead">${page.description}</p>
+          <p class="about-detail">${page.detail}</p>
+          <div class="action-row">
+            <a class="button" href="${href(root, copy.projects.path)}">${copy.projects.label}</a>
+            <a class="button secondary" href="${href(root, copy.team.path)}">${copy.team.label}</a>
+          </div>
+        </div>
+        <div class="about-art" aria-hidden="true"><img src="${root}brand/am0.png" width="460" height="460" alt=""></div>
+      </section>`;
     case 'projects':
       return `<div class="project-filters" role="group" aria-label="${page.filter}" hidden>
         ${Object.entries(page.labels).map(([type, label]) => `<button type="button" data-filter="${type}" aria-pressed="${type === 'all'}">${label}</button>`).join('')}
@@ -55,32 +67,56 @@ function pageContent(key, copy, root, language) {
         }).join('')}
       </div>`;
     case 'team':
-      return `<div class="team-grid">
-        <section class="section-note"><h2>${page.members}</h2>
-          <a href="https://github.com/egehankara">Egehan Kara <span>@egehankara</span></a>
-        </section>
-        <section class="section-note"><h2>${page.contributors}</h2>
-          <ul class="people">
-            <li><a href="https://github.com/Ahmet-Asan">@Ahmet-Asan</a></li>
-            <li><a href="https://github.com/MehmetAkifUgur">@MehmetAkifUgur</a></li>
-            <li><a href="https://github.com/Omerkyy">@Omerkyy</a></li>
-          </ul>
-        </section>
-      </div>`;
+      return `<ul class="team-grid">
+        ${profiles.map(({ name, handle, photo, role }) => `<li>
+          <a class="profile-card" href="https://github.com/${handle}">
+            <img src="${root}brand/team/${photo}" width="112" height="112" alt="" loading="lazy">
+            <strong>${name}</strong>
+            <span class="profile-handle">@${handle}</span>
+            <span class="profile-role">${page[role]}</span>
+          </a>
+        </li>`).join('')}
+      </ul>`;
     case 'documents': {
       const priority = { [language]: 0, 'tr-en': 1, [language === 'tr' ? 'en' : 'tr']: 2 };
-      return `<div class="document-list">${documents.map(({ app, items }) => {
-        const links = [...items].sort((first, second) => priority[first[2]] - priority[second[2]]);
+      return `<div class="document-list">${documents.map(({ app, icon, draft, items }) => {
+        const byKind = new Map();
+        for (const [path, kind, lang] of items) {
+          if (!byKind.has(kind)) byKind.set(kind, []);
+          byKind.get(kind).push({ path, lang });
+        }
+
         return `
-        <details class="document-row">
-          <summary><h2>${app}</h2><span class="disclosure-icon" aria-hidden="true"></span></summary>
-          <ul>${links.map(([path, kind, lang]) => `<li><a href="${root}${path}"${lang === 'tr-en' ? '' : ` hreflang="${lang}"`}><span>${page.kinds[kind]}</span><span class="document-language">${lang === 'tr-en' ? 'TR / EN' : lang.toUpperCase()}</span></a></li>`).join('')}</ul>
-        </details>`;
+        <section class="document-card">
+          <header>
+            <img src="${root}brand/${icon}" alt="" width="42" height="42" loading="lazy">
+            <h2>${app}</h2>${draft ? `<span class="draft-badge">${page.draft}</span>` : ''}
+          </header>
+          <ul>${Array.from(byKind, ([kind, translations]) => {
+            const links = translations.sort((first, second) => priority[first.lang] - priority[second.lang]);
+            return `<li>
+              <span>${page.kinds[kind]}</span>
+              <div>${links.map(({ path, lang }) => {
+                const label = lang === 'tr-en' ? 'TR / EN' : lang.toUpperCase();
+                const name = lang === 'tr-en' ? 'Türkçe / English' : languageNames[lang];
+                return `<a href="${root}${path}"${lang === 'tr-en' ? '' : ` hreflang="${lang}"`} aria-label="${app} · ${page.kinds[kind]} · ${name}">${label}</a>`;
+              }).join('')}</div>
+            </li>`;
+          }).join('')}</ul>
+        </section>`;
       }).join('')}
       </div>`;
     }
     case 'contact':
-      return `<div class="contact-links"><a class="button" href="${linkedin}">${page.linkedin}</a><a class="button secondary" href="${github}">${page.github}</a></div>`;
+      return `<div class="contact-grid">
+        <a class="contact-email" href="mailto:${email}">
+          <span class="mail-icon" aria-hidden="true"></span>
+          <span class="contact-copy"><span>${page.email}</span><strong>${email}</strong></span>
+        </a>
+        <a class="contact-channel" href="${github}"><strong>GitHub</strong><span>${page.github}</span></a>
+        <a class="contact-channel" href="${linkedin}"><strong>LinkedIn</strong><span>${page.linkedin}</span></a>
+      </div>`;
+
   }
 }
 
@@ -112,7 +148,7 @@ function render(language, key) {
   <link rel="alternate" hreflang="tr" href="${href(root, content.tr[key].path)}">
   <link rel="alternate" hreflang="en" href="${href(root, content.en[key].path)}">
 </head>
-<body${isHome ? ' class="page-home"' : ''}>
+<body class="page-${key}">
   <a class="skip" href="#main">${copy.skip}</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
@@ -132,7 +168,7 @@ function render(language, key) {
     </div>
   </header>
   <main id="main" class="wrap ${isHome ? 'hero' : 'inner'}" tabindex="-1">
-    ${isHome ? '' : `<header class="page-title"><h1>${page.title}</h1><p class="lead">${page.description}</p></header>\n    `}${pageContent(key, copy, root, language)}
+    ${isHome || key === 'about' ? '' : `<header class="page-title"><h1>${page.title}</h1><p class="lead">${page.description}</p></header>\n    `}${pageContent(key, copy, root, language)}
   </main>
 </body>
 </html>
