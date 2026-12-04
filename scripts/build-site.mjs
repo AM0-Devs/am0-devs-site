@@ -15,6 +15,32 @@ const scriptVersion = createHash('sha256').update(projectScript).digest('hex').s
 const pages = ['home', 'about', 'projects', 'team', 'documents', 'contact'];
 const languageNames = { tr: 'Türkçe', en: 'English' };
 const href = (root, path) => path ? `${root}${path}/` : root;
+const playUrl = (project, language) =>
+  `https://play.google.com/store/apps/details?id=${project.android}&amp;hl=${language}`;
+const published = projects.filter((project) => project.android);
+const development = projects.filter((project) => !project.android);
+
+function projectCard(project, page, root, language) {
+  const play = project.android ? `<a class="button" href="${playUrl(project, language)}" aria-label="${project.name} · ${page.play}">${page.play}</a>` : '';
+  const docs = project.documents ? `<a class="button secondary" href="${root}${project.documents}" aria-label="${project.name} · ${page.documents}">${page.documents}</a>` : '';
+  const actions = play || docs ? `<div class="project-links">${play}${docs}</div>` : '';
+  const visual = project.icon
+    ? `<img src="${root}brand/${project.icon}" alt="" width="64" height="64" loading="lazy">`
+    : '<span class="answer-sheet" aria-hidden="true"></span>';
+
+  const preview = project.preview
+    ? `<img class="project-preview" src="${root}brand/previews/${project.preview}" width="1024" height="500" alt="" loading="lazy">`
+    : '';
+  return `<article class="project" data-project-type="${project.type}">
+    <div class="project-art">${visual}</div>
+    <div class="project-copy">
+      <h3>${project.name}</h3>
+      <p>${project[language]}</p>${actions ? `
+      ${actions}` : ''}
+    </div>${preview ? `
+    ${preview}` : ''}
+  </article>`;
+}
 
 function pageContent(key, copy, root, language) {
   const page = copy[key];
@@ -30,10 +56,18 @@ function pageContent(key, copy, root, language) {
           <a class="button secondary" href="${href(root, copy.team.path)}">${copy.team.label}</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="hero-ring"></span>
-        <img class="hero-logo" src="${root}brand/am0-mark.svg" width="700" height="590" alt="">
-      </div>`;
+      <section class="app-shelf" aria-labelledby="home-apps">
+        <h2 id="home-apps">${page.onPlay}</h2>
+        <img class="store-preview" src="${root}brand/previews/tiltmatch-${language}.png" width="1024" height="500" alt="">
+        <ul>
+          ${published.map((project) => `<li>
+            <a href="${playUrl(project, language)}">
+              <img src="${root}brand/${project.icon}" alt="" width="46" height="46">
+              <strong>${project.name}</strong><span aria-hidden="true">↗</span>
+            </a>
+          </li>`).join('')}
+        </ul>
+      </section>`;
     case 'about':
       return `<section class="about-feature">
         <div class="about-copy">
@@ -52,24 +86,14 @@ function pageContent(key, copy, root, language) {
       return `<div class="project-filters" role="group" aria-label="${page.filter}" hidden>
         ${Object.entries(page.labels).map(([type, label]) => `<button type="button" data-filter="${type}" aria-pressed="${type === 'all'}">${label}</button>`).join('')}
       </div>
-      <div class="project-grid">
-        ${projects.map((project) => {
-          const play = project.android ? `<a class="button" href="https://play.google.com/store/apps/details?id=${project.android}&amp;hl=${language}" aria-label="${project.name} · ${page.play}">${page.play}</a>` : '';
-          const docs = project.documents ? `<a class="button secondary" href="${root}${project.documents}" aria-label="${project.name} · ${page.documents}">${page.documents}</a>` : '';
-          const actions = play || docs ? `<div class="project-links">${play}${docs}</div>` : '';
-          const visual = project.icon
-            ? `<img src="${root}brand/${project.icon}" alt="" width="96" height="96" loading="lazy">`
-            : '<span class="answer-sheet" aria-hidden="true"></span>';
-          return `<article class="project" data-project-type="${project.type}">
-          <div class="project-art ${project.accent}">${visual}</div>
-          <div class="project-copy">
-            <h2>${project.name}</h2>
-            <p>${project[language]}</p>${actions ? `
-            ${actions}` : ''}
-          </div>
-        </article>`;
-        }).join('')}
-      </div>`;
+      <section class="project-section" id="published" aria-labelledby="published-title">
+        <h2 id="published-title">${page.published}</h2>
+        <div class="project-grid">${published.map((project) => projectCard(project, page, root, language)).join('')}</div>
+      </section>
+      <section class="project-section development" id="development" aria-labelledby="development-title">
+        <h2 id="development-title">${page.development}</h2>
+        <div class="project-grid">${development.map((project) => projectCard(project, page, root, language)).join('')}</div>
+      </section>`;
     case 'team':
       return `<ul class="team-grid">
         ${profiles.map((profile) => {
@@ -147,7 +171,7 @@ function render(language, key) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#181312">
+  <meta name="theme-color" content="#f7f5ef">
   <meta name="description" content="${page.description}">
   <title>${isHome ? 'AM0 Devs' : `${page.label} | AM0 Devs`}</title>
   <link rel="icon" href="${root}brand/am0-mark.svg" type="image/svg+xml">
@@ -180,8 +204,9 @@ function render(language, key) {
   </main>
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <a href="${href(root, copy.home.path)}">AM0 Devs</a>
+      <a class="footer-brand" href="${href(root, copy.home.path)}"><img src="${root}brand/am0-mark.svg" width="34" height="29" alt="">AM0 Devs</a>
       <nav aria-label="${copy.footer}">
+        <a href="${href(root, copy.projects.path)}#development">${copy.projects.development}</a>
         <a href="${href(root, copy.documents.path)}">${copy.documents.label}</a>
         <a href="${href(root, copy.contact.path)}">${copy.contact.label}</a>
       </nav>
