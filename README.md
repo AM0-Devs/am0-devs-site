@@ -1,8 +1,18 @@
 # AM0 Devs
 
-Ekip, projeler ve uygulama belgeleri aynı statik sitede yer alır.
-GitHub Pages sürümü [AM0 Devs](https://am0-devs.github.io/app-policies/) adresindedir.
-Uygulama belgeleri, ilgili uygulama klasörlerinde aynı adreslerden sunulur.
+[AM0 Devs](https://am0-devs.github.io/app-policies/) Türkçe ve İngilizce statik sayfalardan oluşur. Türkçe ana sayfa kökte, İngilizce ana sayfa `en/` dizinindedir. Her sayfanın dil menüsü karşılık gelen sayfayı açar.
+
+## Siteyi güncelleme
+
+Sayfa metinleri ve belge bağlantıları `scripts/site-content.mjs` dosyasındadır.
+Değişikliklerden sonra GitHub Pages için HTML dosyalarını yeniden oluşturun.
+
+```sh
+node scripts/build-site.mjs
+```
+
+Oluşturulan HTML dosyaları kaynak değişiklikleriyle birlikte commit edilir.
+Uygulama belgeleri ilgili uygulama klasörlerinden sunulur.
 
 ## Firebase Hosting
 
