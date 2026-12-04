@@ -6,6 +6,7 @@ export const profiles = [
     photo: 'ahmet.png',
     tr: 'Kurucu ve CEO',
     en: 'Founder and CEO',
+    de: 'Gründer und CEO',
   },
   {
     name: 'Egehan Kara',
@@ -13,6 +14,7 @@ export const profiles = [
     photo: 'egehan.png',
     tr: 'Geliştirici ve Co-COO',
     en: 'Developer and Co-COO',
+    de: 'Entwickler und Co-COO',
   },
   {
     name: 'Mehmet Akif Uğur',
@@ -20,6 +22,7 @@ export const profiles = [
     photo: 'mehmet.jpg',
     tr: 'Geliştirici ve CEO Yardımcısı',
     en: 'Developer and Deputy CEO',
+    de: 'Entwickler und stellvertretender CEO',
   },
   {
     name: 'Ömer Faruk Kaya',
@@ -27,6 +30,7 @@ export const profiles = [
     photo: 'omer.jpg',
     tr: 'Geliştirici ve Co-COO',
     en: 'Developer and Co-COO',
+    de: 'Entwickler und Co-COO',
   },
   {
     name: 'Youzwf',
@@ -34,5 +38,6 @@ export const profiles = [
     photo: 'youzwf.jpg',
     tr: 'Geliştirici ve CTO',
     en: 'Developer and CTO',
+    de: 'Entwickler und CTO',
   },
 ];

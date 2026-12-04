@@ -12,8 +12,10 @@ const stylesheet = await readFile(join(repoRoot, 'brand.css'));
 const stylesheetVersion = createHash('sha256').update(stylesheet).digest('hex').slice(0, 10);
 const projectScript = await readFile(join(repoRoot, 'brand/projects.js'));
 const scriptVersion = createHash('sha256').update(projectScript).digest('hex').slice(0, 10);
+const contactScript = await readFile(join(repoRoot, 'brand/contact.js'));
+const contactVersion = createHash('sha256').update(contactScript).digest('hex').slice(0, 10);
 const pages = ['home', 'about', 'projects', 'team', 'documents', 'contact'];
-const languageNames = { tr: 'Türkçe', en: 'English' };
+const languageNames = { tr: 'Türkçe', en: 'English', de: 'Deutsch' };
 const href = (root, path) => path ? `${root}${path}/` : root;
 const playUrl = (project, language) =>
   `https://play.google.com/store/apps/details?id=${project.android}&amp;hl=${language}`;
@@ -48,7 +50,7 @@ function pageContent(key, copy, root, language) {
   switch (key) {
     case 'home':
       return `<div class="hero-copy">
-        <p class="hero-brand">AM0 Devs</p>
+        <p class="hero-brand"><img class="hero-mark" src="${root}brand/am0-mark.svg" width="700" height="590" alt=""> <span>AM0 Devs</span></p>
         <h1>${page.title}</h1>
         <p class="lead">${page.description}</p>
         <div class="action-row hero-actions">
@@ -56,9 +58,12 @@ function pageContent(key, copy, root, language) {
           <a class="button secondary" href="${href(root, copy.team.path)}">${copy.team.label}</a>
         </div>
       </div>
+      <div class="hero-showcase">
       <section class="app-shelf" aria-labelledby="home-apps">
         <h2 id="home-apps">${page.onPlay}</h2>
-        <img class="store-preview" src="${root}brand/previews/tiltmatch-${language}.png" width="1024" height="500" alt="">
+        ${language === 'de'
+          ? `<div class="product-banner"><img src="${root}brand/tiltmatch.png" width="96" height="96" alt=""><strong>TiltMatch</strong></div>`
+          : `<img class="store-preview" src="${root}brand/previews/tiltmatch-${language}.png" width="1024" height="500" alt="">`}
         <ul>
           ${published.map((project) => `<li>
             <a href="${playUrl(project, language)}">
@@ -67,7 +72,8 @@ function pageContent(key, copy, root, language) {
             </a>
           </li>`).join('')}
         </ul>
-      </section>`;
+      </section>
+      </div>`;
     case 'about':
       return `<section class="about-feature">
         <div class="about-copy">
@@ -141,10 +147,12 @@ function pageContent(key, copy, root, language) {
     }
     case 'contact':
       return `<div class="contact-grid">
-        <a class="contact-email" href="mailto:${email}">
+        <section class="contact-email" aria-labelledby="contact-email-title">
           <span class="mail-icon" aria-hidden="true"></span>
-          <span class="contact-copy"><span>${page.email}</span><strong>${email}</strong></span>
-        </a>
+          <div class="contact-copy"><span id="contact-email-title">${page.email}</span><strong class="email-address">${email}</strong></div>
+          <button class="button copy-email" type="button" data-copied="${page.copiedEmail}" data-failed="${page.copyFailed}" hidden>${page.copyEmail}</button>
+          <span class="copy-status" role="status"></span>
+        </section>
         <a class="contact-channel" href="${github}"><strong>GitHub</strong><span>${page.github}</span></a>
         <a class="contact-channel" href="${linkedin}"><strong>LinkedIn</strong><span>${page.linkedin}</span></a>
       </div>`;
@@ -177,8 +185,8 @@ function render(language, key) {
   <link rel="icon" href="${root}brand/am0-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${root}brand.css?v=${stylesheetVersion}">${key === 'projects' ? `
   <script defer src="${root}brand/projects.js?v=${scriptVersion}"></script>` : ''}
-  <link rel="alternate" hreflang="tr" href="${href(root, content.tr[key].path)}">
-  <link rel="alternate" hreflang="en" href="${href(root, content.en[key].path)}">
+  ${Object.keys(languageNames).map((code) => `<link rel="alternate" hreflang="${code}" href="${href(root, content[code][key].path)}">`).join('\n  ')}${key === 'contact' ? `
+  <script defer src="${root}brand/contact.js?v=${contactVersion}"></script>` : ''}
 </head>
 <body class="page-${key}">
   <a class="skip" href="#main">${copy.skip}</a>

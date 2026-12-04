@@ -8,10 +8,11 @@
   <meta name="description" content="Uygulamalarımız, geri bildirim veya iş birliği için bize e-posta ile ulaşabilirsin.">
   <title>İletişim | AM0 Devs</title>
   <link rel="icon" href="../brand/am0-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../brand.css?v=ad85291b39">
+  <link rel="stylesheet" href="../brand.css?v=e19ca08b8e">
   <link rel="alternate" hreflang="tr" href="../iletisim/">
   <link rel="alternate" hreflang="en" href="../en/contact/">
-  <script defer src="../brand/contact.js"></script>
+  <link rel="alternate" hreflang="de" href="../de/kontakt/">
+  <script defer src="../brand/contact.js?v=c56aea2205"></script>
 </head>
 <body class="page-contact">
   <a class="skip" href="#main">İçeriğe geç</a>
@@ -28,6 +29,7 @@
       <nav class="languages" aria-label="Site dili">
         <a href="../iletisim/" lang="tr" hreflang="tr" aria-current="true">Türkçe</a>
         <a href="../en/contact/" lang="en" hreflang="en">English</a>
+        <a href="../de/kontakt/" lang="de" hreflang="de">Deutsch</a>
       </nav>
       <details class="mobile-menu">
         <summary>Menü</summary>
@@ -44,12 +46,12 @@
   <main id="main" class="wrap inner" tabindex="-1">
     <header class="page-title"><h1>Bizimle iletişime geç</h1><p class="lead">Uygulamalarımız, geri bildirim veya iş birliği için bize e-posta ile ulaşabilirsin.</p></header>
     <div class="contact-grid">
-        <div class="contact-email">
+        <section class="contact-email" aria-labelledby="contact-email-title">
           <span class="mail-icon" aria-hidden="true"></span>
-          <span class="contact-copy"><span>E-posta</span><strong class="email-address">am0.d3vs.info@gmail.com</strong></span>
-          <button class="button copy-email" type="button" data-copied="E-posta adresi kopyalandı." data-failed="Adresi seçip elle kopyalayabilirsin." hidden>E-postayı kopyala</button>
+          <div class="contact-copy"><span id="contact-email-title">E-posta</span><strong class="email-address">am0.d3vs.info@gmail.com</strong></div>
+          <button class="button copy-email" type="button" data-copied="E-posta adresi kopyalandı." data-failed="Adres kopyalanamadı. Metni seçip elle kopyalayabilirsin." hidden>Adresi kopyala</button>
           <span class="copy-status" role="status"></span>
-        </div>
+        </section>
         <a class="contact-channel" href="https://github.com/AM0-Devs"><strong>GitHub</strong><span>Organizasyon ve projeler</span></a>
         <a class="contact-channel" href="https://www.linkedin.com/groups/19180009/"><strong>LinkedIn</strong><span>Topluluk grubumuz</span></a>
       </div>

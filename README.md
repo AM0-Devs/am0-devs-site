@@ -1,6 +1,6 @@
 # AM0 Devs
 
-[AM0 Devs](https://am0-devs.github.io/app-policies/) Türkçe ve İngilizce statik sayfalardan oluşur. Türkçe ana sayfa kökte, İngilizce ana sayfa `en/` dizinindedir. Her sayfanın dil menüsü karşılık gelen sayfayı açar.
+[AM0 Devs](https://am0-devs.github.io/app-policies/) Türkçe, İngilizce ve Almanca statik sayfalardan oluşur. Türkçe ana sayfa kökte, İngilizce ana sayfa `en/`, Almanca ana sayfa `de/` dizinindedir. Her sayfanın dil menüsü karşılık gelen sayfayı açar.
 
 ## GitHub depoları
 
