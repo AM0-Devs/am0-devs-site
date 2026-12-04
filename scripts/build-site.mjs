@@ -26,15 +26,11 @@ function projectCard(project, page, root, language) {
   const play = project.android ? `<a class="button" href="${playUrl(project, language)}" aria-label="${project.name} · ${page.play}">${page.play}</a>` : '';
   const docs = project.documents ? `<a class="button secondary" href="${root}${project.documents}" aria-label="${project.name} · ${page.documents}">${page.documents}</a>` : '';
   const actions = play || docs ? `<div class="project-links">${play}${docs}</div>` : '';
-  const visual = project.icon
-    ? `<img src="${root}brand/${project.icon}" alt="" width="64" height="64" loading="lazy">`
-    : '<span class="answer-sheet" aria-hidden="true"></span>';
-
   const preview = project.preview
     ? `<img class="project-preview" src="${root}brand/previews/${project.preview}" width="1024" height="500" alt="" loading="lazy">`
     : '';
   return `<article class="project" data-project-type="${project.type}">
-    <div class="project-art">${visual}</div>
+    <div class="project-art"><img src="${root}brand/${project.icon}" alt="" width="64" height="64" loading="lazy"></div>
     <div class="project-copy">
       <h3>${project.name}</h3>
       <p>${project[language]}</p>${actions ? `

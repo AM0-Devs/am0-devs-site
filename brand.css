@@ -280,16 +280,6 @@ main { flex: 1; }
   .project:hover { transform: none; }
 }
 
-.answer-sheet {
-  width: 3.3rem;
-  height: 3.3rem;
-  border: .38rem solid #efece4;
-  border-radius: .55rem;
-  background-color: #efece4;
-  background-image: radial-gradient(circle, #676960 20%, transparent 23%);
-  background-size: .65rem .65rem;
-}
-
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner, .footer-inner nav { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
 .footer-inner { justify-content: space-between; align-items: center; min-height: 4.7rem; padding-block: .8rem; }

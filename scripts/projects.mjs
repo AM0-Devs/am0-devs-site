@@ -49,21 +49,6 @@ export const projects = [
     de: 'Behalte deine Gewohnheiten im Blick und lass dabei einen virtuellen Garten wachsen.',
   },
   {
-    name: 'Optik',
-    type: 'apps',
-    tr: 'Sınavlarda kullanılan optik cevap formlarını telefonda okuyan ve puanlayan Android uygulaması.',
-    en: 'An Android app for reading and scoring multiple-choice answer sheets on your phone.',
-    de: 'Lies Multiple-Choice-Antwortbögen mit deinem Android-Smartphone ein und werte sie aus.',
-  },
-  {
-    name: 'Tarayıcı',
-    type: 'apps',
-    icon: 'tarayici.png',
-    tr: 'Belgelerin kenarlarını algılar, perspektifi düzeltir ve taramaları JPG veya PDF olarak dışa aktarır.',
-    en: 'Scan documents, straighten them automatically, and export them as JPG or PDF.',
-    de: 'Scanne Dokumente, richte sie automatisch aus und exportiere sie als JPG oder PDF.',
-  },
-  {
     name: 'Blok Bulmaca',
     type: 'games',
     icon: 'blok-bulmaca.svg',
