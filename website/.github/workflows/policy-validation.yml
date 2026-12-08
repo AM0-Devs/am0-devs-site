@@ -1,0 +1,22 @@
+name: Validate policy approvals
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  policy-validation:
+    name: Validate policy registry
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout policy repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify policy paths and recorded checksums
+        run: node scripts/policy-approval.mjs validate

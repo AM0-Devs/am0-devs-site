@@ -1,0 +1,30 @@
+{
+  "okulnet": [
+    "okulnet/privacy-policy.html"
+  ],
+  "resvasyon": [
+    "resvasyon/gizlilik.html",
+    "resvasyon/kvkk-aydinlatma-metni.html",
+    "resvasyon/kvkk-privacy-notice.html",
+    "resvasyon/privacy-policy.html"
+  ],
+  "sprout": [
+    "sprout/gizlilik.html",
+    "sprout/kullanici-sozlesmesi.html",
+    "sprout/privacy-policy.html",
+    "sprout/terms-of-use.html"
+  ],
+  "tiltmatch-premium": [
+    "tiltmatch-premium/privacy-policy.html",
+    "tiltmatch-tournament/privacy-policy.html"
+  ],
+  "tiltmatch-tournament": [
+    "tiltmatch-tournament/account-and-data-deletion.html",
+    "tiltmatch-tournament/hesap-ve-veri-silme.html",
+    "tiltmatch-tournament/iade-politikasi.html",
+    "tiltmatch-tournament/privacy-policy.html",
+    "tiltmatch-tournament/purchase-terms-v1.0.html",
+    "tiltmatch-tournament/refund-policy.html",
+    "tiltmatch-tournament/satin-alma-kosullari-v1.0.html"
+  ]
+}

@@ -1,0 +1,37 @@
+# AM0 Devs
+
+[AM0 Devs](https://am0-devs.github.io/app-policies/) Türkçe, İngilizce ve Almanca statik sayfalardan oluşur. Türkçe ana sayfa kökte, İngilizce ana sayfa `en/`, Almanca ana sayfa `de/` dizinindedir. Her sayfanın dil menüsü karşılık gelen sayfayı açar.
+
+## GitHub depoları
+
+- [app-policies](https://github.com/AM0-Devs/app-policies) siteyi, proje ve ekip verilerini, uygulama belgelerini ve Firebase Hosting hazırlığını barındırır.
+- [am0-devs.github.io](https://github.com/AM0-Devs/am0-devs.github.io) ana alan adından siteye yönlendirir ve kök `app-ads.txt` dosyasını sunar.
+- [.github](https://github.com/AM0-Devs/.github) organizasyon profilini barındırır. Ekip rolleri güncellendiğinde bu profil ile `scripts/team.mjs` birlikte güncellenir.
+
+## Siteyi güncelleme
+
+Sayfa metinleri ve belge bağlantıları `scripts/site-content.mjs` dosyasındadır.
+Değişikliklerden sonra GitHub Pages için HTML dosyalarını yeniden oluşturun.
+
+```sh
+node scripts/build-site.mjs
+```
+
+Oluşturulan HTML dosyaları kaynak değişiklikleriyle birlikte commit edilir.
+Uygulama belgeleri ilgili uygulama klasörlerinden sunulur.
+
+## Firebase Hosting
+
+Firebase CLI ile oturum açtıktan sonra yayınlanacak projeyi açıkça belirtin.
+
+```sh
+firebase deploy --only hosting --project PROJE_KIMLIGI
+```
+
+CLI, yayın öncesinde yalnızca siteye ait dosyaları `.firebase-public/` dizinine kopyalar.
+Firebase önizlemesini yerelde açmak için önce dosyaları hazırlayın.
+
+```sh
+sh scripts/stage-hosting.sh
+firebase emulators:start --only hosting --project demo-am0-devs
+```
