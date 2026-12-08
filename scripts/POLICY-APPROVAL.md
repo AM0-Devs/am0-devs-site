@@ -5,7 +5,7 @@ Mağazaya yeni bir uygulama sürümü gönderilmeden önce, uygulamanın kulland
 ## Bir politika paketini onaylama
 
 1. İlgili uygulamanın gerçek sürümünü, mağaza beyanını, verileri ve destek kanallarını kontrol edin. Onaya hazır belgeleri `scripts/policy-apps.json` içindeki uygulama kimliğine bağlayın. Taslaklar ve `noindex` işaretli belgeler onaya alınamaz.
-2. `node scripts/policy-approval.mjs digest <uygulama-kimliği>` komutuyla paketin parmak izini alın.
+2. `node website/scripts/policy-approval.mjs digest <uygulama-kimliği>` komutuyla paketin parmak izini alın.
 3. `main` dalına bir pull request açın. `scripts/policy-approvals.json` dosyasına uygulama kimliği için PR numarasını ve parmak izini ekleyin. Örnek kayıt biçimi `{"sprout":{"digest":"<64 karakterlik SHA-256>","pullRequest":123}}`.
 4. PR’ın **son commit’i** için başka bir yetkili ekip üyesinden GitHub’da **Approve** isteyin ve ardından birleştirin. Belgeler sonradan değişirse yeni parmak izi ve yeni onay gerekir.
 5. GitHub Pages yayını tamamlandıktan sonra sürüm kontrolü onaylı içeriği canlı sayfayla karşılaştırır.
@@ -21,7 +21,7 @@ jobs:
   policy:
     permissions:
       contents: read
-    uses: AM0-Devs/app-policies/.github/workflows/policy-release-gate.yml@main
+    uses: AM0-Devs/am0-devs-site/.github/workflows/policy-release-gate.yml@main
     with:
       app: sprout
   publish:

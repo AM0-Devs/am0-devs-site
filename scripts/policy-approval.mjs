@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 
-const repository = 'AM0-Devs/app-policies';
+const repository = 'AM0-Devs/am0-devs-site';
 const api = new URL(`https://api.github.com/repos/${repository}/`);
-const published = new URL('https://am0-devs.github.io/app-policies/');
+const published = new URL('https://am0-devs.github.io/am0-devs-site/');
 const root = new URL('../', import.meta.url);
 const recordsFile = 'scripts/policy-approvals.json';
 const reviewers = new Set(['ahmet-asan', 'egehankara', 'mehmetakifugur', 'omerkyy', 'youzwf']);
@@ -52,7 +52,7 @@ async function requireReviewedRecord(app, { digest, pullRequest }) {
   ensure(pull.merged && pull.base.repo.full_name.toLowerCase() === repository.toLowerCase() && pull.base.ref === 'main',
     `Approval PR #${pullRequest} must be merged into ${repository}/main.`);
 
-  const reviewed = JSON.parse(await get(`contents/${recordsFile}?ref=${pull.head.sha}`, true));
+  const reviewed = JSON.parse(await get(`contents/website/${recordsFile}?ref=${pull.head.sha}`, true));
   ensure(reviewed[app]?.digest === digest && reviewed[app]?.pullRequest === pullRequest,
     `Approval PR #${pullRequest} did not contain the exact recorded approval for ${app}.`);
 
