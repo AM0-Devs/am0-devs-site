@@ -6,7 +6,7 @@
 
 Mobil uygulamalar ve oyunlar geliştiren bir ekibiz.
 
-[Web sitesi](https://am0-devs.github.io/) · [Projeler](https://am0-devs.github.io/app-policies/projeler/) · [Uygulama belgeleri](https://am0-devs.github.io/app-policies/belgeler/) · [English](https://am0-devs.github.io/app-policies/en/) · [Deutsch](https://am0-devs.github.io/app-policies/de/)
+[Web sitesi](https://am0-devs.github.io/) · [Projeler](https://am0-devs.github.io/app-policies/projeler/) · [Uygulama belgeleri](https://am0-devs.github.io/app-policies/belgeler/) · [Site kaynakları](https://github.com/AM0-Devs/am0-devs-site) · [English](https://am0-devs.github.io/app-policies/en/) · [Deutsch](https://am0-devs.github.io/app-policies/de/)
 
 </div>
 

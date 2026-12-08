@@ -33,8 +33,11 @@ fi
 
 remote="https://github.com/AM0-Devs/$repository.git"
 revision=$(git subtree split --quiet --prefix="$target" HEAD)
-git fetch --quiet --no-tags "$remote" refs/heads/main
-published=$(git rev-parse FETCH_HEAD)
+remote_head=$(git ls-remote --exit-code "$remote" refs/heads/main)
+published=${remote_head%%[[:space:]]*}
+if ! git cat-file -e "$published^{commit}" 2>/dev/null; then
+  git fetch --quiet --no-tags --no-write-fetch-head "$remote" "$published"
+fi
 
 if [ "$published" = "$revision" ]; then
   printf '%s zaten güncel.\n' "$repository"
