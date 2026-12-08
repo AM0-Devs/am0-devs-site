@@ -18,7 +18,7 @@ Mağaza bağlantıları geçiş aşamasındayken eski adresler ayrı yayınlarla
 | `pages-entry/` | Ana adresin siteye yönlendirmesi ve kök `app-ads.txt` | [am0-devs.github.io](https://github.com/AM0-Devs/am0-devs.github.io) |
 | `github-org/` | GitHub organizasyon profili ve katkı kuralları | [.github](https://github.com/AM0-Devs/.github) |
 
-Kaynak değişikliklerine burada başlayın. Yayın hedefleri mevcut politika adreslerini, GitHub organizasyon profilini ve uygulamaların çağırdığı politika kontrolünü sunar.
+Kaynak değişikliklerine burada başlayın. Eski yayın hedefleri geçiş boyunca mevcut politika adreslerini, GitHub organizasyon profilini ve eski sürüm kontrolü bağlantılarını açık tutar.
 
 ## Yerel kontrol
 
@@ -30,7 +30,7 @@ sh scripts/stage-hosting.sh
 python3 -m http.server 8765 --directory .firebase-public
 ```
 
-## Yayın
+## Geçiş sırasında eski adreslerin yayını
 
 Oluşturulan HTML dosyalarını kaynak değişiklikleriyle birlikte commit edin. Monorepo kökünden önce yayın farkını kontrol edin, sonra değişiklik olan hedefi gönderin. Hedef olarak `website`, `pages-entry` veya `github-org` seçilebilir.
 
@@ -47,11 +47,4 @@ git subtree pull --prefix=website https://github.com/AM0-Devs/app-policies.git m
 
 ## Politika incelemesi
 
-Politika belgeleri ve onay iş akışları için [mevcut inceleme kuralları](https://github.com/AM0-Devs/app-policies/blob/main/scripts/POLICY-APPROVAL.md) geçerlidir. Değişiklikleri `website/` içinde hazırlayın. Ardından bu klasörden çıkarılan dalı `app-policies` deposuna gönderip orada pull request açın.
-
-```sh
-git subtree split --prefix=website -b codex/policy-review
-git push https://github.com/AM0-Devs/app-policies.git codex/policy-review
-```
-
-Onaylı PR birleştirildiğinde `git subtree pull` ile yayın deposundaki son commit’i monorepoya alın. Dallara doğrudan gönderilen site değişiklikleri için yayın komutu bir GitHub Actions testi başlatmaz. Testleri yerelde çalıştırın. Firebase Hosting için [site yapılandırmasına](website/README.md#firebase-hosting) bakın.
+Politika değişikliklerini `website/` altında hazırlayıp bu depoda pull request açın. Paket kaydı, bağımsız inceleme ve canlı yayın doğrulaması için [politika onay kurallarını](website/scripts/POLICY-APPROVAL.md) izleyin. Site testlerini yerelde çalıştırın. Firebase Hosting için [site yapılandırmasına](website/README.md#firebase-hosting) bakın.

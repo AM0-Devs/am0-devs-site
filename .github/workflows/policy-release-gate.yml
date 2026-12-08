@@ -4,7 +4,7 @@ on:
   workflow_call:
     inputs:
       app:
-        description: App identifier from scripts/policy-apps.json
+        description: App identifier from website/scripts/policy-apps.json
         required: true
         type: string
 
