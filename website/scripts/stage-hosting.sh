@@ -9,7 +9,7 @@ node scripts/build-site.mjs "$output"
 cp brand.css style.css app-ads.txt "$output/"
 cp -R brand "$output/"
 
-for app in okulnet resvasyon sprout tiltmatch-premium tiltmatch-tournament; do
+for app in okulnet optik-net resvasyon sprout tiltmatch-premium tiltmatch-tournament; do
   mkdir "$output/$app"
   cp "$app"/*.html "$output/$app/"
 done

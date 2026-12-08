@@ -2,6 +2,10 @@
   "okulnet": [
     "okulnet/privacy-policy.html"
   ],
+  "optik": [
+    "optik-net/gizlilik.html",
+    "optik-net/privacy-policy.html"
+  ],
   "resvasyon": [
     "resvasyon/gizlilik.html",
     "resvasyon/kvkk-aydinlatma-metni.html",

@@ -26,7 +26,10 @@ const development = projects.filter((project) => !isPublished(project));
 function projectCard(project, page, root, language) {
   const downloadLabel = project.apk ? page.apk : page.play;
   const download = isPublished(project) ? `<a class="button" href="${project.apk || playUrl(project, language)}" aria-label="${project.name} · ${downloadLabel}">${downloadLabel}</a>` : '';
-  const docs = project.documents ? `<a class="button secondary" href="${root}${project.documents}" aria-label="${project.name} · ${page.documents}">${page.documents}</a>` : '';
+  const privacy = project.privacy?.[language] || project.privacy?.en;
+  const documentPath = privacy || project.documents;
+  const documentLabel = privacy ? page.privacy : page.documents;
+  const docs = documentPath ? `<a class="button secondary" href="${root}${documentPath}" aria-label="${project.name} · ${documentLabel}">${documentLabel}</a>` : '';
   const actions = download || docs ? `<div class="project-links">${download}${docs}</div>` : '';
   const preview = project.preview
     ? `<img class="project-preview" src="${root}brand/previews/${project.preview}" width="1024" height="500" alt="" loading="lazy">`
