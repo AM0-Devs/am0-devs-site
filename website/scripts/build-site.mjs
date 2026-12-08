@@ -19,13 +19,15 @@ const languageNames = { tr: 'Türkçe', en: 'English', de: 'Deutsch' };
 const href = (root, path) => path ? `${root}${path}/` : root;
 const playUrl = (project, language) =>
   `https://play.google.com/store/apps/details?id=${project.android}&amp;hl=${language}`;
-const published = projects.filter((project) => project.android);
-const development = projects.filter((project) => !project.android);
+const isPublished = (project) => Boolean(project.android || project.apk);
+const published = projects.filter(isPublished);
+const development = projects.filter((project) => !isPublished(project));
 
 function projectCard(project, page, root, language) {
-  const play = project.android ? `<a class="button" href="${playUrl(project, language)}" aria-label="${project.name} · ${page.play}">${page.play}</a>` : '';
+  const downloadLabel = project.apk ? page.apk : page.play;
+  const download = isPublished(project) ? `<a class="button" href="${project.apk || playUrl(project, language)}" aria-label="${project.name} · ${downloadLabel}">${downloadLabel}</a>` : '';
   const docs = project.documents ? `<a class="button secondary" href="${root}${project.documents}" aria-label="${project.name} · ${page.documents}">${page.documents}</a>` : '';
-  const actions = play || docs ? `<div class="project-links">${play}${docs}</div>` : '';
+  const actions = download || docs ? `<div class="project-links">${download}${docs}</div>` : '';
   const preview = project.preview
     ? `<img class="project-preview" src="${root}brand/previews/${project.preview}" width="1024" height="500" alt="" loading="lazy">`
     : '';
@@ -56,13 +58,13 @@ function pageContent(key, copy, root, language) {
       </div>
       <div class="hero-showcase">
       <section class="app-shelf" aria-labelledby="home-apps">
-        <h2 id="home-apps">${page.onPlay}</h2>
+        <h2 id="home-apps">${page.apps}</h2>
         ${language === 'de'
           ? `<div class="product-banner"><img src="${root}brand/tiltmatch.png" width="96" height="96" alt=""><strong>TiltMatch</strong></div>`
           : `<img class="store-preview" src="${root}brand/previews/tiltmatch-${language}.png" width="1024" height="500" alt="">`}
         <ul>
           ${published.map((project) => `<li>
-            <a href="${playUrl(project, language)}">
+            <a href="${project.apk || playUrl(project, language)}">
               <img src="${root}brand/${project.icon}" alt="" width="46" height="46">
               <strong>${project.name}</strong><span aria-hidden="true">↗</span>
             </a>
