@@ -1,5 +1,15 @@
 # AM0 Devs Site
 
+## Monorepodan bağımsız yayın
+
+[Monorepo yayını](https://am0-devs.github.io/am0-devs-site/) doğrudan bu deponun `gh-pages` dalından sunulur. Kaynak değişikliklerini commit ettikten sonra yayını yerelden oluşturun.
+
+```sh
+sh scripts/publish-pages.sh
+```
+
+Mağaza bağlantıları geçiş aşamasındayken eski adresler ayrı yayınlarla açık kalır. Yeni politika incelemeleri için [monorepo onay akışını](website/scripts/POLICY-APPROVAL.md) kullanın.
+
 [AM0 Devs web sitesinin](https://am0-devs.github.io/) kaynakları bu monorepodadır. Üç kaynak deponun Git geçmişi korunarak içeri alındı.
 
 | Klasör | İçerik | Yayın hedefi |

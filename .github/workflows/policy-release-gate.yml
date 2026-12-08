@@ -1,0 +1,29 @@
+name: Verify approved release policies
+
+on:
+  workflow_call:
+    inputs:
+      app:
+        description: App identifier from scripts/policy-apps.json
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  policy-release-gate:
+    name: Verify published policy approval
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout public policy repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AM0-Devs/am0-devs-site
+          ref: main
+          persist-credentials: false
+      - name: Verify policy review and published documents
+        run: node website/scripts/policy-approval.mjs release "$POLICY_APP"
+        env:
+          POLICY_APP: ${{ inputs.app }}
+          GH_TOKEN: ${{ github.token }}
