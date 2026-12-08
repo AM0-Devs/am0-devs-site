@@ -24,6 +24,10 @@ export const documents = [
     ['okulnet/gizlilik.html', 'privacyDraft', 'tr'],
     ['okulnet/privacy-notice-draft.html', 'privacyDraft', 'en'],
   ] },
+  { app: 'Optik Net', icon: 'optik-net.svg', items: [
+    ['optik-net/gizlilik.html', 'privacy', 'tr'],
+    ['optik-net/privacy-policy.html', 'privacy', 'en'],
+  ] },
   { app: 'TiltMatch Premium', icon: 'tiltmatch.png', items: [
     ['tiltmatch-premium/privacy-policy.html', 'privacy', 'tr-en'],
     ...tiltMatchPrivacyTranslations,
@@ -73,6 +77,7 @@ export const content = {
       filter: 'Proje türü',
       play: 'Google Play’de aç',
       apk: 'APK indir',
+      privacy: 'Gizlilik politikası',
       documents: 'Uygulama belgeleri',
     },
     team: {
@@ -137,6 +142,7 @@ export const content = {
       filter: 'Project type',
       play: 'View on Google Play',
       apk: 'Download APK',
+      privacy: 'Privacy policy',
       documents: 'App documents',
     },
     team: {
@@ -201,6 +207,7 @@ export const content = {
       filter: 'Projekttyp',
       play: 'Bei Google Play ansehen',
       apk: 'APK herunterladen',
+      privacy: 'Datenschutzerklärung',
       documents: 'App-Dokumente',
     },
     team: {

@@ -34,6 +34,7 @@ export const projects = [
     type: 'apps',
     icon: 'optik-net.svg',
     apk: 'https://github.com/AM0-Devs/Optik-Net/releases/latest',
+    privacy: { tr: 'optik-net/gizlilik.html', en: 'optik-net/privacy-policy.html' },
     tr: 'TYT, AYT ve LGS optik formlarını Android’de oku, deneme sonuçlarını Excel veya PDF olarak indir.',
     en: 'Scan TYT, AYT, and LGS answer sheets on Android and export practice exam results to Excel or PDF.',
     de: 'Scanne TYT-, AYT- und LGS-Antwortbögen unter Android und exportiere die Ergebnisse als Excel-Datei oder PDF.',
