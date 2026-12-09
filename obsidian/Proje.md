@@ -23,5 +23,8 @@ AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin mo
 - Üretilen HTML'i kaynakla birlikte commit et.
 - `app-ads.txt` iki kopyada eşleşmeli; hem `website` hem `pages-entry` yayımlanır.
 - Politika değişiklikleri PR ile ve `website/scripts/POLICY-APPROVAL.md` akışıyla.
-- Proje kataloğu `website/scripts/projects.mjs`, ekip `team.mjs`.
+- Proje kataloğu ve vaka metinleri `website/scripts/projects.mjs`, ekip `team.mjs`, şirket politikaları `policies.mjs` (TR/EN; DE sayfaları EN'e bağlanır), kurum künyesi `site-content.mjs > company` (boş alan gösterilmez).
+- Şirket politikaları `draft: true` iken noindex + "Taslak" rozetiyle çıkar; ekip onayından sonra false yap.
+- APK bağlantısı yalnız herkese açık depoya verilir (Optik-Net özel depo → 404 vermişti).
+- Sayfalar `canonical` ile `/app-policies/` adresini gösterir; build `sitemap.xml` üretir.
 - Satır sonları LF (`.gitattributes`).
