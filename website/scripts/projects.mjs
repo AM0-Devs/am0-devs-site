@@ -1,10 +1,10 @@
 // Proje kataloğu. `slug` olan her proje için TR/EN/DE vaka sayfası oluşturulur.
 // Bilgiler proje depolarının README dosyalarından alınır; yeni özellik eklenince burada da güncelleyin.
 // `android` veya `apk` olan projeler "Yayında" bölümünde listelenir. APK bağlantısı herkese açık olmalıdır.
-export const projects = [
+const catalog = [
   {
-    slug: 'tiltmatch-premium',
-    name: 'TiltMatch Premium',
+    slug: 'tiltmatch',
+    name: 'TiltMatch',
     type: 'apps',
     icon: 'tiltmatch.png',
     android: 'com.am0.tiltmatch.premium',
@@ -42,47 +42,6 @@ export const projects = [
           'Schach mit Fischer-Inkrement, Bronstein- und US-Verzögerung sowie mehrstufigen Bedenkzeiten',
           'Tischmodus für 2–4 Personen mit Punkten pro Platz',
           '11 Sprachen einschließlich Arabisch und Persisch von rechts nach links, offline und werbefrei',
-        ],
-      },
-    },
-  },
-  {
-    slug: 'tiltmatch-tournament',
-    name: 'TiltMatch Tournament',
-    type: 'apps',
-    icon: 'tiltmatch.png',
-    android: 'com.am0.tiltmatch.tournament',
-    documents: 'tiltmatch-tournament/',
-    tech: ['Flutter', 'Dart', 'Firebase', 'Android'],
-    tr: 'Organize etkinlikler ve yarışmalar için geliştirilen TiltMatch uygulaması.',
-    en: 'TiltMatch for organized events and tournaments.',
-    de: 'Die TiltMatch-Version für organisierte Veranstaltungen und Turniere.',
-    case: {
-      tr: {
-        problem: 'Turnuva düzenleyenler aynı oyun saatini çok sayıda masada, kontrollü bir şekilde kullanmak istiyor.',
-        solution: 'TiltMatch’in turnuva sürümü etkinlik için verilen aktivasyon kodlarıyla açılır. Kodlar ayrı bir yönetim uygulamasından yönetilir.',
-        features: [
-          'TiltMatch Premium’daki bütün saat ve skor özellikleri',
-          'Firestore üzerinden doğrulanan aktivasyon kodları',
-          'Satın alma, iade ve hesap silme için ayrı belgeler',
-        ],
-      },
-      en: {
-        problem: 'Tournament organizers want to run the same game clock on many tables, under their control.',
-        solution: 'The tournament edition of TiltMatch is unlocked with activation codes issued for an event. Codes are managed from a separate admin app.',
-        features: [
-          'Every clock and scoring feature from TiltMatch Premium',
-          'Activation codes verified through Firestore',
-          'Dedicated purchase, refund, and account deletion documents',
-        ],
-      },
-      de: {
-        problem: 'Turnierveranstalter möchten dieselbe Spieluhr kontrolliert an vielen Tischen einsetzen.',
-        solution: 'Die Turnierversion von TiltMatch wird mit Aktivierungscodes für eine Veranstaltung freigeschaltet. Die Codes werden in einer separaten Admin-App verwaltet.',
-        features: [
-          'Alle Uhr- und Punktefunktionen von TiltMatch Premium',
-          'Aktivierungscodes, die über Firestore geprüft werden',
-          'Eigene Dokumente zu Kauf, Erstattung und Kontolöschung',
         ],
       },
     },
@@ -134,6 +93,7 @@ export const projects = [
   {
     slug: 'optik-net',
     name: 'Optik Net',
+    hidden: true, // Açık sitede gösterilmez.
     type: 'apps',
     icon: 'optik-net.svg',
     tech: ['Kotlin', 'Android'],
@@ -312,6 +272,15 @@ export const projects = [
     de: 'Unsere gemeinsame Entwicklungsbibliothek: Plugins für Claude Code und Codex, ein Teamprofil und ein Desktop-Panel.',
   },
   {
+    name: 'AM0 Engine',
+    type: 'tools',
+    icon: 'am0-mark.svg',
+    tech: ['C++20', 'SDL3', 'Android', 'iOS', 'PC'],
+    tr: 'Oyunlarımız için geliştirdiğimiz 2D ve 2.5D oyun motoru. Mobil ve PC hedefli.',
+    en: 'Our own 2D and 2.5D game engine for our games, targeting mobile and PC.',
+    de: 'Unsere eigene 2D- und 2.5D-Spiel-Engine für unsere Spiele, für Mobilgeräte und PC.',
+  },
+  {
     name: 'AM0 Günlük Program',
     type: 'tools',
     icon: 'am0-mark.svg',
@@ -331,3 +300,5 @@ export const projects = [
     link: 'https://github.com/AM0-Devs/am0-devs-site/blob/main/website/scripts/POLICY-APPROVAL.md',
   },
 ];
+
+export const projects = catalog.filter((project) => !project.hidden);
