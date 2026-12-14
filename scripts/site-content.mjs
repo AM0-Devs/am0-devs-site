@@ -2,6 +2,7 @@ export const github = 'https://github.com/AM0-Devs';
 export const linkedin = 'https://www.linkedin.com/groups/19180009/';
 export const email = 'am0.d3vs.info@gmail.com';
 
+// Çeviriler eski Tournament dosyasında duruyor; dosya mevcut bağlantılar için yayında kalır.
 const tiltMatchPrivacyTranslations = ['ar', 'fa', 'el', 'es', 'de', 'ru', 'fr', 'it', 'pt'].map(
   (language) => [`tiltmatch-tournament/privacy-policy.html#${language}`, 'privacy', language]
 );
@@ -24,19 +25,9 @@ export const documents = [
     ['okulnet/gizlilik.html', 'privacyDraft', 'tr'],
     ['okulnet/privacy-notice-draft.html', 'privacyDraft', 'en'],
   ] },
-  { app: 'TiltMatch Premium', icon: 'tiltmatch.png', items: [
+  { app: 'TiltMatch', icon: 'tiltmatch.png', items: [
     ['tiltmatch-premium/privacy-policy.html', 'privacy', 'tr-en'],
     ...tiltMatchPrivacyTranslations,
-  ] },
-  { app: 'TiltMatch Tournament', icon: 'tiltmatch.png', items: [
-    ['tiltmatch-tournament/privacy-policy.html', 'privacy', 'tr-en'],
-    ...tiltMatchPrivacyTranslations,
-    ['tiltmatch-tournament/satin-alma-kosullari-v1.0.html', 'purchase', 'tr'],
-    ['tiltmatch-tournament/purchase-terms-v1.0.html', 'purchase', 'en'],
-    ['tiltmatch-tournament/iade-politikasi.html', 'refund', 'tr'],
-    ['tiltmatch-tournament/refund-policy.html', 'refund', 'en'],
-    ['tiltmatch-tournament/hesap-ve-veri-silme.html', 'deletion', 'tr'],
-    ['tiltmatch-tournament/account-and-data-deletion.html', 'deletion', 'en'],
   ] },
 ];
 
@@ -72,7 +63,7 @@ export const content = {
       label: 'Hakkımızda',
       title: 'Yazılımı birlikte geliştiriyoruz.',
       description: 'AM0 Devs; mobil uygulamalar, oyunlar ve geliştirici araçları üreten bir yazılım ekibi.',
-      detail: 'Okullar, işletmeler ve oyun severler için gerçek bir ihtiyaçtan yola çıkan ürünler geliştiriyoruz. TiltMatch ve OkulNet Google Play’de yayında; ResVasyon, Sprout, Optik Net ve Blok Bulmaca üzerinde çalışıyoruz.',
+      detail: 'Okullar, işletmeler ve oyun severler için gerçek bir ihtiyaçtan yola çıkan ürünler geliştiriyoruz. TiltMatch ve OkulNet Google Play’de yayında; ResVasyon, Sprout, Blok Bulmaca ve kendi oyun motorumuz AM0 Engine üzerinde çalışıyoruz.',
       numbersTitle: 'Rakamlarla',
       numbers: { projects: 'proje', released: 'Google Play’de yayında', team: 'kişilik ekip', languages: 'site dili' },
       factsTitle: 'Künye',
@@ -213,7 +204,7 @@ export const content = {
       label: 'About',
       title: 'We build software together.',
       description: 'AM0 Devs is a software team building mobile apps, games, and developer tools.',
-      detail: 'We build products that start from a real need for schools, businesses, and players. TiltMatch and OkulNet are live on Google Play, and we’re working on ResVasyon, Sprout, Optik Net, and Blok Bulmaca.',
+      detail: 'We build products that start from a real need for schools, businesses, and players. TiltMatch and OkulNet are live on Google Play, and we’re working on ResVasyon, Sprout, Blok Bulmaca, and our own game engine, AM0 Engine.',
       numbersTitle: 'In numbers',
       numbers: { projects: 'projects', released: 'live on Google Play', team: 'team members', languages: 'site languages' },
       factsTitle: 'Company facts',
@@ -354,7 +345,7 @@ export const content = {
       label: 'Über uns',
       title: 'Wir entwickeln Software gemeinsam.',
       description: 'AM0 Devs ist ein Softwareteam, das mobile Apps, Spiele und Entwicklerwerkzeuge baut.',
-      detail: 'Unsere Produkte entstehen aus einem echten Bedarf von Schulen, Betrieben und Spielenden. TiltMatch und OkulNet sind bei Google Play erhältlich, an ResVasyon, Sprout, Optik Net und Blok Bulmaca arbeiten wir gerade.',
+      detail: 'Unsere Produkte entstehen aus einem echten Bedarf von Schulen, Betrieben und Spielenden. TiltMatch und OkulNet sind bei Google Play erhältlich, an ResVasyon, Sprout, Blok Bulmaca und unserer eigenen Spiel-Engine AM0 Engine arbeiten wir gerade.',
       numbersTitle: 'In Zahlen',
       numbers: { projects: 'Projekte', released: 'bei Google Play', team: 'Teammitglieder', languages: 'Website-Sprachen' },
       factsTitle: 'Steckbrief',
