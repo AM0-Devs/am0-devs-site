@@ -46,8 +46,7 @@ Mobil uygulamalar ve oyunlar geliştiren bir ekibiz.
 
 | Uygulama | Ne yapıyor? |
 | --- | --- |
-| [TiltMatch Premium](https://play.google.com/store/apps/details?id=com.am0.tiltmatch.premium) | Telefonu eğerek sırayı geçirebildiğiniz oyuncu saati. |
-| [TiltMatch Tournament](https://play.google.com/store/apps/details?id=com.am0.tiltmatch.tournament) | Turnuvalar ve organize etkinlikler için TiltMatch sürümü. |
+| [TiltMatch](https://play.google.com/store/apps/details?id=com.am0.tiltmatch.premium) | Telefonu eğerek sırayı geçirebildiğiniz oyuncu saati. |
 | [OkulNet](https://play.google.com/store/apps/details?id=com.am0.okulnet) | Okul duyuruları, ders programı, yoklama ve veli randevuları. |
 
 [ResVasyon, Sprout ve Blok Bulmaca’yı inceleyin.](https://am0-devs.github.io/app-policies/projeler/#development)

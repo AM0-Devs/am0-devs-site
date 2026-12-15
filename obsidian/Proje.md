@@ -25,6 +25,8 @@ AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin mo
 - Politika değişiklikleri PR ile ve `website/scripts/POLICY-APPROVAL.md` akışıyla.
 - Proje kataloğu ve vaka metinleri `website/scripts/projects.mjs`, ekip `team.mjs`, şirket politikaları `policies.mjs` (TR/EN; DE sayfaları EN'e bağlanır), kurum künyesi `site-content.mjs > company` (boş alan gösterilmez).
 - Şirket politikaları `draft: true` iken noindex + "Taslak" rozetiyle çıkar; ekip onayından sonra false yap.
-- APK bağlantısı yalnız herkese açık depoya verilir (Optik-Net özel depo → 404 vermişti).
-- Sayfalar `canonical` ile `/app-policies/` adresini gösterir; build `sitemap.xml` üretir.
+- Asıl canlı adres https://am0-devs-site.web.app/ (Firebase); canonical burayı gösterir. GitHub Pages kopyaları ayrı yayımlanır, biri güncellenince diğeri kendiliğinden güncellenmez.
+- AM0 özel bir ekip: sitede staj/başvuru yok. Gizli depolar ve iç araçlar katalogda yer almaz.
+- TiltMatch tek uygulama: belgesi `website/tiltmatch/`. Eski premium/tournament politika dosyaları mağaza bağlantıları için durur, siteden bağlanmaz.
+- Yayından önce `node scripts/check-links.mjs --external`; oyun çizimleri `scripts/build-art.mjs`.
 - Satır sonları LF (`.gitattributes`).
