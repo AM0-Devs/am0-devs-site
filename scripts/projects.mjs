@@ -1,6 +1,8 @@
 // Proje kataloğu. `slug` olan her proje için TR/EN/DE vaka sayfası oluşturulur.
 // Bilgiler proje depolarının README dosyalarından alınır; yeni özellik eklenince burada da güncelleyin.
-// `android` veya `apk` olan projeler "Yayında" bölümünde listelenir. APK bağlantısı herkese açık olmalıdır.
+// `android` olan projeler "Yayında" bölümünde listelenir.
+// Yalnız oyuncuya/kullanıcıya dönük ürünler yazılır: iç araçlar ve gizli depolar burada yer almaz.
+// `concept: true` görselin oyun içi görüntü değil konsept çizim olduğunu belirtir.
 const catalog = [
   {
     slug: 'tiltmatch',
@@ -8,7 +10,7 @@ const catalog = [
     type: 'apps',
     icon: 'tiltmatch.png',
     android: 'com.am0.tiltmatch.premium',
-    documents: 'tiltmatch-premium/',
+    documents: 'tiltmatch/',
     tech: ['Flutter', 'Dart', 'Android'],
     tr: 'Oyuncu sürelerini tut. Telefonu eğerek sırayı değiştir.',
     en: 'A player timer. Tilt your phone to switch turns.',
@@ -181,7 +183,6 @@ const catalog = [
     name: 'Sprout',
     type: 'apps',
     icon: 'sprout.png',
-    preview: 'sprout.png',
     documents: 'sprout/',
     tech: ['Flutter', 'Dart', 'SQLite'],
     tr: 'Alışkanlıklarını tamamladıkça saksı bitkilerini büyüttüğün bir alışkanlık takip uygulaması.',
@@ -226,16 +227,16 @@ const catalog = [
     type: 'games',
     icon: 'blok-bulmaca.svg',
     tech: ['Godot 4', 'GDScript', 'Android'],
-    tr: '8 × 8 tahtada bloklarla satır ve sütun temizlediğin, sonsuz ve macera modları olan bulmaca oyunu.',
-    en: 'Clear rows and columns on an 8 × 8 board in Endless or Adventure mode.',
-    de: 'Räume Reihen und Spalten auf einem 8 × 8 großen Spielfeld ab – im Endlos- oder Abenteuermodus.',
+    tr: '8 × 8 tahtada bloklarla satır ve sütun temizlediğin, reklamsız bulmaca oyunu.',
+    en: 'Clear rows and columns on an 8 × 8 board, with no ads.',
+    de: 'Räume Reihen und Spalten auf einem 8 × 8 großen Spielfeld ab, ganz ohne Werbung.',
     case: {
       tr: {
         problem: 'Blok bulmaca türündeki oyunların çoğu her birkaç hamlede bir reklam gösteriyor.',
         solution: 'Godot 4 ile reklamsız, kısa molalarda açılıp kapanabilen bir blok bulmaca oyunu geliştiriyoruz.',
         features: [
-          'Rekor için sonsuz mod ve yarım kalan oyuna devam',
-          'Bölüm hedefli macera modu',
+          'Sonsuz, Macera ve Zamana Karşı modları',
+          'Oda koduyla arkadaşına karşı 1’e 1 VS',
           'Parçanın yerini önceden gösteren silüet',
           'Gece, Orman ve Şafak temaları, ses ve titreşim ayarları',
         ],
@@ -244,8 +245,8 @@ const catalog = [
         problem: 'Most block puzzle games interrupt play with an ad every few moves.',
         solution: 'We’re building an ad-free block puzzle with Godot 4 that fits into short breaks.',
         features: [
-          'Endless mode for high scores, with resume',
-          'Adventure mode with a goal for each level',
+          'Endless, Adventure, and Time Attack modes',
+          '1v1 matches against a friend with a room code',
           'A silhouette that previews where a piece will land',
           'Night, Forest, and Dawn themes, plus sound and vibration settings',
         ],
@@ -254,8 +255,8 @@ const catalog = [
         problem: 'Die meisten Block-Puzzles unterbrechen das Spiel alle paar Züge mit Werbung.',
         solution: 'Wir entwickeln mit Godot 4 ein werbefreies Block-Puzzle für kurze Pausen.',
         features: [
-          'Endlosmodus für Rekorde, mit Fortsetzen',
-          'Abenteuermodus mit einem Ziel pro Level',
+          'Endlos-, Abenteuer- und Zeitmodus',
+          '1-gegen-1-Partien mit Raumcode',
           'Eine Silhouette zeigt, wo ein Teil landet',
           'Themen Nacht, Wald und Morgengrauen sowie Ton- und Vibrationseinstellungen',
         ],
@@ -263,41 +264,87 @@ const catalog = [
     },
   },
   {
-    name: 'AM0 Devs Plugins',
-    type: 'tools',
-    icon: 'am0-mark.svg',
-    tech: ['Node.js', 'MCP', 'Claude Code', 'Codex'],
-    tr: 'Ekibin ortak geliştirme kütüphanesi: Claude Code ve Codex için eklentiler, ekip profili ve masaüstü paneli.',
-    en: 'Our shared development library: plugins for Claude Code and Codex, a team profile, and a desktop panel.',
-    de: 'Unsere gemeinsame Entwicklungsbibliothek: Plugins für Claude Code und Codex, ein Teamprofil und ein Desktop-Panel.',
+    slug: 'last-hope',
+    name: 'Last Hope',
+    type: 'games',
+    concept: true,
+    tech: ['Unreal Engine 5', 'C++', 'Android'],
+    tr: 'Salgının kopardığı bir dünyada hayatta kalanları taşıyan zırhlı konvoyu havadan koru.',
+    en: 'Guard an armored convoy of survivors from the air in a world torn apart by an outbreak.',
+    de: 'Beschütze aus der Luft einen gepanzerten Konvoi mit Überlebenden in einer von einer Seuche zerrissenen Welt.',
+    case: {
+      tr: {
+        problem: 'Salgın şehirleri birbirinden koparmış. Hayatta kalanların sığınağı, sokaklarda ilerleyen tank boyutunda zırhlı bir kara üssü.',
+        solution: 'Üstten kameralı 3B hayatta kalma ve üs savunma oyunu. Savaş uçağıyla konvoya eşlik ediyor, sürüler yaklaşırken yolu açık tutuyorsun. İlk rota Japonya’da, şehir kavşağından kargo terminaline uzanıyor.',
+        features: [
+          'Aynı anda kullanılan iki silah: seri top ve gecikmeli alan atışı',
+          'Sokakta bekleyen, sese ve isabete tepki veren düşman grupları',
+          'Görev içinde kart seçerek, hangarda kalıcı yükseltmelerle gelişim',
+          'Geniş görüş ile yakın optik arasında geçiş',
+        ],
+      },
+      en: {
+        problem: 'An outbreak has cut cities off from each other. The survivors’ shelter is a tank-sized armored base that moves through the streets.',
+        solution: 'A top-down 3D survival and base defense game. You escort the convoy in a fighter jet and keep the road clear as the hordes close in. The first route runs through Japan, from a city junction to a cargo terminal.',
+        features: [
+          'Two weapons at once: an autocannon and a delayed area strike',
+          'Groups of enemies waiting in the streets that react to noise and hits',
+          'Upgrade cards during a mission and permanent upgrades in the hangar',
+          'Switch between a wide view and close-up optics',
+        ],
+      },
+      de: {
+        problem: 'Eine Seuche hat die Städte voneinander abgeschnitten. Zuflucht bietet den Überlebenden eine gepanzerte Basis von der Größe eines Panzers, die durch die Straßen fährt.',
+        solution: 'Ein 3D-Spiel aus der Vogelperspektive über Überleben und Basisverteidigung. Du begleitest den Konvoi im Kampfjet und hältst die Straße frei, während die Horden näher kommen. Die erste Route führt in Japan von einer Kreuzung in der Stadt zu einem Frachtterminal.',
+        features: [
+          'Zwei Waffen gleichzeitig: Maschinenkanone und verzögerter Flächenschlag',
+          'Gegnergruppen in den Straßen, die auf Geräusche und Treffer reagieren',
+          'Verbesserungskarten im Einsatz und dauerhafte Upgrades im Hangar',
+          'Wechsel zwischen weiter Sicht und naher Optik',
+        ],
+      },
+    },
   },
   {
+    slug: 'am0-engine',
     name: 'AM0 Engine',
-    type: 'tools',
-    icon: 'am0-mark.svg',
+    type: 'engine',
     tech: ['C++20', 'SDL3', 'Android', 'iOS', 'PC'],
-    tr: 'Oyunlarımız için geliştirdiğimiz 2D ve 2.5D oyun motoru. Mobil ve PC hedefli.',
-    en: 'Our own 2D and 2.5D game engine for our games, targeting mobile and PC.',
-    de: 'Unsere eigene 2D- und 2.5D-Spiel-Engine für unsere Spiele, für Mobilgeräte und PC.',
-  },
-  {
-    name: 'AM0 Günlük Program',
-    type: 'tools',
-    icon: 'am0-mark.svg',
-    tech: ['HTML'],
-    tr: 'Ekibin günlük program afişini hazırlayan tek dosyalık araç.',
-    en: 'A single-file tool that builds the team’s daily schedule poster.',
-    de: 'Ein Werkzeug aus einer einzigen Datei, das den Tagesplan des Teams als Poster erstellt.',
-  },
-  {
-    name: 'Politika onay akışı',
-    type: 'tools',
-    icon: 'am0-mark.svg',
-    tech: ['GitHub Actions', 'Node.js'],
-    tr: 'Mağazaya sürüm gönderilmeden önce uygulama politikalarının bağımsız incelemeden geçtiğini doğrulayan kontrol.',
-    en: 'A check that confirms app policies passed an independent review before a release goes to the store.',
-    de: 'Eine Prüfung, die bestätigt, dass App-Richtlinien unabhängig geprüft wurden, bevor ein Release in den Store geht.',
-    link: 'https://github.com/AM0-Devs/am0-devs-site/blob/main/website/scripts/POLICY-APPROVAL.md',
+    tr: 'Gelecek 2D ve 2.5D oyunlarımız için sıfırdan yazdığımız oyun motoru.',
+    en: 'The game engine we’re writing from scratch for our upcoming 2D and 2.5D games.',
+    de: 'Die Spiel-Engine, die wir für unsere kommenden 2D- und 2.5D-Spiele von Grund auf schreiben.',
+    case: {
+      tr: {
+        problem: 'Oyunlarımızın mobilde ve PC’de aynı şekilde çalışmasını, motorun da yalnızca ihtiyacımız olanı taşımasını istiyoruz.',
+        solution: 'C++20 ve SDL3 üzerine kendi motorumuzu kuruyoruz. Motor, onu deneyen küçük bir oyunla birlikte ilerliyor: yıldız toplayıp bloklardan kaçtığın Yıldız Avı.',
+        features: [
+          'Sabit 60 Hz oyun döngüsü, klavye ve dokunmatik girdi',
+          'Farklı ekran oranlarına uyan mantıksal çözünürlük',
+          'Sırada 2.5D kamera, sahne sistemi, fizik ve ses var',
+          'Hedef platformlar Android, iOS ve PC',
+        ],
+      },
+      en: {
+        problem: 'We want our games to run the same way on mobile and PC, on an engine that carries only what we need.',
+        solution: 'We’re building our own engine on C++20 and SDL3. It grows alongside a small game that puts it to the test: Yıldız Avı, where you catch stars and dodge blocks.',
+        features: [
+          'A fixed 60 Hz game loop with keyboard and touch input',
+          'Logical resolution that fits different screen ratios',
+          'Next up: a 2.5D camera, scene system, physics, and audio',
+          'Targeting Android, iOS, and PC',
+        ],
+      },
+      de: {
+        problem: 'Unsere Spiele sollen auf Mobilgeräten und PC gleich laufen, mit einer Engine, die nur enthält, was wir brauchen.',
+        solution: 'Wir bauen unsere eigene Engine auf C++20 und SDL3. Sie wächst zusammen mit einem kleinen Spiel, das sie auf die Probe stellt: In Yıldız Avı fängst du Sterne und weichst Blöcken aus.',
+        features: [
+          'Feste Spielschleife mit 60 Hz, Tastatur- und Touch-Eingabe',
+          'Logische Auflösung für verschiedene Bildschirmformate',
+          'Als Nächstes: 2.5D-Kamera, Szenensystem, Physik und Audio',
+          'Zielplattformen: Android, iOS und PC',
+        ],
+      },
+    },
   },
 ];
 
