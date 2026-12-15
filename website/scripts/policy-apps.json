@@ -14,6 +14,9 @@
     "sprout/privacy-policy.html",
     "sprout/terms-of-use.html"
   ],
+  "tiltmatch": [
+    "tiltmatch/privacy-policy.html"
+  ],
   "tiltmatch-premium": [
     "tiltmatch-premium/privacy-policy.html",
     "tiltmatch-tournament/privacy-policy.html"

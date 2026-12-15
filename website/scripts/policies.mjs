@@ -11,7 +11,7 @@ export const policies = [
     key: 'privacy',
     slug: { tr: 'gizlilik', en: 'privacy' },
     draft: true,
-    updated: '2026-12-09',
+    updated: '2026-12-15',
     tr: {
       title: 'Gizlilik politikası',
       description: 'AM0 Devs web sitesini ziyaret ettiğinde ve bize yazdığında hangi verilerin işlendiğini açıklar.',
@@ -21,10 +21,10 @@ export const policies = [
         ]],
         ['Sitede toplanan veriler', [
           'Sitede hesap, form, reklam, analiz aracı veya çerez yoktur. Yazı tipleri ve görseller kendi sunucumuzdan yüklenir, üçüncü taraf betik çalışmaz.',
-          'Site GitHub Pages üzerinde barındırılır. GitHub, hizmeti sunmak ve güvenliği sağlamak için ziyaretçinin IP adresi gibi teknik kayıtları tutabilir. Bu kayıtlara erişimimiz yoktur. Ayrıntılar için <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Gizlilik Bildirimi</a>’ne bakabilirsin.',
+          'Site Google’ın Firebase Hosting hizmetinde, bir kopyası da GitHub Pages üzerinde barındırılır. Google ve GitHub, hizmeti sunmak ve güvenliği sağlamak için ziyaretçinin IP adresi gibi teknik kayıtları tutabilir. Bu kayıtlara erişimimiz yoktur. Ayrıntılar için <a href="https://firebase.google.com/support/privacy">Firebase gizlilik bilgilerine</a> ve <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Gizlilik Bildirimi</a>’ne bakabilirsin.',
         ]],
         ['Bize yazdığında', [
-          `${mail} adresine yazdığında e-posta adresini, adını ve mesajında paylaştığın bilgileri yalnızca sana cevap vermek, iş birliği veya başvuru sürecini yürütmek için kullanırız.`,
+          `${mail} adresine yazdığında e-posta adresini, adını ve mesajında paylaştığın bilgileri yalnızca sana cevap vermek, iş birliği sürecini yürütmek için kullanırız.`,
           'Bu bilgileri satmayız ve reklam amacıyla kullanmayız. Yazışmalar e-posta sağlayıcımızda saklanır ve amaç ortadan kalktığında silinir.',
         ]],
         ['Hakların', [
@@ -44,10 +44,10 @@ export const policies = [
         ]],
         ['Data collected on this site', [
           'The site has no accounts, forms, ads, analytics, or cookies. Fonts and images are served from our own site, and no third-party scripts run.',
-          'The site is hosted on GitHub Pages. GitHub may keep technical logs such as visitor IP addresses to run and secure the service. We have no access to these logs. See the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> for details.',
+          'The site is hosted on Google’s Firebase Hosting, with a copy on GitHub Pages. Google and GitHub may keep technical logs such as visitor IP addresses to run and secure the service. We have no access to these logs. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a> and the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> for details.',
         ]],
         ['When you write to us', [
-          `When you email ${mail}, we use your email address, name, and whatever you include in your message only to reply and to handle collaboration or application requests.`,
+          `When you email ${mail}, we use your email address, name, and whatever you include in your message only to reply and to handle collaboration requests.`,
           'We don’t sell this information or use it for advertising. Messages are stored with our email provider and deleted once they are no longer needed.',
         ]],
         ['Your rights', [
@@ -63,7 +63,7 @@ export const policies = [
     key: 'kvkk',
     slug: { tr: 'kvkk-aydinlatma', en: 'kvkk-notice' },
     draft: true,
-    updated: '2026-12-09',
+    updated: '2026-12-15',
     tr: {
       title: 'KVKK aydınlatma metni',
       description: 'AM0 Devs web sitesi ve iletişim kanalları için 6698 sayılı Kanun kapsamında aydınlatma metni.',
@@ -72,8 +72,8 @@ export const policies = [
           'Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 10. maddesi uyarınca veri sorumlusu sıfatıyla {company} tarafından hazırlanmıştır. İletişim: ' + mail + '.',
         ]],
         ['İşlenen veriler ve amaçlar', [
-          '<strong>İletişim verileri</strong> (ad, e-posta adresi, mesaj içeriği): sorularına cevap vermek, iş birliği ve staj başvurularını değerlendirmek.',
-          '<strong>İşlem güvenliği verileri</strong> (IP adresi gibi teknik kayıtlar): sitenin barındırıldığı GitHub tarafından hizmetin sunulması ve güvenliği için işlenir. Bu kayıtlara erişimimiz yoktur.',
+          '<strong>İletişim verileri</strong> (ad, e-posta adresi, mesaj içeriği): sorularına cevap vermek, iş birliği taleplerini değerlendirmek.',
+          '<strong>İşlem güvenliği verileri</strong> (IP adresi gibi teknik kayıtlar): sitenin barındırıldığı Google (Firebase Hosting) ve GitHub tarafından hizmetin sunulması ve güvenliği için işlenir. Bu kayıtlara erişimimiz yoktur.',
         ]],
         ['Hukuki sebep ve toplama yöntemi', [
           'Veriler, bize e-posta göndermen yoluyla elektronik ortamda toplanır. İletişim verileri Kanun’un 5/2-c (sözleşmenin kurulması veya ifası) ve 5/2-f (meşru menfaat) bentlerine dayanılarak işlenir.',
@@ -95,8 +95,8 @@ export const policies = [
           'This notice is provided by {company} as data controller under Article 10 of Türkiye’s Personal Data Protection Law No. 6698 (KVKK). Contact: ' + mail + '.',
         ]],
         ['Data we process and why', [
-          '<strong>Contact data</strong> (name, email address, message content): to answer your questions and to review collaboration and internship requests.',
-          '<strong>Security data</strong> (technical logs such as IP addresses): processed by GitHub, which hosts this site, to run and secure the service. We have no access to these logs.',
+          '<strong>Contact data</strong> (name, email address, message content): to answer your questions and to review collaboration requests.',
+          '<strong>Security data</strong> (technical logs such as IP addresses): processed by Google (Firebase Hosting) and GitHub, which host this site, to run and secure the service. We have no access to these logs.',
         ]],
         ['Legal basis and collection', [
           'Data is collected electronically when you email us. Contact data is processed under Article 5/2-c (establishing or performing a contract) and 5/2-f (legitimate interest) of the Law.',
@@ -151,13 +151,13 @@ export const policies = [
     key: 'conduct',
     slug: { tr: 'davranis-kurallari', en: 'code-of-conduct' },
     draft: true,
-    updated: '2026-12-09',
+    updated: '2026-12-15',
     tr: {
       title: 'Davranış kuralları',
       description: 'AM0 Devs ekibi, katkı verenler ve topluluğumuz için ortak davranış kuralları.',
       sections: [
         ['Kimleri kapsar', [
-          'Bu kurallar ekip üyelerimiz, stajyerlerimiz, katkı verenler ve GitHub ile LinkedIn topluluğumuzda yer alan herkes için geçerlidir.',
+          'Bu kurallar ekip üyelerimiz, katkı verenler ve GitHub ile LinkedIn topluluğumuzda yer alan herkes için geçerlidir.',
         ]],
         ['Beklediğimiz davranışlar', [
           'Herkese saygılı ve nazik davran. Farklı görüşlere ve deneyim seviyelerine açık ol.',
@@ -179,7 +179,7 @@ export const policies = [
       description: 'Shared rules of conduct for the AM0 Devs team, contributors, and community.',
       sections: [
         ['Who it applies to', [
-          'These rules apply to our team members, interns, contributors, and everyone in our GitHub and LinkedIn community.',
+          'These rules apply to our team members, contributors, and everyone in our GitHub and LinkedIn community.',
         ]],
         ['What we expect', [
           'Be respectful and kind. Stay open to different views and experience levels.',
