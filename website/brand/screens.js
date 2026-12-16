@@ -55,6 +55,8 @@
         button.disabled = !button.dataset.requires.split(' ').every((key) => chosen[key]);
       }
     };
+    screen._chosen = chosen;
+    screen._update = update;
     for (const group of groups) {
       const name = group.dataset.choice;
       const pressed = group.querySelector('[aria-pressed="true"]');
@@ -68,6 +70,53 @@
       });
     }
     update();
+  }
+
+  // OkulNet yoklama: her satırda Geldi/Yok; "Hepsi geldi" hepsini işaretler. Yok yazılanların adları bildirim satırına gider.
+  for (const sheet of document.querySelectorAll('.screen [data-attendance]')) {
+    const screen = sheet.closest('.screen');
+    const notify = screen.querySelector('[data-notify]');
+    const rows = [...sheet.querySelectorAll('li')];
+    const refresh = () => {
+      const absent = rows.filter((row) => row.querySelector('[data-mark="0"]').getAttribute('aria-pressed') === 'true')
+        .map((row) => row.querySelector('.on-name').textContent);
+      notify.textContent = absent.length ? `${sheet.dataset.notifyLabel}: ${absent.join(', ')}` : '';
+      notify.hidden = !absent.length;
+    };
+    const mark = (row, present) => {
+      for (const button of row.querySelectorAll('[data-mark]')) button.setAttribute('aria-pressed', (button.dataset.mark === '1') === present);
+    };
+    sheet.addEventListener('click', (event) => {
+      const button = event.target.closest('button');
+      if (!button) return;
+      if (button.hasAttribute('data-all')) rows.forEach((row) => mark(row, true));
+      else mark(button.closest('li'), button.dataset.mark === '1');
+      refresh();
+    });
+  }
+
+  // ResVasyon usta randevusu: hizmet ve usta seçimine göre açık saatler (data-slots tablosu derlemede hesaplanır).
+  for (const body of document.querySelectorAll('.screen [data-slots]')) {
+    const screen = body.closest('.screen');
+    const table = JSON.parse(body.dataset.slots);
+    const picked = { service: 0, staff: 0 };
+    const slots = [...body.querySelectorAll('.rv-slots button')];
+    body.addEventListener('click', (event) => {
+      const button = event.target.closest('[data-slot-key] button');
+      if (!button) return;
+      const group = button.parentElement;
+      for (const item of group.querySelectorAll('button')) item.setAttribute('aria-pressed', item === button);
+      picked[group.dataset.slotKey] = button.dataset.index;
+      const open = table[`${picked.service}-${picked.staff}`];
+      for (const slot of slots) {
+        slot.disabled = !open.includes(slot.dataset.value);
+        if (slot.disabled && slot.getAttribute('aria-pressed') === 'true') {
+          slot.setAttribute('aria-pressed', 'false');
+          delete screen._chosen.time;
+        }
+      }
+      screen._update?.();
+    });
   }
 
   // Alttan açılan pencere: açan düğme aria-expanded taşır; Esc veya [data-close] kapatır, odak açan düğmeye döner.

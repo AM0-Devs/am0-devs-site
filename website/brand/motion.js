@@ -1,8 +1,8 @@
-// Açılıştaki logo ve TiltMatch telefonu imleci izler: öğeye --px/--py (-1..1) yazılır, derinliği brand.css verir.
+// [data-depth] öğeleri (açılıştaki logo, AM0 Engine katmanları) imleci izler: öğeye --px/--py (-1..1) yazılır, derinliği CSS verir.
 // Dokunmatik cihazda izin istemeden gelen eğim verisi kullanılır; imleç veya eğim yoksa açılışta birkaç saniye yavaş bir salınım oynar,
 // sonra öğe ortaya döner ve döngü durur (yeni imleç veya eğim verisi döngüyü yeniden başlatır).
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const targets = [...document.querySelectorAll('.hero, .visual-tilt')].map((element) => ({ element, x: 0, y: 0, visible: false }));
+const targets = [...document.querySelectorAll('[data-depth]')].map((element) => ({ element, x: 0, y: 0, visible: false }));
 
 if (targets.length && !reduce.matches) {
   const clamp = (value) => Math.max(-1, Math.min(1, value));

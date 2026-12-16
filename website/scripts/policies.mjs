@@ -20,7 +20,7 @@ export const policies = [
           'Bu politika AM0 Devs web sitesini, GitHub’daki AM0-Devs organizasyonunu ve bize e-posta ile gönderdiğin başvuru ve talepleri kapsar. Her uygulamanın ve oyunun ayrı gizlilik metni <a href="{root}belgeler/">Politikalar ve belgeler</a> sayfasındadır. Veri sorumlusu AM0 Devs’tir.',
         ]],
         ['Bu web sitesi', [
-          'Sitede hesap, form, reklam, analiz aracı veya çerez yoktur. Yazı tipleri ve görseller bu siteden yüklenir, üçüncü taraf betik çalışmaz. “E-postayı kopyala” düğmesi adresi yalnızca cihazının panosuna yazar.',
+          'Sitede hesap, reklam, analiz aracı veya çerez yoktur. İletişim formu veri saklamaz ve göndermez; yalnız e-posta uygulamanda dolu bir taslak açar. Tema tercihin yalnız bu cihazda, tarayıcının yerel depolamasında <code>am0-theme</code> anahtarıyla tutulur. Yazı tipleri ve görseller bu siteden yüklenir, üçüncü taraf betik çalışmaz. “E-postayı kopyala” düğmesi adresi yalnızca cihazının panosuna yazar.',
           'Site Google’ın Firebase Hosting hizmetinde, bir kopyası da GitHub Pages üzerinde barındırılır. Google ve GitHub, hizmeti sunmak ve güvenliği sağlamak için ziyaretçinin IP adresi ve tarayıcı bilgisi gibi sunucu kayıtları tutabilir. Biz bu kayıtları ziyaretçileri tanımak veya izlemek için kullanmayız. Ayrıntılar için <a href="https://firebase.google.com/support/privacy">Firebase gizlilik bilgilerine</a> ve <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub Gizlilik Bildirimi</a>’ne bakabilirsin.',
         ]],
         ['GitHub depolarımız', [
@@ -54,7 +54,7 @@ export const policies = [
           'This policy covers the AM0 Devs website, the AM0-Devs organization on GitHub, and the applications and requests you send us by email. Each app and game has its own privacy notice on the <a href="{root}en/documents/">Policies and documents</a> page. AM0 Devs is the data controller.',
         ]],
         ['This website', [
-          'The site has no accounts, forms, ads, analytics, or cookies. Fonts and images load from this site, and no third-party scripts run. The “Copy email” button only writes the address to your device’s clipboard.',
+          'The site has no accounts, ads, analytics, or cookies. The contact form doesn’t store or send anything; it only opens a prefilled draft in your email app. Your theme choice is kept only on this device, in your browser’s local storage under the key <code>am0-theme</code>. Fonts and images load from this site, and no third-party scripts run. The “Copy email” button only writes the address to your device’s clipboard.',
           'The site is hosted on Google’s Firebase Hosting, with a copy on GitHub Pages. Google and GitHub may keep server logs such as visitor IP addresses and browser details to run and secure the service. We don’t use these logs to identify or track visitors. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a> and the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> for details.',
         ]],
         ['Our GitHub repositories', [
@@ -147,7 +147,8 @@ export const policies = [
       description: 'AM0 Devs web sitesinde çerez ve benzeri teknolojilerin kullanımı.',
       sections: [
         ['Çerez kullanmıyoruz', [
-          'Bu site çerez, yerel depolama, piksel veya izleme betiği kullanmaz. Bu nedenle çerez onayı istemiyoruz.',
+          'Bu site çerez, piksel veya izleme betiği kullanmaz.',
+          'Tek istisna tema tercihidir: üst menüdeki tema düğmesine basarsan seçimin (yalnız “light” ya da “dark”) tarayıcının yerel depolamasında <code>am0-theme</code> anahtarıyla, yalnız bu cihazda saklanır. Sunucuya gönderilmez, izleme için kullanılmaz; tarayıcının site verilerini silerek kaldırabilirsin. Site işlevi için gerekli olduğundan onay istemiyoruz.',
         ]],
         ['Dış bağlantılar', [
           'Google Play, GitHub ve LinkedIn gibi sitelere verdiğimiz bağlantılara tıkladığında o sitelerin kendi çerez politikaları geçerli olur.',
@@ -162,7 +163,8 @@ export const policies = [
       description: 'How the AM0 Devs website uses cookies and similar technologies.',
       sections: [
         ['We don’t use cookies', [
-          'This site doesn’t use cookies, local storage, tracking pixels, or tracking scripts, so we don’t ask for cookie consent.',
+          'This site doesn’t use cookies, tracking pixels, or tracking scripts.',
+          'The one exception is your theme choice: if you press the theme button in the top bar, your choice (only “light” or “dark”) is kept in your browser’s local storage under the key <code>am0-theme</code>, on this device only. It is not sent to any server or used for tracking, and you can remove it by clearing the site’s data in your browser. Because it is needed for the site to work as you chose, we don’t ask for consent.',
         ]],
         ['External links', [
           'When you follow a link to sites such as Google Play, GitHub, or LinkedIn, their own cookie policies apply.',
