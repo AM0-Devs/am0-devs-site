@@ -3,34 +3,48 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#c4281e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#a3231b" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
   <meta name="robots" content="noindex">
-  <title>Gizlilik bildirimi taslağı | OkulNet</title>
+  <meta name="description" content="OkulNet; okul yönetimi, öğretmenler, öğrenciler ve veliler için ders programı, duyuru, yoklama, randevu ve veli başvurusu işlevleri sunan bir Android uygulamasıdır.">
+  <title>OkulNet gizlilik bildirimi | AM0 Devs</title>
   <link rel="alternate" hreflang="en" href="privacy-notice-draft.html">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="./">OkulNet</a>
+      <a class="brand" href="../belgeler/">OkulNet</a>
       <nav aria-label="Belgeler">
-        <a href="../belgeler/">Belgeler</a>
         <a href="privacy-notice-draft.html" hreflang="en" lang="en">English</a>
       </nav>
     </div>
   </header>
   <main class="wrap">
-    <h1>Gizlilik bildirimi taslağı</h1>
-    <p class="meta">Yayın öncesi taslak. Veri sorumlusu ve resmî başvuru kanalı, saklama ve silme koşulları ile yurt dışı aktarım dayanağı kurum tarafından doğrulanacaktır.</p>
-    <p>OkulNet, okul yönetimi, öğretmenler, öğrenciler ve veliler için ders programı, duyuru, yoklama, randevu ve veli başvurusu işlevleri sunar.</p>
-    <h2>Hesap ve öğrenciyle ilişkilendirme</h2>
-    <p>Hesap ve erişim için ad, soyad, kullanıcı adı, rol, giriş bilgileri ve varsa profil görseli işlenir. Sınıf ve okul numarası öğrenci kayıtlarıyla eşleştirilir. Veli başvurusu ve öğrenciye erişim doğrulamasında veli telefonu, öğrencinin okul numarası, sınıfı ve gerektiğinde doğum tarihi kullanılır.</p>
-    <h2>Okul işlevleri ve bildirimler</h2>
-    <p>Yoklama, randevu, ders programı, duyuru ve takip kayıtları ilgili okul işlevlerini sağlamak için işlenir. Duyurulara dosya eklenebilir. Bildirimler için cihazın Firebase bildirim tanımlayıcısı kullanılabilir. Bazı oturum ve tercih bilgileri cihazda saklanır.</p>
-    <h2>Hizmet sağlayıcıları ve erişim</h2>
-    <p>Google Firebase, veritabanı, dosya depolama ve bildirim altyapısını sağlar. Okul yönetimi, öğretmen, öğrenci ve veli rollerindeki kullanıcılar okul kayıtlarına, görevlerine ve kullandıkları özelliklere göre erişir.</p>
-    <h2>Teknik destek ve veri talepleri</h2>
-    <p>Erişim, düzeltme, hesap kapatma veya silme taleplerinde teknik yönlendirme için <a href="mailto:ahmetasanokul89@gmail.com">ahmetasanokul89@gmail.com</a> adresine yazın. Yetkili kurum talebi ve varsa saklama yükümlülüğünü değerlendirir. Parola veya öğrenciye ait belgeleri destek e-postasıyla göndermeyin.</p>
-    <p class="meta"><a href="privacy-policy.html" hreflang="en">Yayımlanmış İngilizce gizlilik politikası</a></p>
+    <h1>OkulNet gizlilik bildirimi</h1>
+    <p class="meta">Son güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time><br>Taslak. Ekip incelemesinden ve GitHub onayından sonra yürürlüğe girer.</p>
+    <p>OkulNet; okul yönetimi, öğretmenler, öğrenciler ve veliler için ders programı, duyuru, yoklama, randevu ve veli başvurusu işlevleri sunan bir Android uygulamasıdır. Bu metin Google Play sürümünü kapsar. Okulla yapılacak görev paylaşımı ve saklama yükümlülükleri yayından önce doğrulanacaktır.</p>
+
+    <h2 id="hesap">Hesap ve öğrenciyle eşleştirme</h2>
+    <p>Hesap ve erişim için ad, soyad, kullanıcı adı, rol, giriş bilgileri ve varsa profil görseli işlenir. Sınıf ve okul numarası öğrenci kayıtlarıyla eşleştirilir. Veli başvurusunda ve öğrenciye erişim doğrulamasında veli telefonu, öğrencinin okul numarası, sınıfı ve gerektiğinde doğum tarihi kullanılır.</p>
+
+    <h2 id="okul-islevleri">Okul işlevleri, dosyalar ve bildirimler</h2>
+    <p>Yoklama, randevu, ders programı, duyuru ve takip kayıtları bu işlevleri sağlamak için Cloud Firestore’da tutulur. Duyurulara eklenen dosyalar Firebase Storage’da saklanır. Dosyaları Android’in dosya seçicisiyle sen seçersin. Uygulama kamera iznini ve fotoğraf ya da video okuma izinlerini istemez.</p>
+    <p>Bildirimler için cihazın Firebase Cloud Messaging tanımlayıcısı kullanılır. Bildirimleri Android ayarlarından kapatabilirsin. Oturum ve tercih bilgilerinin bir kısmı cihazda saklanır.</p>
+
+    <h2 id="erisim">Kimler erişir</h2>
+    <p>Okul yönetimi, öğretmenler, öğrenciler ve veliler kayıtlara rollerine ve kullandıkları işlevlere göre erişir. Veritabanı, dosya depolama ve bildirim altyapısını Google Firebase sağlar; veriler Google’ın yurt dışındaki sunucularında işlenebilir. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik bilgileri</a></p>
+    <p>OkulNet’te reklam ve uygulama içi satın alma yoktur.</p>
+
+    <h2 id="hesap-silme">Hesap ve veri silme</h2>
+    <p>Uygulamada kendi kendine hesap silme yoktur. Hesabının kapatılmasını veya verilerinin silinmesini istemek için <a href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a> adresine okulunu ve kullanıcı adını yazarak başvur. Talebi okulla birlikte değerlendiririz. Okulun saklaması gereken kayıtlar varsa bunu ve süresini sana bildiririz. Parola veya öğrenciye ait belge gönderme.</p>
+
+    <h2 id="iletisim">Haklar ve iletişim</h2>
+    <p>Bu metin için veri sorumlusu AM0 Devs’tir. Hakkında tuttuğumuz bilgileri öğrenmek, düzeltilmesini veya silinmesini istemek için <a href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a> adresine yaz. Türkiye’de 6698 sayılı KVKK’nın 11. maddesi, Avrupa Birliği’nde GDPR kapsamındaki haklarını kullanabilirsin. E-postanda parola veya kart bilgisi paylaşma.</p>
+    <p>Bu metni değiştirdiğimizde üstteki tarihi güncelleriz.</p>
+    <p class="meta"><a href="../belgeler/">Tüm politikalar</a></p>
   </main>
 </body>
 </html>

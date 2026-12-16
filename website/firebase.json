@@ -3,6 +3,11 @@
     "site": "am0-devs-site",
     "public": ".firebase-public",
     "predeploy": "sh scripts/stage-hosting.sh",
+    "redirects": [
+      { "source": "/hizmetler{,/**}", "destination": "/hakkimizda/", "type": 301 },
+      { "source": "/en/services{,/**}", "destination": "/en/about/", "type": 301 },
+      { "source": "/de/leistungen{,/**}", "destination": "/de/ueber-uns/", "type": 301 }
+    ],
     "headers": [
       { "source": "**", "headers": [
         { "key": "Cache-Control", "value": "no-cache" },

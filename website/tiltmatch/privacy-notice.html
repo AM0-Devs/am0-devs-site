@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#c4281e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#a3231b" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="This notice covers the Google Play version of TiltMatch, the Android app built by AM0 Devs.">
+  <title>TiltMatch privacy notice | AM0 Devs</title>
+  <link rel="alternate" hreflang="tr" href="gizlilik.html">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../en/documents/">TiltMatch</a>
+      <nav aria-label="Documents">
+        <a href="privacy-notice.html" aria-current="page">Privacy</a>
+        <a href="purchases-and-refunds.html">Purchases and refunds</a>
+        <a href="gizlilik.html" hreflang="tr" lang="tr">Türkçe</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>TiltMatch privacy notice</h1>
+    <p class="meta">Last updated: <time datetime="2026-12-16">December 16, 2026</time><br>Draft. Takes effect after team review and approval on GitHub.</p>
+    <p>This notice covers the Google Play version of TiltMatch, the Android app built by AM0 Devs. It is part of the single TiltMatch document set that will replace the older TiltMatch Premium and TiltMatch Tournament documents.</p>
+
+    <h2 id="player-clock">Using the app without an account</h2>
+    <p>The player clock needs no account. Player names, scores, match history, and settings stay on the device. The tilt gesture is detected on the device with its motion sensors. Android backup settings may keep a copy of local data in your Google account.</p>
+
+    <h2 id="organizer-account">Organizer accounts and tournament codes</h2>
+    <p>To buy a tournament pack, you create an organizer account with an email address and password. Sign-in and password reset run on Google Firebase Authentication. Packs, tournament codes, and order records linked to the account are stored in Cloud Firestore.</p>
+    <p>When a player enters a tournament code, it is checked through Firebase, and the code’s last-use time and usage count may be updated. For codes with a device limit, a random installation ID and the latest connection time are processed to enforce the limit. This ID can tell installations apart. Entering a code needs no player account.</p>
+
+    <h2 id="purchases">In-app purchases</h2>
+    <p>TiltMatch offers one-time purchases. Payment is taken through Google Play Billing. Google handles your card and payment details; we don’t see them. To verify a purchase and link the pack to your account, our server processes the order number, product ID, purchase state, and time. Terms and refunds: <a href="purchases-and-refunds.html">Purchases and refunds</a>.</p>
+
+    <h2 id="ads">Ads</h2>
+    <p>TiltMatch uses Google AdMob to show ads. The Google Mobile Ads SDK may collect the IP address, device identifiers such as the advertising ID, app interactions, and diagnostics to serve and measure ads and to prevent fraud. The IP address may be used to estimate approximate location.</p>
+    <p>You can turn off personalized ads, reset, or delete your advertising ID in the Ads section of Android settings. To manage the ads you see with your Google account, use <a href="https://adssettings.google.com/">Google Ad Settings</a>. How Google uses this data: <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use our services</a>.</p>
+
+    <h2 id="providers">Service providers and retention</h2>
+    <p>Google provides the account, database, server functions, payment, and ad infrastructure (Firebase, Google Play, AdMob). Data may be processed on Google servers outside your country. <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a></p>
+    <p>Account and pack records are kept while the account is open. Tournament code and device-limit records are kept as long as needed to manage the code. Limited transaction records needed for refunds, disputes, or legal obligations may be kept for as long as those purposes require.</p>
+
+    <h2 id="account-deletion">Deleting your account and data</h2>
+    <p>Sign in to your organizer account in the app and use the account deletion request option. If you can’t open the app, email <a href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a> from the address on your account and say whether you want the whole account or specific data deleted.</p>
+    <p>We verify the request and check pending payments and refunds. When deletion is complete, your account details, linked packs, and device records are deleted, and access to your tournament codes ends. The limited transaction records described above may be kept. For local data from use without an account, clear TiltMatch’s storage in Android settings or uninstall the app.</p>
+
+    <h2 id="contact">Your rights and contact</h2>
+    <p>AM0 Devs is the data controller for this notice. To find out what we hold about you, or to ask for it to be corrected or deleted, email <a href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a>. You can exercise your rights under Article 11 of Türkiye’s KVKK (Law No. 6698) or, in the European Union, the GDPR. Don’t include passwords or card details in your email.</p>
+    <p>When we change this notice, we update the date at the top.</p>
+    <p class="meta"><a href="../en/documents/">All policies</a></p>
+  </main>
+</body>
+</html>

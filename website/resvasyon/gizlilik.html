@@ -3,40 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#c4281e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#a3231b" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
   <meta name="robots" content="noindex">
-  <title>Gizlilik Politikası | ResVasyon</title>
+  <meta name="description" content="ResVasyon işletmeleri bulup rezervasyon yapmanı sağlayan bir Android uygulamasıdır.">
+  <title>ResVasyon gizlilik politikası | AM0 Devs</title>
   <link rel="alternate" hreflang="en" href="privacy-policy.html">
   <link rel="stylesheet" href="../style.css">
 </head>
-<body class="resvasyon-theme">
+<body>
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="./">ResVasyon</a>
+      <a class="brand" href="../belgeler/">ResVasyon</a>
       <nav aria-label="Belgeler">
-        <a href="kvkk-aydinlatma-metni.html">KVKK Aydınlatma Metni</a>
-        <a href="gizlilik.html" aria-current="page">Gizlilik Politikası</a>
         <a href="privacy-policy.html" hreflang="en" lang="en">English</a>
       </nav>
     </div>
   </header>
   <main class="wrap">
-    <h1>Gizlilik Politikası</h1>
-    <p class="meta">Taslak • Kişisel veri işleme ve yurt dışı aktarımının hukuki dayanakları ile saklama süreleri doğrulanacaktır.</p>
+    <h1>ResVasyon gizlilik politikası</h1>
+    <p class="meta">Son güncelleme: <time datetime="2026-12-16">16 Aralık 2026</time><br>Taslak. Ekip incelemesinden ve GitHub onayından sonra yürürlüğe girer.</p>
+    <p>ResVasyon işletmeleri bulup rezervasyon yapmanı sağlayan bir Android uygulamasıdır. Henüz yayımlanmadı. Bu metin yayına hazırlanan sürümü kapsar.</p>
 
-    <h2>Uygulamada kullanılan bilgiler</h2>
-    <p>Hesap açarken adını ve e-posta adresini girersin. Parola ve oturum işlemlerini Firebase Authentication yürütür. Profiline isteğe bağlı olarak telefon, kısa açıklama ve fotoğraf ekleyebilirsin. Rezervasyonlarda işletme, tarih, saat, rezervasyon kodu ve seçtiğin hizmet veya kişi sayısı kaydedilir. İşletme başvurusu yaparsan iletişim, adres, fotoğraf, çalışma saatleri ve hizmet bilgilerini ekleyebilirsin.</p>
+    <h2 id="hesap">Hesap ve profil</h2>
+    <p>Hesap açarken adını, e-posta adresini ve parolanı girersin. Giriş ve parola sıfırlama Google Firebase Authentication ile yapılır. Profiline isteğe bağlı olarak telefon, kısa açıklama ve fotoğraf ekleyebilirsin. Fotoğrafı cihazından sen seçersin.</p>
 
-    <h2>Bilgileri kimler görebilir?</h2>
-    <p>Rezervasyon yaptığın işletme, e-posta adresini, randevu bilgilerini ve varsa rezervasyon notunu görebilir. Oturum açmış kullanıcılar onaylı işletmelerin listelerini ve değerlendirmelerini görebilir. Değerlendirme kayıtları, ekranda gösterilen ad, puan ve yorumun yanı sıra hesap e-postası ve rezervasyon kimliği de içerir. Hesap işlemleri Firebase Authentication’da, uygulama kayıtları Cloud Firestore’da işlenir. Firebase Authentication verileri ABD’de işler.</p>
+    <h2 id="rezervasyon">Rezervasyonlar, değerlendirmeler ve işletme başvuruları</h2>
+    <p>Rezervasyonda işletme, tarih, saat, rezervasyon kodu, seçtiğin hizmet veya kişi sayısı ve varsa notun Cloud Firestore’da kaydedilir. Rezervasyon kodu cihazında QR kod olarak gösterilir. Rezervasyon yaptığın işletme randevu bilgilerini, e-posta adresini ve notunu görebilir.</p>
+    <p>Tamamlanan bir rezervasyonu değerlendirirsen adın, puanın ve yorumun diğer kullanıcılara gösterilir. Kayıtta hesap e-postası ve rezervasyon kimliği de tutulur. İşletme başvurusu yaparsan iletişim, adres, fotoğraf, çalışma saatleri ve hizmet bilgileri başvuruyu incelemek ve onaylanan işletmeyi listelemek için kullanılır.</p>
 
-    <h2>Cihazındaki kayıtlar ve dış bağlantılar</h2>
-    <p>Dil ve görünüm tercihlerinin yanı sıra deneme rezervasyonların cihazında saklanır. Deneme rezervasyonu işletmeye gönderilmez. Android ve iOS’ta izin verirsen uygulama randevu için yerel bildirim planlayabilir. İşletme sitesi veya Google Haritalar bağlantısını açtığında ilgili hizmet kendi gizlilik koşullarını uygular.</p>
+    <h2 id="cihaz">Cihazdaki kayıtlar ve bildirimler</h2>
+    <p>Dil ve görünüm tercihleri ile deneme modundaki rezervasyonlar yalnızca cihazında tutulur ve işletmeye gönderilmez. İzin verirsen uygulama randevu hatırlatması için cihazda yerel bildirim planlar. Bildirimleri Android ayarlarından kapatabilirsin.</p>
+    <p>Hesap ve uygulama kayıtları Google Firebase’de işlenir; Google, Firebase Authentication verilerini ABD’de işlediğini belirtir. <a href="https://firebase.google.com/support/privacy">Firebase gizlilik bilgileri</a> · Ayrıntılı KVKK bilgisi: <a href="kvkk-aydinlatma-metni.html">KVKK aydınlatma metni</a>.</p>
 
-    <h2>Saklama ve silme</h2>
-    <p>Hesap, rezervasyon ve değerlendirme kayıtları için belirli saklama süreleri henüz tanımlanmadı. Profilde düzenlenebilir bilgilerini güncelleyebilir, kayıtların silinmesi için iletişim e-postası üzerinden talepte bulunabilirsin.</p>
+    <h2 id="hesap-silme">Hesap ve veri silme</h2>
+    <p>Hesabını ve verilerini sildirmek için hesabının kayıtlı e-posta adresinden <a href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a> adresine yaz. Talebi doğruladıktan sonra hesap, profil ve rezervasyon kayıtlarını sileriz ve işlemi sana bildiririz. Profilindeki bilgileri uygulamadan istediğin zaman düzenleyebilirsin. Rezervasyon QR kodunu veya parolanı paylaşma.</p>
 
-    <h2>Gizlilik talepleri</h2>
-    <p>AM0 Devs’e gizlilikle ilgili soru sormak veya bir veri talebi iletmek için <a href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a> adresine yazabilirsin. Mesajında parolanı veya rezervasyon QR kodunu paylaşma.</p>
+    <h2 id="planlanan">Planlanan özellikler</h2>
+    <p>ResVasyon’a reklam eklenmesi planlanıyor. Henüz uygulamada yok. Eklendiğinde bu metin güncellenir ve hangi verilerin işlendiği yazılır.</p>
+
+    <h2 id="iletisim">Haklar ve iletişim</h2>
+    <p>Bu metin için veri sorumlusu AM0 Devs’tir. Hakkında tuttuğumuz bilgileri öğrenmek, düzeltilmesini veya silinmesini istemek için <a href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a> adresine yaz. Türkiye’de 6698 sayılı KVKK’nın 11. maddesi, Avrupa Birliği’nde GDPR kapsamındaki haklarını kullanabilirsin. E-postanda parola veya kart bilgisi paylaşma.</p>
+    <p>Bu metni değiştirdiğimizde üstteki tarihi güncelleriz.</p>
+    <p class="meta"><a href="../belgeler/">Tüm politikalar</a></p>
   </main>
 </body>
 </html>

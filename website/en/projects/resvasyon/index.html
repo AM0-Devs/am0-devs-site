@@ -4,7 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c4281e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#c4281e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#a3231b" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
   <meta name="description" content="Book a table at a restaurant or make an appointment at a barbershop or beauty salon.">
   <title>ResVasyon | AM0 Devs</title>
   <link rel="canonical" href="https://am0-devs-site.web.app/en/projects/resvasyon/">
@@ -15,20 +18,20 @@
   <meta property="og:url" content="https://am0-devs-site.web.app/en/projects/resvasyon/">
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../../../brand/am0-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../brand.css?v=6c41715658">
+  <link rel="stylesheet" href="../../../brand.css?v=bd437bb5fd">
+  <script defer src="../../../brand/screens.js?v=cc68798294"></script>
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/projeler/resvasyon/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/projects/resvasyon/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/projekte/resvasyon/">
 </head>
-<body class="page-projects">
+<body class="page-projects theme-resvasyon">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="wordmark" aria-label="AM0 Devs · Home" href="../../../en/"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
+      <a class="wordmark" aria-label="AM0 Devs · Home" href="../../../en/"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path pathLength="1" d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path pathLength="1" d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path pathLength="1" d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
       <nav class="menu desktop-menu" aria-label="Main navigation">
         <a href="../../../en/games/">Games</a>
         <a href="../../../en/projects/" aria-current="true">Apps</a>
-        <a href="../../../en/services/">Services</a>
         <a href="../../../en/about/">About</a>
         <a href="../../../en/team/">Team</a>
         <a href="../../../en/documents/">Policies</a>
@@ -44,7 +47,6 @@
         <nav class="menu" aria-label="Main navigation">
           <a href="../../../en/games/">Games</a>
         <a href="../../../en/projects/" aria-current="true">Apps</a>
-        <a href="../../../en/services/">Services</a>
         <a href="../../../en/about/">About</a>
         <a href="../../../en/team/">Team</a>
         <a href="../../../en/documents/">Policies</a>
@@ -56,12 +58,31 @@
   <main id="main" tabindex="-1">
     <article>
     <section class="stage theme-resvasyon" aria-labelledby="resvasyon">
-      <div class="visual visual-photos"><img src="../../../brand/shots/resvasyon-dining.webp" width="1000" height="750" alt=""><img src="../../../brand/shots/resvasyon-barber.webp" width="1000" height="750" alt=""><img src="../../../brand/shots/resvasyon-care.webp" width="1000" height="750" alt=""></div>
+      <div class="visual visual-phones phones">
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-resvasyon" lang="en">
+    <div class="rv-bar"><span class="rv-icon" role="img" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></span><strong>Restaurants</strong><span class="rv-icon" role="img" aria-label="Sort"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h6v-2H3v2zM3 6v2h18V6H3zm0 7h12v-2H3v2z"/></svg></span></div>
+    <div class="rv-body">
+      <p class="rv-muted">Search by cuisine or venue.</p>
+      <p class="rv-search"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>Search for a place, neighborhood, or service</p>
+      <div class="rv-chips" data-filters="resvasyon-13-places" role="group" aria-label="Restaurants"><button type="button" data-filter="fav" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg>Favorites</button><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="anadolu" aria-pressed="false">Anatolian</button><button type="button" data-filter="deniz" aria-pressed="false">Seafood</button></div>
+      <ul class="rv-places" id="resvasyon-13-places">
+        <li data-tags="anadolu fav"><span class="rv-photo" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></i></span>
+          <span class="rv-place"><span class="rv-title"><b>Asma Altı Lokantası</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>4.7 (32)</small></span><span class="rv-muted">Anatolian cuisine</span><small>Kadıköy, Istanbul<em>₺₺</em></small></span></li>
+        <li data-tags="deniz"><span class="rv-photo" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg></i></span>
+          <span class="rv-place"><span class="rv-title"><b>Liman Balık Evi</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>4.5 (18)</small></span><span class="rv-muted">Seafood</span><small>Karaköy, Istanbul<em>₺₺₺</em></small></span></li>
+        <li data-tags="anadolu"><span class="rv-photo" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg><i><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg></i></span>
+          <span class="rv-place"><span class="rv-title"><b>Köz Ocakbaşı</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>4.6 (24)</small></span><span class="rv-muted">Grill and meze</span><small>Beşiktaş, Istanbul<em>₺₺</em></small></span></li>
+      </ul>
+    </div>
+    <div class="rv-nav" aria-hidden="true"><span class="on"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z"/></svg></b>Explore</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z"/></svg></b>Reservations</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></b>Profile</span></div>
+      </div></div><figcaption>Places</figcaption></figure>
+    </div>
       <div class="stage-copy">
         <a class="back-link" href="../../../en/projects/">← Apps</a>
         <img class="stage-icon" src="../../../brand/resvasyon.png" alt="" width="64" height="64"><h1 id="resvasyon">ResVasyon</h1>
         <p>Book a table at a restaurant or make an appointment at a barbershop or beauty salon.</p>
-        <div class="action-row"><a class="button secondary" href="../../../resvasyon/">App documents</a><span class="status">In development</span></div>
+        <p class="status">In development · Expected release 2027</p>
+        <div class="action-row"><a class="button secondary" href="../../../resvasyon/">App documents</a></div>
       </div>
     </section>
     <div class="wrap case-story">
@@ -70,6 +91,56 @@
       <section class="case-features"><h2>Highlights</h2><ul><li>Browse businesses by category with menus, services, and reviews</li><li>Automatic assignment of the smallest free table for your party</li><li>Open slots based on each service’s duration and the stylist’s hours</li><li>Bookings with QR cards and a demo mode that needs no account</li></ul></section>
       <p class="case-tech"><strong>Technology</strong> Flutter, Dart, Firebase</p>
     </div>
+    <section class="wrap case-status" aria-labelledby="case-status">
+      <h2 id="case-status">Status</h2>
+      <ol class="steps" aria-label="Development stages">
+          <li class="step is-done"><span>Idea</span></li>
+          <li class="step is-done"><span>Prototype</span></li>
+          <li class="step is-current" aria-current="step"><span>Development</span><small>Version 1.0.0</small></li>
+          <li class="step is-next"><span>Closed testing</span></li>
+          <li class="step is-next"><span>Release</span></li>
+        </ol>
+      <dl class="case-facts">
+        <div><dt>Available on</dt><dd>Not released yet</dd></div>
+        <div><dt>Expected release</dt><dd>2027</dd></div>
+        <div><dt>Testing</dt><dd><p>Testing isn’t open yet. We’ll announce it on this page when it opens.</p></dd></div>
+        <div><dt>Ads and purchases</dt><dd>Ads are planned. <a href="../../../resvasyon/privacy-policy.html" hreflang="en">Privacy notice (draft)</a></dd></div>
+      </dl>
+    </section>
+    <section class="gallery theme-resvasyon" aria-label="Inside the app">
+    <div class="gallery-track gallery-phones phones">
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-resvasyon" lang="en">
+    <div class="rv-bar"><span class="rv-icon" role="img" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg></span><strong>Reservation</strong></div>
+    <div class="rv-body">
+      <h3 class="rv-display">Asma Altı Lokantası</h3>
+      <p class="rv-muted">Choose your party size and an available time.</p>
+      <p class="rv-field"><small>Party size</small>Party of 2<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></p>
+      <p class="rv-label">Date</p>
+      <div class="rv-dates" data-choice="date" role="group" aria-label="Date"><button type="button" aria-pressed="false" data-value="11" disabled><small>Mon</small><b>11</b><small>Closed</small></button><button type="button" aria-pressed="false" data-value="12 Jan"><small>Tue</small><b>12</b><small>Jan</small></button><button type="button" aria-pressed="true" data-value="13 Jan"><small>Wed</small><b>13</b><small>Jan</small></button><button type="button" aria-pressed="false" data-value="14 Jan"><small>Thu</small><b>14</b><small>Jan</small></button><button type="button" aria-pressed="false" data-value="15 Jan"><small>Fri</small><b>15</b><small>Jan</small></button></div>
+      <p class="rv-label">Time</p>
+      <div class="rv-times" data-choice="time" role="group" aria-label="Time"><button type="button" aria-pressed="false" data-value="19:00">19:00</button><button type="button" aria-pressed="false" data-value="19:30">19:30</button><button type="button" aria-pressed="false" data-value="20:00" disabled>20:00 (Booked)</button><button type="button" aria-pressed="false" data-value="20:30">20:30</button><button type="button" aria-pressed="false" data-value="21:00">21:00</button></div>
+      <p class="rv-field rv-note">Note (optional)</p>
+    </div>
+    <div class="rv-dock">
+      <p data-template="{date} · {time} · Party of 2" data-empty=""></p>
+      <button type="button" data-requires="date time" data-toast="resvasyon-14-toast" disabled><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>Confirm reservation</button>
+    </div>
+    <p class="rv-toast" id="resvasyon-14-toast" role="status" data-text="Your reservation is confirmed."></p>
+      </div></div><figcaption>New reservation</figcaption></figure>
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-resvasyon" lang="en">
+    <div class="rv-bar"><strong>My reservations</strong></div>
+    <div class="rv-tabs" role="tablist" aria-label="My reservations"><button type="button" role="tab" id="resvasyon-14-rtab0" aria-controls="resvasyon-14-rpanel0" aria-selected="true" tabindex="0">Upcoming</button><button type="button" role="tab" id="resvasyon-14-rtab1" aria-controls="resvasyon-14-rpanel1" aria-selected="false" tabindex="-1">Past</button></div>
+    <div class="rv-body rv-cards">
+      <ul role="tabpanel" id="resvasyon-14-rpanel0" aria-labelledby="resvasyon-14-rtab0"><li class="rv-card"><span class="rv-card-head"><span class="rv-badge dining" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></span><b>Asma Altı Lokantası</b><em class="">Confirmed</em></span>
+          <dl><div><dt>Date</dt><dd>January 13</dd></div><div><dt>Time</dt><dd>19:30</dd></div><div><dt>Guests</dt><dd>Party of 2</dd></div><div><dt>Table</dt><dd>Table 2</dd></div></dl><span class="rv-link"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zM13 3v8h8V3h-8zm6 6h-4V5h4v4zm0 10h2v2h-2zm-6-6h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm0-4h2v2h-2zm2 2h2v2h-2z"/></svg>Show reservation card</span></li><li class="rv-card"><span class="rv-card-head"><span class="rv-badge barber" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zM19 3l-6 6 2 2 7-7V3z"/></svg></span><b>Kuzey Berber</b><em class="">Confirmed</em></span>
+          <dl><div><dt>Date</dt><dd>January 16</dd></div><div><dt>Time</dt><dd>11:00</dd></div><div><dt>Service</dt><dd>Haircut</dd></div><div><dt>Specialist</dt><dd>Ahmet Yılmaz</dd></div><div><dt>Duration</dt><dd>30 min</dd></div></dl><span class="rv-link"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zM13 3v8h8V3h-8zm6 6h-4V5h4v4zm0 10h2v2h-2zm-6-6h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm0-4h2v2h-2zm2 2h2v2h-2z"/></svg>Show reservation card</span></li></ul>
+      <ul role="tabpanel" id="resvasyon-14-rpanel1" aria-labelledby="resvasyon-14-rtab1" hidden><li class="rv-card"><span class="rv-card-head"><span class="rv-badge dining" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg></span><b>Liman Balık Evi</b><em class="done">Completed</em></span>
+          <dl><div><dt>Date</dt><dd>January 2</dd></div><div><dt>Time</dt><dd>20:00</dd></div><div><dt>Guests</dt><dd>Party of 4</dd></div><div><dt>Table</dt><dd>Table 4</dd></div></dl></li></ul>
+    </div>
+    <div class="rv-nav" aria-hidden="true"><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.9c-.61 0-1.1.49-1.1 1.1s.49 1.1 1.1 1.1c.61 0 1.1-.49 1.1-1.1s-.49-1.1-1.1-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19z"/></svg></b>Explore</span><span class="on"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z"/></svg></b>Reservations</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></b>Profile</span></div>
+      </div></div><figcaption>My reservations</figcaption></figure>
+    </div>
+    </section>
     </article>
   </main>
   <footer class="site-footer">
@@ -78,7 +149,6 @@
       <nav aria-label="Footer links">
         <a href="../../../en/games/">Games</a>
         <a href="../../../en/projects/" aria-current="true">Apps</a>
-        <a href="../../../en/services/">Services</a>
         <a href="../../../en/about/">About</a>
         <a href="../../../en/team/">Team</a>
         <a href="../../../en/documents/">Policies</a>

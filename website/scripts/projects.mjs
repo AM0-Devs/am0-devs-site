@@ -3,6 +3,12 @@
 // `android` olan projeler "Yayında" bölümünde listelenir.
 // Yalnız oyuncuya/kullanıcıya dönük ürünler yazılır: iç araçlar ve gizli depolar burada yer almaz.
 // `concept: true` görselin oyun içi görüntü değil konsept çizim olduğunu belirtir.
+// Ürün detayındaki durum bölümü:
+// - `step`: geliştirme aşaması (site-content.mjs: projects.case.steps anahtarlarından biri). Yayında olanlar 'release'.
+// - `version`: güncel sürüm numarası; yoksa "sürüm yok" yazılır. Yüzde veya tarih uydurulmaz.
+// - `eta`: yayında olmayanlar için tahmini çıkış yılı.
+// - `ads` / `purchases`: true (var), 'planned' (planlanıyor) veya yok. İkisi de false ise "reklam ve satın alma yok" yazılır.
+// - `policies`: reklam ve satın alma ayrıntılarını anlatan belgeler; [tür, { tr, en }]. Almanca sayfalar İngilizce metne bağlanır.
 const catalog = [
   {
     slug: 'tiltmatch',
@@ -11,6 +17,14 @@ const catalog = [
     icon: 'tiltmatch.png',
     android: 'com.am0.tiltmatch.premium',
     documents: 'tiltmatch/',
+    step: 'release',
+    version: '1.2.0',
+    ads: true,
+    purchases: true,
+    policies: [
+      ['privacyDraft', { tr: 'tiltmatch/gizlilik.html#reklamlar', en: 'tiltmatch/privacy-notice.html#ads' }],
+      ['purchaseDraft', { tr: 'tiltmatch/satin-alma-ve-iade.html', en: 'tiltmatch/purchases-and-refunds.html' }],
+    ],
     tech: ['Flutter', 'Dart', 'Android'],
     tr: 'Oyuncu sürelerini tut. Telefonu eğerek sırayı değiştir.',
     en: 'A player timer. Tilt your phone to switch turns.',
@@ -23,7 +37,7 @@ const catalog = [
           'Tavla için gecikmeli süre, maç puanı, katlama küpü ve Crawford kuralı',
           'Satranç için Fischer, Bronstein ve ABD gecikmesi ile çok aşamalı süreler',
           '2–4 oyunculu masa modu ve oyuncu bazında skor',
-          'Sağdan sola yazılan Arapça ve Farsça dahil 11 dil, internetsiz ve reklamsız',
+          'Sağdan sola yazılan Arapça ve Farsça dahil 11 dil',
         ],
       },
       en: {
@@ -33,7 +47,7 @@ const catalog = [
           'Backgammon delay timing, match-to-N, the doubling cube, and Crawford detection',
           'Chess with Fischer increment, Bronstein and US delay, and multi-stage controls',
           'Table mode for 2–4 players with per-seat scores',
-          '11 languages including right-to-left Arabic and Persian, offline and ad-free',
+          '11 languages, including right-to-left Arabic and Persian',
         ],
       },
       de: {
@@ -43,7 +57,7 @@ const catalog = [
           'Backgammon mit Verzögerung, Matchpunkten, Dopplerwürfel und Crawford-Regel',
           'Schach mit Fischer-Inkrement, Bronstein- und US-Verzögerung sowie mehrstufigen Bedenkzeiten',
           'Tischmodus für 2–4 Personen mit Punkten pro Platz',
-          '11 Sprachen einschließlich Arabisch und Persisch von rechts nach links, offline und werbefrei',
+          '11 Sprachen, darunter Arabisch und Persisch von rechts nach links',
         ],
       },
     },
@@ -55,6 +69,11 @@ const catalog = [
     icon: 'okulnet.png',
     android: 'com.am0.okulnet',
     documents: 'okulnet/privacy-policy.html',
+    step: 'release',
+    version: '2.0.0',
+    ads: false,
+    purchases: false,
+    policies: [['privacyDraft', { tr: 'okulnet/gizlilik.html', en: 'okulnet/privacy-notice-draft.html' }]],
     tech: ['Flutter', 'Dart', 'Firebase', 'Android'],
     tr: 'Duyuru, ders programı, yoklama ve veli randevularını bir araya getiren okul uygulaması.',
     en: 'Keep school announcements, class schedules, attendance, and parent appointments in one place.',
@@ -141,6 +160,11 @@ const catalog = [
     type: 'apps',
     icon: 'resvasyon.png',
     documents: 'resvasyon/',
+    step: 'development',
+    version: '1.0.0',
+    eta: '2027',
+    ads: 'planned',
+    policies: [['privacyDraft', { tr: 'resvasyon/gizlilik.html', en: 'resvasyon/privacy-policy.html' }]],
     tech: ['Flutter', 'Dart', 'Firebase'],
     tr: 'Restoranlarda masa ayırtmak, berber ve güzellik salonlarında randevu almak için bir uygulama.',
     en: 'Book a table at a restaurant or make an appointment at a barbershop or beauty salon.',
@@ -184,6 +208,11 @@ const catalog = [
     type: 'apps',
     icon: 'sprout.png',
     documents: 'sprout/',
+    step: 'development',
+    version: '1.0.2',
+    eta: '2027',
+    ads: true,
+    policies: [['privacy', { tr: 'sprout/gizlilik.html', en: 'sprout/privacy-policy.html' }]],
     tech: ['Flutter', 'Dart', 'SQLite'],
     tr: 'Alışkanlıklarını tamamladıkça saksı bitkilerini büyüttüğün bir alışkanlık takip uygulaması.',
     en: 'Track your habits and grow a virtual garden as you keep them up.',
@@ -226,14 +255,20 @@ const catalog = [
     name: 'Blok Bulmaca',
     type: 'games',
     icon: 'blok-bulmaca.svg',
+    step: 'development',
+    version: '1.12.0',
+    eta: '2027',
+    ads: 'planned',
+    purchases: 'planned',
+    policies: [['privacyDraft', { tr: 'blok-bulmaca/gizlilik.html', en: 'blok-bulmaca/privacy-policy.html' }]],
     tech: ['Godot 4', 'GDScript', 'Android'],
-    tr: '8 × 8 tahtada bloklarla satır ve sütun temizlediğin, reklamsız bulmaca oyunu.',
-    en: 'Clear rows and columns on an 8 × 8 board, with no ads.',
-    de: 'Räume Reihen und Spalten auf einem 8 × 8 großen Spielfeld ab, ganz ohne Werbung.',
+    tr: '8 × 8 tahtaya blok yerleştirip satır ve sütun temizlediğin bulmaca oyunu.',
+    en: 'Place blocks on an 8 × 8 board and clear rows and columns.',
+    de: 'Setze Blöcke auf ein 8 × 8 großes Spielfeld und räume Reihen und Spalten ab.',
     case: {
       tr: {
-        problem: 'Blok bulmaca türündeki oyunların çoğu her birkaç hamlede bir reklam gösteriyor.',
-        solution: 'Godot 4 ile reklamsız, kısa molalarda açılıp kapanabilen bir blok bulmaca oyunu geliştiriyoruz.',
+        problem: 'Blokları 8 × 8 tahtaya yerleştiriyor, dolan satır ve sütunları temizliyorsun.',
+        solution: 'Godot 4 ile kısa molalarda açılıp kapanabilen bir blok bulmaca oyunu geliştiriyoruz.',
         features: [
           'Sonsuz, Macera ve Zamana Karşı modları',
           'Oda koduyla arkadaşına karşı 1’e 1 VS',
@@ -242,8 +277,8 @@ const catalog = [
         ],
       },
       en: {
-        problem: 'Most block puzzle games interrupt play with an ad every few moves.',
-        solution: 'We’re building an ad-free block puzzle with Godot 4 that fits into short breaks.',
+        problem: 'You place blocks on an 8 × 8 board and clear the rows and columns you fill.',
+        solution: 'We’re building a block puzzle with Godot 4 that fits into short breaks.',
         features: [
           'Endless, Adventure, and Time Attack modes',
           '1v1 matches against a friend with a room code',
@@ -252,8 +287,8 @@ const catalog = [
         ],
       },
       de: {
-        problem: 'Die meisten Block-Puzzles unterbrechen das Spiel alle paar Züge mit Werbung.',
-        solution: 'Wir entwickeln mit Godot 4 ein werbefreies Block-Puzzle für kurze Pausen.',
+        problem: 'Du setzt Blöcke auf ein 8 × 8 großes Spielfeld und räumst volle Reihen und Spalten ab.',
+        solution: 'Wir entwickeln mit Godot 4 ein Block-Puzzle für kurze Pausen.',
         features: [
           'Endlos-, Abenteuer- und Zeitmodus',
           '1-gegen-1-Partien mit Raumcode',
@@ -268,6 +303,12 @@ const catalog = [
     name: 'Last Hope',
     type: 'games',
     concept: true,
+    step: 'development',
+    version: '0.5.6',
+    eta: '2027',
+    ads: 'planned',
+    purchases: 'planned',
+    policies: [['privacyDraft', { tr: 'last-hope/gizlilik.html', en: 'last-hope/privacy-policy.html' }]],
     tech: ['Unreal Engine 5', 'C++', 'Android'],
     tr: 'Salgının kopardığı bir dünyada hayatta kalanları taşıyan zırhlı konvoyu havadan koru.',
     en: 'Guard an armored convoy of survivors from the air in a world torn apart by an outbreak.',
@@ -309,6 +350,9 @@ const catalog = [
     slug: 'am0-engine',
     name: 'AM0 Engine',
     type: 'engine',
+    step: 'development',
+    // Sürüm numarası yok: erken geliştirme. Motor, örnek oyun Yıldız Avı ile deneniyor.
+    eta: '2027',
     tech: ['C++20', 'SDL3', 'Android', 'iOS', 'PC'],
     tr: 'Gelecek 2D ve 2.5D oyunlarımız için sıfırdan yazdığımız oyun motoru.',
     en: 'The game engine we’re writing from scratch for our upcoming 2D and 2.5D games.',

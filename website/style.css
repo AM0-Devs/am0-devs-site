@@ -2,23 +2,38 @@
 @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('brand/fonts/archivo-latin-wdth-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC; }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
   --paper: #fff;
   --surface: #fff;
   --text: #1a100f;
   --muted: #5f5351;
   --line: #ddd6d4;
   --accent: #a31d15;
+  --tint: #f7e5e2;
+  --header-bg: #c4281e;
+  --header-fg: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #141010;
+    --surface: #1d1716;
+    --text: #f3ebe9;
+    --muted: #b5a7a4;
+    --line: #3a302e;
+    --accent: #ff7a6e;
+    --tint: #3a1d1a;
+    --header-bg: #a3231b;
+  }
 }
 
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--text); font: 1.0625rem/1.75 Archivo, system-ui, sans-serif; }
 .wrap { width: min(100% - 2rem, 49rem); margin-inline: auto; }
 
-.site-header { color: #fff; background: #c4281e; }
+.site-header { color: var(--header-fg); background: var(--header-bg); }
 .site-header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .65rem 1.3rem; padding-block: .85rem; }
-.site-header a, .site-header a:visited { color: #fff; }
-.site-header a:focus-visible { outline-color: #fff; }
+.site-header a, .site-header a:visited { color: var(--header-fg); }
+.site-header a:focus-visible { outline-color: var(--header-fg); }
 .site-header nav { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: .9rem; }
 .site-header .brand { font-stretch: 112%; font-size: 1.15rem; font-weight: 790; text-decoration: none; }
 
@@ -43,7 +58,7 @@ li + li { margin-top: .32rem; }
 .policy-languages ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
 .policy-languages li { margin: 0; }
 .policy-languages a { display: inline-flex; min-height: 2.2rem; align-items: center; padding: .25rem .55rem; color: var(--accent); background: var(--surface); font-size: .9rem; font-weight: 700; }
-.policy-languages a:hover { background: #f7e5e2; }
+.policy-languages a:hover { background: var(--tint); }
 main > section[lang] { padding-top: .2rem; }
 main > section[lang] + section[lang] { margin-top: 1.6rem; padding-top: .45rem; border-top: 1px solid var(--line); }
 main h2[id] { scroll-margin-top: 1rem; }

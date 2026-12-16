@@ -4,7 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c4281e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#c4281e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#a3231b" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
   <meta name="description" content="TiltMatch und OkulNet gibt es bei Google Play. Als Nächstes kommen Last Hope, Blok Bulmaca und unsere eigene Spiel-Engine.">
   <title>AM0 Devs</title>
   <link rel="canonical" href="https://am0-devs-site.web.app/de/">
@@ -15,7 +18,9 @@
   <meta property="og:url" content="https://am0-devs-site.web.app/de/">
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../brand/am0-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../brand.css?v=6c41715658">
+  <link rel="stylesheet" href="../brand.css?v=bd437bb5fd">
+  <script defer src="../brand/motion.js?v=db7142676c"></script>
+  <script defer src="../brand/screens.js?v=cc68798294"></script>
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/">
@@ -24,11 +29,10 @@
   <a class="skip" href="#main">Zum Inhalt springen</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="wordmark" aria-label="AM0 Devs · Startseite" href="../de/" aria-current="page"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
+      <a class="wordmark" aria-label="AM0 Devs · Startseite" href="../de/" aria-current="page"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path pathLength="1" d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path pathLength="1" d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path pathLength="1" d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
       <nav class="menu desktop-menu" aria-label="Hauptnavigation">
         <a href="../de/spiele/">Spiele</a>
         <a href="../de/projekte/">Apps</a>
-        <a href="../de/leistungen/">Leistungen</a>
         <a href="../de/ueber-uns/">Über uns</a>
         <a href="../de/team/">Team</a>
         <a href="../de/dokumente/">Richtlinien</a>
@@ -44,7 +48,6 @@
         <nav class="menu" aria-label="Hauptnavigation">
           <a href="../de/spiele/">Spiele</a>
         <a href="../de/projekte/">Apps</a>
-        <a href="../de/leistungen/">Leistungen</a>
         <a href="../de/ueber-uns/">Über uns</a>
         <a href="../de/team/">Team</a>
         <a href="../de/dokumente/">Richtlinien</a>
@@ -66,63 +69,136 @@
         </div>
       </div>
     </div>
-    <section class="stage theme-last-hope" aria-labelledby="last-hope">
-      <div class="visual visual-scene"><img src="../brand/art/last-hope.svg" width="1600" height="1000" alt="" loading="lazy"><small>Konzeptzeichnung</small></div>
-      <div class="stage-copy">
-        <h2 id="last-hope">Last Hope</h2>
-        <p>Beschütze aus der Luft einen gepanzerten Konvoi mit Überlebenden in einer von einer Seuche zerrissenen Welt.</p>
-        <div class="action-row"><a class="button" href="../de/projekte/last-hope/" aria-label="Last Hope · Projektdetails">Projektdetails</a><span class="status">In Entwicklung</span></div>
-      </div>
-    </section>
-    <section class="stage theme-tiltmatch" aria-labelledby="tiltmatch">
-      <div class="visual visual-tilt"><img class="device device-wide" src="../brand/shots/tiltmatch-zar-en.webp" width="1400" height="630" alt="" loading="lazy"></div>
-      <div class="stage-copy">
-        <img class="stage-icon" src="../brand/tiltmatch.png" alt="" width="64" height="64"><h2 id="tiltmatch">TiltMatch</h2>
-        <p>Ein Timer für Spiele mit abwechselnden Zügen. Neige dein Smartphone, um den nächsten Zug zu starten.</p>
-        <div class="action-row"><a class="button" href="https://play.google.com/store/apps/details?id=com.am0.tiltmatch.premium&amp;hl=de" aria-label="TiltMatch · Bei Google Play ansehen">Bei Google Play ansehen</a><a class="button secondary" href="../de/projekte/tiltmatch/" aria-label="TiltMatch · Projektdetails">Projektdetails</a></div>
-      </div>
-    </section>
+    <div class="featured">
     <section class="stage theme-okulnet" aria-labelledby="okulnet">
-      <div class="visual visual-fan"><img class="device" src="../brand/shots/okulnet-program.webp" width="360" height="780" alt="" loading="lazy"><img class="device" src="../brand/shots/okulnet-ogretmen.webp" width="360" height="780" alt="" loading="lazy"><img class="device" src="../brand/shots/okulnet-randevu.webp" width="360" height="780" alt="" loading="lazy"></div>
+      <div class="visual visual-phones phones">
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-okulnet" lang="en">
+    <div class="on-block">
+      <div class="on-bar"><strong>OkulNet</strong><span class="on-cell on-bell" role="img" aria-label="2 new notifications"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>2</span></div>
+      <p class="on-kicker">Lesson 3, started at 10:10</p>
+      <p class="on-big">Mathematics</p>
+      <p class="on-sub">Ahmet Yılmaz</p>
+      <ol class="on-strip" aria-hidden="true"><li class="past">Lit</li><li class="past">Eng</li><li class="now">Math</li><li class="">Math</li><li class="">Phys</li><li class="">Chem</li></ol>
+    </div>
+    <div class="on-body">
+      <div class="on-feed-head"><h3>Announcements</h3><span>2 new</span><span class="on-tool" role="img" aria-label="Filter"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></span></div>
+      <div class="on-chips" data-filters="okulnet-15-feed" role="group" aria-label="Filter"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="new" aria-pressed="false">New</button><button type="button" data-filter="class" aria-pressed="false">My class</button><button type="button" data-filter="files" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>With files</button><button type="button" data-filter="images" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>With images</button></div>
+      <ul class="on-feed" id="okulnet-15-feed">
+        <li class="on-pinned" data-tags="new"><span class="on-pin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg>Pinned</span><strong>End-of-term calendar</strong><p>Exam and report card dates were added.</p></li>
+        <li data-tags="new"><div><strong class="new">Library opening hours</strong><p>The library is open until 17:30 on weekdays.</p>
+          <small><b>General</b>, 1 hour ago</small></div></li>
+        <li data-tags="class files"><div><strong>Physics lab sheet</strong><p>Read the sheet before Thursday’s lesson.</p>
+          <small><b>10-A</b>, yesterday, <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>1</small></div></li>
+        <li data-tags="new images"><div><strong class="new">Science fair photos</strong><p>Photos from the fair were added.</p>
+          <small><b>Student</b>, 3 days ago</small></div><span class="on-thumb" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></span></li>
+      </ul>
+    </div>
+    <div class="on-nav" aria-hidden="true"><span class="on"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></b>Home</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z"/></svg></b>Schedule</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h11.5l-.5-2 .5-2.5C11.2 14.1 10 14 9 14zm7.47 6.5L13 17.07l1.4-1.41 2.07 2.08 5.13-5.17 1.4 1.41z"/></svg></b>Absences</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></b>More</span></div>
+      </div></div><figcaption>Startbildschirm</figcaption></figure>
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-okulnet" lang="en">
+    <div class="on-block">
+      <div class="on-bar"><strong>Schedule</strong></div>
+      <p class="on-big on-pick">10-A<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></p>
+      <p class="on-sub">Homeroom teacher: Ahmet Yılmaz</p>
+      <div class="on-days" role="tablist" aria-label="Schedule"><button type="button" role="tab" id="okulnet-15-tab0" aria-controls="okulnet-15-day0" aria-selected="false" tabindex="-1">Mon</button><button type="button" role="tab" id="okulnet-15-tab1" aria-controls="okulnet-15-day1" aria-selected="true" tabindex="0" class="today">Tue</button><button type="button" role="tab" id="okulnet-15-tab2" aria-controls="okulnet-15-day2" aria-selected="false" tabindex="-1">Wed</button><button type="button" role="tab" id="okulnet-15-tab3" aria-controls="okulnet-15-day3" aria-selected="false" tabindex="-1">Thu</button><button type="button" role="tab" id="okulnet-15-tab4" aria-controls="okulnet-15-day4" aria-selected="false" tabindex="-1">Fri</button></div>
+    </div>
+    <div class="on-body on-list"><ul class="on-day" role="tabpanel" id="okulnet-15-day0" aria-labelledby="okulnet-15-tab0" hidden><li class="on-row"><span class="on-time"><b>08:30</b>09:10<small>1. lesson</small></span>
+            <span class="on-lesson"><b>Mathematics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>09:20</b>10:00<small>2. lesson</small></span>
+            <span class="on-lesson"><b>Mathematics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>10:10</b>10:50<small>3. lesson</small></span>
+            <span class="on-lesson"><b>History</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. lesson</small></span>
+            <span class="on-lesson"><b>Geography</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Lunch break · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. lesson</small></span>
+            <span class="on-lesson"><b>English</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. lesson</small></span>
+            <span class="on-lesson"><b>Biology</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-end">Day ends at 14:00 · 6 lessons</li></ul><ul class="on-day" role="tabpanel" id="okulnet-15-day1" aria-labelledby="okulnet-15-tab1"><li class="on-row past"><span class="on-time"><b>08:30</b>09:10<small>1. lesson</small></span>
+            <span class="on-lesson"><b>Literature</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row past"><span class="on-time"><b>09:20</b>10:00<small>2. lesson</small></span>
+            <span class="on-lesson"><b>English</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row now"><span class="on-time"><b>10:10</b>10:50<small>3. lesson</small></span>
+            <span class="on-lesson"><b>Mathematics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span><em>Now</em></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. lesson</small></span>
+            <span class="on-lesson"><b>Mathematics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Lunch break · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. lesson</small></span>
+            <span class="on-lesson"><b>Physics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. lesson</small></span>
+            <span class="on-lesson"><b>Chemistry</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-end">Day ends at 14:00 · 6 lessons</li></ul><ul class="on-day" role="tabpanel" id="okulnet-15-day2" aria-labelledby="okulnet-15-tab2" hidden><li class="on-row"><span class="on-time"><b>08:30</b>09:10<small>1. lesson</small></span>
+            <span class="on-lesson"><b>Physics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-row"><span class="on-time"><b>09:20</b>10:00<small>2. lesson</small></span>
+            <span class="on-lesson"><b>Physics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-row"><span class="on-time"><b>10:10</b>10:50<small>3. lesson</small></span>
+            <span class="on-lesson"><b>Literature</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. lesson</small></span>
+            <span class="on-lesson"><b>Literature</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Lunch break · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. lesson</small></span>
+            <span class="on-lesson"><b>Religious Culture</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. lesson</small></span>
+            <span class="on-lesson"><b>Physical Education</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-end">Day ends at 14:00 · 6 lessons</li></ul><ul class="on-day" role="tabpanel" id="okulnet-15-day3" aria-labelledby="okulnet-15-tab3" hidden><li class="on-row"><span class="on-time"><b>08:30</b>09:10<small>1. lesson</small></span>
+            <span class="on-lesson"><b>Chemistry</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-row"><span class="on-time"><b>09:20</b>10:00<small>2. lesson</small></span>
+            <span class="on-lesson"><b>Biology</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>10:10</b>10:50<small>3. lesson</small></span>
+            <span class="on-lesson"><b>Mathematics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. lesson</small></span>
+            <span class="on-lesson"><b>History</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Lunch break · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. lesson</small></span>
+            <span class="on-lesson"><b>English</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. lesson</small></span>
+            <span class="on-lesson"><b>Music</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-end">Day ends at 14:00 · 6 lessons</li></ul><ul class="on-day" role="tabpanel" id="okulnet-15-day4" aria-labelledby="okulnet-15-tab4" hidden><li class="on-row"><span class="on-time"><b>08:30</b>09:10<small>1. lesson</small></span>
+            <span class="on-lesson"><b>Geography</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>09:20</b>10:00<small>2. lesson</small></span>
+            <span class="on-lesson"><b>Literature</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>10:10</b>10:50<small>3. lesson</small></span>
+            <span class="on-lesson"><b>Mathematics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. lesson</small></span>
+            <span class="on-lesson"><b>Physics</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Lunch break · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. lesson</small></span>
+            <span class="on-lesson"><b>Visual Arts</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. lesson</small></span>
+            <span class="on-lesson"><b>Guidance</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-end">Day ends at 14:00 · 6 lessons</li></ul></div>
+    <div class="on-nav" aria-hidden="true"><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></b>Home</span><span class="on"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z"/></svg></b>Schedule</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h11.5l-.5-2 .5-2.5C11.2 14.1 10 14 9 14zm7.47 6.5L13 17.07l1.4-1.41 2.07 2.08 5.13-5.17 1.4 1.41z"/></svg></b>Absences</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></b>More</span></div>
+      </div></div><figcaption>Stundenplan</figcaption></figure>
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-okulnet" lang="en">
+    <div class="on-block">
+      <div class="on-bar"><strong>Booking</strong><span class="on-cell">Ahmet Yılmaz, 10-A<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></span></div>
+      <p class="on-kicker">Next appointment</p>
+      <p class="on-big">Tomorrow 15:30</p>
+      <p class="on-sub">Ahmet Yılmaz · Physics</p>
+    </div>
+    <div class="on-body">
+      <h3>New appointment</h3>
+      <p class="on-muted">Ahmet Yılmaz · Teachers and school administration</p>
+      <p class="on-group">TEACHERS</p>
+      <button type="button" class="on-staff" aria-expanded="false" aria-controls="okulnet-15-sheet"><span class="on-avatar" aria-hidden="true">AY</span>
+        <span><b>Ahmet Yılmaz</b><small>Mathematics · 3 open slots · Thursday 14:00</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+    <div class="on-sheet" id="okulnet-15-sheet" role="dialog" aria-label="Ahmet Yılmaz appointment" hidden>
+      <div class="on-sheet-head"><h3>Ahmet Yılmaz appointment</h3><button type="button" class="on-close" data-close aria-label="Close">×</button></div>
+      <p class="on-muted">Mathematics</p>
+      <p class="on-label">Available times</p>
+      <div data-choice="slot" role="group" aria-label="Available times"><p class="on-dayname">Thursday</p><div class="on-slots"><button type="button" aria-pressed="false" data-value="Thursday 14:00">14:00 - 14:20</button><button type="button" aria-pressed="false" data-value="Thursday 14:20">14:20 - 14:40</button></div><p class="on-dayname">Friday</p><div class="on-slots"><button type="button" aria-pressed="false" data-value="Friday 15:30">15:30 - 15:50</button></div></div>
+      <p class="on-muted">You will be notified when the teacher approves.</p>
+      <button type="button" class="on-submit" data-close data-requires="slot" disabled><span data-template="{slot} · Book Appt." data-empty="Book Appt.">Book Appt.</span></button>
+    </div>
+    <div class="on-nav" aria-hidden="true"><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></b>Home</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z"/></svg></b>Schedule</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h11.5l-.5-2 .5-2.5C11.2 14.1 10 14 9 14zm7.47 6.5L13 17.07l1.4-1.41 2.07 2.08 5.13-5.17 1.4 1.41z"/></svg></b>Absences</span><span class="on"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg></b>Booking</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></b>More</span></div>
+      </div></div><figcaption>Lehrertermin</figcaption></figure>
+    </div>
       <div class="stage-copy">
         <img class="stage-icon" src="../brand/okulnet.png" alt="" width="64" height="64"><h2 id="okulnet">OkulNet</h2>
         <p>Schulmitteilungen, Stundenpläne, Anwesenheit und Elterntermine an einem Ort.</p>
+        <p class="status is-live">Bei Google Play erhältlich</p>
         <div class="action-row"><a class="button" href="https://play.google.com/store/apps/details?id=com.am0.okulnet&amp;hl=de" aria-label="OkulNet · Bei Google Play ansehen">Bei Google Play ansehen</a><a class="button secondary" href="../de/projekte/okulnet/" aria-label="OkulNet · Projektdetails">Projektdetails</a></div>
       </div>
     </section>
-    <section class="stage theme-blok-bulmaca" aria-labelledby="blok-bulmaca">
-      <div class="visual visual-board"><img src="../brand/art/blok-bulmaca.svg" width="600" height="760" alt="" loading="lazy"></div>
+    <section class="stage theme-tiltmatch" aria-labelledby="tiltmatch">
+      <div class="visual visual-tilt"><img class="device device-wide" src="../brand/shots/tiltmatch-masa-en.webp" width="1400" height="630" alt="" loading="lazy"></div>
       <div class="stage-copy">
-        <img class="stage-icon" src="../brand/blok-bulmaca.svg" alt="" width="64" height="64"><h2 id="blok-bulmaca">Blok Bulmaca</h2>
-        <p>Räume Reihen und Spalten auf einem 8 × 8 großen Spielfeld ab, ganz ohne Werbung.</p>
-        <div class="action-row"><a class="button" href="../de/projekte/blok-bulmaca/" aria-label="Blok Bulmaca · Projektdetails">Projektdetails</a><span class="status">In Entwicklung</span></div>
+        <img class="stage-icon" src="../brand/tiltmatch.png" alt="" width="64" height="64"><h2 id="tiltmatch">TiltMatch</h2>
+        <p>Ein Timer für Spiele mit abwechselnden Zügen. Neige dein Smartphone, um den nächsten Zug zu starten.</p>
+        <p class="status is-live">Bei Google Play erhältlich</p>
+        <div class="action-row"><a class="button" href="https://play.google.com/store/apps/details?id=com.am0.tiltmatch.premium&amp;hl=de" aria-label="TiltMatch · Bei Google Play ansehen">Bei Google Play ansehen</a><a class="button secondary" href="../de/projekte/tiltmatch/" aria-label="TiltMatch · Projektdetails">Projektdetails</a></div>
       </div>
     </section>
-    <div class="stage-split">
-    <section class="stage theme-sprout" aria-labelledby="sprout">
-      <div class="visual visual-pair"><img class="device" src="../brand/shots/sprout-bahce.webp" width="720" height="1280" alt="" loading="lazy"><img class="device" src="../brand/shots/sprout-istatistik.webp" width="720" height="1280" alt="" loading="lazy"></div>
-      <div class="stage-copy">
-        <img class="stage-icon" src="../brand/sprout.png" alt="" width="64" height="64"><h2 id="sprout">Sprout</h2>
-        <p>Behalte deine Gewohnheiten im Blick und lass dabei einen virtuellen Garten wachsen.</p>
-        <div class="action-row"><a class="button" href="../de/projekte/sprout/" aria-label="Sprout · Projektdetails">Projektdetails</a><span class="status">In Entwicklung</span></div>
-      </div>
-    </section>
-    <section class="stage theme-resvasyon" aria-labelledby="resvasyon">
-      <div class="visual visual-photos"><img src="../brand/shots/resvasyon-dining.webp" width="1000" height="750" alt="" loading="lazy"><img src="../brand/shots/resvasyon-barber.webp" width="1000" height="750" alt="" loading="lazy"><img src="../brand/shots/resvasyon-care.webp" width="1000" height="750" alt="" loading="lazy"></div>
-      <div class="stage-copy">
-        <img class="stage-icon" src="../brand/resvasyon.png" alt="" width="64" height="64"><h2 id="resvasyon">ResVasyon</h2>
-        <p>Reserviere einen Tisch im Restaurant oder buche einen Termin beim Friseur oder im Kosmetikstudio.</p>
-        <div class="action-row"><a class="button" href="../de/projekte/resvasyon/" aria-label="ResVasyon · Projektdetails">Projektdetails</a><span class="status">In Entwicklung</span></div>
-      </div>
-    </section>
-    </div>
     <section class="stage theme-am0-engine" aria-labelledby="am0-engine">
       <div class="visual visual-engine"><img src="../brand/art/am0-engine.svg" width="780" height="800" alt="" loading="lazy"></div>
       <div class="stage-copy">
         <h2 id="am0-engine">AM0 Engine</h2>
         <p>Die Spiel-Engine, die wir für unsere kommenden 2D- und 2.5D-Spiele von Grund auf schreiben.</p>
-        <div class="action-row"><a class="button" href="../de/projekte/am0-engine/" aria-label="AM0 Engine · Projektdetails">Projektdetails</a><span class="status">In Entwicklung</span></div>
+        <p class="status">In Entwicklung · Voraussichtlicher Start 2027</p>
+        <div class="action-row"><a class="button" href="../de/projekte/am0-engine/" aria-label="AM0 Engine · Projektdetails">Projektdetails</a></div>
       </div>
+    </section>
+    <section class="stage theme-last-hope" aria-labelledby="last-hope">
+      <div class="visual visual-scene"><img src="../brand/art/last-hope.svg" width="1600" height="1000" alt="" loading="lazy"><small>Konzeptzeichnung</small></div>
+      <div class="stage-copy">
+        <h2 id="last-hope">Last Hope</h2>
+        <p>Beschütze aus der Luft einen gepanzerten Konvoi mit Überlebenden in einer von einer Seuche zerrissenen Welt.</p>
+        <p class="status">In Entwicklung · Voraussichtlicher Start 2027</p>
+        <div class="action-row"><a class="button" href="../de/projekte/last-hope/" aria-label="Last Hope · Projektdetails">Projektdetails</a></div>
+      </div>
+    </section>
+    </div>
+    <section class="wrap more-work" aria-labelledby="more-work">
+      <h2 id="more-work">Alle Projekte</h2>
+      <a class="more-link" href="../de/projekte/"><strong>Apps</strong><span>TiltMatch, OkulNet, ResVasyon, Sprout</span></a>
+      <a class="more-link" href="../de/spiele/"><strong>Spiele</strong><span>Blok Bulmaca, Last Hope, AM0 Engine</span></a>
     </section>
   </main>
   <footer class="site-footer">
@@ -131,7 +207,6 @@
       <nav aria-label="Links in der Fußzeile">
         <a href="../de/spiele/">Spiele</a>
         <a href="../de/projekte/">Apps</a>
-        <a href="../de/leistungen/">Leistungen</a>
         <a href="../de/ueber-uns/">Über uns</a>
         <a href="../de/team/">Team</a>
         <a href="../de/dokumente/">Richtlinien</a>
