@@ -8,8 +8,8 @@
 .hero h1 span { display: block; text-wrap: wrap; }
 .hero .lead { margin-block: var(--space-5) var(--space-6); }
 
-.hero-scene { --px: 0; --py: 0; --s: min(100cqi, 100cqh); position: relative; justify-self: end; width: min(100%, calc((100 * var(--svh)) - var(--header-h) - 5rem), 46rem); aspect-ratio: 1 / .96; container-type: size; perspective: 1400px; }
-.hs-layer, .hero-mark { position: absolute; translate: calc(var(--px) * var(--d) * 1px) calc(var(--py) * var(--d) * .7px); }
+.hero-scene { --px: 0; --py: 0; --du: 1px; --s: min(100cqi, 100cqh); position: relative; justify-self: end; width: min(100%, calc((100 * var(--svh)) - var(--header-h) - 5rem), 46rem); aspect-ratio: 1 / .96; container-type: size; perspective: 1400px; }
+.hs-layer, .hero-mark { position: absolute; translate: calc(var(--px) * var(--d) * var(--du)) calc(var(--py) * var(--d) * var(--du) * .7); }
 .hero-mark { --d: 10; inset: 4% 0 8% 2%; width: 98%; overflow: visible; fill: var(--red); opacity: .13; }
 .hs-hope { --d: 22; top: 8%; left: 0; width: 64%; border-radius: 6cqi; box-shadow: var(--shadow-3); rotate: -7deg; }
 .hs-okulnet { --d: 38; top: 4%; left: 41%; width: 30%; rotate: 4deg; }
@@ -57,7 +57,8 @@
 @media (max-width: 55.99rem) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: var(--space-6) var(--space-7); }
   .hero h1 { font-size: clamp(1.85rem, 8.8vw, var(--step-5)); }
-  .hero-scene { justify-self: start; width: min(100%, 34rem); aspect-ratio: 1 / .82; }
+  /* Dar ekranda sahne kenara yakýn: derinlik kaymasý sahneye oranlý (en derin katman ~5cqi), telefon eðilince ekran dýþýna çýkmaz. */
+  .hero-scene { --du: .08cqi; justify-self: start; width: min(100%, 34rem); aspect-ratio: 1 / .82; }
   .hs-okulnet { top: 0; width: 29%; }
   .hs-hope { top: 10%; }
   .hs-tilt { right: 4%; width: 56%; }

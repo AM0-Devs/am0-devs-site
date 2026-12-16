@@ -4,13 +4,14 @@ Yön: ferah ve modern. Büyük tipografi, bol boşluk, yuvarlak yumuşak yüzeyl
 
 ## Derleme
 - `node scripts/build-site.mjs` hem `styles/*.css` dosyalarını sırayla `brand.css`'e birleştirir hem HTML'i üretir. `brand.css` ve HTML elle düzenlenmez.
-- Sıra (build-site.mjs: `styles`): tokens, base, layout, components, screens, home, product, visuals, lists, team, contact, about, docs.
+- Sıra (build-site.mjs: `styles`): tokens, base, layout, components, screens, home, product, visuals, lists, team, person, contact, about, docs.
 - Bitince: `sh scripts/stage-hosting.sh && node scripts/check-links.mjs`.
 
 ## Tokenlar (styles/tokens.css, tek kaynak)
 - Renk: `--bg --surface --surface-2 --surface-3 --ink --muted --line --line-strong --accent --accent-fill --on-accent --tint --tint-2 --focus --ok --red --device`. Hepsi `light-dark(açık, koyu)`; bileşende sabit renk yazma.
 - Tema: varsayılan sistem; `html[data-theme=light|dark]` elle seçim (brand/site.js, localStorage `am0-theme`, `<head>` içi satır betik). Yeni `@media (prefers-color-scheme)` bloğu açma.
 - Ürün rengi: `.theme-<slug>` → `--p --p-bg --p-bg-2 --p-ink --p-on`; aynı sınıf `--accent`'i ürün rengine çevirir. Ürün sayfasında sınıf `<body>`'de. `.is-dark` bir paneli hep koyu çözer (TiltMatch, Last Hope).
+- Rütbe rengi: `.theme-rank-1..4` (aynı tokenlar + `--p-mark` filigran/nokta rengi). 1 Lider kırmızı (#c4281e / #e0473a), 2 Yardımcı lider bronz (#b06a2c / #d99355), 3 Kıdemli geliştirici çelik mavisi (#4a7aa6 / #7ea9d4), 4 Geliştirici nötr gri (#8c8580 / #a39b96); metin rengi `--p` iki temada AA. Ekip kartında sınıf kartta, kişi sayfasında `<body>`'de.
 - Yazı: Archivo (değişken genişlik). `--step--1 … --step-5`; başlıklar `--display-stretch` (116%). Kök boyut 1330 px üstünde büyür (2560'ta ~20 px), rem ölçüleri onunla büyür.
 - Boşluk `--space-1…10` (7-10 akışkan), `--gutter`, `--container` (100rem), `--measure`. Köşe `--radius-s/m/l/xl/pill`. Derinlik `--shadow-1/2/3`, `--edge`. Hareket `--ease --ease-out --dur-1/2/3`.
 - Yükseklik: `100svh` yerine `calc(N * var(--svh))` (`--svh: 1svh`). Tam sayfa ekran görüntüsü aracı `--svh`'yi gerçek ekran yüksekliğine sabitler; yoksa uzun yakalamada açılışlar bozuk görünür.
@@ -49,10 +50,11 @@ Yön: ferah ve modern. Büyük tipografi, bol boşluk, yuvarlak yumuşak yüzeyl
 - 404 (`notFound()`): tek dosya, tam adresli; solda 404 + Türkçe metin + Ana sayfa / Uygulamalar / Oyunlar, altında İngilizce ve Almanca kısa yollar; sağda çizilerek beliren soluk logo (dar ekranda yok).
 
 ## Ekip, İletişim, Hakkımızda (kendi başlıklarını kurar; build-site.mjs `ownHead`)
-- Ekip (pages/team.mjs, styles/team.css, önek `crew-`; `tm-` TiltMatch görsellerinde dolu): başlık (`team.heading`) + giriş; kurucu `.crew-lead` (marka renginde zemin, arkada soluk logo, büyük ad); diğer dördü `.crew-grid` portre kartları. Kartta yalnız fotoğraf, ad, unvan, GitHub; görünür bağlantı `@kullanıcı`, `::after` ile kartın tamamını kaplar (bağlantıya translate verme). Fotoğraf çerçevesi `.crew-photo` herkese aynı: 4:5, yuvarlak köşe, iç kenar, alttan gölge, doygunluk .9; odak noktası `team.mjs: focus`. 1 + 4 (≥ 64rem), 1 + 2 + 2 (38-64rem, kurucu fotoğrafı sütun genişliğinde), tek sütun (< 22rem). Kaynak fotoğraflar 224 px; `.crew-photo` en çok 224 px genişlikte (kart sütundan genişse fotoğraf ortada durur, kart boşluktan büyür). AM0 Engine görevleri ekipte yazılmaz.
+- Ekip (pages/team.mjs, styles/team.css, önek `crew-`; `tm-` TiltMatch görsellerinde dolu): başlık (`team.heading`) + giriş; altı kart rütbe sırasıyla tek listede (`.crew > .crew-item.tier-N > .crew-card.theme-rank-N`, 12 sütun). Lider tam satır ve büyük (renkli zemin, büyük ad), yardımcı lider tam satır bir kademe küçük (bronz zemin), kıdemliler ve geliştiriciler ikişer (≥ 44rem), dar ekranda tek sütun. Her kartın arkasında rütbe renginde soluk AM0 logosu (`.crew-mark`, kartın içinde kırpılır). Kartta fotoğraf, ad, unvan (rütbe noktalı), GitHub + LinkedIn ikon düğmeleri (`.social`, yeni sekme, aria-label) ve "Ayrıntı" (`.crew-more`, `::after` ile kartın tamamı kişi sayfasına gider; düğmeler `z-index: 2` ile üstte). Fotoğraf çerçevesi `.crew-photo` herkese aynı: 4:5, yuvarlak köşe, iç kenar, alttan gölge, doygunluk .9; odak `team.mjs: focus`; kaynak 224 px, çerçeve en çok 224 px. Unvanlar `team.mjs: ranks` (Lider, Yardımcı Lider, Kıdemli Geliştirici, Geliştirici; kurucu "Kurucu ve Lider"). CEO/COO/CTO yazılmaz.
+- Kişi sayfası (pages/person.mjs, styles/person.css, önek `pp-`; metinler scripts/team-stories.mjs): `/ekip/<slug>/`, `/en/team/<slug>/`, `/de/team/<slug>/`; menüde Ekip seçili, sayfa rütbe rengine bürünür. Sıra: "← Ekip", açılış paneli (unvan, ad, tek cümle, GitHub/LinkedIn yazılı düğmeler, portre sağda, arkada logo), [yalnız kurucu: kısa rakamlar], "AM0'da" (ürün kartları `size` s/m/l/w/xl ile 12 sütunu doldurur, ürün ikonlu ve ürün sayfasına bağlı; ürün sayfası olmayan iş rütbe renginde ikon karosuyla), "Ekip içinde" + "AM0 Engine'de" (motor bölümleri yığını, kişinin bölümü dolu, diğerleri sahiplerinin sayfasına bağlı), [yalnız kurucu: "Ürünlerin arkasında"], Deneyim (yalnız yazılım/teknoloji işleri) + yan sütunda Sertifikalar/Dil, [Açık kaynak], Teknolojiler (anlamlı gruplar + nerede kullanıldığı), önceki/sonraki kişi. Verisi olmayan bölüm çıkmaz. İçerik kuralı: okul/eğitim, yaş, iletişim bilgisi, yazılım dışı işler, duyurulmamış ürün adı, depo iç ayrıntısı yazılmaz; sayılar yalnız kurucunun sayfasında.
 - İletişim (pages/contact.mjs, styles/contact.css, brand/contact.js, önek `ct-`): solda başlık, e-posta kartı (kopyala), GitHub/LinkedIn; sağda e-posta taslağı görünümlü form. Konu bölmeli radio (`destek|test|diger`); "Test katılımı" seçilince uygulama (yalnız yayındakiler), Google Play e-postası, cihaz alanları CSS `:has` ile açılır. Doğrulama JS'te (hata alan altında, `aria-describedby`, ilk hatalıya odak); Gönder dolu `mailto:` açar, ardından "taslağı yeniden aç / metni kopyala" kutusu çıkar. JS yoksa form `action="mailto:" enctype="text/plain"` ile çalışır. `?konu=test&urun=<slug>` seçimleri hazırlar.
 - Test katılımı düğmeleri: `ui.mjs: testRequest()` → href dolu mailto, `data-form` iletişim formu; brand/site.js JS varken href'i forma çevirir.
-- Hakkımızda (pages/about.mjs, styles/about.css, önek `ab-`): açılış + ürün ikonlarından imlece duyarlı sahne (`data-depth`); "Ne yapıyoruz" bento (uygulama rafı, Last Hope çizimli koyu oyun kartı, AM0 Engine katmanları); "Nasıl çalışıyoruz" bandı (üç ilke, küçük gerçek içerikli görseller); ekip portre yelpazesi; iletişim bandı (`.crew-next`). Zaman çizelgesi/künye yok; uydurma tarih/sayı yok. "Nasıl çalışıyoruz"da yalnız depoda doğrulanan süreç yazılır (pull request + ekip incelemesi, POLICY-APPROVAL.md onay akışı, site 3 / TiltMatch 11 dil); "her", "asla" ve veri vaadi yok.
+- Hakkımızda (pages/about.mjs, styles/about.css, önek `ab-`): açılış + ürün ikonlarından imlece duyarlı sahne (`data-depth`); "Ne yapıyoruz" bento (uygulama rafı, Last Hope çizimli koyu oyun kartı, AM0 Engine katmanları); "Nasıl çalışıyoruz" bandı (üç ilke, küçük gerçek içerikli görseller); ekip portre yelpazesi (altı kişi, rütbe sırasıyla); iletişim bandı (`.crew-next`). Zaman çizelgesi/künye yok; uydurma tarih/sayı yok. "Nasıl çalışıyoruz"da yalnız depoda doğrulanan süreç yazılır (pull request + ekip incelemesi, POLICY-APPROVAL.md onay akışı, site 3 / TiltMatch 11 dil); "her", "asla" ve veri vaadi yok.
 
 ## Politikalar (pages/docs.mjs, styles/docs.css, scripts/policy-pages.mjs, önek `doc-` / `dl-`)
 - Bütün politika sayfaları aynı okuma kabuğunda: `ui.mjs: docBar` (yapışkan; solda logo + "AM0 Devs" → o dilin ana sayfası, yanında `.doc-back` "← Politikalar" → belgeler sayfası, ortada ≥ 56rem belge adı + Taslak, sağda dil/belge menüsü `.doc-menu` ve tema düğmesi; 26rem altında logo yazısı gizlenir, logo ve geri dönüş hep görünür; altta kaydırma ilerleme çizgisi) ve `docFooter` (iki büyük dönüş: Politikalar, Ana sayfa). Site menüsü ve büyük alt bölüm bu sayfalarda yok.
@@ -68,13 +70,14 @@ Yön: ferah ve modern. Büyük tipografi, bol boşluk, yuvarlak yumuşak yüzeyl
 | Ürün detayı | product.mjs (+ product-visuals.mjs, project-stories.mjs, product-copy.mjs) | product.css, visuals.css |
 | Uygulamalar, Oyunlar | lists.mjs | lists.css |
 | Ekip | team.mjs | team.css |
+| Kişi sayfası | person.mjs (+ team-stories.mjs) | person.css |
 | İletişim | contact.mjs (+ brand/contact.js) | contact.css |
 | Hakkımızda | about.mjs | about.css |
 | Politikalar, belgeler/* | docs.mjs | docs.css |
 | 404 | lists.mjs (`notFound`) | lists.css |
 | Uygulama politikaları (tiltmatch/*.html vb.) | scripts/app-policies.mjs, scripts/policy-pages.mjs | docs.css (style.css olarak üretilir) |
 
-Veri: site-content.mjs (tr/en/de metinler), projects.mjs, team.mjs, policies.mjs. Politika metinleri ve policy-approvals.json değiştirilmez.
+Veri: site-content.mjs (tr/en/de metinler), projects.mjs, team.mjs (ekip, rütbe), team-stories.mjs (kişi sayfaları), policies.mjs. Politika metinleri ve policy-approvals.json değiştirilmez.
 
 ## Yap
 - Yalnız kendi sayfa dosyanda çalış; ortak bir şey gerekirse ui.mjs/components.css'e varyant ekle.

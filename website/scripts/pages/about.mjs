@@ -1,7 +1,7 @@
 // Hakkımızda: açılış (kim: başlık, giriş; sağda ürün ikonlarından kurulu, imlece göre kayan sahne), ne yapıyoruz
 // (uygulamalar rafı, Last Hope çizimli oyunlar paneli, AM0 Engine katmanları), nasıl çalışıyoruz (üç kısa ilke, her biri
-// küçük bir görselle), ekip (beş portre yelpazesi) ve iletişim bandı. Görünüm: styles/about.css.
-// Yalnız doğrulanmış bilgi: kuruluş 2025, beş kişi, yayındaki ürünler, tahmini çıkış 2027.
+// küçük bir görselle), ekip (portre yelpazesi, rütbe sırasıyla) ve iletişim bandı. Görünüm: styles/about.css.
+// Yalnız doğrulanmış bilgi: kuruluş 2025, altı kişi, yayındaki ürünler, tahmini çıkış 2027.
 import { profiles } from '../team.mjs';
 import {
   apps, button, bySlug, casePath, content, engineStack, games, href, icon, isPublished, linkArrow, list, mark, policies, policyLanguage, productIcon,
@@ -101,8 +101,12 @@ export function about(copy, root, language) {
     </section>
 
     <section class="container ab-team reveal" aria-labelledby="ab-team">
-      <ul class="ab-fan" aria-hidden="true">${list(profiles, (profile, index) => `
-        <li style="--i:${index - 2};--y:${Math.abs(index - 2)};--z:${5 - Math.abs(index - 2)}"><img src="${root}brand/team/${profile.photo}" width="224" height="224" alt=""${profile.focus ? ` style="object-position:${profile.focus}"` : ''} loading="lazy"></li>`)}
+      <ul class="ab-fan" aria-hidden="true">${list(profiles, (profile, index) => {
+        // Yelpaze ortadan iki yana açılır; ortadakiler önde.
+        const offset = index - (profiles.length - 1) / 2;
+        return `
+        <li style="--i:${offset};--y:${Math.abs(offset)};--z:${Math.round(10 - Math.abs(offset) * 2)}"><img src="${root}brand/team/${profile.photo}" width="224" height="224" alt=""${profile.focus ? ` style="object-position:${profile.focus}"` : ''} loading="lazy"></li>`;
+      })}
       </ul>
       <div class="ab-team-copy">
         <h2 id="ab-team">${page.teamTitle}</h2>

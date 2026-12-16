@@ -451,7 +451,7 @@
 /* ---------- AM0 Engine ---------- */
 .em { display: grid; gap: var(--space-5); width: 100%; }
 .em-done { display: grid; gap: .7rem; }
-.em-done li { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: var(--space-4); padding: 1rem 1.25rem; border-radius: 1.1rem; color: #fff; background: linear-gradient(140deg, #e3402f, #a31d15); box-shadow: 0 0 0 1px #ffffff2e inset, 0 .8rem 1.6rem -.6rem #3a0b0766; translate: calc((2 - var(--i)) * .9rem) 0; }
+.em-done li { display: grid; grid-template-columns: 6.5rem 1fr; align-items: center; gap: var(--space-4); padding: 1rem 1.25rem; border-radius: 1.1rem; color: #fff; background: linear-gradient(140deg, #e3402f, #a31d15); box-shadow: 0 0 0 1px #ffffff2e inset, 0 .8rem 1.6rem -.6rem #3a0b0766; translate: calc((2 - var(--i)) * clamp(.4rem, 2.4vw, .9rem)) 0; }
 .em-done b, .em-next b { font: 750 1rem/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; }
 .em-done span { font-size: var(--step--1); line-height: 1.35; opacity: .92; }
 .em-label { display: flex; align-items: center; gap: .5rem; color: var(--muted); font-size: var(--step--1); font-weight: 650; }

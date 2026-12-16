@@ -3,7 +3,7 @@
    2 Ne yapıyoruz .ab-bento: uygulamalar rafı (.ab-apps, açık yüzey), oyunlar (.ab-games, Last Hope çizimi kaplar, hep koyu),
      AM0 Engine (.ab-engine, ürün renginde geniş satır, katman yığını).
    3 Nasıl çalışıyoruz .ab-how: kenardan kenara yumuşak bant; üç ilke, her birinin üstünde küçük, gerçek içerikli görsel.
-   4 Ekip .ab-team: beş portre yelpazesi (ekip sayfasıyla aynı 4:5 kırpma) + metin. 5 İletişim bandı (team.css: .crew-next). */
+   4 Ekip .ab-team: altı portre yelpazesi (ekip sayfasıyla aynı 4:5 kırpma) + metin. 5 İletişim bandı (team.css: .crew-next). */
 
 /* ---------- Açılış ---------- */
 .ab-hero { display: grid; align-items: center; gap: var(--space-7) var(--space-6); padding-block: var(--space-8) var(--space-6); }
@@ -13,11 +13,11 @@
   .ab-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(calc((82 * var(--svh)) - var(--header-h)), 48rem); padding-block: var(--space-6) var(--space-5); }
 }
 
-.ab-orbit { --px: 0; --py: 0; position: relative; justify-self: center; width: min(100%, 22rem); aspect-ratio: 1; container-type: inline-size; }
-@media (min-width: 60rem) { .ab-orbit { width: min(100%, 36rem, calc((100 * var(--svh)) - var(--header-h) - 8rem)); justify-self: end; } }
+.ab-orbit { --px: 0; --py: 0; --du: .1cqi; position: relative; justify-self: center; width: min(100%, 22rem); aspect-ratio: 1; container-type: inline-size; }
+@media (min-width: 60rem) { .ab-orbit { --du: 1px; width: min(100%, 36rem, calc((100 * var(--svh)) - var(--header-h) - 8rem)); justify-self: end; } }
 .ab-orbit::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, var(--tint-2), color-mix(in oklab, var(--tint) 60%, transparent) 60%, transparent); }
 .ab-orbit-mark { position: absolute; top: 24%; left: 16%; width: 68%; fill: var(--red); opacity: .1; translate: calc(var(--px) * 8px) calc(var(--py) * 6px); }
-.ab-tile { position: absolute; top: var(--t); left: var(--l); width: var(--w); translate: calc(var(--px) * var(--d) * 1px) calc(var(--py) * var(--d) * .8px); rotate: var(--r); }
+.ab-tile { position: absolute; top: var(--t); left: var(--l); width: var(--w); translate: calc(var(--px) * var(--d) * var(--du)) calc(var(--py) * var(--d) * var(--du) * .8); rotate: var(--r); }
 .ab-tile .app-icon { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 1; border-radius: 23%; box-shadow: var(--shadow-3), var(--edge); }
 .ab-tile .app-icon-tile .mark { width: 62%; fill: var(--red-ink); }
 .ab-tile-1 { --l: 2%; --t: 14%; --w: 30cqi; --d: 30; --r: -8deg; }
@@ -121,7 +121,7 @@
 @media (min-width: 56rem) { .ab-team { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
 .ab-fan { display: flex; justify-content: center; padding: 1.5rem 1.25rem; }
 .ab-fan li { position: relative; z-index: var(--z); flex: 0 1 clamp(6rem, 10vw, 13rem); min-width: 0; max-inline-size: 224px; margin-inline: -1rem; rotate: calc(var(--i) * 5deg); translate: 0 calc(var(--y) * .7rem); transition: rotate var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out); }
-.ab-fan li:hover { z-index: 6; rotate: 0deg; translate: 0 -.75rem; }
+.ab-fan li:hover { z-index: 11; rotate: 0deg; translate: 0 -.75rem; }
 .ab-fan img { width: 100%; aspect-ratio: 4 / 5; border: 4px solid var(--bg); border-radius: var(--radius-l); object-fit: cover; object-position: 50% 35%; background: var(--surface-3); box-shadow: var(--shadow-2); }
 .ab-team-copy { display: grid; justify-items: start; gap: var(--space-3); }
 .ab-team h2 { font-size: var(--step-4); }

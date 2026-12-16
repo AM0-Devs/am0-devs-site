@@ -59,13 +59,24 @@ if (targets.length && !reduce.matches) {
   }, { passive: true });
 
   // iOS eğim için izin ister; izin penceresi açmamak için orada salınımda kalınır.
+  // Eğim, telefonun tutulduğu duruşa göre ölçülür: dinlenme açısı (rest) okumayı yavaşça izler, sapma ±25°'de tam
+  // derinliğe ulaşır ve -1..1'e sıkıştırılır. Böylece telefon dik ya da yatık tutulsa da katmanlar ortada durur.
+  // Ekran yatay dönünce eksenler ekrana göre çevrilir (sol-sağ eğim hep x).
   if (matchMedia('(pointer: coarse)').matches && 'DeviceOrientationEvent' in window && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+    let rest = null;
+    const angle = () => (screen.orientation ? screen.orientation.angle : Number(window.orientation) || 0);
     addEventListener('deviceorientation', (event) => {
       if (event.gamma == null || event.beta == null) return;
-      tilt = [clamp(event.gamma / 25), clamp((event.beta - 45) / 25)];
+      const a = ((angle() % 360) + 360) % 360;
+      const [x, y] = a === 90 ? [event.beta, -event.gamma] : a === 270 ? [-event.beta, event.gamma] : a === 180 ? [-event.gamma, -event.beta] : [event.gamma, event.beta];
+      if (!rest || Math.abs(x - rest[0]) > 90 || Math.abs(y - rest[1]) > 90) rest = [x, y];
+      rest[0] += (x - rest[0]) * 0.012;
+      rest[1] += (y - rest[1]) * 0.012;
+      tilt = [clamp((x - rest[0]) / 25), clamp((y - rest[1]) / 25)];
       lastInput = performance.now();
       start();
     }, { passive: true });
+    screen.orientation?.addEventListener('change', () => { rest = null; });
   }
 
   reduce.addEventListener('change', () => {
