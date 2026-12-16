@@ -1,7 +1,7 @@
 /* Temel: sıfırlama, gövde metni, başlıklar, bağlantı, odak, yardımcılar, kaydırmayla belirme. */
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: clamp(100%, 75% + .3vw, 125%); -webkit-text-size-adjust: 100%; background: var(--bg); scroll-padding-top: calc(var(--header-h) + 1rem); }
-body { display: flex; flex-direction: column; min-height: 100dvh; margin: 0; overflow-x: clip; color: var(--ink); background: var(--bg); font: 400 var(--step-0) / 1.6 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { display: flex; flex-direction: column; min-height: 100dvh; margin: 0; overflow-x: hidden; overflow-x: clip; color: var(--ink); background: var(--bg); font: 400 var(--step-0) / 1.6 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 main { flex: 1; overflow-x: clip; } /* son güvence: taşan süs viewport'u kaydırmasın (body'deki clip viewport'a geçince hidden olur ve kaydırılabilir) */
 main:focus { outline: none; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
