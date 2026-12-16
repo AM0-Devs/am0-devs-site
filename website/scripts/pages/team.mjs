@@ -17,7 +17,7 @@ export function socialLinks(copy, profile, compact = false) {
   const page = copy.team;
   const link = (kind, url, label, text) => `<a class="social social-${kind}" href="${url}" target="_blank" rel="noopener"${compact ? ` aria-label="${profile.name} · ${label} (${page.newTab})"` : ''}>${logo(kind)}${compact ? '' : `<span>${text}</span><span class="sr-only"> · ${label} (${page.newTab})</span>`}</a>`;
   return link('github', `https://github.com/${profile.handle}`, page.github, `@${profile.handle}`)
-    + link('linkedin', profile.linkedin, page.linkedin, 'LinkedIn');
+    + (profile.linkedin ? link('linkedin', profile.linkedin, page.linkedin, 'LinkedIn') : '');
 }
 
 export function team(copy, root, language) {

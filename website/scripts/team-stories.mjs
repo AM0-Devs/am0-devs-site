@@ -209,9 +209,6 @@ export const stories = {
       'Motorun sahne, fizik ve ses bölümünü geliştiriyor: oyun dünyasındaki nesnelerin düzeni, çarpışmalar ve ses onun alanında.',
       'He is developing the engine’s scene, physics, and audio part: how objects are organized in the game world, collisions, and sound are his area.',
       'Er entwickelt Szene, Physik und Audio der Engine: wie Objekte in der Spielwelt organisiert sind, Kollisionen und Ton gehören zu seinem Bereich.') },
-    experience: [
-      { org: 'TÜBİTAK MAM', full: tubitak, title: t('Bilgi teknolojileri stajyeri', 'IT intern', 'IT-Praktikant'), when: since.sep2026 },
-    ],
     open: [
       { name: 'keybosu!', url: 'https://github.com/egehankara/keybosu', tags: ['C#', 'osu!lazer'], text: t(
         'osu!lazer için klavye ruleset’i: tüm klavyeyi oyun alanına çeviriyor.',
@@ -227,10 +224,6 @@ export const stories = {
       { title: t('Linux masaüstü', 'Linux desktop', 'Linux-Desktop'), items: ['Linux', 'GNOME', 'KDE Plasma', 'Git'], where: t('cursor-for-osu') },
       { title: t('Oyun modlama', 'Game modding', 'Game-Modding'), items: ['C#', 'osu!lazer'], where: t('keybosu!') },
       { title: t('Web ve diller', 'Web and languages', 'Web und Sprachen'), items: ['HTML', 'ASP.NET MVC', 'Python'], where: t('Günlük program aracı', 'Daily schedule tool', 'Tagesplan-Werkzeug') },
-    ],
-    certs: [
-      { provider: 'OpenAI', when: dec2026, items: ['Applied AI Foundations', 'AI Foundations'] },
-      { provider: 'Anthropic', when: dec2026, items: ['Introduction to evals', 'Building Effective Human-Agent Teams', 'Claude Code in Action', 'Introduction to Claude Tag', 'Introduction to Claude Cowork', 'Claude Code 101', 'Claude 101', 'Certificate of Completion: Claude 101'] },
     ],
   },
 

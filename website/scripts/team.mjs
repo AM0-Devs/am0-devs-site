@@ -14,7 +14,7 @@ const people = [
   { name: 'Ahmet Asan', slug: 'ahmet-asan', handle: 'Ahmet-Asan', photo: 'ahmet.png', rank: 1, founder: true, linkedin: 'https://www.linkedin.com/in/ahmet-asan-a792bb387/' },
   { name: 'Mehmet Akif Uğur', slug: 'mehmet-akif-ugur', handle: 'MehmetAkifUgur', photo: 'mehmet.jpg', rank: 2, linkedin: 'https://www.linkedin.com/in/mehmet-akif-u%C4%9Fur-317292387/' },
   { name: 'Ömer Faruk Kaya', slug: 'omer-faruk-kaya', handle: 'Omerkyy', photo: 'omer.jpg', focus: '50% 20%', rank: 3, linkedin: 'https://www.linkedin.com/in/%C3%B6mer-faruk-kaya-070316402/' },
-  { name: 'Egehan Kara', slug: 'egehan-kara', handle: 'egehankara', photo: 'egehan.png', rank: 3, linkedin: 'https://www.linkedin.com/in/egehan-kara-b3a549290/' },
+  { name: 'Egehan Kara', slug: 'egehan-kara', handle: 'egehankara', photo: 'egehan.png', rank: 3 },
   { name: 'Yusuf Karatepe', slug: 'yusuf-karatepe', handle: 'Youzwf', photo: 'youzwf.jpg', rank: 4, linkedin: 'https://www.linkedin.com/in/yusuf-karatepe-54228a387/' },
   { name: 'Emin Kurutaş', slug: 'emin-kurutas', handle: 'EminKurutas', photo: 'emin.jpg', rank: 4, linkedin: 'https://www.linkedin.com/in/emin-kuruta%C5%9F-878496387/' },
 ];
