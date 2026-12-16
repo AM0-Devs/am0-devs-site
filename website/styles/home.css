@@ -1,0 +1,158 @@
+/* Ana sayfa (scripts/pages/home.mjs): açılış, öne çıkan dört ürün, tüm projeler, ekip ve iletişim kapanışı. */
+
+/* Açılış: solda başlık, sağda gerçek ürünlerden kurulu sahne (OkulNet telefonu, TiltMatch saati, Last Hope çizimi).
+   Arkada büyük, soluk ve açılışta çizilen AM0 işareti. Katmanlar imlece göre farklı derinlikte kayar (brand/motion.js: --px/--py).
+   Ekran yüksekliğine sığar; altındaki OkulNet paneli ilk ekranın altından görünür. */
+.hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: var(--space-6); min-height: min(calc((100 * var(--svh)) - var(--header-h) - 2.5rem), 60rem); padding-block: var(--space-5) var(--space-7); }
+.hero h1 { font-size: min(var(--step-5), 4.7vw, (6.2 * var(--svh)) + 1.2rem); line-height: 1.02; }
+.hero h1 span { display: block; text-wrap: wrap; }
+.hero .lead { margin-block: var(--space-5) var(--space-6); }
+
+.hero-scene { --px: 0; --py: 0; --s: min(100cqi, 100cqh); position: relative; justify-self: end; width: min(100%, calc((100 * var(--svh)) - var(--header-h) - 5rem), 46rem); aspect-ratio: 1 / .96; container-type: size; perspective: 1400px; }
+.hs-layer, .hero-mark { position: absolute; translate: calc(var(--px) * var(--d) * 1px) calc(var(--py) * var(--d) * .7px); }
+.hero-mark { --d: 10; inset: 4% 0 8% 2%; width: 98%; overflow: visible; fill: var(--red); opacity: .13; }
+.hs-hope { --d: 22; top: 8%; left: 0; width: 64%; border-radius: 6cqi; box-shadow: var(--shadow-3); rotate: -7deg; }
+.hs-okulnet { --d: 38; top: 4%; left: 41%; width: 30%; rotate: 4deg; }
+.hs-okulnet .phones { display: block; perspective: none; }
+.hs-okulnet .phone { transform: none; }
+.hs-okulnet .phone-frame { border-width: 1.4cqi; border-radius: 6cqi; }
+.hs-okulnet figcaption { display: none; }
+.hs-tilt { --d: 60; right: 0; bottom: 4%; width: 60%; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-mark path { stroke: var(--red); stroke-width: 6px; stroke-dasharray: 1; animation: hero-draw 1.8s cubic-bezier(.65, 0, .35, 1) both; }
+  .hero-mark path:nth-child(2) { animation-delay: .12s; }
+  .hero-mark path:nth-child(3) { animation-delay: .24s; }
+  .hs-hope { animation: hero-in .9s .35s var(--ease-out) both; }
+  .hs-okulnet { animation: hero-in .9s .15s var(--ease-out) both; }
+  .hs-tilt { animation: hero-in .9s .55s var(--ease-out) both; }
+  .hero-copy > * { animation: lift .8s var(--ease-out) both; }
+  .hero-copy > :nth-child(2) { animation-delay: .1s; }
+  .hero-copy > :nth-child(3) { animation-delay: .2s; }
+}
+@keyframes hero-draw { from { stroke-dashoffset: 1; fill-opacity: 0; } 60% { fill-opacity: 0; } to { stroke-dashoffset: 0; stroke-width: 0; fill-opacity: 1; } }
+@keyframes hero-in { from { opacity: 0; transform: translateY(2.5rem) scale(.96); } }
+@keyframes lift { from { translate: 0 1.25rem; opacity: 0; } }
+
+/* Açılıştaki TiltMatch: masada yatan yatay telefon; CSS döngüsüyle sola, sonra sağa eğilir, sıra eğilen yana geçer. */
+.tilt-mini { --th: 2.2cqi; perspective: 90cqi; }
+.tilt-mini-phone { position: relative; aspect-ratio: 19.5 / 9; transform-style: preserve-3d; transform: rotateX(38deg) rotateY(-12deg); }
+.tilt-mini .tilt-back, .tilt-mini .tilt-edge { position: absolute; }
+.tilt-mini .tilt-back { inset: 0; border-radius: 4.4cqi; background: #1a1a22; transform: translateZ(calc(var(--th) / -2)); box-shadow: 0 3cqi 6cqi -1cqi #00000080; }
+.tilt-mini .tilt-edge.is-b { left: 4cqi; right: 4cqi; bottom: calc(var(--th) / -2); height: var(--th); background: linear-gradient(90deg, #2c2c36, #8a8a99, #2c2c36); transform: rotateX(-90deg); }
+.tilt-mini-screen { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .5cqi; padding: 1.6cqi; border-radius: 4.4cqi; background: #0d0d12; box-shadow: inset 0 0 0 .5cqi #2b2b36; transform: translateZ(calc(var(--th) / 2)); }
+.tm-side { --side: #448aff; display: grid; place-content: center; justify-items: center; border-radius: 2cqi; color: var(--side); background: #16161e; }
+.tm-1 { --side: #ff5252; }
+.tm-0 { color: #0d0d12; background: var(--side); }
+.tm-side small { font-size: 2.6cqi; font-weight: 700; }
+.tm-side b { font-size: 9cqi; font-stretch: 62%; font-weight: 720; font-variant-numeric: tabular-nums; line-height: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .tilt-mini-phone { animation: mini-tilt 6s 1.4s ease-in-out infinite; }
+  .tm-0 { animation: mini-turn-a 6s 1.4s steps(1) infinite; }
+  .tm-1 { animation: mini-turn-b 6s 1.4s steps(1) infinite; }
+}
+@keyframes mini-tilt { 0%, 100% { transform: rotateX(38deg) rotateY(-12deg); } 25% { transform: rotateX(38deg) rotateY(0deg); } 40%, 60% { transform: rotateX(38deg) rotateY(14deg); } 75% { transform: rotateX(38deg) rotateY(0deg); } }
+@keyframes mini-turn-a { 0%, 36% { color: #0d0d12; background: var(--side); } 36.01%, 88% { color: var(--side); background: #16161e; } 88.01% { color: #0d0d12; background: var(--side); } }
+@keyframes mini-turn-b { 0%, 36% { color: var(--side); background: #16161e; } 36.01%, 88% { color: #0d0d12; background: var(--side); } 88.01% { color: var(--side); background: #16161e; } }
+
+@media (max-width: 55.99rem) {
+  .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: var(--space-6) var(--space-7); }
+  .hero h1 { font-size: clamp(1.85rem, 8.8vw, var(--step-5)); }
+  .hero-scene { justify-self: start; width: min(100%, 34rem); aspect-ratio: 1 / .82; }
+  .hs-okulnet { top: 0; width: 29%; }
+  .hs-hope { top: 10%; }
+  .hs-tilt { right: 4%; width: 56%; }
+}
+
+/* Öne çıkan ürünler. Her biri farklı kalıpta: OkulNet renkli panel, TiltMatch tam genişlik koyu bant,
+   AM0 Engine zeminsiz serbest düzen, Last Hope tam kaplayan çizim. .feature-side = metin (.feature-copy) + eylemler
+   (.feature-actions); dar ekranda display: contents olur ve sıra başlık/metin, görsel, eylemler olur. */
+.features { display: grid; gap: var(--space-8); }
+.feature { --pad: clamp(1.5rem, 4.5vw, 4.5rem); display: grid; align-items: center; gap: var(--space-6) var(--space-7); }
+.feature.panel { padding: var(--pad); }
+.feature-side { display: grid; justify-items: start; gap: var(--space-6); min-width: 0; }
+.feature-copy { display: grid; justify-items: start; gap: var(--space-4); min-width: 0; }
+.feature-copy h2 { font-size: var(--step-4); }
+.feature-text { max-width: 30rem; font-size: var(--step-1); line-height: 1.45; }
+.feature-media { display: grid; place-items: center; min-width: 0; margin: 0; }
+.app-icon-tile { display: grid; place-items: center; color: var(--p); background: var(--p-bg-2); font-weight: 800; font-size: 1.05rem; letter-spacing: .02em; }
+.app-icon-tile .mark { width: 64%; }
+@media (min-width: 56rem) {
+  .f-okulnet { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .f-engine { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .band-inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .band-inner .feature-side { grid-column: 2; grid-row: 1; }
+  .band-inner .feature-media { grid-column: 1; grid-row: 1; }
+}
+@media (max-width: 55.99rem) {
+  .feature-side { display: contents; }
+  .feature-copy { order: 1; }
+  .feature-media { order: 2; }
+  .feature-actions { order: 3; }
+}
+
+.f-okulnet .phones { --phone-w: min(17rem, calc(((100 * var(--svh)) - var(--header-h) - 11rem) * 9 / 19.5)); }
+
+/* TiltMatch: sayfa kenarından kenara koyu bant. Bant zemini sayfa temasını izler (koyu temada mavi tonlu ve kenar
+   çizgili, ki koyu zeminde kaybolmasın); içerik .is-dark ile hep koyu çözülür. */
+.band { margin-block: var(--space-8); padding-block: var(--space-8); background: radial-gradient(55% 85% at 28% 50%, light-dark(#1b2a52, #22335f) 0%, transparent 72%), light-dark(#0d0d12, #131a2b); box-shadow: inset 0 1px 0 light-dark(transparent, #ffffff1f), inset 0 -1px 0 light-dark(transparent, #ffffff1f); }
+.band-inner { color: var(--p-ink); }
+.f-tilt .tilt-demo { width: min(100%, 50rem); }
+
+/* AM0 Engine: kutusuz; katman yığını arkasında yumuşak ürün rengi ışık. */
+.f-engine { padding-inline: clamp(0rem, 3vw, 3rem); }
+.f-engine .feature-media { position: relative; isolation: isolate; }
+.f-engine .feature-media::before { content: ''; position: absolute; inset: 0 5%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, var(--tint-2), transparent); }
+.f-engine .engine-scene { width: min(100%, 32rem); }
+
+/* Last Hope: konsept sahnesi paneli kaplar, yazı sol alt köşede. Dar ekranda çizim üstte ayrı blok, yazı altında. */
+.feature.f-hope { align-content: end; min-height: clamp(30rem, (74 * var(--svh)), 50rem); padding: 0; }
+.f-hope .feature-media { position: absolute; inset: 0; }
+.f-hope .feature-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+.f-hope .feature-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, var(--p-bg) 4%, color-mix(in oklab, var(--p-bg) 72%, transparent) 38%, transparent 72%), linear-gradient(to right, color-mix(in oklab, var(--p-bg) 70%, transparent), transparent 60%); }
+.f-hope figcaption { position: absolute; top: clamp(1rem, 2.5vw, 2rem); right: clamp(1rem, 2.5vw, 2rem); z-index: 1; padding: .35rem .8rem; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--p-bg) 70%, transparent); font-size: var(--step--1); font-weight: 600; }
+.f-hope .feature-side { position: relative; z-index: 1; max-width: 42rem; padding: var(--pad); }
+.f-hope .feature-text { text-shadow: 0 1px 12px var(--p-bg); }
+@media (max-width: 55.99rem) {
+  .feature.f-hope { min-height: 0; row-gap: var(--space-5); padding-bottom: var(--pad); }
+  .f-hope .feature-media { position: relative; order: 0; aspect-ratio: 4 / 3; }
+  .f-hope .feature-media img { object-position: 62% 50%; }
+  .f-hope .feature-media::after { background: linear-gradient(to top, var(--p-bg), transparent 45%); }
+  .f-hope .feature-copy, .f-hope .feature-actions { position: relative; padding-inline: var(--pad); }
+  .f-hope .feature-copy { margin-top: calc(var(--space-7) * -1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on .f-hope.reveal img { transition: scale 1.6s var(--ease-out); }
+  .reveal-on .f-hope.reveal:not(.is-in) img { scale: 1.08; }
+}
+
+/* Tüm projeler: iki büyük bağlantı kartı. İç boşluk tek değişkenden (--card-pad). */
+.more { --card-pad: clamp(1.5rem, 3vw, 2.75rem); padding-top: var(--space-9); }
+.more h2 { margin-bottom: var(--space-6); font-size: var(--step-3); }
+.more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.more-card { display: grid; align-content: start; gap: var(--space-3); padding: var(--card-pad); }
+.more-card > * + * { margin-top: 0; }
+.more-games { background: var(--surface-2); }
+.more-icons { display: flex; margin-bottom: var(--space-3); }
+.more-icons .app-icon { width: 3.25rem; height: 3.25rem; margin-inline-end: -.7rem; border: 3px solid var(--surface); box-shadow: var(--shadow-1); }
+.more-games .more-icons .app-icon { border-color: var(--surface-2); }
+.more-card strong { font-size: var(--step-3); font-stretch: var(--display-stretch); font-weight: 760; letter-spacing: -.02em; line-height: 1.1; }
+.more-names { font-size: var(--step-1); }
+.more-count { color: var(--muted); font-size: var(--step--1); }
+.more-card > .i-arrow { position: absolute; top: var(--card-pad); right: var(--card-pad); width: 1.75rem; height: 1.75rem; color: var(--accent); transition: translate var(--dur-2) var(--ease-out); }
+.more-card:hover > .i-arrow { translate: .35rem 0; }
+.more-card:hover strong { color: var(--accent); }
+
+/* Kapanış: kutusuz ekip satırı (büyük yüzler + metin), altında tek satırlık iletişim bandı. */
+.closing { display: grid; gap: var(--space-7); padding-top: var(--space-9); }
+.closing h2 { font-size: var(--step-3); }
+.closing p { max-width: 34rem; margin-top: var(--space-3); color: var(--muted); }
+.closing-team { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5) var(--space-7); padding-inline: clamp(0rem, 3vw, 3rem); }
+.closing-team .link-arrow { margin-top: var(--space-2); }
+.avatars { display: flex; flex: none; }
+.avatars li + li { margin-inline-start: -1.1rem; }
+.avatars img { width: clamp(3.75rem, 7vw, 6rem); height: clamp(3.75rem, 7vw, 6rem); border: 4px solid var(--bg); border-radius: 50%; object-fit: cover; box-shadow: var(--shadow-2); }
+.closing-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-7); padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: var(--tint); }
+.closing-contact .btn { white-space: nowrap; font-size: clamp(.86rem, 3.6vw, .98rem); padding-inline: clamp(.9rem, 3.5vw, 1.35rem); }
+@media (max-width: 47.99rem) {
+  .more-grid { grid-template-columns: minmax(0, 1fr); }
+}

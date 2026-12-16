@@ -1,0 +1,36 @@
+/* Temel: sıfırlama, gövde metni, başlıklar, bağlantı, odak, yardımcılar, kaydırmayla belirme. */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: clamp(100%, 75% + .3vw, 125%); -webkit-text-size-adjust: 100%; background: var(--bg); scroll-padding-top: calc(var(--header-h) + 1rem); }
+body { display: flex; flex-direction: column; min-height: 100dvh; margin: 0; overflow-x: clip; color: var(--ink); background: var(--bg); font: 400 var(--step-0) / 1.6 var(--font); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+main { flex: 1; overflow-x: clip; } /* son güvence: taşan süs viewport'u kaydırmasın (body'deki clip viewport'a geçince hidden olur ve kaydırılabilir) */
+main:focus { outline: none; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { overflow-wrap: break-word; font-weight: 760; font-stretch: var(--display-stretch); line-height: 1.06; letter-spacing: -.022em; text-wrap: balance; }
+h3 { line-height: 1.2; letter-spacing: -.012em; }
+p, li, dd { text-wrap: pretty; }
+img, svg, video { display: block; max-width: 100%; height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+a { color: inherit; text-decoration-thickness: .075em; text-underline-offset: .22em; }
+::selection { color: var(--on-accent); background: var(--accent-fill); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: .2rem; }
+[hidden] { display: none !important; }
+
+.skip { position: absolute; inset: .75rem auto auto .75rem; z-index: 100; padding: .75rem 1.1rem; border-radius: var(--radius-s); color: var(--on-accent); background: var(--accent-fill); font-weight: 650; }
+.skip:not(:focus) { clip-path: inset(50%); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.container { width: 100%; max-width: calc(var(--container) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.lead { max-width: var(--measure); color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: var(--space-4); }
+.prose a { color: var(--accent); font-weight: 600; }
+
+/* Kaydırmayla belirme: brand/site.js kökü .reveal-on ile işaretler ve görünür olana .is-in ekler. site.js yüklenmezse, JS yoksa ya da hareket azaltılmışsa içerik hep görünür. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on .reveal { transition: opacity var(--dur-3) var(--ease-out), translate var(--dur-3) var(--ease-out); transition-delay: var(--delay, 0s); }
+  .reveal-on .reveal:not(.is-in) { opacity: 0; translate: 0 2.5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

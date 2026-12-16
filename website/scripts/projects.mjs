@@ -9,6 +9,9 @@
 // - `eta`: yayında olmayanlar için tahmini çıkış yılı.
 // - `ads` / `purchases`: true (var), 'planned' (planlanıyor) veya yok. İkisi de false ise "reklam ve satın alma yok" yazılır.
 // - `policies`: reklam ve satın alma ayrıntılarını anlatan belgeler; [tür, { tr, en }]. Almanca sayfalar İngilizce metne bağlanır.
+// - `story` ve `layout` (project-stories.mjs'ten eklenir): ürün sayfasının tr/en/de anlatımı, bölüm sırası ve görselleri.
+import { layouts, stories } from './project-stories.mjs';
+
 const catalog = [
   {
     slug: 'tiltmatch',
@@ -353,7 +356,7 @@ const catalog = [
     step: 'development',
     // Sürüm numarası yok: erken geliştirme. Motor, örnek oyun Yıldız Avı ile deneniyor.
     eta: '2027',
-    tech: ['C++20', 'SDL3', 'Android', 'iOS', 'PC'],
+    tech: ['C++20', 'SDL3', 'Android', 'PC'],
     tr: 'Gelecek 2D ve 2.5D oyunlarımız için sıfırdan yazdığımız oyun motoru.',
     en: 'The game engine we’re writing from scratch for our upcoming 2D and 2.5D games.',
     de: 'Die Spiel-Engine, die wir für unsere kommenden 2D- und 2.5D-Spiele von Grund auf schreiben.',
@@ -365,7 +368,7 @@ const catalog = [
           'Sabit 60 Hz oyun döngüsü, klavye ve dokunmatik girdi',
           'Farklı ekran oranlarına uyan mantıksal çözünürlük',
           'Sırada 2.5D kamera, sahne sistemi, fizik ve ses var',
-          'Hedef platformlar Android, iOS ve PC',
+          'Hedef platformlar mobil ve PC',
         ],
       },
       en: {
@@ -375,7 +378,7 @@ const catalog = [
           'A fixed 60 Hz game loop with keyboard and touch input',
           'Logical resolution that fits different screen ratios',
           'Next up: a 2.5D camera, scene system, physics, and audio',
-          'Targeting Android, iOS, and PC',
+          'Targeting mobile and PC',
         ],
       },
       de: {
@@ -385,11 +388,13 @@ const catalog = [
           'Feste Spielschleife mit 60 Hz, Tastatur- und Touch-Eingabe',
           'Logische Auflösung für verschiedene Bildschirmformate',
           'Als Nächstes: 2.5D-Kamera, Szenensystem, Physik und Audio',
-          'Zielplattformen: Android, iOS und PC',
+          'Zielplattformen: Mobilgeräte und PC',
         ],
       },
     },
   },
 ];
 
-export const projects = catalog.filter((project) => !project.hidden);
+export const projects = catalog
+  .filter((project) => !project.hidden)
+  .map((project) => ({ ...project, layout: layouts[project.slug], story: stories[project.slug] }));

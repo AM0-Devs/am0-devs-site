@@ -1,0 +1,130 @@
+/* Hakkımızda (scripts/pages/about.mjs).
+   1 Açılış .ab-hero: başlık + giriş + eylemler; sağda ürün ikonlarından sahne (.ab-orbit, data-depth ile imlece göre katmanlı kayar).
+   2 Ne yapıyoruz .ab-bento: uygulamalar rafı (.ab-apps, açık yüzey), oyunlar (.ab-games, Last Hope çizimi kaplar, hep koyu),
+     AM0 Engine (.ab-engine, ürün renginde geniş satır, katman yığını).
+   3 Nasıl çalışıyoruz .ab-how: kenardan kenara yumuşak bant; üç ilke, her birinin üstünde küçük, gerçek içerikli görsel.
+   4 Ekip .ab-team: beş portre yelpazesi (ekip sayfasıyla aynı 4:5 kırpma) + metin. 5 İletişim bandı (team.css: .crew-next). */
+
+/* ---------- Açılış ---------- */
+.ab-hero { display: grid; align-items: center; gap: var(--space-7) var(--space-6); padding-block: var(--space-8) var(--space-6); }
+.ab-hero h1 { max-width: 13em; font-size: min(var(--step-5), 10vw, (6.4 * var(--svh)) + 1rem); line-height: 1.03; }
+.ab-intro { max-width: 36rem; margin-block: var(--space-5) var(--space-6); color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+@media (min-width: 60rem) {
+  .ab-hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(calc((82 * var(--svh)) - var(--header-h)), 48rem); padding-block: var(--space-6) var(--space-5); }
+}
+
+.ab-orbit { --px: 0; --py: 0; position: relative; justify-self: center; width: min(100%, 22rem); aspect-ratio: 1; container-type: inline-size; }
+@media (min-width: 60rem) { .ab-orbit { width: min(100%, 36rem, calc((100 * var(--svh)) - var(--header-h) - 8rem)); justify-self: end; } }
+.ab-orbit::before { content: ''; position: absolute; inset: 4%; border-radius: 50%; background: radial-gradient(closest-side, var(--tint-2), color-mix(in oklab, var(--tint) 60%, transparent) 60%, transparent); }
+.ab-orbit-mark { position: absolute; top: 24%; left: 16%; width: 68%; fill: var(--red); opacity: .1; translate: calc(var(--px) * 8px) calc(var(--py) * 6px); }
+.ab-tile { position: absolute; top: var(--t); left: var(--l); width: var(--w); translate: calc(var(--px) * var(--d) * 1px) calc(var(--py) * var(--d) * .8px); rotate: var(--r); }
+.ab-tile .app-icon { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 1; border-radius: 23%; box-shadow: var(--shadow-3), var(--edge); }
+.ab-tile .app-icon-tile .mark { width: 62%; fill: var(--red-ink); }
+.ab-tile-1 { --l: 2%; --t: 14%; --w: 30cqi; --d: 30; --r: -8deg; }
+.ab-tile-2 { --l: 60%; --t: 3%; --w: 28cqi; --d: 44; --r: 6deg; }
+.ab-tile-3 { --l: 63%; --t: 55%; --w: 31cqi; --d: 58; --r: 5deg; }
+.ab-tile-4 { --l: 9%; --t: 62%; --w: 22cqi; --d: 24; --r: 8deg; }
+.ab-tile-5 { --l: 39%; --t: 77%; --w: 17cqi; --d: 36; --r: -6deg; }
+.ab-tile-6 { --l: 38%; --t: 6%; --w: 16cqi; --d: 16; --r: -4deg; }
+.ab-tile-7 { --l: 38.5%; --t: 38.5%; --w: 23cqi; --d: 10; --r: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .ab-tile { animation: ab-pop .9s var(--ease-out) both; animation-delay: calc(var(--d) * 9ms + .1s); }
+  .ab-tile .app-icon { animation: ab-float 7s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -90ms); }
+}
+@keyframes ab-pop { from { opacity: 0; scale: .7; } }
+@keyframes ab-float { from { transform: translateY(-3%); } to { transform: translateY(3%); } }
+
+/* ---------- Ne yapıyoruz ---------- */
+.ab-what { padding-top: var(--space-9); }
+.ab-title { margin-bottom: var(--space-6); font-size: var(--step-4); }
+.ab-bento { display: grid; gap: clamp(1rem, 1.8vw, 1.5rem); }
+@media (min-width: 64rem) {
+  .ab-bento { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .ab-engine { grid-column: 1 / -1; }
+}
+.ab-card { position: relative; isolation: isolate; display: grid; gap: var(--space-7); overflow: hidden; padding: clamp(1.5rem, 3.5vw, 3rem); border-radius: var(--radius-xl); }
+.ab-card-copy { display: grid; justify-items: start; gap: var(--space-3); max-width: 34rem; }
+.ab-card h3 { font-size: var(--step-3); }
+.ab-card-copy > p:not(.ab-kicker) { color: var(--muted); font-size: var(--step-0); line-height: 1.6; }
+.ab-kicker { color: var(--accent); font-size: var(--step-0); font-weight: 720; font-stretch: 100%; line-height: 1.3; }
+
+.ab-apps { container-type: inline-size; align-content: space-between; background: var(--surface); box-shadow: var(--shadow-1), var(--edge); }
+.ab-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.ab-shelf li { display: grid; justify-items: center; align-content: start; gap: .35rem; padding: 1.1rem .5rem 1rem; border-radius: var(--radius-l); color: var(--p-ink); background: var(--p-bg); text-align: center; }
+.ab-shelf .app-icon { width: clamp(3.25rem, 4.6vw, 4.75rem); height: auto; aspect-ratio: 1; margin-bottom: .35rem; }
+.ab-shelf b { font-weight: 720; line-height: 1.2; }
+.ab-shelf small { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--step--1); font-weight: 600; white-space: nowrap; opacity: .85; }
+.ab-shelf small.is-live::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); }
+/* Dört karo yalnız raf yeterince genişken; dar rafta 2 × 2 ("Google Play" bölünmesin). */
+@container (min-width: 36rem) { .ab-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.ab-games { align-content: end; min-height: clamp(26rem, 38vw, 36rem); color: #f4ede2; background: #101a1d; }
+.ab-games-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: scale 1.4s var(--ease-out); }
+.ab-games::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #0b1214 18%, #0b1214b3 50%, #0b121400 82%); }
+.ab-games .ab-card-copy > p:not(.ab-kicker) { color: #f4ede2d9; }
+.ab-games:hover .ab-games-art { scale: 1.04; }
+.ab-icons { display: flex; gap: .6rem; margin-bottom: var(--space-2); }
+.ab-icons .app-icon { width: 3.25rem; height: 3.25rem; }
+
+.ab-engine { color: var(--p-ink); background: radial-gradient(70% 90% at 85% 50%, var(--p-bg-2), transparent 70%), var(--p-bg); box-shadow: var(--edge); }
+.ab-engine-visual { display: grid; justify-items: center; }
+.ab-engine .engine-scene { width: min(100%, 26rem); }
+@media (min-width: 48rem) {
+  .ab-engine { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+}
+
+/* ---------- Nasıl çalışıyoruz ---------- */
+.ab-how { margin-top: var(--space-9); padding-block: var(--space-9); background: var(--surface-2); }
+.ab-rules { display: grid; gap: var(--space-8) clamp(1.25rem, 2.5vw, 2.5rem); }
+@media (min-width: 56rem) { .ab-rules { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Orta genişlikte her ilke yatay: görsel solda, metin sağda. */
+@media (min-width: 40rem) and (max-width: 55.99rem) {
+  .ab-rules > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--space-6); }
+  .ab-rules > li > .ab-visual { grid-row: span 2; }
+  .ab-rules > li > h3 { align-self: end; margin-top: 0; }
+  .ab-rules > li > p { align-self: start; }
+}
+.ab-rules > li { display: grid; align-content: start; gap: var(--space-3); }
+.ab-rules h3 { margin-top: var(--space-4); font-size: var(--step-2); }
+.ab-rules > li > p { max-width: 30rem; color: var(--muted); }
+.ab-visual { position: relative; display: grid; align-content: center; height: clamp(11rem, 14vw, 14rem); padding: clamp(1rem, 2vw, 1.75rem); overflow: hidden; border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); }
+
+.ab-pr { gap: .8rem; justify-items: start; }
+.ab-pr-head { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font: 600 .9rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.ab-pr-head svg { width: 1rem; height: 1rem; }
+.ab-pr ul { display: flex; flex-wrap: wrap; gap: .45rem; }
+.ab-pr li { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .75rem .35rem .55rem; border-radius: var(--radius-pill); color: var(--ok); background: color-mix(in oklab, var(--ok) 13%, var(--surface)); font-size: .88rem; font-weight: 680; }
+.ab-pr li svg { width: 1rem; height: 1rem; stroke-width: 3; }
+.ab-pr-out { padding: .4rem 1rem; border-radius: var(--radius-pill); color: var(--on-accent); background: var(--accent-fill); font-size: .88rem; font-weight: 700; }
+
+.ab-doc { place-items: center; }
+.ab-doc-page { display: grid; align-content: start; gap: .5rem; width: min(62%, 13rem); height: 112%; margin-top: 18%; padding: 1rem; border-radius: .9rem; background: var(--bg); box-shadow: var(--shadow-2), var(--edge); rotate: -4deg; }
+.ab-doc-page b { margin-bottom: .2rem; font-size: .85rem; line-height: 1.25; }
+.ab-doc-page i { height: .45rem; border-radius: var(--radius-pill); background: var(--line); }
+.ab-doc-page i:nth-of-type(2) { width: 82%; }
+.ab-doc-page i:nth-of-type(4) { width: 64%; }
+.ab-doc-roles { position: absolute; right: clamp(.75rem, 1.6vw, 1.25rem); bottom: clamp(.75rem, 1.6vw, 1.25rem); display: grid; justify-items: end; gap: .4rem; }
+.ab-doc-roles span { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem .3rem .35rem; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); font-size: .85rem; font-weight: 650; }
+.ab-doc-roles i { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--line-strong); }
+.ab-doc-roles .is-reader i { background: var(--ok); }
+
+.ab-lang { gap: 1rem; }
+.ab-lang-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ab-lang-chips span { padding: .3rem .8rem; border-radius: var(--radius-pill); background: var(--surface-2); font-size: .88rem; font-weight: 650; }
+.ab-lang-count { display: flex; align-items: center; gap: .8rem; }
+.ab-lang-count b { color: var(--accent); font-size: clamp(3.5rem, 5vw, 5rem); font-stretch: var(--display-stretch); font-weight: 780; letter-spacing: -.03em; line-height: 1; }
+.ab-lang-count span { display: grid; font-size: var(--step-1); font-weight: 720; line-height: 1.2; }
+.ab-lang-count small { color: var(--muted); font-size: var(--step--1); font-weight: 600; }
+
+/* ---------- Ekip ---------- */
+.ab-team { display: grid; align-items: center; gap: var(--space-7); padding-top: var(--space-9); }
+@media (min-width: 56rem) { .ab-team { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
+.ab-fan { display: flex; justify-content: center; padding: 1.5rem 1.25rem; }
+.ab-fan li { position: relative; z-index: var(--z); flex: 0 1 clamp(6rem, 10vw, 13rem); min-width: 0; max-inline-size: 224px; margin-inline: -1rem; rotate: calc(var(--i) * 5deg); translate: 0 calc(var(--y) * .7rem); transition: rotate var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out); }
+.ab-fan li:hover { z-index: 6; rotate: 0deg; translate: 0 -.75rem; }
+.ab-fan img { width: 100%; aspect-ratio: 4 / 5; border: 4px solid var(--bg); border-radius: var(--radius-l); object-fit: cover; object-position: 50% 35%; background: var(--surface-3); box-shadow: var(--shadow-2); }
+.ab-team-copy { display: grid; justify-items: start; gap: var(--space-3); }
+.ab-team h2 { font-size: var(--step-4); }
+.ab-team-copy > p { max-width: 32rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+.ab-team-copy > .ab-names { color: var(--ink); font-size: var(--step-0); font-weight: 600; }
+@media (max-width: 40rem) { .ab-fan li { margin-inline: -.7rem; } }

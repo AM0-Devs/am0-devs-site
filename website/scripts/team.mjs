@@ -1,5 +1,6 @@
 // Published roles: https://github.com/AM0-Devs/.github/blob/main/profile/README.md
-// İlk kişi (kurucu) ekip sayfasında ayrı ve büyük gösterilir. `engine`: AM0 Engine'de üstlendiği alan.
+// İlk kişi (kurucu) ekip sayfasında ayrı ve büyük gösterilir. Unvanlar yayımlanan listeyle aynı kalır.
+// `focus`: fotoğrafın 4:5 kırpmada odakta kalacak noktası (object-position); verilmezse 50% 35%.
 export const profiles = [
   {
     name: 'Ahmet Asan',
@@ -8,7 +9,6 @@ export const profiles = [
     tr: 'Kurucu ve CEO',
     en: 'Founder and CEO',
     de: 'Gründer und CEO',
-    engine: { tr: 'Liderlik ve test oyunu', en: 'Leadership and the test game', de: 'Leitung und das Testspiel' },
   },
   {
     name: 'Egehan Kara',
@@ -17,7 +17,6 @@ export const profiles = [
     tr: 'Geliştirici ve Co-COO',
     en: 'Developer and Co-COO',
     de: 'Entwickler und Co-COO',
-    engine: { tr: 'ECS, fizik ve ses', en: 'ECS, physics, and audio', de: 'ECS, Physik und Audio' },
   },
   {
     name: 'Mehmet Akif Uğur',
@@ -26,16 +25,15 @@ export const profiles = [
     tr: 'Geliştirici ve CEO Yardımcısı',
     en: 'Developer and Deputy CEO',
     de: 'Entwickler und stellvertretender CEO',
-    engine: { tr: 'Varlıklar, arayüz ve editör', en: 'Assets, UI, and the editor', de: 'Assets, UI und Editor' },
   },
   {
     name: 'Ömer Faruk Kaya',
     handle: 'Omerkyy',
     photo: 'omer.jpg',
+    focus: '50% 20%',
     tr: 'Geliştirici ve Co-COO',
     en: 'Developer and Co-COO',
     de: 'Entwickler und Co-COO',
-    engine: { tr: 'Render', en: 'Rendering', de: 'Rendering' },
   },
   {
     name: 'Yusuf Karatepe',
@@ -44,6 +42,5 @@ export const profiles = [
     tr: 'Geliştirici ve CTO',
     en: 'Developer and CTO',
     de: 'Entwickler und CTO',
-    engine: { tr: 'Çekirdek ve platform katmanı', en: 'Core and platform layer', de: 'Kern- und Plattformschicht' },
   },
 ];
