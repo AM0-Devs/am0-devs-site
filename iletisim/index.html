@@ -4,88 +4,165 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c4281e">
-  <meta name="description" content="Uygulamalarımız, geri bildirim veya iş birliği için bize e-posta ile ulaşabilirsin.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0d0d" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
+  <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('am0-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)</script>
+  <meta name="description" content="Destek, test katılımı ve iş birliği için AM0 Devs’e yaz. Gönder, e-posta uygulamanı dolu bir taslakla açar.">
   <title>İletişim | AM0 Devs</title>
   <link rel="canonical" href="https://am0-devs-site.web.app/iletisim/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AM0 Devs">
   <meta property="og:title" content="İletişim | AM0 Devs">
-  <meta property="og:description" content="Uygulamalarımız, geri bildirim veya iş birliği için bize e-posta ile ulaşabilirsin.">
+  <meta property="og:description" content="Destek, test katılımı ve iş birliği için AM0 Devs’e yaz. Gönder, e-posta uygulamanı dolu bir taslakla açar.">
   <meta property="og:url" content="https://am0-devs-site.web.app/iletisim/">
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../brand/am0-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../brand.css?v=6c41715658">
-  <script defer src="../brand/contact.js?v=c56aea2205"></script>
+  <link rel="preload" href="../brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../brand.css?v=ba4052d33a">
+  <script defer src="../brand/site.js?v=1f8554e330"></script>
+  <script defer src="../brand/contact.js?v=00c83cc34e"></script>
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/iletisim/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/contact/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/kontakt/">
 </head>
 <body class="page-contact">
   <a class="skip" href="#main">İçeriğe geç</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="wordmark" aria-label="AM0 Devs · Ana sayfa" href="../"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
-      <nav class="menu desktop-menu" aria-label="Ana menü">
-        <a href="../oyunlar/">Oyunlar</a>
-        <a href="../projeler/">Uygulamalar</a>
-        <a href="../hizmetler/">Hizmetler</a>
-        <a href="../hakkimizda/">Hakkımızda</a>
-        <a href="../ekip/">Ekip</a>
-        <a href="../belgeler/">Politikalar</a>
-        <a href="../iletisim/" aria-current="page">İletişim</a>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" aria-label="AM0 Devs · Ana sayfa" href="../"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path pathLength="1" d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path pathLength="1" d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path pathLength="1" d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
+      <nav class="nav" aria-label="Ana menü">
+        <ul><li><a href="../oyunlar/">Oyunlar</a></li><li><a href="../projeler/">Uygulamalar</a></li><li><a href="../hakkimizda/">Hakkımızda</a></li><li><a href="../ekip/">Ekip</a></li><li><a href="../belgeler/">Politikalar</a></li><li><a href="../iletisim/" aria-current="page">İletişim</a></li></ul>
       </nav>
-      <nav class="languages" aria-label="Site dili">
-        <a href="../iletisim/" lang="tr" hreflang="tr" aria-current="true">Türkçe</a>
-        <a href="../en/contact/" lang="en" hreflang="en">English</a>
-        <a href="../de/kontakt/" lang="de" hreflang="de">Deutsch</a>
-      </nav>
-      <details class="mobile-menu">
-        <summary>Menü</summary>
-        <nav class="menu" aria-label="Ana menü">
-          <a href="../oyunlar/">Oyunlar</a>
-        <a href="../projeler/">Uygulamalar</a>
-        <a href="../hizmetler/">Hizmetler</a>
-        <a href="../hakkimizda/">Hakkımızda</a>
-        <a href="../ekip/">Ekip</a>
-        <a href="../belgeler/">Politikalar</a>
-        <a href="../iletisim/" aria-current="page">İletişim</a>
-        </nav>
-      </details>
+      <div class="header-tools">
+        <details class="lang-menu">
+          <summary aria-label="Site dili: Türkçe"><svg class="i i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span aria-hidden="true">TR</span><svg class="i i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <nav class="popover" aria-label="Site dili">
+          <a href="../iletisim/" lang="tr" hreflang="tr" aria-current="true">Türkçe</a>
+          <a href="../en/contact/" lang="en" hreflang="en">English</a>
+          <a href="../de/kontakt/" lang="de" hreflang="de">Deutsch</a>
+          </nav>
+        </details>
+        <button class="icon-btn theme-toggle" type="button" data-to-dark="Koyu temaya geç" data-to-light="Açık temaya geç" aria-label="Koyu temaya geç" hidden><svg class="i i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="i i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <details class="menu-toggle">
+          <summary class="icon-btn" aria-label="Menü"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary>
+          <nav class="nav-sheet" aria-label="Ana menü">
+            <a href="../oyunlar/">Oyunlar</a><a href="../projeler/">Uygulamalar</a><a href="../hakkimizda/">Hakkımızda</a><a href="../ekip/">Ekip</a><a href="../belgeler/">Politikalar</a><a href="../iletisim/" aria-current="page">İletişim</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <header class="page-title"><div class="wrap"><h1>Bizimle iletişime geç</h1><p class="lead">Uygulamalarımız, geri bildirim veya iş birliği için bize e-posta ile ulaşabilirsin.</p></div></header>
-    <div class="wrap contact-grid">
-        <section class="contact-email" aria-labelledby="contact-email-title">
-          <div class="contact-copy"><span id="contact-email-title">E-posta</span><strong class="email-address">am0.d3vs.info@gmail.com</strong></div>
-          <button class="button copy-email" type="button" data-copied="E-posta adresi kopyalandı." data-failed="Adres kopyalanamadı. Metni seçip elle kopyalayabilirsin." hidden>Adresi kopyala</button>
-          <span class="copy-status" role="status"></span>
-        </section>
-        <a class="contact-channel" href="https://github.com/AM0-Devs"><strong>GitHub</strong><span>Organizasyon ve projeler</span></a>
-        <a class="contact-channel" href="https://www.linkedin.com/groups/19180009/"><strong>LinkedIn</strong><span>Topluluk grubumuz</span></a>
-        <a class="contact-channel" href="../belgeler/guvenlik/"><strong>Güvenlik açığı bildirimi</strong><span>Güvenlik açığı mı buldun?</span></a>
-      </div>
-  </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="footer-brand" href="../"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg>AM0 Devs</a>
-      <nav aria-label="Alt menü">
-        <a href="../oyunlar/">Oyunlar</a>
-        <a href="../projeler/">Uygulamalar</a>
-        <a href="../hizmetler/">Hizmetler</a>
-        <a href="../hakkimizda/">Hakkımızda</a>
-        <a href="../ekip/">Ekip</a>
-        <a href="../belgeler/">Politikalar</a>
-        <a href="../iletisim/" aria-current="page">İletişim</a>
-      </nav>
+    
+    <div class="container ct">
+      <header class="ct-head">
+        <h1>Bize yaz</h1>
+        <p class="ct-intro">Destek, test katılımı ya da iş birliği: konuyu seç, birkaç satır yaz.</p>
+      </header>
+
+      <form class="ct-form" action="mailto:am0.d3vs.info@gmail.com" method="post" enctype="text/plain" aria-labelledby="ct-form-label" data-mail="{&quot;email&quot;:&quot;am0.d3vs.info@gmail.com&quot;,&quot;subjects&quot;:{&quot;destek&quot;:&quot;Destek&quot;,&quot;test&quot;:&quot;Test katılımı&quot;,&quot;diger&quot;:&quot;İş birliği&quot;},&quot;lines&quot;:{&quot;name&quot;:&quot;Ad&quot;,&quot;app&quot;:&quot;Uygulama&quot;,&quot;playEmail&quot;:&quot;Google Play e-postası&quot;,&quot;device&quot;:&quot;Cihaz modeli&quot;},&quot;errors&quot;:{&quot;name&quot;:&quot;Adını yaz.&quot;,&quot;app&quot;:&quot;Bir uygulama seç.&quot;,&quot;email&quot;:&quot;Google Play hesabının e‑postasını yaz.&quot;,&quot;emailFormat&quot;:&quot;Bu bir e‑posta adresine benzemiyor (ör. ad@ornek.com).&quot;,&quot;message&quot;:&quot;Birkaç kelime yaz.&quot;},&quot;copied&quot;:&quot;Metin kopyalandı.&quot;,&quot;apps&quot;:{&quot;tiltmatch&quot;:&quot;TiltMatch&quot;,&quot;okulnet&quot;:&quot;OkulNet&quot;}}">
+        <h2 class="sr-only" id="ct-form-label">E-posta taslağı</h2>
+        <div class="ct-to"><span>Kime</span><b>am0.d3vs.info@gmail.com</b></div>
+
+        <fieldset class="ct-topic">
+          <legend class="ct-label">Konu</legend>
+          <div class="ct-seg">
+            <label><input type="radio" name="Konu" value="destek" checked><span>Destek</span></label>
+            <label><input type="radio" name="Konu" value="test"><span>Test katılımı</span></label>
+            <label><input type="radio" name="Konu" value="diger"><span>İş birliği / Diğer</span></label>
+          </div>
+        </fieldset>
+
+        <div class="ct-field">
+          <label class="ct-label" for="ct-name">Adın</label>
+          <input id="ct-name" name="Ad" type="text" autocomplete="name" aria-describedby="ct-name-error">
+          <p class="ct-error" id="ct-name-error" hidden><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span></span></p>
+        </div>
+
+        <div class="ct-test">
+          <fieldset class="ct-field ct-apps" aria-describedby="ct-app-error">
+            <legend class="ct-label">Hangi uygulama?</legend>
+            <div class="ct-app-list">
+              <label class="ct-app theme-tiltmatch"><input type="radio" name="Uygulama" value="tiltmatch"><img class="app-icon" src="../brand/tiltmatch.png" width="48" height="48" alt="" loading="lazy"><span><b>TiltMatch</b><small>Google Play</small></span><i aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></label>
+              <label class="ct-app theme-okulnet"><input type="radio" name="Uygulama" value="okulnet"><img class="app-icon" src="../brand/okulnet.png" width="48" height="48" alt="" loading="lazy"><span><b>OkulNet</b><small>Google Play</small></span><i aria-hidden="true"><svg class="i i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></label>
+            </div>
+            <p class="ct-error" id="ct-app-error" hidden><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span></span></p>
+          </fieldset>
+          <div class="ct-pair">
+            <div class="ct-field">
+              <label class="ct-label" for="ct-email">Google Play hesabının e‑postası</label>
+              <input id="ct-email" name="Google Play e-postası" type="email" autocomplete="email" spellcheck="false" aria-describedby="ct-email-hint ct-email-error">
+              <p class="ct-hint" id="ct-email-hint">Talebini kabul edersek bu hesabı test kullanıcısı olarak ekleriz.</p>
+              <p class="ct-error" id="ct-email-error" hidden><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span></span></p>
+            </div>
+            <div class="ct-field">
+              <label class="ct-label" for="ct-device">Cihaz modelin <small>isteğe bağlı</small></label>
+              <input id="ct-device" name="Cihaz modeli" type="text" autocomplete="off" aria-describedby="ct-device-hint">
+              <p class="ct-hint" id="ct-device-hint">Örneğin Samsung Galaxy A54.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="ct-field">
+          <label class="ct-label" for="ct-message"><span class="ct-when-other">Mesajın</span><span class="ct-when-test">Eklemek istediğin bir şey <small>isteğe bağlı</small></span></label>
+          <textarea id="ct-message" name="Mesajın" rows="6" aria-describedby="ct-message-error"></textarea>
+          <p class="ct-error" id="ct-message-error" hidden><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span></span></p>
+        </div>
+
+        <div class="ct-send">
+          <button class="btn btn-primary" type="submit"><svg class="i i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/></svg><span>Gönder</span></button>
+          <p class="ct-note">Gönder, e‑posta uygulamanı dolu bir taslakla açar; mesajı oradan sen gönderirsin.</p>
+        </div>
+        <div class="ct-after" hidden>
+          <p role="status">E‑posta uygulaman açılmadıysa metni kopyalayıp <b>am0.d3vs.info@gmail.com</b> adresine gönderebilirsin.</p>
+          <div class="actions">
+            <a class="btn btn-secondary ct-draft" href="mailto:am0.d3vs.info@gmail.com"><svg class="i i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg><span>Taslağı yeniden aç</span></a>
+            <button class="btn btn-secondary ct-copy-text" type="button"><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Metni kopyala</span></button>
+            <span class="ct-copy-status" role="status"></span>
+          </div>
+        </div>
+      </form>
+
+      <aside class="ct-side" aria-label="Diğer kanallar">
+        <div class="ct-mail">
+          <p class="ct-label">E-posta</p>
+          <a class="ct-address" href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a>
+          <p class="ct-mail-note">Tüm yazışmalar bu adrese gelir.</p>
+          <div class="ct-copy-row">
+            <button class="btn btn-secondary ct-copy" type="button" data-copied="Adres kopyalandı." data-failed="Kopyalanamadı. Adresi seçip elle kopyalayabilirsin." hidden><svg class="i i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Kopyala</span></button>
+            <span class="ct-copy-status" role="status"></span>
+          </div>
+        </div>
+        <ul class="ct-channels">
+          <li><a class="ct-channel" href="https://github.com/AM0-Devs" rel="noopener"><svg class="i i-github" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg><span><b>GitHub</b><small>Organizasyon ve projeler</small></span><svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li><a class="ct-channel" href="https://www.linkedin.com/groups/19180009/" rel="noopener"><svg class="i i-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg><span><b>LinkedIn</b><small>Topluluk grubumuz</small></span><svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        </ul>
+        <p class="ct-security">Güvenlik açığı mı buldun? <a href="../belgeler/guvenlik/">Güvenlik açığı bildirimi</a></p>
+      </aside>
     </div>
-    <div class="wrap footer-legal">
-      <nav aria-label="Politikalar">
-        <a href="../belgeler/">Politikalar ve belgeler</a>
-        <a href="../belgeler/gizlilik/">Gizlilik politikası</a><a href="../belgeler/kvkk-aydinlatma/">KVKK aydınlatma metni</a><a href="../belgeler/cerezler/">Çerez beyanı</a><a href="../belgeler/davranis-kurallari/">Davranış kuralları</a><a href="../belgeler/guvenlik/">Güvenlik açığı bildirimi</a>
-      </nav>
-      <p>© 2026 AM0 Devs</p>
+  </main>
+  <footer class="site-footer container">
+    <div class="footer-panel">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="../"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
+          <a class="footer-mail" href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a>
+        </div>
+        <nav class="footer-col" aria-label="Alt menü">
+          <h2>Sayfalar</h2>
+          <a href="../oyunlar/">Oyunlar</a><a href="../projeler/">Uygulamalar</a><a href="../hakkimizda/">Hakkımızda</a><a href="../ekip/">Ekip</a><a href="../iletisim/">İletişim</a>
+        </nav>
+        <nav class="footer-col" aria-label="Politikalar">
+          <h2><a href="../belgeler/">Politikalar<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
+          <a href="../belgeler/gizlilik/">Gizlilik politikası</a><a href="../belgeler/kvkk-aydinlatma/">KVKK aydınlatma metni</a><a href="../belgeler/cerezler/">Çerez beyanı</a><a href="../belgeler/davranis-kurallari/">Davranış kuralları</a><a href="../belgeler/guvenlik/">Güvenlik açığı bildirimi</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 AM0 Devs</p>
+        <nav aria-label="Topluluk"><a href="https://github.com/AM0-Devs">GitHub</a><a href="https://www.linkedin.com/groups/19180009/">LinkedIn</a></nav>
+      </div>
     </div>
   </footer>
 </body>
