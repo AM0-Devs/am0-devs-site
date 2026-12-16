@@ -125,9 +125,12 @@
 
     // iOS eğim için izin penceresi açar; orada döngü ve dokunma ile yetinilir.
     if (matchMedia('(pointer: coarse)').matches && 'DeviceOrientationEvent' in window && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+      // Sol-sağ eğim ekrana göre: telefon yatay tutulunca bu eksen beta olur.
       addEventListener('deviceorientation', (event) => {
-        if (event.gamma == null || !visible) return;
-        goal = clamp(event.gamma, MAX);
+        if (event.gamma == null || event.beta == null || !visible) return;
+        const turn = (((screen.orientation ? screen.orientation.angle : Number(window.orientation) || 0) % 360) + 360) % 360;
+        const side = turn === 90 ? event.beta : turn === 270 ? -event.beta : turn === 180 ? -event.gamma : event.gamma;
+        goal = clamp(side, MAX);
         lastInput = performance.now();
       }, { passive: true });
     }
