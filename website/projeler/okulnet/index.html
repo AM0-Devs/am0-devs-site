@@ -4,7 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c4281e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#c4281e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#a3231b" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
   <meta name="description" content="Duyuru, ders programı, yoklama ve veli randevularını bir araya getiren okul uygulaması.">
   <title>OkulNet | AM0 Devs</title>
   <link rel="canonical" href="https://am0-devs-site.web.app/projeler/okulnet/">
@@ -15,20 +18,20 @@
   <meta property="og:url" content="https://am0-devs-site.web.app/projeler/okulnet/">
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../../brand/am0-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../brand.css?v=6c41715658">
+  <link rel="stylesheet" href="../../brand.css?v=bd437bb5fd">
+  <script defer src="../../brand/screens.js?v=cc68798294"></script>
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/projeler/okulnet/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/projects/okulnet/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/projekte/okulnet/">
 </head>
-<body class="page-projects">
+<body class="page-projects theme-okulnet">
   <a class="skip" href="#main">İçeriğe geç</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="wordmark" aria-label="AM0 Devs · Ana sayfa" href="../../"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
+      <a class="wordmark" aria-label="AM0 Devs · Ana sayfa" href="../../"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path pathLength="1" d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path pathLength="1" d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path pathLength="1" d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
       <nav class="menu desktop-menu" aria-label="Ana menü">
         <a href="../../oyunlar/">Oyunlar</a>
         <a href="../../projeler/" aria-current="true">Uygulamalar</a>
-        <a href="../../hizmetler/">Hizmetler</a>
         <a href="../../hakkimizda/">Hakkımızda</a>
         <a href="../../ekip/">Ekip</a>
         <a href="../../belgeler/">Politikalar</a>
@@ -44,7 +47,6 @@
         <nav class="menu" aria-label="Ana menü">
           <a href="../../oyunlar/">Oyunlar</a>
         <a href="../../projeler/" aria-current="true">Uygulamalar</a>
-        <a href="../../hizmetler/">Hizmetler</a>
         <a href="../../hakkimizda/">Hakkımızda</a>
         <a href="../../ekip/">Ekip</a>
         <a href="../../belgeler/">Politikalar</a>
@@ -56,11 +58,36 @@
   <main id="main" tabindex="-1">
     <article>
     <section class="stage theme-okulnet" aria-labelledby="okulnet">
-      <div class="visual visual-fan"><img class="device" src="../../brand/shots/okulnet-program.webp" width="360" height="780" alt=""><img class="device" src="../../brand/shots/okulnet-ogretmen.webp" width="360" height="780" alt=""><img class="device" src="../../brand/shots/okulnet-randevu.webp" width="360" height="780" alt=""></div>
+      <div class="visual visual-phones phones">
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-okulnet" lang="tr">
+    <div class="on-block">
+      <div class="on-bar"><strong>OkulNet</strong><span class="on-cell on-bell" role="img" aria-label="2 yeni bildirim"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>2</span></div>
+      <p class="on-kicker">3. ders, 10:10'da başladı</p>
+      <p class="on-big">Matematik</p>
+      <p class="on-sub">Ahmet Yılmaz</p>
+      <ol class="on-strip" aria-hidden="true"><li class="past">Edb</li><li class="past">İng</li><li class="now">Mat</li><li class="">Mat</li><li class="">Fiz</li><li class="">Kim</li></ol>
+    </div>
+    <div class="on-body">
+      <div class="on-feed-head"><h3>Duyurular</h3><span>2 yeni</span><span class="on-tool" role="img" aria-label="Filtrele"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17v2h6v-2H3zM3 5v2h10V5H3zm10 16v-2h8v-2h-8v-2h-2v6h2zM7 9v2H3v2h4v2h2V9H7zm14 4v-2H11v2h10zm-6-4h2V7h4V5h-4V3h-2v6z"/></svg></span></div>
+      <div class="on-chips" data-filters="okulnet-4-feed" role="group" aria-label="Filtrele"><button type="button" data-filter="all" aria-pressed="true">Tümü</button><button type="button" data-filter="new" aria-pressed="false">Yeni</button><button type="button" data-filter="class" aria-pressed="false">Sınıfım</button><button type="button" data-filter="files" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>Dosyalı</button><button type="button" data-filter="images" aria-pressed="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>Resimli</button></div>
+      <ul class="on-feed" id="okulnet-4-feed">
+        <li class="on-pinned" data-tags="new"><span class="on-pin"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 9V4h1c.55 0 1-.45 1-1s-.45-1-1-1H7c-.55 0-1 .45-1 1s.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg>Sabit</span><strong>Dönem sonu takvimi</strong><p>Sınav ve karne tarihleri eklendi.</p></li>
+        <li data-tags="new"><div><strong class="new">Kütüphane çalışma saatleri</strong><p>Kütüphane hafta içi 17:30’a kadar açık.</p>
+          <small><b>Genel</b>, 1 saat önce</small></div></li>
+        <li data-tags="class files"><div><strong>Fizik deney föyü</strong><p>Perşembe dersinden önce föyü okuyun.</p>
+          <small><b>10-A</b>, dün, <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 6v11.5c0 2.21-1.79 4-4 4s-4-1.79-4-4V5a2.5 2.5 0 0 1 5 0v10.5c0 .55-.45 1-1 1s-1-.45-1-1V6H10v9.5a2.5 2.5 0 0 0 5 0V5c0-2.21-1.79-4-4-4S7 2.79 7 5v12.5c0 3.04 2.46 5.5 5.5 5.5s5.5-2.46 5.5-5.5V6h-1.5z"/></svg>1</small></div></li>
+        <li data-tags="new images"><div><strong class="new">Bilim fuarından kareler</strong><p>Fuar fotoğrafları eklendi.</p>
+          <small><b>Öğrenci</b>, 3 gün önce</small></div><span class="on-thumb" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></span></li>
+      </ul>
+    </div>
+    <div class="on-nav" aria-hidden="true"><span class="on"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></b>Ana Sayfa</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z"/></svg></b>Program</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h11.5l-.5-2 .5-2.5C11.2 14.1 10 14 9 14zm7.47 6.5L13 17.07l1.4-1.41 2.07 2.08 5.13-5.17 1.4 1.41z"/></svg></b>Devamsızlık</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></b>Diğer</span></div>
+      </div></div><figcaption>Ana ekran</figcaption></figure>
+    </div>
       <div class="stage-copy">
         <a class="back-link" href="../../projeler/">← Uygulamalar</a>
         <img class="stage-icon" src="../../brand/okulnet.png" alt="" width="64" height="64"><h1 id="okulnet">OkulNet</h1>
         <p>Duyuru, ders programı, yoklama ve veli randevularını bir araya getiren okul uygulaması.</p>
+        <p class="status is-live">Google Play’de yayında</p>
         <div class="action-row"><a class="button" href="https://play.google.com/store/apps/details?id=com.am0.okulnet&amp;hl=tr" aria-label="OkulNet · Google Play’de aç">Google Play’de aç</a><a class="button secondary" href="../../okulnet/privacy-policy.html">Uygulama belgeleri</a></div>
       </div>
     </section>
@@ -70,9 +97,89 @@
       <section class="case-features"><h2>Öne çıkanlar</h2><ul><li>Ek dosya, anket ve hedef kitle seçimiyle duyurular</li><li>Ders programı, anlık ders bilgisi ve yoklama</li><li>Veli randevusu isteme ve onaylama</li><li>Okulun verdiği QR veya kodla hesap etkinleştirme, Türkçe ve İngilizce arayüz</li></ul></section>
       <p class="case-tech"><strong>Teknoloji</strong> Flutter, Dart, Firebase, Android</p>
     </div>
-    <section class="gallery theme-okulnet" aria-label="Uygulamadan"><div class="gallery-track" tabindex="0" role="region" aria-label="Uygulamadan">
-      <img class="device" src="../../brand/shots/okulnet-ogrenci.webp" width="360" height="780" alt="" loading="lazy"><img class="device" src="../../brand/shots/okulnet-program.webp" width="360" height="780" alt="" loading="lazy"><img class="device" src="../../brand/shots/okulnet-veli.webp" width="360" height="780" alt="" loading="lazy"><img class="device" src="../../brand/shots/okulnet-ogretmen.webp" width="360" height="780" alt="" loading="lazy"><img class="device" src="../../brand/shots/okulnet-randevu.webp" width="360" height="780" alt="" loading="lazy">
-    </div></section>
+    <section class="wrap case-status" aria-labelledby="case-status">
+      <h2 id="case-status">Durum</h2>
+      <ol class="steps" aria-label="Geliştirme aşamaları">
+          <li class="step is-done"><span>Fikir</span></li>
+          <li class="step is-done"><span>Prototip</span></li>
+          <li class="step is-done"><span>Geliştirme</span></li>
+          <li class="step is-done"><span>Kapalı test</span></li>
+          <li class="step is-current" aria-current="step"><span>Yayın</span><small>Sürüm 2.0.0</small></li>
+        </ol>
+      <dl class="case-facts">
+        <div><dt>Nerede</dt><dd><a href="https://play.google.com/store/apps/details?id=com.am0.okulnet&amp;hl=tr">Google Play</a></dd></div>
+        <div><dt>Test</dt><dd><a class="button" href="mailto:am0.d3vs.info@gmail.com?subject=Test%20kat%C4%B1l%C4%B1m%C4%B1%3A%20OkulNet&amp;body=%C3%9Cr%C3%BCn%3A%20OkulNet%0D%0AGoogle%20Play%20hesab%C4%B1m%C4%B1n%20e-postas%C4%B1%3A%20%0D%0ACihaz%20modeli%3A%20%0D%0ANeden%20kat%C4%B1lmak%20istiyorum%3A%20">Test katılımı iste</a><p>Talebini inceleriz. Kabul edilirse Google Play hesabın test kullanıcısı olarak eklenir.</p></dd></div>
+        <div><dt>Reklam ve satın alma</dt><dd>Reklam ve uygulama içi satın alma yok. <a href="../../okulnet/gizlilik.html" hreflang="tr">Gizlilik bildirimi (taslak)</a></dd></div>
+      </dl>
+    </section>
+    <section class="gallery theme-okulnet" aria-label="Uygulamadan">
+    <div class="gallery-track gallery-phones phones">
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-okulnet" lang="tr">
+    <div class="on-block">
+      <div class="on-bar"><strong>Ders Programı</strong></div>
+      <p class="on-big on-pick">10-A<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></p>
+      <p class="on-sub">Sınıf öğretmeni: Ahmet Yılmaz</p>
+      <div class="on-days" role="tablist" aria-label="Ders Programı"><button type="button" role="tab" id="okulnet-5-tab0" aria-controls="okulnet-5-day0" aria-selected="false" tabindex="-1">Pzt</button><button type="button" role="tab" id="okulnet-5-tab1" aria-controls="okulnet-5-day1" aria-selected="true" tabindex="0" class="today">Sal</button><button type="button" role="tab" id="okulnet-5-tab2" aria-controls="okulnet-5-day2" aria-selected="false" tabindex="-1">Çar</button><button type="button" role="tab" id="okulnet-5-tab3" aria-controls="okulnet-5-day3" aria-selected="false" tabindex="-1">Per</button><button type="button" role="tab" id="okulnet-5-tab4" aria-controls="okulnet-5-day4" aria-selected="false" tabindex="-1">Cum</button></div>
+    </div>
+    <div class="on-body on-list"><ul class="on-day" role="tabpanel" id="okulnet-5-day0" aria-labelledby="okulnet-5-tab0" hidden><li class="on-row"><span class="on-time"><b>08:30</b>09:10<small>1. ders</small></span>
+            <span class="on-lesson"><b>Matematik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>09:20</b>10:00<small>2. ders</small></span>
+            <span class="on-lesson"><b>Matematik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>10:10</b>10:50<small>3. ders</small></span>
+            <span class="on-lesson"><b>Tarih</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. ders</small></span>
+            <span class="on-lesson"><b>Coğrafya</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Öğle arası · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. ders</small></span>
+            <span class="on-lesson"><b>İngilizce</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. ders</small></span>
+            <span class="on-lesson"><b>Biyoloji</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-end">Gün 14:00'te bitiyor · 6 ders saati</li></ul><ul class="on-day" role="tabpanel" id="okulnet-5-day1" aria-labelledby="okulnet-5-tab1"><li class="on-row past"><span class="on-time"><b>08:30</b>09:10<small>1. ders</small></span>
+            <span class="on-lesson"><b>Edebiyat</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row past"><span class="on-time"><b>09:20</b>10:00<small>2. ders</small></span>
+            <span class="on-lesson"><b>İngilizce</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row now"><span class="on-time"><b>10:10</b>10:50<small>3. ders</small></span>
+            <span class="on-lesson"><b>Matematik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span><em>Şu an</em></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. ders</small></span>
+            <span class="on-lesson"><b>Matematik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Öğle arası · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. ders</small></span>
+            <span class="on-lesson"><b>Fizik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. ders</small></span>
+            <span class="on-lesson"><b>Kimya</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-end">Gün 14:00'te bitiyor · 6 ders saati</li></ul><ul class="on-day" role="tabpanel" id="okulnet-5-day2" aria-labelledby="okulnet-5-tab2" hidden><li class="on-row"><span class="on-time"><b>08:30</b>09:10<small>1. ders</small></span>
+            <span class="on-lesson"><b>Fizik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-row"><span class="on-time"><b>09:20</b>10:00<small>2. ders</small></span>
+            <span class="on-lesson"><b>Fizik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-row"><span class="on-time"><b>10:10</b>10:50<small>3. ders</small></span>
+            <span class="on-lesson"><b>Edebiyat</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. ders</small></span>
+            <span class="on-lesson"><b>Edebiyat</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Öğle arası · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. ders</small></span>
+            <span class="on-lesson"><b>Din Kültürü</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. ders</small></span>
+            <span class="on-lesson"><b>Beden Eğitimi</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-end">Gün 14:00'te bitiyor · 6 ders saati</li></ul><ul class="on-day" role="tabpanel" id="okulnet-5-day3" aria-labelledby="okulnet-5-tab3" hidden><li class="on-row"><span class="on-time"><b>08:30</b>09:10<small>1. ders</small></span>
+            <span class="on-lesson"><b>Kimya</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-row"><span class="on-time"><b>09:20</b>10:00<small>2. ders</small></span>
+            <span class="on-lesson"><b>Biyoloji</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>10:10</b>10:50<small>3. ders</small></span>
+            <span class="on-lesson"><b>Matematik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. ders</small></span>
+            <span class="on-lesson"><b>Tarih</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Öğle arası · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. ders</small></span>
+            <span class="on-lesson"><b>İngilizce</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. ders</small></span>
+            <span class="on-lesson"><b>Müzik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-end">Gün 14:00'te bitiyor · 6 ders saati</li></ul><ul class="on-day" role="tabpanel" id="okulnet-5-day4" aria-labelledby="okulnet-5-tab4" hidden><li class="on-row"><span class="on-time"><b>08:30</b>09:10<small>1. ders</small></span>
+            <span class="on-lesson"><b>Coğrafya</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>09:20</b>10:00<small>2. ders</small></span>
+            <span class="on-lesson"><b>Edebiyat</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>10:10</b>10:50<small>3. ders</small></span>
+            <span class="on-lesson"><b>Matematik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>11:00</b>11:40<small>4. ders</small></span>
+            <span class="on-lesson"><b>Fizik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>Lab 1</small></span></li><li class="on-break"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/></svg>Öğle arası · 11:40–12:30</li><li class="on-row"><span class="on-time"><b>12:30</b>13:10<small>5. ders</small></span>
+            <span class="on-lesson"><b>Görsel Sanatlar</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-row"><span class="on-time"><b>13:20</b>14:00<small>6. ders</small></span>
+            <span class="on-lesson"><b>Rehberlik</b><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>Ahmet Yılmaz <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6v15H3v-2h2V3h9v1h5v15h2v2h-4V6h-3zm-4 5v2h2v-2h-2z"/></svg>B-204</small></span></li><li class="on-end">Gün 14:00'te bitiyor · 6 ders saati</li></ul></div>
+    <div class="on-nav" aria-hidden="true"><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></b>Ana Sayfa</span><span class="on"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z"/></svg></b>Program</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h11.5l-.5-2 .5-2.5C11.2 14.1 10 14 9 14zm7.47 6.5L13 17.07l1.4-1.41 2.07 2.08 5.13-5.17 1.4 1.41z"/></svg></b>Devamsızlık</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></b>Diğer</span></div>
+      </div></div><figcaption>Ders programı</figcaption></figure>
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-okulnet" lang="tr">
+    <div class="on-block">
+      <div class="on-bar"><strong>Randevu</strong><span class="on-cell">Ahmet Yılmaz, 10-A<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></span></div>
+      <p class="on-kicker">Sıradaki randevu</p>
+      <p class="on-big">Yarın 15:30</p>
+      <p class="on-sub">Ahmet Yılmaz · Fizik</p>
+    </div>
+    <div class="on-body">
+      <h3>Yeni randevu</h3>
+      <p class="on-muted">Ahmet Yılmaz · Öğretmenler ve okul yönetimi</p>
+      <p class="on-group">ÖĞRETMENLER</p>
+      <button type="button" class="on-staff" aria-expanded="false" aria-controls="okulnet-5-sheet"><span class="on-avatar" aria-hidden="true">AY</span>
+        <span><b>Ahmet Yılmaz</b><small>Matematik · 3 boş saat · Perşembe 14:00</small></span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+    </div>
+    <div class="on-sheet" id="okulnet-5-sheet" role="dialog" aria-label="Ahmet Yılmaz ile Randevu" hidden>
+      <div class="on-sheet-head"><h3>Ahmet Yılmaz ile Randevu</h3><button type="button" class="on-close" data-close aria-label="Kapat">×</button></div>
+      <p class="on-muted">Matematik</p>
+      <p class="on-label">Müsait Saatler</p>
+      <div data-choice="slot" role="group" aria-label="Müsait Saatler"><p class="on-dayname">Perşembe</p><div class="on-slots"><button type="button" aria-pressed="false" data-value="Perşembe 14:00">14:00 - 14:20</button><button type="button" aria-pressed="false" data-value="Perşembe 14:20">14:20 - 14:40</button></div><p class="on-dayname">Cuma</p><div class="on-slots"><button type="button" aria-pressed="false" data-value="Cuma 15:30">15:30 - 15:50</button></div></div>
+      <p class="on-muted">Öğretmen onaylayınca bildirim gelir.</p>
+      <button type="button" class="on-submit" data-close data-requires="slot" disabled><span data-template="{slot} · Randevu Al" data-empty="Randevu Al">Randevu Al</span></button>
+    </div>
+    <div class="on-nav" aria-hidden="true"><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></b>Ana Sayfa</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z"/></svg></b>Program</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h11.5l-.5-2 .5-2.5C11.2 14.1 10 14 9 14zm7.47 6.5L13 17.07l1.4-1.41 2.07 2.08 5.13-5.17 1.4 1.41z"/></svg></b>Devamsızlık</span><span class="on"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-2 .9-2 2v14a2 2 0 0 0 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM9 14H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2zm-8 4H7v-2h2v2zm4 0h-2v-2h2v2zm4 0h-2v-2h2v2z"/></svg></b>Randevu</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-6 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></svg></b>Diğer</span></div>
+      </div></div><figcaption>Öğretmen randevusu</figcaption></figure>
+    </div>
+    </section>
     </article>
   </main>
   <footer class="site-footer">
@@ -81,7 +188,6 @@
       <nav aria-label="Alt menü">
         <a href="../../oyunlar/">Oyunlar</a>
         <a href="../../projeler/" aria-current="true">Uygulamalar</a>
-        <a href="../../hizmetler/">Hizmetler</a>
         <a href="../../hakkimizda/">Hakkımızda</a>
         <a href="../../ekip/">Ekip</a>
         <a href="../../belgeler/">Politikalar</a>

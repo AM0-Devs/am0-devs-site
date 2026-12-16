@@ -4,7 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c4281e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#c4281e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#a3231b" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
   <meta name="description" content="Ein Timer für Spiele mit abwechselnden Zügen. Neige dein Smartphone, um den nächsten Zug zu starten.">
   <title>TiltMatch | AM0 Devs</title>
   <link rel="canonical" href="https://am0-devs-site.web.app/de/projekte/tiltmatch/">
@@ -15,20 +18,20 @@
   <meta property="og:url" content="https://am0-devs-site.web.app/de/projekte/tiltmatch/">
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../../../brand/am0-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../brand.css?v=6c41715658">
+  <link rel="stylesheet" href="../../../brand.css?v=bd437bb5fd">
+  <script defer src="../../../brand/motion.js?v=db7142676c"></script>
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/projeler/tiltmatch/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/projects/tiltmatch/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/projekte/tiltmatch/">
 </head>
-<body class="page-projects">
+<body class="page-projects theme-tiltmatch">
   <a class="skip" href="#main">Zum Inhalt springen</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="wordmark" aria-label="AM0 Devs · Startseite" href="../../../de/"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
+      <a class="wordmark" aria-label="AM0 Devs · Startseite" href="../../../de/"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path pathLength="1" d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path pathLength="1" d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path pathLength="1" d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
       <nav class="menu desktop-menu" aria-label="Hauptnavigation">
         <a href="../../../de/spiele/">Spiele</a>
         <a href="../../../de/projekte/" aria-current="true">Apps</a>
-        <a href="../../../de/leistungen/">Leistungen</a>
         <a href="../../../de/ueber-uns/">Über uns</a>
         <a href="../../../de/team/">Team</a>
         <a href="../../../de/dokumente/">Richtlinien</a>
@@ -44,7 +47,6 @@
         <nav class="menu" aria-label="Hauptnavigation">
           <a href="../../../de/spiele/">Spiele</a>
         <a href="../../../de/projekte/" aria-current="true">Apps</a>
-        <a href="../../../de/leistungen/">Leistungen</a>
         <a href="../../../de/ueber-uns/">Über uns</a>
         <a href="../../../de/team/">Team</a>
         <a href="../../../de/dokumente/">Richtlinien</a>
@@ -56,22 +58,38 @@
   <main id="main" tabindex="-1">
     <article>
     <section class="stage theme-tiltmatch" aria-labelledby="tiltmatch">
-      <div class="visual visual-tilt"><img class="device device-wide" src="../../../brand/shots/tiltmatch-zar-en.webp" width="1400" height="630" alt=""></div>
+      <div class="visual visual-tilt"><img class="device device-wide" src="../../../brand/shots/tiltmatch-masa-en.webp" width="1400" height="630" alt=""></div>
       <div class="stage-copy">
         <a class="back-link" href="../../../de/projekte/">← Apps</a>
         <img class="stage-icon" src="../../../brand/tiltmatch.png" alt="" width="64" height="64"><h1 id="tiltmatch">TiltMatch</h1>
         <p>Ein Timer für Spiele mit abwechselnden Zügen. Neige dein Smartphone, um den nächsten Zug zu starten.</p>
+        <p class="status is-live">Bei Google Play erhältlich</p>
         <div class="action-row"><a class="button" href="https://play.google.com/store/apps/details?id=com.am0.tiltmatch.premium&amp;hl=de" aria-label="TiltMatch · Bei Google Play ansehen">Bei Google Play ansehen</a><a class="button secondary" href="../../../tiltmatch/">App-Dokumente</a></div>
       </div>
     </section>
     <div class="wrap case-story">
       <section><h2>Der Bedarf</h2><p>Bei Brettspielen wie Backgammon und Schach unterbricht der Griff zur Uhr das Spiel, und die meisten Spieluhr-Apps kennen die Backgammon-Regeln nicht.</p></section>
       <section><h2>Unsere Lösung</h2><p>Wir haben eine Spieluhr entwickelt, die flach auf dem Tisch liegt. Du neigst das Smartphone nach links oder rechts, um den Zug zu wechseln. Es gibt eigene Modi für Backgammon, Schach und Tischspiele mit 2–4 Personen.</p></section>
-      <section class="case-features"><h2>Highlights</h2><ul><li>Backgammon mit Verzögerung, Matchpunkten, Dopplerwürfel und Crawford-Regel</li><li>Schach mit Fischer-Inkrement, Bronstein- und US-Verzögerung sowie mehrstufigen Bedenkzeiten</li><li>Tischmodus für 2–4 Personen mit Punkten pro Platz</li><li>11 Sprachen einschließlich Arabisch und Persisch von rechts nach links, offline und werbefrei</li></ul></section>
+      <section class="case-features"><h2>Highlights</h2><ul><li>Backgammon mit Verzögerung, Matchpunkten, Dopplerwürfel und Crawford-Regel</li><li>Schach mit Fischer-Inkrement, Bronstein- und US-Verzögerung sowie mehrstufigen Bedenkzeiten</li><li>Tischmodus für 2–4 Personen mit Punkten pro Platz</li><li>11 Sprachen, darunter Arabisch und Persisch von rechts nach links</li></ul></section>
       <p class="case-tech"><strong>Technologie</strong> Flutter, Dart, Android</p>
     </div>
+    <section class="wrap case-status" aria-labelledby="case-status">
+      <h2 id="case-status">Status</h2>
+      <ol class="steps" aria-label="Entwicklungsphasen">
+          <li class="step is-done"><span>Idee</span></li>
+          <li class="step is-done"><span>Prototyp</span></li>
+          <li class="step is-done"><span>Entwicklung</span></li>
+          <li class="step is-done"><span>Geschlossener Test</span></li>
+          <li class="step is-current" aria-current="step"><span>Veröffentlichung</span><small>Version 1.2.0</small></li>
+        </ol>
+      <dl class="case-facts">
+        <div><dt>Erhältlich bei</dt><dd><a href="https://play.google.com/store/apps/details?id=com.am0.tiltmatch.premium&amp;hl=de">Google Play</a></dd></div>
+        <div><dt>Testen</dt><dd><a class="button" href="mailto:am0.d3vs.info@gmail.com?subject=Testzugang%3A%20TiltMatch&amp;body=App%3A%20TiltMatch%0D%0AE-Mail%20meines%20Google-Play-Kontos%3A%20%0D%0AGer%C3%A4temodell%3A%20%0D%0AWarum%20ich%20teilnehmen%20m%C3%B6chte%3A%20">Testzugang anfragen</a><p>Wir prüfen jede Anfrage. Wenn wir zusagen, fügen wir dein Google-Play-Konto als Tester hinzu.</p></dd></div>
+        <div><dt>Werbung und Käufe</dt><dd>Zeigt Werbung über Google AdMob. Bietet einmalige In-App-Käufe. <a href="../../../tiltmatch/privacy-notice.html#ads" hreflang="en">Datenschutzhinweise (Entwurf) <span class="lang-tag">EN</span></a> <a href="../../../tiltmatch/purchases-and-refunds.html" hreflang="en">Käufe und Erstattungen (Entwurf) <span class="lang-tag">EN</span></a></dd></div>
+      </dl>
+    </section>
     <section class="gallery theme-tiltmatch" aria-label="Einblicke in die App"><div class="gallery-track" tabindex="0" role="region" aria-label="Einblicke in die App">
-      <img class="device device-wide" src="../../../brand/shots/tiltmatch-mac-en.webp" width="1400" height="630" alt="" loading="lazy"><img class="device device-wide" src="../../../brand/shots/tiltmatch-masa-en.webp" width="1400" height="630" alt="" loading="lazy"><img class="device device-wide" src="../../../brand/shots/tiltmatch-presetler-en.webp" width="1400" height="630" alt="" loading="lazy">
+      <img class="device device-wide" src="../../../brand/shots/tiltmatch-mac-en.webp" width="1400" height="560" alt="" loading="lazy"><img class="device device-wide" src="../../../brand/shots/tiltmatch-presetler-en.webp" width="1400" height="630" alt="" loading="lazy">
     </div></section>
     </article>
   </main>
@@ -81,7 +99,6 @@
       <nav aria-label="Links in der Fußzeile">
         <a href="../../../de/spiele/">Spiele</a>
         <a href="../../../de/projekte/" aria-current="true">Apps</a>
-        <a href="../../../de/leistungen/">Leistungen</a>
         <a href="../../../de/ueber-uns/">Über uns</a>
         <a href="../../../de/team/">Team</a>
         <a href="../../../de/dokumente/">Richtlinien</a>

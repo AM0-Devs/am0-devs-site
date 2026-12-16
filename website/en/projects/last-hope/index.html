@@ -4,7 +4,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c4281e">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#c4281e" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#a3231b" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
   <meta name="description" content="Guard an armored convoy of survivors from the air in a world torn apart by an outbreak.">
   <title>Last Hope | AM0 Devs</title>
   <link rel="canonical" href="https://am0-devs-site.web.app/en/projects/last-hope/">
@@ -15,20 +18,19 @@
   <meta property="og:url" content="https://am0-devs-site.web.app/en/projects/last-hope/">
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../../../brand/am0-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../../../brand.css?v=6c41715658">
+  <link rel="stylesheet" href="../../../brand.css?v=bd437bb5fd">
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/projeler/last-hope/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/projects/last-hope/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/projekte/last-hope/">
 </head>
-<body class="page-games">
+<body class="page-games theme-last-hope">
   <a class="skip" href="#main">Skip to content</a>
   <header class="masthead">
     <div class="wrap masthead-inner">
-      <a class="wordmark" aria-label="AM0 Devs · Home" href="../../../en/"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
+      <a class="wordmark" aria-label="AM0 Devs · Home" href="../../../en/"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path pathLength="1" d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path pathLength="1" d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path pathLength="1" d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
       <nav class="menu desktop-menu" aria-label="Main navigation">
         <a href="../../../en/games/" aria-current="true">Games</a>
         <a href="../../../en/projects/">Apps</a>
-        <a href="../../../en/services/">Services</a>
         <a href="../../../en/about/">About</a>
         <a href="../../../en/team/">Team</a>
         <a href="../../../en/documents/">Policies</a>
@@ -44,7 +46,6 @@
         <nav class="menu" aria-label="Main navigation">
           <a href="../../../en/games/" aria-current="true">Games</a>
         <a href="../../../en/projects/">Apps</a>
-        <a href="../../../en/services/">Services</a>
         <a href="../../../en/about/">About</a>
         <a href="../../../en/team/">Team</a>
         <a href="../../../en/documents/">Policies</a>
@@ -61,7 +62,8 @@
         <a class="back-link" href="../../../en/games/">← Games</a>
         <h1 id="last-hope">Last Hope</h1>
         <p>Guard an armored convoy of survivors from the air in a world torn apart by an outbreak.</p>
-        <div class="action-row"><span class="status">In development</span></div>
+        <p class="status">In development · Expected release 2027</p>
+        <div class="action-row"></div>
       </div>
     </section>
     <div class="wrap case-story">
@@ -70,6 +72,22 @@
       <section class="case-features"><h2>Highlights</h2><ul><li>Two weapons at once: an autocannon and a delayed area strike</li><li>Groups of enemies waiting in the streets that react to noise and hits</li><li>Upgrade cards during a mission and permanent upgrades in the hangar</li><li>Switch between a wide view and close-up optics</li></ul></section>
       <p class="case-tech"><strong>Technology</strong> Unreal Engine 5, C++, Android</p>
     </div>
+    <section class="wrap case-status" aria-labelledby="case-status">
+      <h2 id="case-status">Status</h2>
+      <ol class="steps" aria-label="Development stages">
+          <li class="step is-done"><span>Idea</span></li>
+          <li class="step is-done"><span>Prototype</span></li>
+          <li class="step is-current" aria-current="step"><span>Development</span><small>Version 0.5.6</small></li>
+          <li class="step is-next"><span>Closed testing</span></li>
+          <li class="step is-next"><span>Release</span></li>
+        </ol>
+      <dl class="case-facts">
+        <div><dt>Available on</dt><dd>Not released yet</dd></div>
+        <div><dt>Expected release</dt><dd>2027</dd></div>
+        <div><dt>Testing</dt><dd><p>Testing isn’t open yet. We’ll announce it on this page when it opens.</p></dd></div>
+        <div><dt>Ads and purchases</dt><dd>Ads and in-app purchases are planned. <a href="../../../last-hope/privacy-policy.html" hreflang="en">Privacy notice (draft)</a></dd></div>
+      </dl>
+    </section>
     </article>
   </main>
   <footer class="site-footer">
@@ -78,7 +96,6 @@
       <nav aria-label="Footer links">
         <a href="../../../en/games/" aria-current="true">Games</a>
         <a href="../../../en/projects/">Apps</a>
-        <a href="../../../en/services/">Services</a>
         <a href="../../../en/about/">About</a>
         <a href="../../../en/team/">Team</a>
         <a href="../../../en/documents/">Policies</a>
