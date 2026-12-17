@@ -67,6 +67,7 @@ export const content = {
     footerSite: 'Sayfalar',
     footerSocial: 'Topluluk',
     theme: { toDark: 'Koyu temaya geç', toLight: 'Açık temaya geç' },
+    a11y: { open: 'Erişilebilirlik menüsü', title: 'Erişilebilirlik', close: 'Kapat', reset: 'Ayarları sıfırla', note: 'Seçimler bu tarayıcıda saklanır.', items: { read: 'Sesli okuma', links: 'Bağlantıları vurgula', big: 'Büyük metin', cursor: 'Büyük imleç', guide: 'Okuma kılavuzu', mask: 'Okuma maskesi', left: 'Sola hizala', dyslexia: 'Disleksi dostu', contrast: 'Yüksek kontrast', gray: 'Gri tonlama', lowsat: 'Düşük doygunluk', highsat: 'Yüksek doygunluk', noimg: 'Resimleri gizle', motion: 'Animasyonları durdur' } },
     home: {
       path: '',
       label: 'Ana sayfa',
@@ -248,6 +249,7 @@ export const content = {
     footerSite: 'Pages',
     footerSocial: 'Community',
     theme: { toDark: 'Switch to dark theme', toLight: 'Switch to light theme' },
+    a11y: { open: 'Accessibility menu', title: 'Accessibility', close: 'Close', reset: 'Reset settings', note: 'Your choices are saved in this browser.', items: { read: 'Read aloud', links: 'Highlight links', big: 'Larger text', cursor: 'Large cursor', guide: 'Reading guide', mask: 'Reading mask', left: 'Align left', dyslexia: 'Dyslexia friendly', contrast: 'High contrast', gray: 'Grayscale', lowsat: 'Low saturation', highsat: 'High saturation', noimg: 'Hide images', motion: 'Stop animations' } },
     home: {
       path: 'en',
       label: 'Home',
@@ -429,6 +431,7 @@ export const content = {
     footerSite: 'Seiten',
     footerSocial: 'Community',
     theme: { toDark: 'Zum dunklen Design wechseln', toLight: 'Zum hellen Design wechseln' },
+    a11y: { open: 'Barrierefreiheit-Menü', title: 'Barrierefreiheit', close: 'Schließen', reset: 'Einstellungen zurücksetzen', note: 'Deine Auswahl wird in diesem Browser gespeichert.', items: { read: 'Vorlesen', links: 'Links hervorheben', big: 'Größere Schrift', cursor: 'Großer Mauszeiger', guide: 'Leselineal', mask: 'Lesemaske', left: 'Linksbündig', dyslexia: 'Legasthenie-freundlich', contrast: 'Hoher Kontrast', gray: 'Graustufen', lowsat: 'Geringe Sättigung', highsat: 'Hohe Sättigung', noimg: 'Bilder ausblenden', motion: 'Animationen stoppen' } },
     home: {
       path: 'de',
       label: 'Startseite',

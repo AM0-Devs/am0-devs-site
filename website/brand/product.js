@@ -10,7 +10,7 @@
   };
 
   // ---------- Blok Bulmaca: Macera 3. bölüm (scripts/adventure.gd). ----------
-  // Parça seç (tıkla ya da 1-3), tahtada göster (fare / ok tuşları), yerleştir (tıkla ya da Enter).
+  // Parça seç (tıkla ya da 1-3), tahtada göster (fare / ok tuşları), yerleştir (tıkla ya da Enter) ya da parçayı sürükle-bırak.
   // Dolan satır ve sütunlar temizlenir; aynı hamlede birden çoğu kombo. Süreler oyundaki gibi: yerleşme 0,18 s, temizleme 0,25 s.
   const COMBO = ['#ffdb55', '#ffae69', '#ff84a7', '#ff79d3', '#dc98ff'];
   for (const root of document.querySelectorAll('[data-bb]')) {
@@ -117,7 +117,49 @@
     boardEl.addEventListener('pointermove', (event) => { const at = cellAt(event); if (at && event.pointerType === 'mouse') { cursor = at; preview(...at); } });
     boardEl.addEventListener('pointerleave', clearPreview);
     boardEl.addEventListener('click', (event) => { const at = cellAt(event); if (at) { cursor = at; place(...at); } });
-    for (const button of trayButtons) button.addEventListener('click', () => select(button));
+    for (const button of trayButtons) button.addEventListener('click', () => { if (!dragged) select(button); dragged = false; });
+    // Sürükle-bırak (fare ve dokunma): parça tepsiden tutulur, tahtada silüeti parmağın ortasında görünür, bırakınca oturur.
+    let drag = null;
+    let dragged = false;
+    const dragCell = (event, shape) => {
+      const cell = document.elementFromPoint(event.clientX, event.clientY)?.closest('.bb-board > i');
+      const index = cells.indexOf(cell);
+      if (index < 0) return null;
+      const r = Math.floor(index / 8) - Math.floor((shape.length - 1) / 2);
+      const c = (index % 8) - Math.floor((shape[0].length - 1) / 2);
+      return [Math.max(0, Math.min(8 - shape.length, r)), Math.max(0, Math.min(8 - shape[0].length, c))];
+    };
+    for (const button of trayButtons) {
+      button.addEventListener('pointerdown', (event) => {
+        if (busy || button.classList.contains('is-used') || event.button > 0) return;
+        drag = { button, x: event.clientX, y: event.clientY, moved: false, at: null };
+        button.setPointerCapture(event.pointerId);
+      });
+      button.addEventListener('pointermove', (event) => {
+        if (!drag || drag.button !== button) return;
+        if (!drag.moved && Math.hypot(event.clientX - drag.x, event.clientY - drag.y) < 6) return;
+        if (!drag.moved) {
+          drag.moved = true;
+          selected = button;
+          trayButtons.forEach((item) => item.setAttribute('aria-pressed', item === button));
+          button.classList.add('is-dragging');
+        }
+        drag.at = dragCell(event, shapeOf(button));
+        if (drag.at) { cursor = drag.at; preview(...drag.at); } else clearPreview();
+      });
+      const end = () => {
+        if (!drag || drag.button !== button) return;
+        button.classList.remove('is-dragging');
+        if (drag.moved) {
+          dragged = true;
+          if (drag.at) place(...drag.at);
+          else clearPreview();
+        }
+        drag = null;
+      };
+      button.addEventListener('pointerup', end);
+      button.addEventListener('pointercancel', () => { if (drag) drag.at = null; end(); });
+    }
     root.addEventListener('keydown', (event) => {
       if (/^[1-3]$/.test(event.key)) { const button = trayButtons[Number(event.key) - 1]; select(button); boardEl.focus(); event.preventDefault(); return; }
       if (event.target !== boardEl) return;

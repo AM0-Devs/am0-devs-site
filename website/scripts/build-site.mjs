@@ -30,7 +30,7 @@ await syncPolicyPages();
 
 const version = async (file) => createHash('sha256').update(await readFile(join(repoRoot, file))).digest('hex').slice(0, 10);
 const assets = { css: await version('brand.css') };
-for (const name of ['site', 'contact', 'motion', 'tilt', 'screens', 'sprout', 'product']) assets[name] = await version(`brand/${name}.js`);
+for (const name of ['site', 'a11y', 'contact', 'motion', 'tilt', 'screens', 'sprout', 'product']) assets[name] = await version(`brand/${name}.js`);
 
 // Kendi sayfa başını kuran bölümler (pageHead eklenmez).
 const ownHead = new Set(['home', 'games', 'projects', 'team', 'contact', 'about']);
