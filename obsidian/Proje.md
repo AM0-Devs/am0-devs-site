@@ -17,6 +17,7 @@ AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin mo
 - `sh scripts/stage-hosting.sh` → `python3 -m http.server 8765 --directory .firebase-public`
 - Monorepo yayını: `sh scripts/publish-pages.sh`
 - Hedef yayını: `sh scripts/publish.sh website` (fark), `--push` (gönder).
+- Firebase (asıl canlı): `cd website && npx -y firebase-tools deploy --only hosting --project am0-devs-site` (giriş bu bilgisayarda kayıtlı; .firebaserc yok, --project şart).
 
 ## Tuzaklar ve kurallar
 - Değişikliğe her zaman burada başla; hedef depolara doğrudan commit yayını kilitler. Kilitlenirse `git subtree pull --prefix=<klasör> <depo> main` sonra yeniden yayımla.
