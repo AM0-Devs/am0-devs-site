@@ -33,9 +33,9 @@
 @keyframes hero-in { from { opacity: 0; transform: translateY(2.5rem) scale(.96); } }
 @keyframes lift { from { translate: 0 1.25rem; opacity: 0; } }
 
-/* Açılıştaki TiltMatch: masada yatan yatay telefon; CSS döngüsüyle sola, sonra sağa eğilir, sıra eğilen yana geçer. */
+/* Açılıştaki TiltMatch: karşıdan dik görünen yatay telefon; CSS döngüsüyle sola, sonra sağa eğilir, sıra eğilen yana geçer. */
 .tilt-mini { --th: 2.2cqi; perspective: 90cqi; }
-.tilt-mini-phone { position: relative; aspect-ratio: 19.5 / 9; transform-style: preserve-3d; transform: rotateX(38deg) rotateY(-12deg); }
+.tilt-mini-phone { position: relative; aspect-ratio: 19.5 / 9; transform-style: preserve-3d; transform: rotateZ(-10deg) rotateY(6deg); }
 .tilt-mini .tilt-back, .tilt-mini .tilt-edge { position: absolute; }
 .tilt-mini .tilt-back { inset: 0; border-radius: 4.4cqi; background: #1a1a22; transform: translateZ(calc(var(--th) / -2)); box-shadow: 0 3cqi 6cqi -1cqi #00000080; }
 .tilt-mini .tilt-edge.is-b { left: 4cqi; right: 4cqi; bottom: calc(var(--th) / -2); height: var(--th); background: linear-gradient(90deg, #2c2c36, #8a8a99, #2c2c36); transform: rotateX(-90deg); }
@@ -50,14 +50,14 @@
   .tm-0 { animation: mini-turn-a 6s 1.4s steps(1) infinite; }
   .tm-1 { animation: mini-turn-b 6s 1.4s steps(1) infinite; }
 }
-@keyframes mini-tilt { 0%, 100% { transform: rotateX(38deg) rotateY(-12deg); } 25% { transform: rotateX(38deg) rotateY(0deg); } 40%, 60% { transform: rotateX(38deg) rotateY(14deg); } 75% { transform: rotateX(38deg) rotateY(0deg); } }
+@keyframes mini-tilt { 0%, 100% { transform: rotateZ(-10deg) rotateY(6deg); } 25%, 75% { transform: rotateZ(0deg) rotateY(0deg); } 40%, 60% { transform: rotateZ(11deg) rotateY(-6deg); } }
 @keyframes mini-turn-a { 0%, 36% { color: #0d0d12; background: var(--side); } 36.01%, 88% { color: var(--side); background: #16161e; } 88.01% { color: #0d0d12; background: var(--side); } }
 @keyframes mini-turn-b { 0%, 36% { color: var(--side); background: #16161e; } 36.01%, 88% { color: #0d0d12; background: var(--side); } 88.01% { color: var(--side); background: #16161e; } }
 
 @media (max-width: 55.99rem) {
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: var(--space-6) var(--space-7); }
   .hero h1 { font-size: clamp(1.85rem, 8.8vw, var(--step-5)); }
-  /* Dar ekranda sahne kenara yak�n: derinlik kaymas� sahneye oranl� (en derin katman ~5cqi), telefon e�ilince ekran d���na ��kmaz. */
+  /* Dar ekranda sahne kenara yak�n: derinlik kaymas� sahneye oranl� (en derin katman ~5cqi), telefon e�ilince ekran d���na ��kmaz. */
   .hero-scene { --du: .08cqi; justify-self: start; width: min(100%, 34rem); aspect-ratio: 1 / .82; }
   .hs-okulnet { top: 0; width: 29%; }
   .hs-hope { top: 10%; }

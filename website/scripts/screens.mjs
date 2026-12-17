@@ -83,7 +83,7 @@ const okulnetText = {
     teacherLine: 'Matematik · 3 boş saat · Perşembe 14:00',
     sheetTitle: 'Ahmet Yılmaz ile Randevu', subject: 'Matematik', available: 'Müsait Saatler', close: 'Kapat',
     slots: [['Perşembe', ['14:00 - 14:20', '14:20 - 14:40']], ['Cuma', ['15:30 - 15:50']]],
-    notice: 'Öğretmen onaylayınca bildirim gelir.', book: 'Randevu Al',
+    notice: 'Öğretmen onaylayınca bildirim gelir.', book: 'Randevu Al', booked: 'Randevu isteği gönderildi.',
     bookingNav: [['home', 'Ana Sayfa'], ['note', 'Program'], ['attendance', 'Devamsızlık'], ['calendar', 'Randevu'], ['more', 'Diğer']],
   },
   en: {
@@ -115,7 +115,7 @@ const okulnetText = {
     teacherLine: 'Mathematics · 3 open slots · Thursday 14:00',
     sheetTitle: 'Ahmet Yılmaz appointment', subject: 'Mathematics', available: 'Available times', close: 'Close',
     slots: [['Thursday', ['14:00 - 14:20', '14:20 - 14:40']], ['Friday', ['15:30 - 15:50']]],
-    notice: 'You will be notified when the teacher approves.', book: 'Book Appt.',
+    notice: 'You will be notified when the teacher approves.', book: 'Book Appt.', booked: 'Appointment request sent.',
     bookingNav: [['home', 'Home'], ['note', 'Schedule'], ['attendance', 'Absences'], ['calendar', 'Booking'], ['more', 'More']],
   },
 };
@@ -188,8 +188,9 @@ function okulnet(ui, id) {
         `<p class="on-dayname">${day}</p><div class="on-slots">${slots.map((slot, index) =>
           `<button type="button" aria-pressed="${day === t.slots[0][0] && index === 0}" data-value="${day} ${slot.slice(0, 5)}">${slot}</button>`).join('')}</div>`).join('')}</div>
       <p class="on-muted">${t.notice}</p>
-      <button type="button" class="on-submit" data-close data-requires="slot"><span data-template="{slot} · ${t.book}" data-empty="${t.book}">${t.book}</span></button>
+      <button type="button" class="on-submit" data-close data-requires="slot" data-toast="${id}-book-toast"><span data-template="{slot} · ${t.book}" data-empty="${t.book}">${t.book}</span></button>
     </div>
+    <p class="rv-toast on-toast" id="${id}-book-toast" role="status" data-text="${t.booked}"></p>
     ${navigation('on', t.bookingNav, 3)}`;
 
   return [home, schedule, booking, ...okulnetMore(ui, id, t)];
@@ -306,7 +307,7 @@ const okulnetMoreText = {
     goes: 'Gidecek', text: 'Metin', textValue: 'Cuma 15:30’da sınıfta veli toplantısı yapılacak.',
     images: 'Resimler', files: 'Dosyalar', poll: 'Anket', optional: 'isteğe bağlı', keep: 'Duyurular 30 gün sonra kendiliğinden silinir.',
     activate: 'Hesabımı etkinleştir', activateText: 'Kartınızdaki QR’ı okutun ya da altındaki kodu yazın.', frame: 'QR’ı çerçevenin içine getirin',
-    scan: 'QR okut', code: 'Kod', typeCode: 'Kodu yaz',
+    scan: 'QR okut', scanned: 'QR okundu, hesap etkinleştirildi.', code: 'Kod', typeCode: 'Kodu yaz',
     question: 'Soru', questionValue: 'Toplantıya katılacak mısınız?', options: ['Evet', 'Hayır'], preview: 'Önizle', languages: ['Türkçe', 'English'],
   },
   en: {
@@ -320,7 +321,7 @@ const okulnetMoreText = {
     goes: 'Goes to', text: 'Text', textValue: 'Parent meeting in the classroom on Friday at 15:30.',
     images: 'Images', files: 'Files', poll: 'Poll', optional: 'optional', keep: 'Announcements are deleted automatically after 30 days.',
     activate: 'Activate my account', activateText: 'Scan the QR on your card or type the code under it.', frame: 'Fit the QR inside the frame',
-    scan: 'Scan QR', code: 'Code', typeCode: 'Type code',
+    scan: 'Scan QR', scanned: 'QR read, account activated.', code: 'Code', typeCode: 'Type code',
     question: 'Question', questionValue: 'Will you attend the meeting?', options: ['Yes', 'No'], preview: 'Preview', languages: ['Türkçe', 'English'],
   },
 };
@@ -384,10 +385,11 @@ function okulnetMore(ui, id, base) {
     <div class="on-body on-scan">
       <div class="on-viewfinder" aria-hidden="true">${qrPattern}<span class="on-scanline"></span><i></i><i></i><i></i><i></i></div>
       <p class="on-muted on-center">${t.frame}</p>
-      <button type="button" class="on-submit">${icon('qr')} ${t.scan}</button>
+      <button type="button" class="on-submit" data-toast="${id}-scan-toast">${icon('qr')} ${t.scan}</button>
       <p class="on-field"><small>${t.code}</small><span class="on-placeholder">${t.typeCode}</span></p>
       <p class="on-langs" aria-hidden="true">${t.languages.map((name, index) => `<span${index === (ui === 'tr' ? 0 : 1) ? ' class="on"' : ''}>${name}</span>`).join('')}</p>
-    </div>`;
+    </div>
+    <p class="rv-toast on-toast" id="${id}-scan-toast" role="status" data-text="${t.scanned}"></p>`;
   return [attendance, compose, activate];
 }
 

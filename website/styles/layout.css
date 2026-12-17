@@ -94,3 +94,39 @@ details > summary::-webkit-details-marker { display: none; }
 .footer-bottom a:hover { color: var(--ink); text-decoration: underline; }
 @media (max-width: 48rem) { .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-brand { grid-column: 1 / -1; } }
 
+
+/* Erişilebilirlik menüsü (ui.mjs: a11yMenu, brand/a11y.js). Sağdan açılan panel, iki sütun seçenek kutusu. */
+.a11y-open.is-on { border-color: var(--accent); color: var(--accent); }
+.a11y-panel { inset: 0 0 0 auto; width: min(100%, 25rem); max-width: none; height: 100%; max-height: none; margin: 0; padding: var(--space-5); overflow-y: auto; border: 0; border-radius: var(--radius-l) 0 0 var(--radius-l); color: var(--ink); background: var(--bg); box-shadow: var(--shadow-3), var(--edge); }
+.a11y-panel::backdrop { background: #0008; }
+.a11y-panel[open] { display: flex; flex-direction: column; gap: var(--space-4); }
+.a11y-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.a11y-head h2 { font-size: var(--step-2); }
+.a11y-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.a11y-tile { display: grid; justify-items: center; align-content: center; gap: .55rem; min-height: 6rem; padding: .8rem .5rem; border: 1px solid var(--line); border-radius: var(--radius-m); color: var(--ink); background: var(--surface); font-size: .9rem; font-weight: 600; line-height: 1.25; text-align: center; cursor: pointer; transition: border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
+.a11y-tile:hover { border-color: var(--line-strong); background: var(--surface-2); }
+.a11y-tile svg { width: 1.6rem; height: 1.6rem; }
+.a11y-tile[aria-pressed="true"] { border-color: var(--accent-fill); color: var(--on-accent); background: var(--accent-fill); }
+.a11y-reset { justify-content: center; width: 100%; }
+.a11y-reset svg { width: 1.1rem; height: 1.1rem; }
+.a11y-note { color: var(--muted); font-size: var(--step--1); text-align: center; }
+@media (max-width: 30rem) { .a11y-panel { width: 100%; border-radius: 0; } }
+
+/* Seçeneklerin etkisi: <html> üzerindeki a11y-* sınıfları. Renk süzgeçleri kökte birleşir (kökte fixed öğeleri bozmaz). */
+html.a11y-contrast { --a11y-c: contrast(1.35); }
+html.a11y-gray { --a11y-s: grayscale(1); }
+html.a11y-lowsat { --a11y-s: saturate(.45); }
+html.a11y-highsat { --a11y-s: saturate(1.8); }
+html:is(.a11y-contrast, .a11y-gray, .a11y-lowsat, .a11y-highsat) { filter: var(--a11y-c,) var(--a11y-s,); }
+html.a11y-big { font-size: clamp(120%, 90% + .36vw, 150%); }
+html.a11y-links a:not(.btn, .brand, .a11y-panel a) { outline: 2px solid currentColor; outline-offset: 2px; color: #111 !important; background: #ffe94d !important; text-decoration: underline !important; }
+html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 24 24'%3E%3Cpath d='M4 2.5l15 8-6.6 1.8-3 6.4L4 2.5z' fill='%23111' stroke='%23fff' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 7 4, auto !important; }
+html.a11y-left body :not(button, .btn, .icon-btn, svg, svg *) { text-align: left !important; }
+html.a11y-dyslexia { --font: Verdana, Tahoma, "Segoe UI", sans-serif; }
+html.a11y-dyslexia body { letter-spacing: .04em; word-spacing: .14em; }
+html.a11y-dyslexia :is(p, li, dd) { line-height: 1.85 !important; }
+html.a11y-noimg main :is(img, picture, video, canvas) { visibility: hidden !important; }
+html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; scroll-behavior: auto !important; }
+.a11y-guide-layer, .a11y-mask-layer { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+.a11y-guide-layer::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--y) + .9rem); height: .6rem; border-block: 2px solid #111; background: #ffe94d; box-shadow: 0 0 0 1px #fff; }
+.a11y-mask-layer { background: linear-gradient(#000b calc(var(--y) - 4.5rem), transparent calc(var(--y) - 4.5rem), transparent calc(var(--y) + 4.5rem), #000b calc(var(--y) + 4.5rem)); }

@@ -305,8 +305,9 @@
 @keyframes bb-clear { 0% { background: #effff1; scale: 1; } 100% { background: #effff1; scale: .2; opacity: 0; } }
 @keyframes bb-land { from { scale: 1.12; } }
 .bb-tray { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: var(--space-3); min-height: 5.5rem; }
-.bb-tray button { display: grid; place-items: center; min-height: 4.5rem; padding: .5rem; border: 2px solid transparent; border-radius: 1rem; background: color-mix(in srgb, var(--bb-bg) 45%, transparent); cursor: grab; transition: border-color .2s, translate .2s, opacity .3s; }
+.bb-tray button { display: grid; place-items: center; min-height: 4.5rem; padding: .5rem; border: 2px solid transparent; border-radius: 1rem; background: color-mix(in srgb, var(--bb-bg) 45%, transparent); cursor: grab; touch-action: none; transition: border-color .2s, translate .2s, opacity .3s; }
 .bb-tray button[aria-pressed="true"] { border-color: var(--bb-accent); translate: 0 -4px; }
+.bb-tray button.is-dragging { cursor: grabbing; opacity: .45; }
 .bb-tray button.is-used { opacity: 0; pointer-events: none; }
 .bb-tray button:focus-visible { outline: 3px solid var(--bb-accent); outline-offset: 2px; }
 .bb-piece { display: grid; grid-template-columns: repeat(var(--w), 1.15rem); gap: 3px; }

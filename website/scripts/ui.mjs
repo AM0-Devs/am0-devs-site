@@ -69,6 +69,23 @@ const iconPaths = {
   copy: '<rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
   check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   send: '<path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3z"/>',
+  // Erişilebilirlik menüsü (ax-<seçenek>)
+  access: '<circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5 8.5 21M12 14.5l3.5 6.5"/>',
+  'ax-read': '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
+  'ax-links': '<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/>',
+  'ax-big': '<path d="M4 7V5h11v2M9.5 5v14M7.5 19h4M15 13v-1.5h6V13M18 11.5V19M17 19h2"/>',
+  'ax-cursor': '<path d="M5 3.5l13.5 7.2-6 1.6-2.7 5.7L5 3.5z"/><path d="M12.5 12.3 18 19"/>',
+  'ax-guide': '<path d="M3 6h18M3 18h18"/><rect x="2.5" y="10" width="19" height="4" rx="1"/>',
+  'ax-mask': '<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9.5h19M2.5 14.5h19"/>',
+  'ax-left': '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',
+  'ax-dyslexia': '<path d="M5 19 10 5l5 14M6.8 14h6.4M17 19V9M15 9h4"/>',
+  'ax-contrast': '<circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+  'ax-gray': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/>',
+  'ax-lowsat': '<path d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10z"/>',
+  'ax-highsat': '<path d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10z" fill="currentColor"/>',
+  'ax-noimg': '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4M3 3l18 18"/>',
+  'ax-motion': '<rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/>',
+  reset: '<path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/>',
 };
 export const icon = (name) => `<svg class="i i-${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name]}</svg>`;
 // Dolgulu marka işaretleri (GitHub, LinkedIn); yalnız o hizmete giden bağlantının yanında.
@@ -116,7 +133,7 @@ export function phones(slug, language, className = '', count = Infinity, start =
     </div>`;
 }
 
-// TiltMatch eğme demosu: masada yatan telefon, uzun ekseni boyunca bir yana eğilir (3B). Davranış brand/tilt.js'te;
+// TiltMatch eğme demosu: karşıdan dik görünen yatay telefon, sağa-sola yatar (3B). Davranış brand/tilt.js'te;
 // JS yoksa ya da hareket azaltılmışsa telefon sola eğik ve 1. oyuncunun saati seçili, durağan görünür.
 export function tiltDemo(copy) {
   const t = copy.home.tilt;
@@ -155,7 +172,21 @@ export function engineStack(copy) {
 }
 
 // Tema: <head> içinde ilk boyamadan önce elle seçilen temayı uygular (brand/site.js ile aynı anahtar: am0-theme).
-export const themeScript = `<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('am0-theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)</script>`;
+// Aynı satırda erişilebilirlik seçimleri (brand/a11y.js, anahtar am0-a11y) de sınıf olarak uygulanır; sayfa açılırken yanıp sönmez.
+export const themeScript = `<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('am0-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('am0-a11y')||'[]');for(var i=0;i<a.length;i++)if(/^[a-z]+$/.test(a[i]))d.classList.add('a11y-'+a[i])}catch(e){}})(document.documentElement)</script>`;
+
+// Erişilebilirlik menüsü: üst çubuktaki düğme ve açtığı yan panel (<dialog>). Davranış brand/a11y.js, görünüm styles/layout.css.
+const a11yKeys = ['read', 'links', 'big', 'cursor', 'guide', 'mask', 'left', 'dyslexia', 'contrast', 'gray', 'lowsat', 'highsat', 'noimg', 'motion'];
+export function a11yMenu(copy) {
+  const t = copy.a11y;
+  return `<button class="icon-btn a11y-open" type="button" aria-haspopup="dialog" aria-controls="a11y-panel" aria-label="${t.open}" hidden>${icon('access')}</button>
+        <dialog class="a11y-panel" id="a11y-panel" aria-labelledby="a11y-title">
+          <div class="a11y-head"><h2 id="a11y-title">${t.title}</h2><button class="icon-btn a11y-close" type="button" aria-label="${t.close}">${icon('close')}</button></div>
+          <div class="a11y-grid">${list(a11yKeys, (key) => `<button class="a11y-tile" type="button" data-a11y="${key}" aria-pressed="false">${icon(`ax-${key}`)}<span>${t.items[key]}</span></button>`)}</div>
+          <button class="btn btn-primary a11y-reset" type="button">${icon('reset')}<span>${t.reset}</span></button>
+          <p class="a11y-note">${t.note}</p>
+        </dialog>`;
+}
 
 // Politika okuma kabuğu: bütün politika sayfalarında (belgeler/*, uygulama klasörlerindeki üretilen ve elle yazılmış
 // sayfalar) aynı üst çubuk ve alt dönüş. Solda logo (o dilin ana sayfası) ve "← Politikalar" (belgeler sayfası),
@@ -182,6 +213,7 @@ export function docBar(language, root, { crumb = {}, menu = [] } = {}) {
             ${list(group.links, item)}`)}
           </div>
         </details>` : ''}
+        ${a11yMenu(copy)}
         <button class="icon-btn theme-toggle" type="button" data-to-dark="${copy.theme.toDark}" data-to-light="${copy.theme.toLight}" aria-label="${copy.theme.toDark}" hidden>${icon('moon')}${icon('sun')}</button>
       </div>
     </div>
@@ -197,7 +229,8 @@ export const docHead = (root) => `  <meta name="color-scheme" content="light dar
   <meta name="darkreader-lock">
   ${themeScript}
   <link rel="icon" href="${root}brand/am0-mark.svg" type="image/svg+xml">
-  <script defer src="${root}brand/site.js"></script>`;
+  <script defer src="${root}brand/site.js"></script>
+  <script defer src="${root}brand/a11y.js"></script>`;
 export function docFooter(language, root) {
   const copy = content[language];
   const page = copy.documents;
@@ -257,7 +290,7 @@ export function layout(language, page, assets) {
   <link rel="icon" href="${root}brand/am0-mark.svg" type="image/svg+xml">
   <link rel="preload" href="${root}brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}brand.css?v=${assets.css}">
-  <script defer src="${root}brand/site.js?v=${assets.site}"></script>${script('contact', page.section === 'contact')}${script('motion', body.includes('data-depth'))}${script('tilt', body.includes('data-tilt'))}${script('screens', body.includes('class="phones'))}${script('sprout', body.includes('data-sprout'))}${script('product', /data-(bb|hope|engine)/.test(body))}
+  <script defer src="${root}brand/site.js?v=${assets.site}"></script>${script('a11y', true)}${script('contact', page.section === 'contact')}${script('motion', body.includes('data-depth'))}${script('tilt', body.includes('data-tilt'))}${script('screens', body.includes('class="phones'))}${script('sprout', body.includes('data-sprout'))}${script('product', /data-(bb|hope|engine)/.test(body))}
   ${alternates}
 </head>
 <body class="page-${page.section}${page.theme ? ` theme-${page.theme}` : ''}">
@@ -275,6 +308,7 @@ ${reading ? docBar(language, root, reading) : `  <a class="skip" href="#main">${
           ${languageLinks}
           </nav>
         </details>
+        ${a11yMenu(copy)}
         <button class="icon-btn theme-toggle" type="button" data-to-dark="${copy.theme.toDark}" data-to-light="${copy.theme.toLight}" aria-label="${copy.theme.toDark}" hidden>${icon('moon')}${icon('sun')}</button>
         <details class="menu-toggle">
           <summary class="icon-btn" aria-label="${copy.menu}">${icon('menu')}${icon('close')}</summary>
