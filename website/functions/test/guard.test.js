@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { MAX_BODY_BYTES } from '../src/config.js';
-import { clientIp, readCookie, rejectRequest, sessionCookie } from '../src/guard.js';
+import { ingressIp, readCookie, rejectRequest, sessionCookie } from '../src/guard.js';
 import { post } from './helpers.js';
 
 const rejected = (change, options) => {
@@ -38,11 +38,12 @@ test('yerel köken yalnız emülatörde kabul edilir', () => {
   assert.equal(rejected(local, { emulator: true }), null);
 });
 
-test('clientIp: sağdan ikinci girdi; uydurma sol girdiler ve fastly-client-ip yok sayılır', () => {
-  assert.equal(clientIp({ 'x-forwarded-for': '203.0.113.7, 151.101.1.1' }), '203.0.113.7');
-  assert.equal(clientIp({ 'x-forwarded-for': '1.1.1.1, 2.2.2.2, 203.0.113.7, 151.101.1.1', 'fastly-client-ip': '9.9.9.9' }), '203.0.113.7');
-  assert.equal(clientIp({ 'x-forwarded-for': '203.0.113.7' }), '203.0.113.7');
-  assert.equal(clientIp({}), 'unknown');
+test('ingressIp: platformun eklediği son adresi kullanır', () => {
+  assert.equal(ingressIp({ 'x-forwarded-for': '203.0.113.7, 151.101.1.1' }), '151.101.1.1');
+  assert.equal(ingressIp({ 'x-forwarded-for': '1.1.1.1, 2.2.2.2, 203.0.113.7, 151.101.1.1', 'fastly-client-ip': '9.9.9.9' }), '151.101.1.1');
+  assert.equal(ingressIp({ 'x-forwarded-for': '203.0.113.7' }), '203.0.113.7');
+  assert.equal(ingressIp({ 'x-forwarded-for': '203.0.113.7, invalid' }), 'unknown');
+  assert.equal(ingressIp({}), 'unknown');
 });
 
 test('çerez: yalnız __session okunur; verilen çerez HttpOnly, Secure, SameSite=Strict, Path=/api', () => {

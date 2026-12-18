@@ -1,3 +1,4 @@
+import { isIP } from 'node:net';
 // İsteğin kabuğu: köken, içerik türü, gövde boyutu, istemci IP'si, çerez. Hepsi saf işlev.
 import { COOKIE, EMULATOR_ORIGINS, MAX_BODY_BYTES, ORIGINS, SESSION_MS } from './config.js';
 
@@ -14,14 +15,12 @@ export function rejectRequest({ method, headers, bodyBytes }, { emulator = false
   return null;
 }
 
-// İstemci IP'si. X-Forwarded-For'u her vekil sağa ekleyerek uzatır; soldaki girdileri istemci uydurabilir.
-// Firebase Hosting üzerinden gelen istekte zincir "<istemcinin yazdıkları>, <istemci IP'si>, <Hosting kenar sunucusu>"
-// biçimindedir: en sağdaki girdiyi Google'ın ön yüzü, ondan öncekini Hosting ekler. Bu yüzden sağdan ikinci alınır.
-// İstemcinin gönderebildiği `fastly-client-ip` ve en soldaki girdi kullanılmaz. İşlev adresi Hosting atlanarak doğrudan
-// çağrılırsa sağdan ikinci girdi istemcinin elindedir; o yolu oturum, küresel sınır ve bütçe tavanı tutar.
-export function clientIp(headers) {
-  const chain = String(headers['x-forwarded-for'] ?? '').split(',').map((part) => part.trim()).filter(Boolean);
-  return chain.at(-2) ?? chain.at(-1) ?? 'unknown';
+// Firebase'in ön yüzü doğrudan bağlanan adresi zincirin sağına ekler.
+// Hosting üzerinden gelen isteklerde bu adres kenar sunucusuna ait olabilir.
+export function ingressIp(headers) {
+  const forwarded = String(headers['x-forwarded-for'] ?? '');
+  const peer = forwarded.slice(forwarded.lastIndexOf(',') + 1).trim();
+  return isIP(peer) ? peer.toLowerCase() : 'unknown';
 }
 
 export function readCookie(headers) {

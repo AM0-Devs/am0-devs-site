@@ -61,13 +61,14 @@ test('doğrulama: erken, süresi geçmiş, yeniden kullanılan ve eksik bilgili 
   assert.deepEqual((await finish('uydurma')).body, { error: 'challenge_invalid' });
 });
 
-test('doğrulama: IP başına saatte 10 oturum', async () => {
+test('doğrulama: platformun bildirdiği bağlantı adresi başına saatte 10 oturum', async () => {
   const { verify } = setup();
   for (let i = 0; i < 10; i++) assert.equal((await verify()).done.status, 200);
   const { done } = await verify();
   assert.equal(done.status, 429);
   assert.equal(done.headers['Set-Cookie'], undefined);
-  assert.equal((await verify({ 'x-forwarded-for': '198.51.100.9, 151.101.1.1' })).done.status, 200);
+  assert.equal((await verify({ 'x-forwarded-for': '198.51.100.9, 151.101.1.1' })).done.status, 429);
+  assert.equal((await verify({ 'x-forwarded-for': '203.0.113.7, 151.101.1.2' })).done.status, 200);
 });
 
 test('sohbet: oturum yoksa ya da geçersizse 401, model çağrılmaz', async () => {

@@ -5,7 +5,7 @@
 //   POST /api/chat           { messages, lang } → { reply }
 import { filterReply, parseChat } from './chat.js';
 import { CHALLENGE_MAX_MS, CHALLENGE_MIN_MS, CHAT_LIMITS, FALLBACK, VERIFY_LIMITS } from './config.js';
-import { clientIp, readCookie, rejectRequest, sessionCookie } from './guard.js';
+import { ingressIp, readCookie, rejectRequest, sessionCookie } from './guard.js';
 import { admit, costOf, settle, useNonce, worstCaseCost } from './limits.js';
 import { languageNote, RULES, systemPrompt } from './prompt.js';
 import { checkChallenge, ipKey, issueChallenge, issueSession, readSession } from './tokens.js';
@@ -44,7 +44,7 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
     const held = mode === 'tap' || (mode === 'hold' && Number.isFinite(heldMs) && heldMs >= CHALLENGE_MIN_MS && heldMs <= CHALLENGE_MAX_MS);
     if (!held) return fail(400, 'challenge_invalid');
 
-    const gated = await gate('verify', VERIFY_LIMITS, { ip: ipKey(hmacKey, clientIp(request.headers)), global: '' });
+    const gated = await gate('verify', VERIFY_LIMITS, { ip: ipKey(hmacKey, ingressIp(request.headers)), global: '' });
     if (gated.response) return gated.response;
     let fresh;
     try {
@@ -66,7 +66,7 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
     const input = parseChat(request.body);
     if (!input) return fail(400, 'bad_request');
 
-    const gated = await gate('chat', CHAT_LIMITS, { session: sessionId, ip: ipKey(hmacKey, clientIp(request.headers)), global: '' }, reserveNano);
+    const gated = await gate('chat', CHAT_LIMITS, { session: sessionId, ip: ipKey(hmacKey, ingressIp(request.headers)), global: '' }, reserveNano);
     if (gated.response) return gated.response;
 
     const shape = { lang: input.lang, messages: input.messages.length, chars: input.messages.at(-1).content.length };
