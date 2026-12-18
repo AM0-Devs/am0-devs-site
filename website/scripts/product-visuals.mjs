@@ -68,13 +68,14 @@ function tiltGauge(ctx) {
   const tick = (v, label) => `<g class="tg-tick"><path d="M${point(v, R - 16)}L${point(v, R + 12)}"/><text x="${point(v, R + 32).split(' ')[0]}" y="${point(v, R + 32).split(' ')[1]}">${label}</text></g>`;
   const fmt = (n) => String(n).replace('.', ctx.language === 'en' ? '.' : ',');
   return `<div class="tg" data-tilt-gauge data-text='${attrJson({ states: t.states, players })}' role="group" aria-label="${t.label}">
-        <svg class="tg-svg" viewBox="-215 -205 430 345" aria-hidden="true">
+        <svg class="tg-svg" viewBox="-215 -205 430 402" aria-hidden="true">
           ${arc(-18, -8, 'tg-zone tg-l')}${arc(-8, -3.5, 'tg-zone tg-hy')}${arc(-3.5, 3.5, 'tg-zone tg-n')}${arc(3.5, 8, 'tg-zone tg-hy')}${arc(8, 18, 'tg-zone tg-r')}
           ${tick(-18, '18°')}${tick(-8, '8°')}${tick(-3.5, fmt(3.5) + '°')}${tick(0, '0°')}${tick(3.5, fmt(3.5) + '°')}${tick(8, '8°')}${tick(18, '18°')}
           <g class="tg-needle" style="--a:-10"><path d="M0 0L0 -${R - 4}"/><circle r="9"/></g>
           <text class="tg-deg" x="0" y="-62">−10°</text>
-          <g class="tg-side" transform="translate(0 70)"><path class="tg-table" d="M-205 46H205"/><g class="tg-phone" style="--a:-10"><rect x="-150" y="22" width="300" height="16" rx="7"/><rect class="tg-glass" x="-142" y="19" width="284" height="4" rx="2"/></g></g>
-          <text class="tg-cap" x="0" y="140">${t.side}</text>
+          <path class="tg-plumb" d="M0 20V172"/>
+          <g class="tg-phone" style="--a:-10"><rect class="tg-body" x="-31" y="34" width="62" height="124" rx="12"/><rect class="tg-glass" x="-26" y="39" width="52" height="114" rx="8"/><path class="tg-ear" d="M-7 46H7"/></g>
+          <text class="tg-cap" x="0" y="190">${t.front}</text>
         </svg>
         <div class="tg-turn" aria-live="polite"><span class="tg-p is-on" data-p="0">${players[0]}</span><span class="tg-state" data-state>${t.states.switched.replace('{player}', players[0])}</span><span class="tg-p" data-p="1">${players[1]}</span></div>
         <label class="tg-slider"><span>${t.left}</span><input type="range" min="-18" max="18" step="0.5" value="-10" aria-label="${t.slider}"><span>${t.right}</span></label>
@@ -256,14 +257,21 @@ function hopeRoute(ctx) {
       </figure>`;
 }
 
+// Yaratıkların belirebileceği yerler, çizimin oranıyla (0..1). İlk dördü dolu başlar; vurulan boş bir yerde yeniden belirir.
+const hopeSpots = [[0.6, 0.37], [0.44, 0.52], [0.66, 0.6], [0.36, 0.36], [0.53, 0.65], [0.35, 0.6], [0.5, 0.35]];
+
 function hopeOptic(ctx) {
   const t = ctx.pc.hope;
-  return `<figure class="lh-optic" data-hope-optic>
-        <div class="lh-view"><img src="${ctx.root}brand/art/last-hope.svg" width="1600" height="1000" alt="" loading="lazy"><span class="lh-cross" aria-hidden="true"></span><span class="lh-blast" aria-hidden="true"></span><span class="lh-tracer" aria-hidden="true"></span></div>
+  return `<figure class="lh-optic" data-hope-optic data-spots='${attrJson(hopeSpots)}'>
+        <div class="lh-view" role="application" tabindex="0" aria-label="${t.view}">
+          <div class="lh-world" style="--s:1.5;--cx:.52;--cy:.45" aria-hidden="true"><img src="${ctx.root}brand/art/last-hope.svg" width="1600" height="1000" alt="" loading="lazy" draggable="false">${hopeSpots.slice(0, 4).map(([x, y]) => `<i class="lh-foe" style="--x:${x};--y:${y}"></i>`).join('')}<span class="lh-blast"></span></div>
+          <span class="lh-cross" aria-hidden="true"></span><span class="lh-tracer" aria-hidden="true"></span>
+        </div>
         <button type="button" class="lh-optic-btn" aria-pressed="false">${t.optic}</button>
         <div class="lh-weapons">
           <button type="button" class="lh-weapon" data-weapon="cannon" data-max="24"><span>${t.cannon}</span><b data-ammo>24</b><i class="lh-fill"></i></button>
           <button type="button" class="lh-weapon" data-weapon="area" data-max="4"><span>${t.area}</span><b data-ammo>4</b><i class="lh-fill"></i></button>
+          <p class="lh-score" aria-live="polite"><span>${t.down}</span><b data-score>0</b></p>
         </div>
         <figcaption>${t.concept}</figcaption>
       </figure>`;

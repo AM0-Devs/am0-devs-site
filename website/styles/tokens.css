@@ -95,9 +95,9 @@
 .theme-blok-bulmaca { --p: light-dark(#7a5a12, #e7b95f); --p-bg: light-dark(#f6efdc, #192c2c); --p-bg-2: light-dark(#ece0bf, #223a3a); --p-ink: light-dark(#28241e, #f2e9d3); --p-on: light-dark(#ffffff, #1a1408); }
 .theme-last-hope { --p: light-dark(#8a5711, #f0a84f); --p-bg: light-dark(#e7eeee, #101a1d); --p-bg-2: light-dark(#d6e1e1, #18262a); --p-ink: light-dark(#14201f, #f4ede2); --p-on: light-dark(#ffffff, #1a1209); }
 .theme-am0-engine { --p: var(--red-ink); --p-bg: light-dark(#f7ece9, #1a1111); --p-bg-2: light-dark(#efdcd7, #271817); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
-/* Ekip rütbe renkleri (ekip kartları ve kişi sayfaları). 1 Lider: marka kırmızısı, 2 Yardımcı lider: bronz,
+/* Ekip rütbe renkleri (ekip kartları). 1 Lider: marka kırmızısı, 2 Yardımcı lider: bronz,
    3 Kıdemli geliştirici: çelik mavisi, 4 Geliştirici: nötr gri. --p metin/vurgu (iki temada AA), --p-mark logo filigranı
-   ve rütbe noktası. Kişi sayfasında sınıf <body>'de durur. */
+   ve rütbe noktası. */
 .theme-rank-1 { --p: var(--red-ink); --p-mark: light-dark(#c4281e, #e0473a); --p-bg: light-dark(#fbebe7, #2a1613); --p-bg-2: light-dark(#f6d9d3, #3a1c18); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
 .theme-rank-2 { --p: light-dark(#8b5220, #e8ab72); --p-mark: light-dark(#b06a2c, #d99355); --p-bg: light-dark(#f7eee4, #231a12); --p-bg-2: light-dark(#efdcc6, #34261a); --p-ink: light-dark(#2a1b0e, #f7ebde); --p-on: light-dark(#ffffff, #1c1206); }
 .theme-rank-3 { --p: light-dark(#2f5f86, #93bbe0); --p-mark: light-dark(#4a7aa6, #7ea9d4); --p-bg: light-dark(#ebf1f6, #121a23); --p-bg-2: light-dark(#d7e3ee, #1b2734); --p-ink: light-dark(#0f1d2b, #e6eef7); --p-on: light-dark(#ffffff, #0c1520); }

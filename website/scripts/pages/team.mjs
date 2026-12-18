@@ -1,42 +1,41 @@
-// Ekip sayfası: kısa giriş, rütbe sırasıyla altı kart, en altta iletişim bandı. Düzen rütbeyi yansıtır: lider üstte geniş
-// kart, altında yardımcı lider (daha küçük geniş kart), altında iki kıdemli geliştirici, en altta iki geliştirici.
-// Her kartta fotoğraf, ad, unvan, GitHub ve LinkedIn düğmeleri (yeni sekme) ve "Ayrıntı" (kişi sayfası; ::after ile
-// kartın tamamını kaplar). Kartın arkasında rütbe renginde AM0 logosu (.theme-rank-N, styles/tokens.css).
-// Veri: scripts/team.mjs. Görünüm: styles/team.css. Kişi sayfası: scripts/pages/person.mjs.
-import { profiles } from '../team.mjs';
-import { button, href, icon, list, logo, mark } from '../ui.mjs';
-
-export const personPath = (copy, profile) => `${copy.team.path}/${profile.slug}`;
+// Ekip sayfası: kısa giriş, rütbe sırasıyla yedi kart, ekip içi kurallar, en altta iletişim bandı. Düzen rütbeyi yansıtır:
+// lider üstte geniş kart, altında yardımcı lider (daha küçük geniş kart), altında iki kıdemli geliştirici, en altta üçlü sıra.
+// Her kartta fotoğraf (yoksa baş harfler), ad, unvan, varsa kısa açıklama ve e-posta, varsa GitHub ve LinkedIn düğmeleri
+// (yeni sekme). Kartın arkasında rütbe renginde AM0 logosu (.theme-rank-N, styles/tokens.css).
+// Veri: scripts/team.mjs. Görünüm: styles/team.css.
+import { initials, profiles } from '../team.mjs';
+import { button, href, list, logo, mark } from '../ui.mjs';
 
 // Tüm fotoğraflar aynı çerçevede: 4:5 kırpma, yuvarlak köşe, iç kenar çizgisi ve alttan hafif gölge.
-export const crewPhoto = (root, profile, eager = false, className = '') =>
-  `<div class="crew-photo${className ? ` ${className}` : ''}"><img src="${root}brand/team/${profile.photo}" width="224" height="224" alt=""${profile.focus ? ` style="object-position:${profile.focus}"` : ''}${eager ? '' : ' loading="lazy"'}></div>`;
+const crewPhoto = (root, profile, eager) => profile.photo
+  ? `<div class="crew-photo"><img src="${root}brand/team/${profile.photo}" width="224" height="224" alt=""${profile.focus ? ` style="object-position:${profile.focus}"` : ''}${eager ? '' : ' loading="lazy"'}></div>`
+  : `<div class="crew-photo is-empty" aria-hidden="true"><span>${initials(profile)}</span></div>`;
 
-// GitHub ve LinkedIn düğmeleri. compact: yalnız ikon (erişilebilir ad aria-label'da).
-export function socialLinks(copy, profile, compact = false) {
-  const page = copy.team;
-  const link = (kind, url, label, text) => `<a class="social social-${kind}" href="${url}" target="_blank" rel="noopener"${compact ? ` aria-label="${profile.name} · ${label} (${page.newTab})"` : ''}>${logo(kind)}${compact ? '' : `<span>${text}</span><span class="sr-only"> · ${label} (${page.newTab})</span>`}</a>`;
-  return link('github', `https://github.com/${profile.handle}`, page.github, `@${profile.handle}`)
-    + (profile.linkedin ? link('linkedin', profile.linkedin, page.linkedin, 'LinkedIn') : '');
+// GitHub ve LinkedIn düğmeleri; adresi olmayan çıkmaz. Yazı dar kartta gizlenir, erişilebilir ad aria-label'da.
+function socialLinks(page, profile) {
+  const link = (kind, url, text) => (url ? `<a class="social" href="${url}" target="_blank" rel="noopener" aria-label="${profile.name} · ${page[kind]} (${page.newTab})">${logo(kind)}<span>${text}</span></a>` : '');
+  return link('github', profile.handle && `https://github.com/${profile.handle}`, 'GitHub') + link('linkedin', profile.linkedin, 'LinkedIn');
 }
 
 export function team(copy, root, language) {
   const page = copy.team;
-  const card = (profile, index) => `
+  const card = (profile, index) => {
+    const links = socialLinks(page, profile);
+    return `
         <li class="crew-item tier-${profile.rank} reveal" style="--delay:${Math.max(0, index - 1) * 60}ms">
           <article class="crew-card theme-rank-${profile.rank}" aria-labelledby="crew-${profile.slug}">
             ${mark('crew-mark')}
             ${crewPhoto(root, profile, index < 2)}
             <div class="crew-copy">
               <h2 id="crew-${profile.slug}">${profile.name}</h2>
-              <p class="crew-role">${profile[language]}</p>
-              <div class="crew-actions">
-                ${socialLinks(copy, profile, true)}
-                <a class="crew-more" href="${href(root, personPath(copy, profile))}">${page.more}<span class="sr-only">: ${profile.name}</span>${icon('arrow')}</a>
-              </div>
+              <p class="crew-role">${profile[language]}</p>${profile.note ? `
+              <p class="crew-note">${profile.note[language]}</p>` : ''}${profile.email ? `
+              <a class="crew-mail" href="mailto:${profile.email}">${profile.email.replace('@', '<wbr>@')}</a>` : ''}${links ? `
+              <div class="crew-actions">${links}</div>` : ''}
             </div>
           </article>
         </li>`;
+  };
   return `<header class="container crew-head">
       <h1>${page.heading}</h1>
       <p class="crew-intro">${page.intro}</p>
@@ -45,6 +44,12 @@ export function team(copy, root, language) {
       <ul class="crew">${list(profiles, card)}
       </ul>
     </div>
+    <section class="container crew-rules reveal" aria-labelledby="crew-rules">
+      <h2 id="crew-rules">${page.rulesTitle}</h2>
+      <ol role="list">${list(page.rules, (rule, index) => `
+        <li><span class="crew-rule-no" aria-hidden="true">${index + 1}</span><p>${rule}</p></li>`)}
+      </ol>
+    </section>
     <section class="container crew-next reveal" aria-labelledby="crew-next">
       <div class="crew-next-box">
         <div>

@@ -11,14 +11,13 @@ import { documentsList, policyPage } from './pages/docs.mjs';
 import { home } from './pages/home.mjs';
 import { gamesList, notFound, projectsList } from './pages/lists.mjs';
 import { casePage } from './pages/product.mjs';
-import { personPages } from './pages/person.mjs';
 import { team } from './pages/team.mjs';
 import { syncPolicyPages } from './policy-pages.mjs';
 
 const output = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
 
 // Stil dosyaları bu sırayla birleşir: önce tokenlar ve kabuk, sonra bileşenler, en son sayfalar.
-const styles = ['tokens', 'base', 'layout', 'components', 'screens', 'home', 'product', 'visuals', 'lists', 'team', 'person', 'contact', 'about', 'docs'];
+const styles = ['tokens', 'base', 'layout', 'components', 'screens', 'home', 'product', 'visuals', 'lists', 'team', 'contact', 'about', 'docs'];
 const parts = Object.fromEntries(await Promise.all(styles.map(async (name) => [name, `/* ---- styles/${name}.css ---- */\n${(await readFile(join(repoRoot, 'styles', `${name}.css`), 'utf8')).trim()}\n`])));
 const css = styles.map((name) => parts[name]).join('\n');
 await writeFile(join(repoRoot, 'brand.css'), `/* Bu dosya üretilir: styles/*.css → scripts/build-site.mjs. Elle düzenleme; styles/ altındaki dosyayı değiştir. */\n${css}`);
@@ -60,7 +59,6 @@ function sectionPage(key, language) {
 const pages = [];
 for (const language of languages) {
   for (const key of sections) pages.push([language, sectionPage(key, language)]);
-  for (const page of personPages(language)) pages.push([language, page]);
   for (const project of projects.filter((item) => item.slug && item.case)) pages.push([language, casePage(project, language)]);
   for (const policy of policies) {
     if (policy[language]) pages.push([language, policyPage(policy, language)]);

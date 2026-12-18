@@ -1,6 +1,6 @@
 // Ana sayfa: açılış (ürün sahnesi), dört öne çıkan ürün (her biri kendi düzeninde), tüm projelere geçiş, ekip ve iletişim kapanışı.
 // Görünüm: styles/home.css.
-import { profiles } from '../team.mjs';
+import { initials, profiles } from '../team.mjs';
 import {
   apps, button, bySlug, casePath, email, engineStack, games, href, icon, isPublished, linkArrow, list, mark, phones, playUrl,
   productIcon, statusTag, tiltDemo, tiltMini,
@@ -88,7 +88,7 @@ export function home(copy, root, language) {
 
     <section class="container closing reveal" aria-label="${copy.team.title} · ${copy.contact.title}">
       <div class="closing-team">
-        <ul class="avatars">${list(profiles, (profile) => `<li><img src="${root}brand/team/${profile.photo}" width="96" height="96" alt="" loading="lazy"></li>`)}</ul>
+        <ul class="avatars" aria-hidden="true">${list(profiles, (profile) => `<li>${profile.photo ? `<img src="${root}brand/team/${profile.photo}" width="96" height="96" alt="" loading="lazy">` : `<span>${initials(profile)}</span>`}</li>`)}</ul>
         <div>
           <h2>${copy.team.title}</h2>
           <p>${copy.about.description}</p>

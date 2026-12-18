@@ -10,7 +10,7 @@ export const productCopy = {
     gauge: {
       label: 'Eğim gösterge', slider: 'Telefonun eğimi (derece)', left: 'Sol', right: 'Sağ', level: 'Düz',
       states: { ready: 'Düz: sıra değişmeye hazır', hold: 'Eşik aşıldı, 70 ms bekleniyor', switched: 'Sırada: {player}', locked: 'Aynı yöne yeniden geçmek için düze dön' },
-      side: 'Masanın yanından bakış', turn: 'Sıra',
+      front: 'Telefona karşıdan bakış', turn: 'Sıra',
     },
     dice: 'Dü Şeş!', diceNote: 'Dijital zar: 2 ve 6',
     extras: { history: [['Aylin', 'Mert', '5–3'], ['Zeynep', 'Kaan', '2–5']], winRate: 'Kazanma oranı', languages: 'Türkçe · English · العربية · فارسی · …' },
@@ -35,7 +35,7 @@ export const productCopy = {
     },
     hope: {
       junction: 'Kavşak', terminal: 'Kargo terminali', wave: 'Dalga', creatures: 'yaratık', fast: 'hızlı mutant', base: 'Kara üssü', start: 'Başlangıç',
-      cannon: 'Seri top', area: 'Alan atışı', optic: 'OPTİK', reload: 'Doldur', concept: 'Konsept çizim üzerinde canlandırma',
+      cannon: 'Seri top', area: 'Alan atışı', optic: 'OPTİK', reload: 'Doldur', down: 'Vurulan', view: 'Taret görüşü. Ok tuşları bakışı çevirir, Boşluk seri topu ateşler.', concept: 'Konsept çizim üzerinde canlandırma',
       cards: [['Hasar', 'Seri topun hasarı artar.'], ['Atış sıklığı', 'Silahlar daha sık ateşler.'], ['Artçı patlama', 'Alan atışından sonra gecikmeli ikinci patlama.'], ['Delici seri top', 'Yakın bir gruptaki birden çok düşmana vurur.']],
       choose: 'Seç', chosen: 'Seçildi', reroll: 'Yenile', rerolls: 'hak', level: 'Seviye atladın: bir kart seç',
       hangar: 'Hangar', part: 'parça', turret: 'Taret atış sıklığı',
@@ -63,7 +63,7 @@ export const productCopy = {
     gauge: {
       label: 'Tilt gauge', slider: 'Phone tilt (degrees)', left: 'Left', right: 'Right', level: 'Level',
       states: { ready: 'Level: ready to switch', hold: 'Past the threshold, holding for 70 ms', switched: 'Turn: {player}', locked: 'Back to level before the same side again' },
-      side: 'Seen from the side of the table', turn: 'Turn',
+      front: 'The phone seen from the front', turn: 'Turn',
     },
     dice: 'Dü Şeş!', diceNote: 'Digital dice: 2 and 6',
     extras: { history: [['Aylin', 'Mert', '5–3'], ['Zeynep', 'Kaan', '2–5']], winRate: 'Win rate', languages: 'Türkçe · English · العربية · فارسی · …' },
@@ -88,7 +88,7 @@ export const productCopy = {
     },
     hope: {
       junction: 'Junction', terminal: 'Cargo terminal', wave: 'Wave', creatures: 'creatures', fast: 'fast mutants', base: 'Armored base', start: 'Start',
-      cannon: 'Autocannon', area: 'Area strike', optic: 'OPTIK', reload: 'Reload', concept: 'Animated over concept art',
+      cannon: 'Autocannon', area: 'Area strike', optic: 'OPTIK', reload: 'Reload', down: 'Down', view: 'Turret view. Arrow keys turn the view, Space fires the autocannon.', concept: 'Animated over concept art',
       cards: [['Damage', 'The autocannon hits harder.'], ['Fire rate', 'Both weapons fire more often.'], ['Aftershock', 'A delayed second blast after the area strike.'], ['Piercing rounds', 'The autocannon hits several enemies in a tight group.']],
       choose: 'Choose', chosen: 'Chosen', reroll: 'Reroll', rerolls: 'left', level: 'Level up: pick a card',
       hangar: 'Hangar', part: 'part', turret: 'Turret fire rate',
@@ -116,7 +116,7 @@ export const productCopy = {
     gauge: {
       label: 'Neigungsanzeige', slider: 'Neigung des Smartphones (Grad)', left: 'Links', right: 'Rechts', level: 'Waagerecht',
       states: { ready: 'Waagerecht: bereit zum Wechsel', hold: 'Schwelle überschritten, 70 ms halten', switched: 'Am Zug: {player}', locked: 'Erst zurück in die Waagerechte' },
-      side: 'Seitenansicht des Tisches', turn: 'Am Zug',
+      front: 'Das Smartphone von vorn', turn: 'Am Zug',
     },
     dice: 'Dü Şeş!', diceNote: 'Digitale Würfel: 2 und 6',
     extras: { history: [['Aylin', 'Mert', '5–3'], ['Zeynep', 'Kaan', '2–5']], winRate: 'Siegquote', languages: 'Türkçe · English · العربية · فارسی · …' },
@@ -141,7 +141,7 @@ export const productCopy = {
     },
     hope: {
       junction: 'Kreuzung', terminal: 'Frachtterminal', wave: 'Welle', creatures: 'Kreaturen', fast: 'schnelle Mutanten', base: 'Gepanzerte Basis', start: 'Start',
-      cannon: 'Kanone', area: 'Flächenschlag', optic: 'OPTIK', reload: 'Nachladen', concept: 'Animiert über Konzeptzeichnung',
+      cannon: 'Kanone', area: 'Flächenschlag', optic: 'OPTIK', reload: 'Nachladen', down: 'Erledigt', view: 'Turmsicht. Pfeiltasten drehen den Blick, die Leertaste feuert die Kanone.', concept: 'Animiert über Konzeptzeichnung',
       cards: [['Schaden', 'Die Kanone trifft härter.'], ['Feuerrate', 'Beide Waffen feuern öfter.'], ['Nachbeben', 'Ein verzögerter zweiter Schlag nach dem Flächenschlag.'], ['Durchschlag', 'Die Kanone trifft mehrere Gegner in einer engen Gruppe.']],
       choose: 'Wählen', chosen: 'Gewählt', reroll: 'Neu ziehen', rerolls: 'übrig', level: 'Levelaufstieg: wähle eine Karte',
       hangar: 'Hangar', part: 'Teil', turret: 'Feuerrate des Geschützes',

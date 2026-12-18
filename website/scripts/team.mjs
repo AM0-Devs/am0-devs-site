@@ -1,8 +1,11 @@
-// Ekip. Sıra rütbe sırasıdır (ekip sayfası, kişi sayfalarındaki önceki/sonraki geçişi, ana sayfa ve Hakkımızda yüzleri).
+// Ekip. Sıra rütbe sırasıdır (ekip sayfası, ana sayfa ve Hakkımızda yüzleri).
 // rank: 1 Lider, 2 Yardımcı lider, 3 Kıdemli geliştirici, 4 Geliştirici. Rütbe rengi styles/tokens.css: .theme-rank-N.
-// Unvanlar ranks'ten gelir; kurucu ayrıca belirtilir. Kişi sayfası metinleri scripts/team-stories.mjs.
+// Unvanlar ranks'ten gelir; kurucu ve `title` verilen kişi ayrıca belirtilir. `note`: unvanın altındaki kısa açıklama.
+// `handle` (GitHub), `linkedin`, `email` ve `photo` isteğe bağlı: olmayanın düğmesi çıkmaz, fotoğraf yerine baş harfler gelir.
 // `focus`: fotoğrafın 4:5 kırpmada odakta kalacak noktası (object-position); verilmezse 50% 35%.
-export const ranks = {
+import { email } from './site-content.mjs';
+
+const ranks = {
   1: { tr: 'Lider', en: 'Lead', de: 'Teamleiter' },
   2: { tr: 'Yardımcı Lider', en: 'Deputy Lead', de: 'Stellvertretender Teamleiter' },
   3: { tr: 'Kıdemli Geliştirici', en: 'Senior Developer', de: 'Senior-Entwickler' },
@@ -17,7 +20,13 @@ const people = [
   { name: 'Egehan Kara', slug: 'egehan-kara', handle: 'egehankara', photo: 'egehan.png', rank: 3 },
   { name: 'Yusuf Karatepe', slug: 'yusuf-karatepe', handle: 'Youzwf', photo: 'youzwf.jpg', rank: 4, linkedin: 'https://www.linkedin.com/in/yusuf-karatepe-54228a387/' },
   { name: 'Emin Kurutaş', slug: 'emin-kurutas', handle: 'EminKurutas', photo: 'emin.jpg', rank: 4, linkedin: 'https://www.linkedin.com/in/emin-kuruta%C5%9F-878496387/' },
+  {
+    name: 'Uğur Kaya', slug: 'ugur-kaya', rank: 4, email,
+    title: { tr: 'Yazar', en: 'Writer', de: 'Autor' },
+    note: { tr: 'Info ve sosyal medyaya bakıyor', en: 'Looks after info and social media', de: 'Kümmert sich um Info und Social Media' },
+  },
 ];
 
 // profile.tr / .en / .de: görünen unvan.
-export const profiles = people.map((person) => ({ ...person, ...(person.founder ? founder : ranks[person.rank]) }));
+export const profiles = people.map((person) => ({ ...person, ...(person.title ?? (person.founder ? founder : ranks[person.rank])) }));
+export const initials = (profile) => profile.name.split(' ').map((word) => word[0]).join('');

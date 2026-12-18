@@ -138,7 +138,7 @@
 })();
 
 // Eğim göstergesi ([data-tilt-gauge], ürün sayfası): aynı kural sayılarla. Kaydırıcı ya da ok tuşları açıyı verir;
-// dokunulmazsa kısa bir döngü oynar. Kadranda açı 5 kat büyütülür, yandan görünüşte gerçek açı kullanılır.
+// dokunulmazsa kısa bir döngü oynar. Kadranda açı 5 kat büyütülür; altındaki dik telefon gerçek açı kadar yatar.
 (() => {
   const ENTER = 8;
   const EXIT = 3.5;
@@ -174,7 +174,6 @@
     const draw = () => {
       needle.style.setProperty('--a', angle.toFixed(2));
       phone.style.setProperty('--a', angle.toFixed(2));
-      phone.style.setProperty('--o', angle < 0 ? '0%' : '100%');
       degree.textContent = `${angle < -0.05 ? '−' : ''}${Math.abs(angle).toFixed(1).replace('.', decimal)}°`;
     };
     const evaluate = (time) => {

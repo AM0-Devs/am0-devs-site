@@ -225,32 +225,122 @@
     };
     watch(route, (visible) => { if (visible && !frame) frame = requestAnimationFrame(tick); else if (!visible) { cancelAnimationFrame(frame); frame = 0; } });
   }
-  // Optik ve silahlar: seri top 24, alan atışı 4 mermi; ikisi bağımsız. Boşalınca kısa bir bekleyişle dolar.
+  // Optik: nişangâh ortada sabit, taretin bakışı döner (sürükle ya da ok tuşları). Sahneye dokunmak o noktaya dönüp seri
+  // topu ateşler; silah düğmeleri ve Boşluk nişangâhın baktığı yere ateş eder. Seri top 24, alan atışı 4 mermi; ikisi
+  // bağımsız, boşalınca kısa bir bekleyişle dolar. Alan atışı basıldığı andaki konuma 0,55 sn sonra düşer.
+  // Konumlar sahnenin oranıyla tutulur (0..1); uzaklık sahne genişliğiyle ölçülür (yükseklik = genişlik x 0,625).
   for (const optic of document.querySelectorAll('[data-hope-optic]')) {
+    const spots = JSON.parse(optic.dataset.spots);
+    const view = optic.querySelector('.lh-view');
+    const world = optic.querySelector('.lh-world');
+    const blast = optic.querySelector('.lh-blast');
     const zoom = optic.querySelector('.lh-optic-btn');
+    const scoreOut = optic.querySelector('[data-score]');
+    const foes = [...optic.querySelectorAll('.lh-foe')].map((el, spot) => ({ el, spot, alive: true }));
+    const wide = Number(world.style.getPropertyValue('--s'));
+    const fire = {};
+    let scale = wide;
+    let cx = Number(world.style.getPropertyValue('--cx'));
+    let cy = Number(world.style.getPropertyValue('--cy'));
+    let score = 0;
+    let nextSpot = foes.length - 1;
+    let drag = null;
+    const flash = (name) => { optic.classList.remove(name); void optic.offsetWidth; optic.classList.add(name); };
+    // Bakış, sahnenin kenarı görüşün içine girmeyecek kadar döner.
+    const look = (x, y) => {
+      const reach = (scale - 1) / (2 * scale);
+      cx = Math.max(0.5 - reach, Math.min(0.5 + reach, x));
+      cy = Math.max(0.5 - reach, Math.min(0.5 + reach, y));
+      world.style.setProperty('--s', scale);
+      world.style.setProperty('--cx', cx.toFixed(4));
+      world.style.setProperty('--cy', cy.toFixed(4));
+    };
+    const strike = (x, y, radius, many) => {
+      const near = foes.filter((foe) => foe.alive)
+        .map((foe) => [Math.hypot(spots[foe.spot][0] - x, (spots[foe.spot][1] - y) * 0.625), foe])
+        .filter(([distance]) => distance <= radius)
+        .sort((a, b) => a[0] - b[0]);
+      for (const [, foe] of many ? near : near.slice(0, 1)) {
+        foe.alive = false;
+        foe.el.classList.add('is-hit');
+        score += 1;
+        scoreOut.textContent = score;
+        flash('is-hit');
+        setTimeout(() => {
+          do nextSpot = (nextSpot + 1) % spots.length; while (foes.some((other) => other.spot === nextSpot));
+          foe.spot = nextSpot;
+          foe.el.style.setProperty('--x', spots[nextSpot][0]);
+          foe.el.style.setProperty('--y', spots[nextSpot][1]);
+          foe.el.classList.remove('is-hit');
+          foe.alive = true;
+        }, 900);
+      }
+    };
     zoom.addEventListener('click', () => {
-      const on = !optic.classList.contains('is-zoom');
-      optic.classList.toggle('is-zoom', on);
+      const on = scale === wide;
+      scale = on ? wide * 2 : wide;
       zoom.setAttribute('aria-pressed', on);
+      look(cx, cy);
     });
     for (const weapon of optic.querySelectorAll('[data-weapon]')) {
       const max = Number(weapon.dataset.max);
       const out = weapon.querySelector('[data-ammo]');
+      const area = weapon.dataset.weapon === 'area';
       let ammo = max;
       let reloading = false;
-      const flash = (name) => { optic.classList.remove(name); void optic.offsetWidth; optic.classList.add(name); };
-      weapon.addEventListener('click', () => {
+      fire[weapon.dataset.weapon] = () => {
         if (reloading) return;
         ammo -= 1;
-        flash(weapon.dataset.weapon === 'area' ? 'is-blast' : 'is-fire');
+        if (area) {
+          const [x, y] = [cx, cy];
+          blast.style.setProperty('--x', x);
+          blast.style.setProperty('--y', y);
+          flash('is-blast');
+          setTimeout(() => strike(x, y, 0.09, true), reduce ? 0 : 550);
+        } else {
+          flash('is-fire');
+          strike(cx, cy, 0.04, false);
+        }
         if (ammo <= 0) {
           reloading = true;
           setTimeout(() => { ammo = max; reloading = false; out.textContent = ammo; weapon.style.setProperty('--f', 1); }, 1200);
         }
         out.textContent = ammo;
         weapon.style.setProperty('--f', ammo / max);
-      });
+      };
+      weapon.addEventListener('click', fire[weapon.dataset.weapon]);
     }
+    const endDrag = () => { drag = null; optic.classList.remove('is-drag'); };
+    view.addEventListener('pointerdown', (event) => {
+      if (event.button > 0) return;
+      drag = { x: event.clientX, y: event.clientY, moved: false };
+      view.setPointerCapture(event.pointerId);
+    });
+    view.addEventListener('pointermove', (event) => {
+      if (!drag) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!drag.moved && Math.hypot(dx, dy) < 6) return;
+      drag = { x: event.clientX, y: event.clientY, moved: true };
+      optic.classList.add('is-drag');
+      const box = view.getBoundingClientRect();
+      look(cx - dx / (box.width * scale), cy - dy / (box.height * scale));
+    });
+    view.addEventListener('pointerup', (event) => {
+      if (!drag) return;
+      if (!drag.moved) {
+        const box = view.getBoundingClientRect();
+        look(cx + ((event.clientX - box.left) / box.width - 0.5) / scale, cy + ((event.clientY - box.top) / box.height - 0.5) / scale);
+        setTimeout(fire.cannon, reduce ? 0 : 350);
+      }
+      endDrag();
+    });
+    view.addEventListener('pointercancel', endDrag);
+    view.addEventListener('keydown', (event) => {
+      const move = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[event.key];
+      if (move) { event.preventDefault(); look(cx + (move[0] * 0.08) / scale, cy + (move[1] * 0.08) / scale); }
+      else if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); fire.cannon(); }
+    });
   }
   // Kartlar: üç karttan biri seçilir; iki yenileme hakkı. Kart türleri Last Hope belgelerinden.
   for (const box of document.querySelectorAll('[data-hope-cards]')) {

@@ -717,7 +717,7 @@ export const stories = {
           kicker: 'İki silah',
           title: 'Seri top ve gecikmeli alan atışı, tek nişangâh.',
           text: 'Ekranın ortasındaki sabit nişangâh iki silahın ortak hedefi. Seri topun şarjörü 24, alan atışınınki 4 mermi; ikisi birbirinden bağımsız ateşlenir. Alan atışı, basıldığı andaki konuma düşer. OPTİK düğmesi geniş görüntü ile yaklaşık iki kat yakın görüntü arasında geçer.',
-          hint: 'İki silahı da dene, sonra OPTİK’e bas.',
+          hint: 'Sahneyi sürükle ya da ok tuşlarıyla bak; yaratığa dokun ya da silah düğmesine bas.',
         },
         upgrades: {
           kicker: 'Gelişim',
@@ -751,7 +751,7 @@ export const stories = {
           kicker: 'Two weapons',
           title: 'An autocannon and a delayed area strike, one crosshair.',
           text: 'The fixed crosshair in the middle of the screen aims both weapons. The autocannon holds 24 rounds, the area strike 4, and each fires on its own. The area strike lands where the crosshair was when you pressed. The OPTIK button switches between a wide view and one about twice as close.',
-          hint: 'Try both weapons, then press OPTIK.',
+          hint: 'Drag the scene or use the arrow keys to look; tap a creature or press a weapon.',
         },
         upgrades: {
           kicker: 'Progression',
@@ -785,7 +785,7 @@ export const stories = {
           kicker: 'Zwei Waffen',
           title: 'Maschinenkanone und verzögerter Flächenschlag, ein Fadenkreuz.',
           text: 'Das feste Fadenkreuz in der Bildmitte ist das gemeinsame Ziel beider Waffen. Die Kanone fasst 24 Schuss, der Flächenschlag 4, und beide feuern unabhängig. Der Flächenschlag trifft die Stelle, auf die das Fadenkreuz beim Drücken zeigte. Die Taste OPTIK wechselt zwischen weiter Sicht und etwa doppelter Nähe.',
-          hint: 'Probiere beide Waffen, dann OPTIK.',
+          hint: 'Ziehe die Szene oder nutze die Pfeiltasten; tippe auf eine Kreatur oder drücke eine Waffe.',
         },
         upgrades: {
           kicker: 'Fortschritt',

@@ -31,3 +31,5 @@ AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin mo
 - TiltMatch tek uygulama: belgesi `website/tiltmatch/`. Eski premium/tournament politika dosyaları mağaza bağlantıları için durur, siteden bağlanmaz.
 - Yayından önce `node scripts/check-links.mjs --external`; oyun çizimleri `scripts/build-art.mjs`.
 - Satır sonları LF (`.gitattributes`).
+- Kişi ayrıntı sayfaları yok (2026-12-18): ekip kartında yalnız GitHub/LinkedIn; fotoğrafı ya da hesabı olmayan üye baş harf ve e-postayla çıkar.
+- Görsel kontrol: Chromium yok; `firefox --headless --screenshot <dosya> --window-size=G,Y <url>` (tek tek çalıştır).

@@ -3,7 +3,7 @@
    2 Ne yapıyoruz .ab-bento: uygulamalar rafı (.ab-apps, açık yüzey), oyunlar (.ab-games, Last Hope çizimi kaplar, hep koyu),
      AM0 Engine (.ab-engine, ürün renginde geniş satır, katman yığını).
    3 Nasıl çalışıyoruz .ab-how: kenardan kenara yumuşak bant; üç ilke, her birinin üstünde küçük, gerçek içerikli görsel.
-   4 Ekip .ab-team: altı portre yelpazesi (ekip sayfasıyla aynı 4:5 kırpma) + metin. 5 İletişim bandı (team.css: .crew-next). */
+   4 Ekip .ab-team: yedi portre yelpazesi (ekip sayfasıyla aynı 4:5 kırpma; fotoğrafı olmayanda baş harfler) + metin. 5 İletişim bandı (team.css: .crew-next). */
 
 /* ---------- Açılış ---------- */
 .ab-hero { display: grid; align-items: center; gap: var(--space-7) var(--space-6); padding-block: var(--space-8) var(--space-6); }
@@ -122,7 +122,8 @@
 .ab-fan { display: flex; justify-content: center; padding: 1.5rem 1.25rem; }
 .ab-fan li { position: relative; z-index: var(--z); flex: 0 1 clamp(6rem, 10vw, 13rem); min-width: 0; max-inline-size: 224px; margin-inline: -1rem; rotate: calc(var(--i) * 5deg); translate: 0 calc(var(--y) * .7rem); transition: rotate var(--dur-2) var(--ease-out), translate var(--dur-2) var(--ease-out); }
 .ab-fan li:hover { z-index: 11; rotate: 0deg; translate: 0 -.75rem; }
-.ab-fan img { width: 100%; aspect-ratio: 4 / 5; border: 4px solid var(--bg); border-radius: var(--radius-l); object-fit: cover; object-position: 50% 35%; background: var(--surface-3); box-shadow: var(--shadow-2); }
+.ab-fan :is(img, span) { width: 100%; aspect-ratio: 4 / 5; border: 4px solid var(--bg); border-radius: var(--radius-l); object-fit: cover; object-position: 50% 35%; background: var(--surface-3); box-shadow: var(--shadow-2); }
+.ab-fan span { display: grid; place-items: center; color: var(--muted); font-size: clamp(1.25rem, 2.6vw, 2.75rem); font-weight: 760; font-stretch: var(--display-stretch); letter-spacing: -.02em; }
 .ab-team-copy { display: grid; justify-items: start; gap: var(--space-3); }
 .ab-team h2 { font-size: var(--step-4); }
 .ab-team-copy > p { max-width: 32rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }

@@ -149,11 +149,13 @@
 .tg-needle path { stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
 .tg-needle circle { fill: currentColor; }
 .tg-deg { fill: currentColor; font: 760 30px var(--font); font-stretch: 116%; text-anchor: middle; font-variant-numeric: tabular-nums; }
-.tg-table { stroke: color-mix(in oklab, currentColor 40%, transparent); stroke-width: 3; stroke-linecap: round; }
-.tg-phone { transform-box: fill-box; transform-origin: var(--o, 0%) 100%; /* alçalan kenar masada kalır; çubuk masanın ve yazının altına inmez */ transform: rotate(calc(var(--a) * 1deg)); }
-.tg-phone rect:first-child { fill: #2c2c36; stroke: #6b6b7a; stroke-width: 1.5; }
-.tg-glass { fill: #448aff; opacity: .55; }
-.tg[data-active="1"] .tg-glass { fill: #ff5252; }
+.tg-plumb { stroke: color-mix(in oklab, currentColor 40%, transparent); stroke-width: 2; stroke-dasharray: 4 5; }
+/* Karşıdan dik görünen telefon: kendi ortasında, ibreyle aynı yöne gerçek açı kadar döner. */
+.tg-phone { transform-box: fill-box; transform-origin: center; transform: rotate(calc(var(--a) * 1deg)); }
+.tg-body { fill: #2c2c36; stroke: #6b6b7a; stroke-width: 1.5; }
+.tg-glass { fill: color-mix(in oklab, #448aff 62%, #0d0d12); transition: fill var(--dur-2); }
+.tg[data-active="1"] .tg-glass { fill: color-mix(in oklab, #ff5252 62%, #0d0d12); }
+.tg-ear { stroke: #0d0d12; stroke-width: 3; stroke-linecap: round; opacity: .7; }
 .tg-cap { fill: color-mix(in oklab, currentColor 60%, transparent); font: 600 13px var(--font); text-anchor: middle; }
 .tg-turn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); width: 100%; }
 .tg-p { justify-self: start; padding: .45rem .8rem; white-space: nowrap; font-size: var(--step--1); border-radius: var(--radius-pill); background: color-mix(in oklab, currentColor 8%, transparent); font-weight: 700; transition: background-color var(--dur-2), color var(--dur-2); }
@@ -384,26 +386,39 @@
 .lh-legend i.is-fast { background: #ff8a3d; } .lh-legend i.is-base { border-radius: .2rem; background: #e9d7b5; }
 
 .lh-optic { position: relative; width: 100%; margin: 0; overflow: hidden; border-radius: var(--radius-l); background: #101a1d; box-shadow: var(--shadow-3), 0 0 0 1px light-dark(transparent, #ffffff1f); color: #f4ede2; }
-.lh-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
-.lh-view img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 48%; transition: scale .6s var(--ease-out); }
-.lh-optic.is-zoom .lh-view img { scale: 2; }
+/* Bakış: sahne (.lh-world) --s kat büyütülür ve --cx/--cy noktası görüşün ortasına gelecek kadar kaydırılır (brand/product.js).
+   Dikey kaydırma sayfada kalır (pan-y); yatay sürükleme ve dokunma bakışı çevirir. */
+.lh-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.lh-view:focus-visible { outline: 3px solid #f0a84f; outline-offset: -3px; }
+.lh-optic.is-drag .lh-view { cursor: grabbing; }
+.lh-world { position: absolute; inset: 0; translate: calc((.5 - var(--cx)) * var(--s) * 100%) calc((.5 - var(--cy)) * var(--s) * 100%); scale: var(--s); transition: translate .35s var(--ease-out), scale .35s var(--ease-out); }
+.lh-optic.is-drag .lh-world { transition: none; }
+.lh-world img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 48%; pointer-events: none; }
+.lh-foe { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: 4.5%; aspect-ratio: 1; border: 1px solid #b9c7c499; border-radius: 48% 48% 40% 40%; background: radial-gradient(circle at 33% 40%, #ff8a3d 0 10%, transparent 13%), radial-gradient(circle at 67% 40%, #ff8a3d 0 10%, transparent 13%), #0b1214; box-shadow: 0 .15rem .4rem #000c; translate: -50% -50%; animation: lh-spawn .4s var(--ease-out); }
+.lh-foe.is-hit { opacity: 0; animation: lh-hit .45s var(--ease-out); }
+@keyframes lh-spawn { 0% { opacity: 0; scale: .4; } }
+@keyframes lh-hit { 0% { opacity: 1; background: #ffe08a; box-shadow: 0 0 .6rem .3rem #ffb347; } 100% { opacity: 0; scale: 1.9; } }
+.lh-optic.is-hit .lh-cross { animation: lh-mark .35s linear; }
+@keyframes lh-mark { 0%, 60% { border-color: #f0a84f; scale: .86; } }
 .lh-cross { position: absolute; top: 50%; left: 50%; width: 3.2rem; height: 3.2rem; border: 2px solid #f4ede2cc; border-radius: 50%; translate: -50% -50%; }
 .lh-cross::before, .lh-cross::after { content: ''; position: absolute; top: 50%; height: 2px; width: 2.4rem; background: #f4ede2cc; }
 .lh-cross::before { right: 100%; } .lh-cross::after { left: 100%; }
-.lh-blast { position: absolute; top: 50%; left: 50%; width: 1rem; height: 1rem; border-radius: 50%; translate: -50% -50%; opacity: 0; }
+/* Alan atışı sahnede basıldığı noktaya düşer; halka etki alanı kadar (sahne genişliğinin %9'u yarıçap) açılır. */
+.lh-blast { position: absolute; left: calc(var(--x, .5) * 100%); top: calc(var(--y, .5) * 100%); width: 18%; aspect-ratio: 1; border: 2px solid #ffb347; border-radius: 50%; background: radial-gradient(#fff3c4, #ffd27a66 55%, transparent 70%); translate: -50% -50%; opacity: 0; pointer-events: none; }
 .lh-optic.is-blast .lh-blast { animation: lh-blast .9s .55s var(--ease-out); }
-@keyframes lh-blast { 0% { opacity: 1; box-shadow: 0 0 0 0 #ffb347, 0 0 2rem 1rem #ffd27a; background: #fff3c4; } 100% { opacity: 0; box-shadow: 0 0 0 4.5rem #ffb34700, 0 0 4rem 3rem #ffd27a00; background: #fff3c400; } }
+@keyframes lh-blast { 0% { opacity: 1; scale: .08; } 100% { opacity: 0; scale: 1; } }
 .lh-tracer { position: absolute; left: 50%; bottom: 0; width: 3px; height: 50%; background: linear-gradient(#ffe08a, transparent); opacity: 0; transform-origin: bottom; translate: -50% 0; }
 .lh-optic.is-fire .lh-tracer { animation: lh-tracer .18s linear; }
 @keyframes lh-tracer { 0% { opacity: 1; scale: 1 .2; } 100% { opacity: 0; scale: 1 1; } }
-.lh-optic-btn { position: absolute; top: var(--space-4); right: var(--space-4); min-height: 2.75rem; padding: .4rem 1rem; border: 2px solid #f4ede2aa; border-radius: .6rem; color: #f4ede2; background: #101a1dcc; font: 800 .9rem/1 var(--font); letter-spacing: .08em; cursor: pointer; }
+.lh-optic-btn { position: absolute; top: var(--space-3); right: var(--space-3); min-height: 2.75rem; padding: .4rem 1rem; border: 2px solid #f4ede2aa; border-radius: .6rem; color: #f4ede2; background: #101a1dcc; font: 800 .9rem/1 var(--font); letter-spacing: .08em; cursor: pointer; }
 .lh-optic-btn[aria-pressed="true"] { color: #101a1d; background: #f0a84f; border-color: #f0a84f; }
-.lh-weapons { position: absolute; left: var(--space-4); bottom: var(--space-4); display: flex; gap: var(--space-2); }
+.lh-weapons { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: var(--space-3) var(--space-3) 0; }
 .lh-weapon { position: relative; display: grid; justify-items: start; gap: .1rem; min-width: 7.5rem; min-height: 3.4rem; padding: .5rem .8rem .7rem; overflow: hidden; border: 1px solid #f4ede240; border-radius: .7rem; color: #f4ede2; background: #101a1dd9; font: 650 .8rem/1.2 var(--font); text-align: start; cursor: pointer; }
-.lh-weapon b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.lh-weapon b, .lh-score b { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.lh-score { display: grid; align-content: center; justify-items: end; gap: .1rem; margin-inline-start: auto; padding: .5rem .4rem; font: 650 .8rem/1.2 var(--font); }
 .lh-fill { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--f, 1) * 100%); background: #f0a84f; transition: width .15s; }
-.lh-optic figcaption { position: absolute; right: var(--space-4); bottom: var(--space-4); padding: .3rem .7rem; border-radius: 999px; background: #101a1dcc; font-size: .75rem; font-weight: 600; }
-@media (max-width: 40rem) { .lh-optic figcaption { top: var(--space-4); right: auto; left: var(--space-4); bottom: auto; } .lh-weapon { min-width: 6rem; } }
+.lh-optic figcaption { padding: var(--space-2) var(--space-3) var(--space-3); color: #c9c2b5; font-size: .75rem; font-weight: 600; }
+@media (max-width: 40rem) { .lh-weapon { min-width: 6rem; } }
 
 .lh-cards { display: grid; justify-items: center; gap: var(--space-5); width: 100%; }
 .lh-cards-head { font-weight: 750; }
