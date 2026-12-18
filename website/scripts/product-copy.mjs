@@ -24,9 +24,9 @@ export const productCopy = {
       level: 'Macera · Bölüm 3', goal: 'Hedef', lines: 'çizgi', combo: 'Kombo', done: 'Bölüm tamam!', stuck: 'Yer kalmadı', again: 'Baştan', tray: 'Tepsi',
       piece: 'Parça', board: 'Oyun tahtası', cell: 'Satır {r}, sütun {c}',
       modes: [
-        ['Sonsuz', 'Rekorunu geliştir, yarım kalan oyuna devam et.'],
-        ['Macera', '24 bölüm. Her bölümde tek tepsiyle çizgi hedefi.'],
-        ['Günlük bulmaca', 'Takvimden günün bulmacasını seç.'],
+        ['Sonsuz', 'Rekorunu geliştir, yarım kalan oyuna devam et. 9 × 9 ve 10 × 10 tahta da var.'],
+        ['Macera', '24 bölüm. Her bölümde tek tepsiyle çizgi hedefi; ilk denemede geçene üç yıldız.'],
+        ['Günlük bulmaca', 'Her gün yeni bir bulmaca. Takvimden geçmiş günleri de aç.'],
         ['Zamana Karşı', '30 sn ile 30 dk arası hazır süreler ya da kendi süren.'],
         ['1’e 1 VS', 'Oda koduyla; aynı Wi-Fi ya da internet.'],
       ],
@@ -36,10 +36,10 @@ export const productCopy = {
     hope: {
       junction: 'Kavşak', terminal: 'Kargo terminali', wave: 'Dalga', creatures: 'yaratık', fast: 'hızlı mutant', base: 'Kara üssü', start: 'Başlangıç',
       cannon: 'Seri top', area: 'Alan atışı', optic: 'OPTİK', reload: 'Doldur', down: 'Vurulan', view: 'Taret görüşü. Ok tuşları bakışı çevirir, Boşluk seri topu ateşler.', concept: 'Konsept çizim üzerinde canlandırma',
-      cards: [['Hasar', 'Seri topun hasarı artar.'], ['Atış sıklığı', 'Silahlar daha sık ateşler.'], ['Artçı patlama', 'Alan atışından sonra gecikmeli ikinci patlama.'], ['Delici seri top', 'Yakın bir gruptaki birden çok düşmana vurur.']],
+      cards: [['Ağır mermi', 'Vuruş başına hasar artar.'], ['Hızlı mekanizma', 'Seri topun atış aralığı kısalır.'], ['Artçı patlama', 'Alan atışından sonra gecikmeli ikinci patlama.'], ['Delici seri', 'Yakın bir gruptaki birden çok düşmana vurur.']],
       choose: 'Seç', chosen: 'Seçildi', reroll: 'Yenile', rerolls: 'hak', level: 'Seviye atladın: bir kart seç',
       hangar: 'Hangar', part: 'parça', turret: 'Taret atış sıklığı',
-      chapters: [['Japonya', 'İlk nöbet', 'Oynanabilir'], ['Avrupa', 'Eşinin kararı', 'Tasarımda'], ['Amerika', 'Tanıdık ses', 'Tasarımda']],
+      chapters: [['Japonya', 'Tokyo · dört rota', 'Oynanabilir'], ['Avrupa', 'Viyana, Prag, Rotterdam', 'Oynanabilir'], ['Amerika', 'Boston · iki son', 'Oynanabilir']],
       quote: 'Bunu duyuyorsan arşivdeki ilk hasta kaydını bul. İsim benim, ses benim değil.',
     },
     engine: {
@@ -77,9 +77,9 @@ export const productCopy = {
       level: 'Adventure · Level 3', goal: 'Goal', lines: 'lines', combo: 'Combo', done: 'Level complete!', stuck: 'No room left', again: 'Restart', tray: 'Tray',
       piece: 'Piece', board: 'Game board', cell: 'Row {r}, column {c}',
       modes: [
-        ['Endless', 'Chase your high score and continue an unfinished game.'],
-        ['Adventure', '24 levels, each with a line goal for a single tray.'],
-        ['Daily puzzle', 'Pick the day’s puzzle from a calendar.'],
+        ['Endless', 'Chase your high score and continue an unfinished game. 9 × 9 and 10 × 10 boards too.'],
+        ['Adventure', '24 levels, each with a line goal for a single tray. Three stars for a first-try pass.'],
+        ['Daily puzzle', 'A new puzzle every day. Open past days from the calendar.'],
         ['Time Attack', 'Presets from 30 s to 30 min, or your own time.'],
         ['1v1', 'With a room code, on the same Wi-Fi or online.'],
       ],
@@ -89,10 +89,10 @@ export const productCopy = {
     hope: {
       junction: 'Junction', terminal: 'Cargo terminal', wave: 'Wave', creatures: 'creatures', fast: 'fast mutants', base: 'Armored base', start: 'Start',
       cannon: 'Autocannon', area: 'Area strike', optic: 'OPTIK', reload: 'Reload', down: 'Down', view: 'Turret view. Arrow keys turn the view, Space fires the autocannon.', concept: 'Animated over concept art',
-      cards: [['Damage', 'The autocannon hits harder.'], ['Fire rate', 'Both weapons fire more often.'], ['Aftershock', 'A delayed second blast after the area strike.'], ['Piercing rounds', 'The autocannon hits several enemies in a tight group.']],
+      cards: [['Heavy rounds', 'Each hit does more damage.'], ['Fast action', 'The autocannon fires more often.'], ['Aftershock', 'A delayed second blast after the area strike.'], ['Piercing burst', 'The autocannon hits several enemies in a tight group.']],
       choose: 'Choose', chosen: 'Chosen', reroll: 'Reroll', rerolls: 'left', level: 'Level up: pick a card',
       hangar: 'Hangar', part: 'part', turret: 'Turret fire rate',
-      chapters: [['Japan', 'First watch', 'Playable'], ['Europe', 'Her decision', 'In design'], ['America', 'A familiar voice', 'In design']],
+      chapters: [['Japan', 'Tokyo · four routes', 'Playable'], ['Europe', 'Vienna, Prague, Rotterdam', 'Playable'], ['America', 'Boston · two endings', 'Playable']],
       quote: 'If you hear this, find the first patient record in the archive. The name is mine, the voice isn’t.',
     },
     engine: {
@@ -130,9 +130,9 @@ export const productCopy = {
       level: 'Abenteuer · Level 3', goal: 'Ziel', lines: 'Linien', combo: 'Kombo', done: 'Level geschafft!', stuck: 'Kein Platz mehr', again: 'Neu starten', tray: 'Ablage',
       piece: 'Teil', board: 'Spielfeld', cell: 'Reihe {r}, Spalte {c}',
       modes: [
-        ['Endlos', 'Den Rekord jagen und ein angefangenes Spiel fortsetzen.'],
-        ['Abenteuer', '24 Level, jedes mit einem Linienziel für eine Ablage.'],
-        ['Tägliches Rätsel', 'Das Rätsel des Tages im Kalender wählen.'],
+        ['Endlos', 'Den Rekord jagen und ein angefangenes Spiel fortsetzen. Auch auf 9 × 9 und 10 × 10 Feldern.'],
+        ['Abenteuer', '24 Level, jedes mit einem Linienziel für eine Ablage. Drei Sterne im ersten Versuch.'],
+        ['Tägliches Rätsel', 'Jeden Tag ein neues Rätsel. Vergangene Tage im Kalender öffnen.'],
         ['Zeitmodus', 'Vorgaben von 30 s bis 30 min oder eigene Zeit.'],
         ['1 gegen 1', 'Mit Raumcode, im selben WLAN oder online.'],
       ],
@@ -142,10 +142,10 @@ export const productCopy = {
     hope: {
       junction: 'Kreuzung', terminal: 'Frachtterminal', wave: 'Welle', creatures: 'Kreaturen', fast: 'schnelle Mutanten', base: 'Gepanzerte Basis', start: 'Start',
       cannon: 'Kanone', area: 'Flächenschlag', optic: 'OPTIK', reload: 'Nachladen', down: 'Erledigt', view: 'Turmsicht. Pfeiltasten drehen den Blick, die Leertaste feuert die Kanone.', concept: 'Animiert über Konzeptzeichnung',
-      cards: [['Schaden', 'Die Kanone trifft härter.'], ['Feuerrate', 'Beide Waffen feuern öfter.'], ['Nachbeben', 'Ein verzögerter zweiter Schlag nach dem Flächenschlag.'], ['Durchschlag', 'Die Kanone trifft mehrere Gegner in einer engen Gruppe.']],
+      cards: [['Schwere Munition', 'Jeder Treffer richtet mehr Schaden an.'], ['Schneller Verschluss', 'Die Kanone feuert öfter.'], ['Nachbeben', 'Ein verzögerter zweiter Schlag nach dem Flächenschlag.'], ['Durchschlag', 'Die Kanone trifft mehrere Gegner in einer engen Gruppe.']],
       choose: 'Wählen', chosen: 'Gewählt', reroll: 'Neu ziehen', rerolls: 'übrig', level: 'Levelaufstieg: wähle eine Karte',
       hangar: 'Hangar', part: 'Teil', turret: 'Feuerrate des Geschützes',
-      chapters: [['Japan', 'Die erste Wache', 'Spielbar'], ['Europa', 'Ihre Entscheidung', 'In Planung'], ['Amerika', 'Eine vertraute Stimme', 'In Planung']],
+      chapters: [['Japan', 'Tokio · vier Routen', 'Spielbar'], ['Europa', 'Wien, Prag, Rotterdam', 'Spielbar'], ['Amerika', 'Boston · zwei Enden', 'Spielbar']],
       quote: 'Wenn du das hörst, finde die erste Patientenakte im Archiv. Der Name ist meiner, die Stimme nicht.',
     },
     engine: {

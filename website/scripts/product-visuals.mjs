@@ -235,7 +235,7 @@ function hopeRoute(ctx) {
     if ((y === 2) || (x === 1 && y > 2)) continue;
     blocks.push(`<rect x="${bx}" y="${by}" width="${78 - (x * 7 + y * 3) % 12}" height="${62 - (x * 5 + y) % 10}" rx="6" style="--d:${(x + y) % 4}"/>`);
   }
-  const waves = [[0, 5, 0, [190, 220]], [6.5, 8, 0, [380, 212]], [17.5, 12, 4, [600, 206]]];
+  const waves = [[0, 15, 0, [190, 220]], [6.5, 25, 8, [380, 212]], [17.5, 35, 12, [600, 206]]];
   const swarm = (count, fast, [cx, cy]) => Array.from({ length: count }, (_, i) => {
     const a = i * 2.4;
     const r = 8 + (i % 4) * 7;
@@ -253,7 +253,7 @@ function hopeRoute(ctx) {
           <g class="lh-convoy" transform="translate(126 300)"><rect x="-9" y="-14" width="18" height="28" rx="4"/><circle r="40" class="lh-light"/></g>
         </svg>
         <div class="lh-timeline" aria-hidden="true"><span class="lh-bar"><i></i></span>${[[0, '0'], [6.5, fmt(6.5)], [17.5, fmt(17.5)], [37.5, fmt(37.5)]].map(([at, label]) => `<small style="--at:${at / 37.5}">${label} s</small>`).join('')}</div>
-        <figcaption class="lh-legend"><span><i class="is-base"></i>${t.base}</span><span><i></i>${t.creatures}</span><span><i class="is-fast"></i>4 ${t.fast}</span></figcaption>
+        <figcaption class="lh-legend"><span><i class="is-base"></i>${t.base}</span><span><i></i>${t.creatures}</span><span><i class="is-fast"></i>20 ${t.fast}</span></figcaption>
       </figure>`;
 }
 
@@ -269,8 +269,8 @@ function hopeOptic(ctx) {
         </div>
         <button type="button" class="lh-optic-btn" aria-pressed="false">${t.optic}</button>
         <div class="lh-weapons">
-          <button type="button" class="lh-weapon" data-weapon="cannon" data-max="24"><span>${t.cannon}</span><b data-ammo>24</b><i class="lh-fill"></i></button>
-          <button type="button" class="lh-weapon" data-weapon="area" data-max="4"><span>${t.area}</span><b data-ammo>4</b><i class="lh-fill"></i></button>
+          <button type="button" class="lh-weapon" data-weapon="cannon" data-max="20"><span>${t.cannon}</span><b data-ammo>20</b><i class="lh-fill"></i></button>
+          <button type="button" class="lh-weapon" data-weapon="area" data-max="3"><span>${t.area}</span><b data-ammo>3</b><i class="lh-fill"></i></button>
           <p class="lh-score" aria-live="polite"><span>${t.down}</span><b data-score>0</b></p>
         </div>
         <figcaption>${t.concept}</figcaption>

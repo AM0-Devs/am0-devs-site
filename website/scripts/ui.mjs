@@ -264,6 +264,8 @@ export function layout(language, page, assets) {
   const canonical = href(siteUrl, path);
   const body = page.body(root);
   const reading = typeof page.reading === 'function' ? page.reading(root) : page.reading;
+  // Sohbet botunun metinleri (brand/chat.js okur). Doğrulama düğmesi iletişim formununkiyle aynı, açıklaması sohbete özgü.
+  const chat = JSON.stringify({ lang: language, ...copy.chat, verify: { ...copy.contact.verify, ...copy.chat.verify, noscript: undefined } }).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
   const script = (name, test) => test ? `\n  <script defer src="${root}brand/${name}.js?v=${assets[name]}"></script>` : '';
 
   return `<!doctype html>
@@ -290,10 +292,10 @@ export function layout(language, page, assets) {
   <link rel="icon" href="${root}brand/am0-mark.svg" type="image/svg+xml">
   <link rel="preload" href="${root}brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}brand.css?v=${assets.css}">
-  <script defer src="${root}brand/site.js?v=${assets.site}"></script>${script('a11y', true)}${script('contact', page.section === 'contact')}${script('motion', body.includes('data-depth'))}${script('tilt', body.includes('data-tilt'))}${script('screens', body.includes('class="phones'))}${script('sprout', body.includes('data-sprout'))}${script('product', /data-(bb|hope|engine)/.test(body))}
+  <script defer src="${root}brand/site.js?v=${assets.site}"></script>${script('a11y', true)}${script('verify', true)}${script('contact', page.section === 'contact')}${script('chat', true)}${script('motion', body.includes('data-depth'))}${script('tilt', body.includes('data-tilt'))}${script('screens', body.includes('class="phones'))}${script('sprout', body.includes('data-sprout'))}${script('product', /data-(bb|hope|engine)/.test(body))}
   ${alternates}
 </head>
-<body class="page-${page.section}${page.theme ? ` theme-${page.theme}` : ''}">
+<body class="page-${page.section}${page.theme ? ` theme-${page.theme}` : ''}" data-chat="${chat}">
 ${reading ? docBar(language, root, reading) : `  <a class="skip" href="#main">${copy.skip}</a>
   <header class="site-header">
     <div class="container header-bar">

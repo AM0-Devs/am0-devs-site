@@ -12,12 +12,13 @@ import { home } from './pages/home.mjs';
 import { gamesList, notFound, projectsList } from './pages/lists.mjs';
 import { casePage } from './pages/product.mjs';
 import { team } from './pages/team.mjs';
+import { writeBotKnowledge } from './build-bot-knowledge.mjs';
 import { syncPolicyPages } from './policy-pages.mjs';
 
 const output = process.argv[2] ? resolve(process.argv[2]) : repoRoot;
 
 // Stil dosyaları bu sırayla birleşir: önce tokenlar ve kabuk, sonra bileşenler, en son sayfalar.
-const styles = ['tokens', 'base', 'layout', 'components', 'screens', 'home', 'product', 'visuals', 'lists', 'team', 'contact', 'about', 'docs'];
+const styles = ['tokens', 'base', 'layout', 'components', 'screens', 'home', 'product', 'visuals', 'lists', 'team', 'verify', 'contact', 'about', 'docs', 'chat'];
 const parts = Object.fromEntries(await Promise.all(styles.map(async (name) => [name, `/* ---- styles/${name}.css ---- */\n${(await readFile(join(repoRoot, 'styles', `${name}.css`), 'utf8')).trim()}\n`])));
 const css = styles.map((name) => parts[name]).join('\n');
 await writeFile(join(repoRoot, 'brand.css'), `/* Bu dosya üretilir: styles/*.css → scripts/build-site.mjs. Elle düzenleme; styles/ altındaki dosyayı değiştir. */\n${css}`);
@@ -26,10 +27,11 @@ await writeFile(join(repoRoot, 'brand.css'), `/* Bu dosya üretilir: styles/*.cs
 const policyStyles = ['tokens', 'base', 'layout', 'components', 'docs'];
 await writeFile(join(repoRoot, 'style.css'), `/* Bu dosya üretilir: styles/{${policyStyles.join(',')}}.css → scripts/build-site.mjs. Uygulama klasörlerindeki politika sayfaları içindir. */\n${policyStyles.map((name) => parts[name]).join('\n')}`);
 await syncPolicyPages();
+await writeBotKnowledge();
 
 const version = async (file) => createHash('sha256').update(await readFile(join(repoRoot, file))).digest('hex').slice(0, 10);
 const assets = { css: await version('brand.css') };
-for (const name of ['site', 'a11y', 'contact', 'motion', 'tilt', 'screens', 'sprout', 'product']) assets[name] = await version(`brand/${name}.js`);
+for (const name of ['site', 'a11y', 'verify', 'contact', 'chat', 'motion', 'tilt', 'screens', 'sprout', 'product']) assets[name] = await version(`brand/${name}.js`);
 
 // Kendi sayfa başını kuran bölümler (pageHead eklenmez).
 const ownHead = new Set(['home', 'games', 'projects', 'team', 'contact', 'about']);

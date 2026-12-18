@@ -28,6 +28,10 @@
   .doc-bar .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .doc-back { padding-inline: .65rem .85rem; }
 }
+@container site-header (max-width: 22rem) {
+  .doc-back { padding-inline: .8rem; }
+  .doc-back svg { display: none; }
+}
 
 /* Taslak etiketi ve notu */
 .draft-tag { display: inline-flex; align-items: center; gap: .4rem; padding: .15rem .65rem; border-radius: var(--radius-pill); color: var(--warn); background: var(--warn-bg); font-size: .8rem; font-style: normal; font-weight: 700; line-height: 1.5; letter-spacing: .01em; white-space: nowrap; }

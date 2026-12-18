@@ -1,6 +1,7 @@
 /* İletişim (scripts/pages/contact.mjs, brand/contact.js).
    Geniş ekranda iki sütun: solda başlık + e-posta kartı + kanallar (.ct-side), sağda e-posta taslağı görünümlü form
-   (.ct-form). Dar ekranda sıra: başlık, form, kanallar. Konu seçimi bölmeli düğme (.ct-seg, gerçek radio).
+   (.ct-form). Form ve e-posta kartı "basılı tut" doğrulamasından sonra gelir; önce formun yerinde .ct-gate durur.
+   Dar ekranda sıra: başlık, form, kanallar. Konu seçimi bölmeli düğme (.ct-seg, gerçek radio).
    "Test katılımı" seçiliyken .ct-test alanları ve .ct-when-test etiketleri görünür (yalnız CSS :has, JS gerekmez). */
 
 .ct { display: grid; grid-template-areas: "head" "form" "side"; gap: var(--space-7) clamp(2rem, 6vw, 7rem); padding-top: var(--space-8); }
@@ -14,7 +15,9 @@
 .ct-intro { max-width: 28rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
 
 /* ---------- Form (e-posta taslağı) ---------- */
-.ct-form { grid-area: form; container-type: inline-size; display: grid; gap: var(--space-6); padding: clamp(1.15rem, 3vw, 2.75rem); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-2), var(--edge); }
+/* .ct-gate: doğrulama düğmesinin kartı (styles/verify.css). Doğrulanınca contact.js yerine formu koyar. */
+.ct-form, .ct-gate { grid-area: form; container-type: inline-size; display: grid; gap: var(--space-6); padding: clamp(1.15rem, 3vw, 2.75rem); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-2), var(--edge); }
+.ct-noscript { max-width: 30rem; color: var(--muted); line-height: 1.5; }
 .ct-form fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .ct-form fieldset:has(> .ct-seg) { container: ct-seg / inline-size; }
 .ct-to { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .9rem; margin-bottom: calc(var(--space-2) * -1); padding: 0 .1rem var(--space-4); border-bottom: 1px solid var(--line); color: var(--muted); font-size: var(--step--1); font-weight: 600; }
@@ -71,6 +74,8 @@
 .ct-form:has(.ct-topic input[value="test"]:checked) .ct-when-other { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .ct-test { animation: ct-open .45s var(--ease-out); }
+  /* Doğrulamadan hemen sonra form ve e-posta kartı yumuşakça açılır. */
+  .ct-form.is-opening, .ct-form.is-opening ~ .ct-side .ct-mail { animation: ct-open var(--dur-3) var(--ease-out) both; }
 }
 @keyframes ct-open { from { opacity: 0; translate: 0 -.5rem; } }
 

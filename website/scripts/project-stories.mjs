@@ -614,7 +614,7 @@ export const stories = {
         modes: {
           kicker: 'Modlar',
           title: 'Aynı tahta, dört farklı oyun.',
-          text: 'Sonsuz modda rekorunu geliştirirsin. Macerada her bölümde verilen çizgi hedefini tek tepsiyle tamamlarsın. Günlük bulmaca takvimden seçilir. Zamana karşı modda hazır sürelerden birini ya da kendi süreni seçersin.',
+          text: 'Sonsuz modda rekorunu geliştirirsin. Macerada 24 bölüm var; her bölümde verilen çizgi hedefini tek tepsiyle tamamlarsın, ilk denemede geçersen üç yıldız alırsın. Günlük bulmaca takvimden seçilir, geçmiş günler de açılır. Zamana karşı modda hazır sürelerden birini ya da kendi süreni seçersin. Sonsuz ve Zamana Karşı, ayarlardan 9 × 9 ya da 10 × 10 tahtayla da oynanır.',
           hint: 'Bir moda dokun.',
         },
         versus: {
@@ -625,7 +625,7 @@ export const stories = {
         themes: {
           kicker: 'Temalar',
           title: 'Gece, Orman, Şafak.',
-          text: 'Üç renk teması, ses ve titreşim ayarları. Seçtiğin tema yukarıdaki tahtaya da geçer.',
+          text: 'Üç renk teması, ses ve titreşim ayarları. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Seçtiğin tema yukarıdaki tahtaya da geçer.',
         },
       },
     },
@@ -647,7 +647,7 @@ export const stories = {
         modes: {
           kicker: 'Modes',
           title: 'One board, four different games.',
-          text: 'In Endless, you chase your high score. In Adventure, each level gives you a line goal to reach with a single tray. The daily puzzle is picked from a calendar. In Time Attack, choose a preset time or set your own.',
+          text: 'In Endless, you chase your high score. Adventure has 24 levels; each gives you a line goal to reach with a single tray, and passing on the first try earns three stars. The daily puzzle is picked from a calendar, where past days stay open. In Time Attack, choose a preset time or set your own. Endless and Time Attack can also be played on a 9 × 9 or 10 × 10 board, chosen in settings.',
           hint: 'Tap a mode.',
         },
         versus: {
@@ -658,7 +658,7 @@ export const stories = {
         themes: {
           kicker: 'Themes',
           title: 'Night, Forest, Dawn.',
-          text: 'Three color themes, plus sound and vibration settings. The theme you pick also applies to the board above.',
+          text: 'Three color themes, plus sound and vibration settings. With color-blind patterns on, each block color carries its own mark. The theme you pick also applies to the board above.',
         },
       },
     },
@@ -680,7 +680,7 @@ export const stories = {
         modes: {
           kicker: 'Modi',
           title: 'Ein Feld, vier verschiedene Spiele.',
-          text: 'Im Endlosmodus jagst du deinen Rekord. Im Abenteuer hat jedes Level ein Linienziel, das du mit einer einzigen Ablage erreichst. Das tägliche Rätsel wählst du im Kalender. Im Zeitmodus nimmst du eine Vorgabe oder stellst deine eigene Zeit ein.',
+          text: 'Im Endlosmodus jagst du deinen Rekord. Das Abenteuer hat 24 Level; jedes hat ein Linienziel, das du mit einer einzigen Ablage erreichst, und wer es im ersten Versuch schafft, bekommt drei Sterne. Das tägliche Rätsel wählst du im Kalender, vergangene Tage bleiben offen. Im Zeitmodus nimmst du eine Vorgabe oder stellst deine eigene Zeit ein. Endlos- und Zeitmodus lassen sich in den Einstellungen auch auf 9 × 9 oder 10 × 10 Felder umstellen.',
           hint: 'Tippe auf einen Modus.',
         },
         versus: {
@@ -691,7 +691,7 @@ export const stories = {
         themes: {
           kicker: 'Themen',
           title: 'Nacht, Wald, Morgengrauen.',
-          text: 'Drei Farbthemen sowie Ton- und Vibrationseinstellungen. Das gewählte Thema gilt auch für das Spielfeld oben.',
+          text: 'Drei Farbthemen sowie Ton- und Vibrationseinstellungen. Mit den Mustern für Farbenblinde trägt jede Blockfarbe ein eigenes Zeichen. Das gewählte Thema gilt auch für das Spielfeld oben.',
         },
       },
     },
@@ -704,31 +704,31 @@ export const stories = {
       who: [
         ['Tür', 'Üstten kameralı 3B hayatta kalma ve üs savunma.'],
         ['Platform', 'Android; Unreal Engine 5 ile.'],
-        ['Bugün', 'Japonya’daki ilk şehir rotası oynanabilir.'],
+        ['Bugün', 'Tokyo’dan Boston’a beş şehirde sekiz rota oynanabilir.'],
       ],
       sections: {
         sortie: {
           kicker: 'Bir sorti',
           title: 'Kavşaktan terminale, üç dalga.',
-          text: 'Görev subayın telsiz brifingiyle başlar. Kara üssü kavşakta sağa döner ve kargo terminaline ilerler. Yolda 5, 8 ve 12 yaratıktan oluşan üç dalga üst üste biner; sonuncusunda dört hızlı mutant var. Minimap rotayı, aracı ve yaratıkları gösterir.',
-          facts: [['3', 'dalga'], ['25', 'yaratık'], ['37,5 sn', 'terminale kadar aktif oyun']],
+          text: 'Görev subayın telsiz brifingiyle başlar. İlk rota Tokyo’da: kara üssü kavşakta sağa döner ve kargo terminaline ilerler. Yolda 15, 25 ve 35 yaratıktan oluşan üç dalga üst üste biner; dokuzu baştan sokakta bekler. Yürüyenlerin yanında hızlı mutantlar, zincirleme patlayan Şişkin ve zırhlı Kabuklu gelir. Minimap rotayı, aracı ve yaratıkları gösterir.',
+          facts: [['3', 'dalga'], ['75', 'yaratık'], ['37,5 sn', 'terminale kadar aktif oyun']],
         },
         weapons: {
           kicker: 'İki silah',
           title: 'Seri top ve gecikmeli alan atışı, tek nişangâh.',
-          text: 'Ekranın ortasındaki sabit nişangâh iki silahın ortak hedefi. Seri topun şarjörü 24, alan atışınınki 4 mermi; ikisi birbirinden bağımsız ateşlenir. Alan atışı, basıldığı andaki konuma düşer. OPTİK düğmesi geniş görüntü ile yaklaşık iki kat yakın görüntü arasında geçer.',
+          text: 'Ekranın ortasındaki sabit nişangâh iki silahın ortak hedefi. Mühimmat sınırsız. Seri top yaklaşık 20 atışta ısınır ve iki saniye kadar kilitlenir; ara verince soğur. Alan atışında üç hak var, sonuncusu daha güçlü; ardından sekiz saniyede dolar. Otomatik taret konvoyu destekler.',
           hint: 'Sahneyi sürükle ya da ok tuşlarıyla bak; yaratığa dokun ya da silah düğmesine bas.',
         },
         upgrades: {
           kicker: 'Gelişim',
           title: 'Görevde kart seç, hangarda kalıcı güçlen.',
-          text: 'Seviye atlayınca üç karttan biri seçilir; iki yenileme hakkı var. Kartlar sorti bitince sıfırlanır. Zafer ya da en az beş yaratığın düşürüldüğü bir yenilgi hangara bir parça kazandırır; parçalar taretin dört kalıcı yükseltmesine harcanır.',
+          text: 'Seviye atlayınca üç karttan biri seçilir; görev boyunca iki yenileme hakkı var. Altı kartın dördü yeniden seçilebilir, ikisi görevde bir kez alınır. Kartlar sorti bitince sıfırlanır. Zafer ya da en az beş yaratığın düşürüldüğü bir yenilgi hangara bir parça kazandırır; parçalar taretin dört kalıcı yükseltmesine harcanır. Her zafer bir de cephane kutusu verir; içinden çıkan ekipman hangarda kuşanılır.',
           hint: 'Bir kart seç ya da yenile.',
         },
         story: {
           kicker: 'Hikâye',
           title: 'Japonya, Avrupa, Amerika.',
-          text: 'Subayın eşi, salgınla bağlantılı virüsü keşfeden araştırmacı. Kesik bir telsiz kaydı izini Avrupa’ya götürür. Bugün oynanabilen bölüm Japonya; Avrupa ve Amerika tasarım aşamasında.',
+          text: 'Subayın eşi, salgınla bağlantılı virüsü keşfeden araştırmacı. Kesik bir telsiz kaydı izini Tokyo’dan Avrupa’ya, oradan Boston’a götürür. Viyana, Prag ve Rotterdam’da her şehrin kendi görevi var; Prag ve Boston’da yolu iki evreli büyük bir mutant keser. Boston’da iki telsiz kanalından birini seçersin; seçimin iki sondan birini açar. Konuşmalar Türkçe seslendirilir ve altyazıyla gösterilir.',
         },
       },
     },
@@ -738,31 +738,31 @@ export const stories = {
       who: [
         ['Genre', 'Top-down 3D survival and base defense.'],
         ['Platform', 'Android, built with Unreal Engine 5.'],
-        ['Today', 'The first city route, in Japan, is playable.'],
+        ['Today', 'Eight routes across five cities, from Tokyo to Boston, are playable.'],
       ],
       sections: {
         sortie: {
           kicker: 'One sortie',
           title: 'From the junction to the terminal, three waves.',
-          text: 'The mission opens with the officer’s radio briefing. The armored base turns right at the junction and heads for the cargo terminal. Along the way, three waves of 5, 8, and 12 creatures overlap, and the last one brings four fast mutants. The minimap shows the route, the vehicle, and the creatures.',
-          facts: [['3', 'waves'], ['25', 'creatures'], ['37.5 s', 'of active play to the terminal']],
+          text: 'The mission opens with the officer’s radio briefing. The first route is in Tokyo: the armored base turns right at the junction and heads for the cargo terminal. Along the way, three waves of 15, 25, and 35 creatures overlap, and nine of them are waiting in the street from the start. Alongside the walkers come fast mutants, Bloaters that explode in chains, and armored Shells. The minimap shows the route, the vehicle, and the creatures.',
+          facts: [['3', 'waves'], ['75', 'creatures'], ['37.5 s', 'of active play to the terminal']],
         },
         weapons: {
           kicker: 'Two weapons',
           title: 'An autocannon and a delayed area strike, one crosshair.',
-          text: 'The fixed crosshair in the middle of the screen aims both weapons. The autocannon holds 24 rounds, the area strike 4, and each fires on its own. The area strike lands where the crosshair was when you pressed. The OPTIK button switches between a wide view and one about twice as close.',
+          text: 'The fixed crosshair in the middle of the screen aims both weapons. Ammunition is unlimited. The autocannon overheats after about 20 shots and locks for around two seconds; it cools when you ease off. The area strike has three shells, the last one stronger, and then takes eight seconds to reload. An automatic turret backs up the convoy.',
           hint: 'Drag the scene or use the arrow keys to look; tap a creature or press a weapon.',
         },
         upgrades: {
           kicker: 'Progression',
           title: 'Pick cards on the mission, grow stronger in the hangar.',
-          text: 'Each level-up offers three cards to choose from, with two rerolls. Cards reset when the sortie ends. A win, or a loss with at least five creatures down, earns a part for the hangar, where parts buy four permanent turret upgrades.',
+          text: 'Each level-up offers three cards to choose from, with two rerolls per mission. Four of the six cards can be picked again; the other two can be taken once per mission. Cards reset when the sortie ends. A win, or a loss with at least five creatures down, earns a part for the hangar, where parts buy four permanent turret upgrades. Each win also earns an ammo crate, and the equipment inside can be fitted in the hangar.',
           hint: 'Pick a card or reroll.',
         },
         story: {
           kicker: 'Story',
           title: 'Japan, Europe, America.',
-          text: 'The officer’s wife is the researcher who discovered the virus behind the outbreak. A broken radio recording leads her trail to Europe. Japan is the chapter you can play today; Europe and America are in design.',
+          text: 'The officer’s wife is the researcher who discovered the virus behind the outbreak. A broken radio recording leads her trail from Tokyo to Europe and on to Boston. Vienna, Prague, and Rotterdam each have a mission of their own, and in Prague and Boston a two-phase giant mutant blocks the road. In Boston you choose one of two radio channels, and your choice opens one of two endings. Dialogue is voiced in Turkish and shown as subtitles.',
         },
       },
     },
@@ -772,31 +772,31 @@ export const stories = {
       who: [
         ['Genre', '3D-Überleben und Basisverteidigung aus der Vogelperspektive.'],
         ['Plattform', 'Android, entwickelt mit Unreal Engine 5.'],
-        ['Heute', 'Die erste Stadtroute in Japan ist spielbar.'],
+        ['Heute', 'Acht Routen in fünf Städten, von Tokio bis Boston, sind spielbar.'],
       ],
       sections: {
         sortie: {
           kicker: 'Ein Einsatz',
           title: 'Von der Kreuzung zum Terminal, drei Wellen.',
-          text: 'Der Einsatz beginnt mit dem Funkbriefing des Offiziers. Die gepanzerte Basis biegt an der Kreuzung rechts ab und fährt zum Frachtterminal. Unterwegs überlagern sich drei Wellen aus 5, 8 und 12 Kreaturen; die letzte bringt vier schnelle Mutanten. Die Minikarte zeigt Route, Fahrzeug und Kreaturen.',
-          facts: [['3', 'Wellen'], ['25', 'Kreaturen'], ['37,5 s', 'aktive Spielzeit bis zum Terminal']],
+          text: 'Der Einsatz beginnt mit dem Funkbriefing des Offiziers. Die erste Route liegt in Tokio: Die gepanzerte Basis biegt an der Kreuzung rechts ab und fährt zum Frachtterminal. Unterwegs überlagern sich drei Wellen aus 15, 25 und 35 Kreaturen; neun davon warten von Anfang an in der Straße. Zu den Läufern kommen schnelle Mutanten, Aufgeblähte, die in Ketten explodieren, und Gepanzerte. Die Minikarte zeigt Route, Fahrzeug und Kreaturen.',
+          facts: [['3', 'Wellen'], ['75', 'Kreaturen'], ['37,5 s', 'aktive Spielzeit bis zum Terminal']],
         },
         weapons: {
           kicker: 'Zwei Waffen',
           title: 'Maschinenkanone und verzögerter Flächenschlag, ein Fadenkreuz.',
-          text: 'Das feste Fadenkreuz in der Bildmitte ist das gemeinsame Ziel beider Waffen. Die Kanone fasst 24 Schuss, der Flächenschlag 4, und beide feuern unabhängig. Der Flächenschlag trifft die Stelle, auf die das Fadenkreuz beim Drücken zeigte. Die Taste OPTIK wechselt zwischen weiter Sicht und etwa doppelter Nähe.',
+          text: 'Das feste Fadenkreuz in der Bildmitte ist das gemeinsame Ziel beider Waffen. Die Munition ist unbegrenzt. Die Kanone überhitzt nach etwa 20 Schuss und sperrt rund zwei Sekunden; in Feuerpausen kühlt sie ab. Der Flächenschlag hat drei Schuss, der letzte ist stärker, danach lädt er acht Sekunden nach. Ein automatisches Geschütz unterstützt den Konvoi.',
           hint: 'Ziehe die Szene oder nutze die Pfeiltasten; tippe auf eine Kreatur oder drücke eine Waffe.',
         },
         upgrades: {
           kicker: 'Fortschritt',
           title: 'Im Einsatz Karten wählen, im Hangar dauerhaft stärker werden.',
-          text: 'Bei jedem Levelaufstieg stehen drei Karten zur Wahl, zweimal darf neu gezogen werden. Die Karten verfallen nach dem Einsatz. Ein Sieg oder eine Niederlage mit mindestens fünf erledigten Kreaturen bringt ein Teil für den Hangar; dort kaufen Teile vier dauerhafte Geschütz-Upgrades.',
+          text: 'Bei jedem Levelaufstieg stehen drei Karten zur Wahl, pro Einsatz darf zweimal neu gezogen werden. Vier der sechs Karten lassen sich mehrfach wählen, zwei nur einmal pro Einsatz. Die Karten verfallen nach dem Einsatz. Ein Sieg oder eine Niederlage mit mindestens fünf erledigten Kreaturen bringt ein Teil für den Hangar; dort kaufen Teile vier dauerhafte Geschütz-Upgrades. Jeder Sieg bringt außerdem eine Munitionskiste; die Ausrüstung daraus legst du im Hangar an.',
           hint: 'Wähle eine Karte oder ziehe neu.',
         },
         story: {
           kicker: 'Geschichte',
           title: 'Japan, Europa, Amerika.',
-          text: 'Die Frau des Offiziers ist die Forscherin, die das Virus hinter der Seuche entdeckt hat. Eine abgebrochene Funkaufnahme führt ihre Spur nach Europa. Spielbar ist heute das Kapitel Japan; Europa und Amerika sind in Planung.',
+          text: 'Die Frau des Offiziers ist die Forscherin, die das Virus hinter der Seuche entdeckt hat. Eine abgebrochene Funkaufnahme führt ihre Spur von Tokio nach Europa und weiter nach Boston. Wien, Prag und Rotterdam haben jeweils einen eigenen Auftrag; in Prag und Boston versperrt ein zweiphasiger Riesenmutant den Weg. In Boston wählst du einen von zwei Funkkanälen, und deine Wahl öffnet eines von zwei Enden. Die Dialoge sind auf Türkisch vertont und werden als Untertitel gezeigt.',
         },
       },
     },

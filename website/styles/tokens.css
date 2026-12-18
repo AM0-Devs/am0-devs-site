@@ -66,8 +66,10 @@
   --container: 100rem;
   --measure: 38rem;
   --header-h: 4.25rem;
-  /* Ekran yüksekliğinin %1'i. Yüksekliğe duyarlı ölçüler 100svh yerine bunu kullanır; tam sayfa ekran görüntüsü aracı gerçek ekran yüksekliğine sabitleyebilir. */
-  --svh: 1svh;
+  /* Ekran yüksekliğinin %1'i. Yüksekliğe duyarlı ölçüler 100svh yerine bunu kullanır; tam sayfa ekran görüntüsü aracı gerçek ekran yüksekliğine sabitleyebilir.
+     Taban 40rem: tarayıcı büyütülünce (zoom %200+) ya da pencere basıkken yükseklik çöker; tabansız, yüksekliğe bağlı görseller (telefon, oyun tahtası) sıfıra
+     yaklaşıp içerikleri kutudan taşıyordu. Taban altında açılış ekrandan uzun olur ve sayfa kaydırılır. */
+  --svh: max(1svh, .4rem);
 
   /* Köşe */
   --radius-s: .625rem;

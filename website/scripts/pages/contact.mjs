@@ -1,11 +1,18 @@
-// İletişim sayfası: solda başlık, e-posta adresi (tek tıkla kopyalanır) ve diğer kanallar; sağda e-posta taslağı
-// görünümlü form. Sunucu yok: "Gönder" doldurulmuş bir mailto: açar (brand/contact.js). Görünüm: styles/contact.css.
+// İletişim sayfası: solda başlık ve diğer kanallar; sağda önce "basılı tut" doğrulaması (brand/verify.js), doğrulanınca
+// e-posta taslağı görünümlü form ve e-posta kartı. Sunucu yok: "Gönder" doldurulmuş bir mailto: açar (brand/contact.js).
+// Form işaretlemesi ve e-posta adresi sayfa kaynağında düz metin olarak durmaz: ikisi de .ct-gate üzerindeki data-form
+// içinde paketlenir (pack), contact.js doğrulamadan sonra açıp sayfaya yerleştirir. Görünüm: styles/contact.css, verify.css.
 // Konu "Test katılımı" seçilince uygulama, Google Play e-postası ve cihaz alanları açılır (CSS :has ile; JS gerekmez).
 // Adres ?konu=destek|test|diger&urun=tiltmatch|okulnet ile açılırsa seçim hazır gelir (ürün sayfalarındaki test düğmesi).
-// JS yoksa form, alan adlarıyla düz metin e-posta olarak yine gönderilir (action="mailto:").
-import { email, github, icon, linkedin, list, logo, policies, policyHref, policyLanguage, productIcon, published } from '../ui.mjs';
+import { email as address, github, icon, linkedin, list, logo, policies, policyHref, policyLanguage, productIcon, published } from '../ui.mjs';
 
 export const contactTopics = ['destek', 'test', 'diger'];
+
+// Paket: JSON → UTF-8 → bayt başına XOR → base64. Şifreleme değil; amaç kaynağı kazıyan botların formu ve adresi
+// düz metin (ya da düz base64) olarak bulamaması. Çözen taraf: brand/contact.js > unpack.
+const pack = (value) => Buffer.from(JSON.stringify(value)).map((byte, index) => byte ^ (37 + index % 91)).toString('base64');
+// Paketteki işaretlemede adresin yeri; adres ayrı parçalarda durur ve doğrulama anında birleştirilir.
+const email = '{email}';
 
 export function contact(copy, root, language) {
   const page = copy.contact;
@@ -17,13 +24,7 @@ export function contact(copy, root, language) {
   // contact.js'in mailto için kullandığı metinler.
   const mail = JSON.stringify({ email, subjects: f.subjects, lines: f.lines, errors: f.errors, copied: f.copiedText, apps: Object.fromEntries(published.map((project) => [project.slug, project.name])) }).replaceAll('"', '&quot;');
 
-  return `<div class="container ct">
-      <header class="ct-head">
-        <h1>${page.title}</h1>
-        <p class="ct-intro">${page.intro}</p>
-      </header>
-
-      <form class="ct-form" action="mailto:${email}" method="post" enctype="text/plain" aria-labelledby="ct-form-label" data-mail="${mail}">
+  const form = `<form class="ct-form" aria-labelledby="ct-form-label" data-mail="${mail}">
         <h2 class="sr-only" id="ct-form-label">${f.label}</h2>
         <div class="ct-to"><span>${f.to}</span><b>${email}</b></div>
 
@@ -81,10 +82,8 @@ export function contact(copy, root, language) {
             <span class="ct-copy-status" role="status"></span>
           </div>
         </div>
-      </form>
-
-      <aside class="ct-side" aria-label="${page.elsewhere}">
-        <div class="ct-mail">
+      </form>`;
+  const card = `<div class="ct-mail">
           <p class="ct-label">${page.email}</p>
           <a class="ct-address" href="mailto:${email}">${email}</a>
           <p class="ct-mail-note">${page.emailNote}</p>
@@ -92,7 +91,21 @@ export function contact(copy, root, language) {
             <button class="btn btn-secondary ct-copy" type="button" data-copied="${page.copiedEmail}" data-failed="${page.copyFailed}" hidden>${icon('copy')}<span>${page.copyEmail}</span></button>
             <span class="ct-copy-status" role="status"></span>
           </div>
-        </div>
+        </div>`;
+  const [user, domain] = address.split('@');
+  const verify = JSON.stringify(page.verify).replaceAll('"', '&quot;');
+
+  return `<div class="container ct">
+      <header class="ct-head">
+        <h1>${page.title}</h1>
+        <p class="ct-intro">${page.intro}</p>
+      </header>
+
+      <div class="ct-gate" data-verify="${verify}" data-form="${pack({ form, card, mail: [user, domain] })}">
+        <noscript><p class="ct-noscript">${page.verify.noscript}</p></noscript>
+      </div>
+
+      <aside class="ct-side" aria-label="${page.elsewhere}">
         <ul class="ct-channels">
           <li><a class="ct-channel" href="${github}" rel="noopener">${logo('github')}<span><b>GitHub</b><small>${page.github}</small></span>${icon('arrow')}</a></li>
           <li><a class="ct-channel" href="${linkedin}" rel="noopener">${logo('linkedin')}<span><b>LinkedIn</b><small>${page.linkedin}</small></span>${icon('arrow')}</a></li>
