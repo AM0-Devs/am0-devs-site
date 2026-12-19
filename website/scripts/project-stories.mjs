@@ -81,41 +81,41 @@ export const layouts = {
 export const stories = {
   tiltmatch: {
     tr: {
-      intro: 'Tavla, satranç ve masa oyunları için bir oyun saati. Telefon masada yatar; hamleni bitirince saate uzanmazsın, telefonu hafifçe eğersin.',
+      intro: 'Tavla, satranç ve masa oyunları için bir oyun saati. Telefon masada, standda ya da elde durur; hamleni bitirince saate uzanmazsın, telefonu hafifçe eğersin ya da kendi tarafına dokunursun.',
       whoTitle: 'Kimin için',
       who: [
         ['Tavla oyuncuları', 'Gecikmeli süre, maç puanı, katlama küpü ve Crawford kuralı hazır.'],
-        ['Satranç oyuncuları', 'Fischer artışı, Bronstein ve ABD gecikmesi, çok aşamalı süreler.'],
+        ['Satranç oyuncuları', 'Fischer artışı, Bronstein ve ABD gecikmesi, Hibrit mod, çok aşamalı süreler.'],
         ['Masa başındakiler', 'Okey ve domino gibi oyunlar için 2–4 kişilik masa modu.'],
       ],
       sections: {
         rule: {
           kicker: 'Eğim nasıl çalışır',
           title: 'Hafif bir eğim yeter. Kazara sallanma saymaz.',
-          text: 'Uygulama telefonun ivmeölçerini okur. Telefon bir yana yaklaşık 8° eğilip 70 milisaniye öyle kalınca sıra o yandaki oyuncuya geçer. Aynı yöne yeniden geçmek için telefonun önce düze, 3,5°’nin altına dönmesi gerekir. Telefon masada yatmıyor, elde dik duruyorsa eğim yok sayılır.',
+          text: 'Uygulama telefonun ivmeölçerini okur. Telefon bir yana yaklaşık 8° eğilip 70 milisaniye öyle kalınca sıra o yandaki oyuncuya geçer. Aynı yöne yeniden geçmek için telefonun önce düze, 3,5°’nin altına dönmesi gerekir. Yalnız telefon tamamen dik kaldırılınca eğim yok sayılır; elde, standda ya da kucakta hafif eğik tutunca çalışır. Eğmek istemezsen kendi tarafına dokunman da sırayı geçirir; bu seçenek varsayılan açık, ayarlardan kapatılır.',
           facts: [['8°', 'sırayı değiştiren eğim'], ['70 ms', 'eğimin sürmesi gereken süre'], ['3,5°', 'yeniden hazır olmak için düze dönüş']],
           hint: 'Kaydırıcıyı sürükle ya da ok tuşlarını kullan.',
         },
         backgammon: {
           kicker: 'Tavla',
           title: 'Tavlanın kurallarını bilen bir saat.',
-          text: 'Her hamlede önce gecikme süresi işler; ortadaki halka bu süreyi geri sayar. Maç kaç sayıya oynanıyorsa skor ekranın altında durur, katlama küpü ve Crawford kuralı da hesaba katılır. Dijital zar, atılan sayıyı geleneksel adıyla seslendirir.',
+          text: 'Her hamlede önce gecikme süresi işler; ortadaki halka bu süreyi geri sayar. Maç kaç sayıya oynanıyorsa skor ekranın altında durur, katlama küpü ve Crawford kuralı da hesaba katılır. Sesli anons açıkken dijital zar, atılan sayıyı geleneksel adıyla seslendirir.',
         },
         presets: {
           kicker: 'Hazır ayarlar',
           title: 'Turnuva süreleri tek dokunuşta.',
-          text: 'Hızlı, Normal ve Uzun tavla ayarları ile USBGF turnuva süreleri hazır gelir. Satrançta Fischer artışı, Bronstein ve ABD gecikmesi seçilir; FIDE’nin 90′ + 30″ gibi çok aşamalı süreleri de kurulur.',
+          text: 'Hızlı, Normal ve Uzun tavla ayarları ile USBGF turnuva süreleri hazır gelir. Satrançta Fischer artışı, Bronstein, ABD gecikmesi ya da ikisini birleştiren Hibrit mod seçilir; FIDE’nin 90′ + 30″ gibi çok aşamalı süreleri de kurulur.',
         },
         table: {
           kicker: 'Masa modu',
           title: '2–4 kişi, herkes kendi saatini düz okur.',
-          text: 'Okey ve domino gibi oyunlarda her oyuncunun süresi ve puanı ayrı tutulur. Koltuklar ekranda masanın etrafına dizilir; karşıda oturanın saati ona dönük yazılır.',
+          text: 'Okey ve domino gibi oyunlarda her oyuncunun süresi ve puanı ayrı tutulur. Koltuklar ekranda masanın etrafına dizilir; karşıda oturanın saati ona dönük yazılır. Skora dokunup serbest puan yazılabilir, kaçıncı elde olunduğu ortada görünür.',
         },
         more: {
           kicker: 'Ayrıca',
           title: 'Masada işine yarayan küçük şeyler.',
           items: [
-            ['Sesli geri sayım', 'Süre azalınca saat sesli sayar; ekrana bakman gerekmez.'],
+            ['Sesli geri sayım', 'Ayarlardan açılır. Süre azalınca saat sesli sayar, ekrana bakman gerekmez. Alarm Kapalı, Normal ya da Güçlü seçilir.'],
             ['Maç geçmişi', 'Maçlar telefonda kalır, oyuncu başına kazanma oranı görünür.'],
             ['11 dil', 'Sağdan sola yazılan Arapça ve Farsça dahil.'],
           ],
@@ -123,41 +123,41 @@ export const stories = {
       },
     },
     en: {
-      intro: 'A game clock for backgammon, chess, and table games. The phone lies flat on the table. When your move is done, you don’t reach for the clock. You tilt the phone a little.',
+      intro: 'A game clock for backgammon, chess, and table games. The phone sits on the table, on a stand, or in your hand. When your move is done, you don’t reach for the clock. You tilt the phone a little or tap your side.',
       whoTitle: 'Who it’s for',
       who: [
         ['Backgammon players', 'Delay timing, match points, the doubling cube, and the Crawford rule are built in.'],
-        ['Chess players', 'Fischer increment, Bronstein and US delay, and multi-stage time controls.'],
+        ['Chess players', 'Fischer increment, Bronstein and US delay, Hybrid mode, and multi-stage time controls.'],
         ['Table game groups', 'A table mode for 2–4 players in games like okey and dominoes.'],
       ],
       sections: {
         rule: {
           kicker: 'How the tilt works',
           title: 'A slight tilt is enough. An accidental bump isn’t.',
-          text: 'The app reads the phone’s accelerometer. When the phone tips about 8° to one side and stays there for 70 milliseconds, the turn passes to the player on that side. To trigger the same side again, the phone first has to come back to level, under 3.5°. If the phone is held upright instead of lying on the table, the tilt is ignored.',
+          text: 'The app reads the phone’s accelerometer. When the phone tips about 8° to one side and stays there for 70 milliseconds, the turn passes to the player on that side. To trigger the same side again, the phone first has to come back to level, under 3.5°. The tilt is ignored only when the phone is held fully upright; held at a slight angle in your hand, on a stand, or in your lap, it works. If you’d rather not tilt, tap your own side to pass the turn; this is on by default and can be turned off in settings.',
           facts: [['8°', 'tilt that switches the turn'], ['70 ms', 'how long the tilt must hold'], ['3.5°', 'back to level before the next switch']],
           hint: 'Drag the slider or use the arrow keys.',
         },
         backgammon: {
           kicker: 'Backgammon',
           title: 'A clock that knows backgammon.',
-          text: 'Each move starts with the delay; the ring in the middle counts it down. The match score sits at the bottom of the screen, and the doubling cube and Crawford rule are taken into account. The digital dice call out each roll by its traditional Turkish name.',
+          text: 'Each move starts with the delay; the ring in the middle counts it down. The match score sits at the bottom of the screen, and the doubling cube and Crawford rule are taken into account. With spoken announcements on, the digital dice call out each roll by its traditional Turkish name.',
         },
         presets: {
           kicker: 'Presets',
           title: 'Tournament timers in one tap.',
-          text: 'Fast, Normal, and Long backgammon presets and USBGF tournament timers come built in. For chess, pick Fischer increment, Bronstein, or US delay, and set up multi-stage controls like FIDE’s 90′ + 30″.',
+          text: 'Fast, Normal, and Long backgammon presets and USBGF tournament timers come built in. For chess, pick Fischer increment, Bronstein, US delay, or Hybrid mode, which combines delay and increment, and set up multi-stage controls like FIDE’s 90′ + 30″.',
         },
         table: {
           kicker: 'Table mode',
           title: '2–4 players, and everyone reads their own clock.',
-          text: 'In games like okey and dominoes, each player’s time and score are kept separately. Seats are laid out around the table on screen, and the clock across from you faces the person sitting there.',
+          text: 'In games like okey and dominoes, each player’s time and score are kept separately. Seats are laid out around the table on screen, and the clock across from you faces the person sitting there. Tap a score to enter any number of points; the current hand number shows in the middle.',
         },
         more: {
           kicker: 'Also',
           title: 'Small things that help at the table.',
           items: [
-            ['Spoken countdown', 'When time runs low, the clock counts out loud, so you don’t have to look.'],
+            ['Spoken countdown', 'Turn it on in settings. When time runs low, the clock counts out loud, so you don’t have to look. The alarm can be Off, Normal, or Strong.'],
             ['Match history', 'Matches stay on the phone, with a win rate for each player.'],
             ['11 languages', 'Including right-to-left Arabic and Persian.'],
           ],
@@ -165,41 +165,41 @@ export const stories = {
       },
     },
     de: {
-      intro: 'Eine Spieluhr für Backgammon, Schach und Tischspiele. Das Smartphone liegt flach auf dem Tisch. Nach deinem Zug greifst du nicht zur Uhr, sondern neigst das Smartphone ein wenig.',
+      intro: 'Eine Spieluhr für Backgammon, Schach und Tischspiele. Das Smartphone liegt auf dem Tisch, steht in einer Halterung oder liegt in der Hand. Nach deinem Zug greifst du nicht zur Uhr, sondern neigst das Smartphone ein wenig oder tippst auf deine Seite.',
       whoTitle: 'Für wen',
       who: [
         ['Backgammon-Spieler', 'Verzögerung, Matchpunkte, Dopplerwürfel und Crawford-Regel sind eingebaut.'],
-        ['Schachspieler', 'Fischer-Inkrement, Bronstein- und US-Verzögerung, mehrstufige Bedenkzeiten.'],
+        ['Schachspieler', 'Fischer-Inkrement, Bronstein- und US-Verzögerung, Hybrid-Modus, mehrstufige Bedenkzeiten.'],
         ['Runden am Tisch', 'Ein Tischmodus für 2–4 Personen, etwa für Okey und Domino.'],
       ],
       sections: {
         rule: {
           kicker: 'So funktioniert das Neigen',
           title: 'Ein leichtes Neigen genügt. Ein versehentlicher Stoß nicht.',
-          text: 'Die App liest den Beschleunigungssensor. Kippt das Smartphone etwa 8° zu einer Seite und bleibt 70 Millisekunden so, geht der Zug an den Spieler auf dieser Seite. Damit dieselbe Seite erneut auslöst, muss das Smartphone erst wieder gerade liegen, unter 3,5°. Wird es aufrecht in der Hand gehalten statt flach auf dem Tisch, zählt die Neigung nicht.',
+          text: 'Die App liest den Beschleunigungssensor. Kippt das Smartphone etwa 8° zu einer Seite und bleibt 70 Millisekunden so, geht der Zug an den Spieler auf dieser Seite. Damit dieselbe Seite erneut auslöst, muss das Smartphone erst wieder gerade liegen, unter 3,5°. Nur wenn es ganz aufrecht gehalten wird, zählt die Neigung nicht; leicht schräg in der Hand, in einer Halterung oder auf dem Schoß funktioniert es. Wenn du nicht neigen willst, tippst du auf deine Seite, um den Zug weiterzugeben; das ist standardmäßig an und lässt sich in den Einstellungen abschalten.',
           facts: [['8°', 'Neigung, die den Zug wechselt'], ['70 ms', 'so lange muss sie anhalten'], ['3,5°', 'zurück in die Waagerechte vor dem nächsten Wechsel']],
           hint: 'Ziehe den Regler oder nutze die Pfeiltasten.',
         },
         backgammon: {
           kicker: 'Backgammon',
           title: 'Eine Uhr, die Backgammon kennt.',
-          text: 'Jeder Zug beginnt mit der Verzögerung; der Ring in der Mitte zählt sie herunter. Der Matchstand steht unten auf dem Bildschirm, Dopplerwürfel und Crawford-Regel werden berücksichtigt. Die digitalen Würfel sagen jeden Wurf mit seinem traditionellen türkischen Namen an.',
+          text: 'Jeder Zug beginnt mit der Verzögerung; der Ring in der Mitte zählt sie herunter. Der Matchstand steht unten auf dem Bildschirm, Dopplerwürfel und Crawford-Regel werden berücksichtigt. Sind Sprachansagen an, sagen die digitalen Würfel jeden Wurf mit seinem traditionellen türkischen Namen an.',
         },
         presets: {
           kicker: 'Voreinstellungen',
           title: 'Turnierzeiten mit einem Tipp.',
-          text: 'Die Backgammon-Vorgaben Schnell, Normal und Lang sowie USBGF-Turnierzeiten sind eingebaut. Für Schach wählst du Fischer-Inkrement, Bronstein- oder US-Verzögerung und richtest mehrstufige Bedenkzeiten wie FIDE 90′ + 30″ ein.',
+          text: 'Die Backgammon-Vorgaben Schnell, Normal und Lang sowie USBGF-Turnierzeiten sind eingebaut. Für Schach wählst du Fischer-Inkrement, Bronstein-, US-Verzögerung oder den Hybrid-Modus, der Verzögerung und Inkrement verbindet, und richtest mehrstufige Bedenkzeiten wie FIDE 90′ + 30″ ein.',
         },
         table: {
           kicker: 'Tischmodus',
           title: '2–4 Personen, und jede liest ihre Uhr richtig herum.',
-          text: 'Bei Spielen wie Okey und Domino werden Zeit und Punkte jeder Person getrennt geführt. Die Plätze sind auf dem Bildschirm rund um den Tisch angeordnet; die Uhr gegenüber ist zur Person dort gedreht.',
+          text: 'Bei Spielen wie Okey und Domino werden Zeit und Punkte jeder Person getrennt geführt. Die Plätze sind auf dem Bildschirm rund um den Tisch angeordnet; die Uhr gegenüber ist zur Person dort gedreht. Ein Tipp auf den Punktestand erlaubt freie Punkteingabe; die aktuelle Runde steht in der Mitte.',
         },
         more: {
           kicker: 'Außerdem',
           title: 'Kleinigkeiten, die am Tisch helfen.',
           items: [
-            ['Gesprochener Countdown', 'Wird die Zeit knapp, zählt die Uhr laut mit. Du musst nicht hinsehen.'],
+            ['Gesprochener Countdown', 'In den Einstellungen einschaltbar. Wird die Zeit knapp, zählt die Uhr laut mit. Du musst nicht hinsehen. Der Alarm ist Aus, Normal oder Stark.'],
             ['Spielverlauf', 'Partien bleiben auf dem Smartphone, mit Siegquote pro Person.'],
             ['11 Sprachen', 'Darunter Arabisch und Persisch von rechts nach links.'],
           ],
@@ -213,10 +213,10 @@ export const stories = {
       intro: 'Okulun duyuruları, ders programı, yoklaması ve veli görüşmeleri tek uygulamada. Herkes kendi rolüne göre ekran görür.',
       whoTitle: 'Kimin için',
       who: [
-        ['Öğrenciler', 'Günün dersini, haftanın programını ve duyuruları görür.'],
-        ['Öğretmenler', 'Yoklama alır, duyuru yazar, randevu isteklerini onaylar.'],
-        ['Veliler', 'Duyuruları okur, devamsızlıktan haberdar olur, öğretmenden randevu ister.'],
-        ['Okul yönetimi', 'Hesapları açar, programı ve duyuruları yönetir.'],
+        ['Öğrenciler', 'Günün dersini, haftanın programını, duyuruları ve devamsızlığını görür.'],
+        ['Öğretmenler', 'Yoklama alır, deftere geçirdiğini işaretler, duyuru yazar, randevu isteklerini onaylar.'],
+        ['Veliler', 'Duyuruları okur, devamsızlığı tam ve yarım gün olarak görür, öğretmenden randevu ister.'],
+        ['Okul yönetimi', 'Hesapları açar, PDF programı yükler, okul takvimini ve yeni eğitim yılına geçişi yönetir.'],
       ],
       sections: {
         home: {
@@ -234,13 +234,13 @@ export const stories = {
         schedule: {
           kicker: 'Ders programı',
           title: 'Haftanın programı, saatleri ve derslikleriyle.',
-          text: 'Şube seçilir, gün sekmeleriyle hafta gezilir. Her derste saat, öğretmen ve derslik yazar; o an işleyen ders işaretlidir, öğle arası araya girer.',
+          text: 'Şube seçilir, gün sekmeleriyle hafta gezilir. Her derste saat, öğretmen ve derslik yazar; o an işleyen ders işaretlidir, öğle arası araya girer. Yönetici okulun programını PDF olarak yükler, okunan programı ekranda düzeltir.',
           hint: 'Günler arasında geç.',
         },
         attendance: {
           kicker: 'Yoklama',
           title: 'Yoklama birkaç dokunuşta, veli hemen haberdar.',
-          text: 'Öğretmen dersini seçer, her öğrenci için Geldi ya da Yok işaretler; “Hepsi geldi” ile tek seferde de olur. Kaydedince yok yazılan öğrencinin velisine bildirim gider. İşaretler sıradaki derse taşınır, değişen varsa düzeltilir.',
+          text: 'Öğretmen tarihi ve şubeyi seçer, kendi dersleri kartlarda görünür. Her öğrenci için Geldi ya da Yok işaretler; “Hepsi geldi” ile tek seferde de olur. Kaydedince yok yazılan öğrencinin velisine bildirim gider ve gelmeyen numaralar deftere geçirmek için listelenir. Yönetici şube başına eksik yoklamayı görür. İşaretler sıradaki derse taşınır, değişen varsa düzeltilir.',
           hint: 'Bir öğrenciyi “Yok” işaretle.',
         },
         booking: {
@@ -252,7 +252,7 @@ export const stories = {
         activate: {
           kicker: 'Hesap açma',
           title: 'Hesabı okul açar, şifreyi kişi kendisi seçer.',
-          text: 'Okul her kullanıcıya bir etkinleştirme kartı verir. Karttaki QR okutulur ya da altındaki kod yazılır; kullanıcı adını ve şifreyi kişi kendisi belirler. Uygulama Türkçe ve İngilizce.',
+          text: 'Okul öğrenci, öğretmen ve yöneticiye bir etkinleştirme kartı verir. Öğrenciler e-Okul listesinden toplu eklenir, kartlar PDF olarak basılır; kodlar 3 gün geçerlidir. Veli kodunu okuldan, öğrenciden ya da diğer veliden alır ve başka bir çocuğunu da aynı hesaba ekler. Karttaki QR okutulur ya da altındaki kod yazılır; kullanıcı adını ve şifreyi kişi kendisi belirler. Uygulama Türkçe ve İngilizce.',
         },
       },
     },
@@ -260,10 +260,10 @@ export const stories = {
       intro: 'School announcements, timetables, attendance, and parent meetings in one app. Everyone sees the screens that fit their role.',
       whoTitle: 'Who it’s for',
       who: [
-        ['Students', 'See the current lesson, the week’s timetable, and announcements.'],
-        ['Teachers', 'Take attendance, write announcements, and approve appointment requests.'],
-        ['Parents', 'Read announcements, hear about absences, and request a meeting with a teacher.'],
-        ['School administrators', 'Open accounts and manage the timetable and announcements.'],
+        ['Students', 'See the current lesson, the week’s timetable, announcements, and their absences.'],
+        ['Teachers', 'Take attendance, mark it as entered in the class register, write announcements, and approve appointment requests.'],
+        ['Parents', 'Read announcements, see absences as full and half days, and request a meeting with a teacher.'],
+        ['School administrators', 'Open accounts, upload the PDF timetable, and manage the school calendar and the move to a new school year.'],
       ],
       sections: {
         home: {
@@ -281,13 +281,13 @@ export const stories = {
         schedule: {
           kicker: 'Timetable',
           title: 'The week’s timetable, with times and rooms.',
-          text: 'Pick a class and move through the week with the day tabs. Each lesson shows its time, teacher, and room. The current lesson is marked, and the lunch break sits in between.',
+          text: 'Pick a class and move through the week with the day tabs. Each lesson shows its time, teacher, and room. The current lesson is marked, and the lunch break sits in between. Administrators upload the school timetable as a PDF and correct the result on screen.',
           hint: 'Switch between days.',
         },
         attendance: {
           kicker: 'Attendance',
           title: 'Attendance in a few taps, and parents hear right away.',
-          text: 'The teacher picks a lesson and marks each student Present or Absent, or everyone at once with “All present”. On saving, the parents of absent students are notified. The marks carry over to the next lesson, where changes can be corrected.',
+          text: 'The teacher picks the date and class, and their own lessons appear as cards. Each student is marked Present or Absent, or everyone at once with “All present”. On saving, the parents of absent students are notified, and the absent numbers are listed for entering in the class register. Administrators see missing attendance per class. The marks carry over to the next lesson, where changes can be corrected.',
           hint: 'Mark a student “Absent”.',
         },
         booking: {
@@ -299,7 +299,7 @@ export const stories = {
         activate: {
           kicker: 'Accounts',
           title: 'The school opens the account. You choose the password.',
-          text: 'The school gives every user an activation card. Scan the QR on the card or type the code under it, then choose your own username and password. The app is in Turkish and English.',
+          text: 'The school gives students, teachers, and administrators an activation card. Students are added in bulk from the e-Okul list, and the cards are printed as a PDF; codes are valid for 3 days. Parents get their code from the school, the student, or the other parent, and can add another child to the same account. Scan the QR on the card or type the code under it, then choose your own username and password. The app is in Turkish and English.',
         },
       },
     },
@@ -307,10 +307,10 @@ export const stories = {
       intro: 'Schulmitteilungen, Stundenpläne, Anwesenheit und Elterngespräche in einer App. Alle sehen die Ansichten, die zu ihrer Rolle passen.',
       whoTitle: 'Für wen',
       who: [
-        ['Schülerinnen und Schüler', 'Sehen die aktuelle Stunde, den Wochenplan und Mitteilungen.'],
-        ['Lehrkräfte', 'Erfassen die Anwesenheit, schreiben Mitteilungen und bestätigen Terminanfragen.'],
-        ['Eltern', 'Lesen Mitteilungen, erfahren von Fehlzeiten und fragen Termine bei Lehrkräften an.'],
-        ['Schulleitung', 'Legt Konten an und verwaltet Stundenplan und Mitteilungen.'],
+        ['Schülerinnen und Schüler', 'Sehen die aktuelle Stunde, den Wochenplan, Mitteilungen und ihre Fehlzeiten.'],
+        ['Lehrkräfte', 'Erfassen die Anwesenheit, vermerken den Eintrag ins Klassenbuch, schreiben Mitteilungen und bestätigen Terminanfragen.'],
+        ['Eltern', 'Lesen Mitteilungen, sehen Fehlzeiten in ganzen und halben Tagen und fragen Termine bei Lehrkräften an.'],
+        ['Schulleitung', 'Legt Konten an, lädt den Stundenplan als PDF hoch und verwaltet Schulkalender und Schuljahreswechsel.'],
       ],
       sections: {
         home: {
@@ -328,13 +328,13 @@ export const stories = {
         schedule: {
           kicker: 'Stundenplan',
           title: 'Der Wochenplan mit Zeiten und Räumen.',
-          text: 'Klasse wählen und mit den Tagesreitern durch die Woche gehen. Jede Stunde zeigt Zeit, Lehrkraft und Raum. Die laufende Stunde ist markiert, die Mittagspause steht dazwischen.',
+          text: 'Klasse wählen und mit den Tagesreitern durch die Woche gehen. Jede Stunde zeigt Zeit, Lehrkraft und Raum. Die laufende Stunde ist markiert, die Mittagspause steht dazwischen. Die Schulleitung lädt den Stundenplan als PDF hoch und korrigiert das Ergebnis am Bildschirm.',
           hint: 'Wechsle zwischen den Tagen.',
         },
         attendance: {
           kicker: 'Anwesenheit',
           title: 'Anwesenheit mit wenigen Tipps, Eltern erfahren es sofort.',
-          text: 'Die Lehrkraft wählt ihre Stunde und markiert jede Person als anwesend oder abwesend, mit „Alle anwesend“ auch auf einmal. Beim Speichern werden die Eltern abwesender Schüler benachrichtigt. Die Markierungen gehen in die nächste Stunde über und lassen sich dort korrigieren.',
+          text: 'Die Lehrkraft wählt Datum und Klasse, ihre eigenen Stunden erscheinen als Karten. Jede Person wird als anwesend oder abwesend markiert, mit „Alle anwesend“ auch auf einmal. Beim Speichern werden die Eltern abwesender Schüler benachrichtigt, und die fehlenden Nummern werden für das Klassenbuch aufgelistet. Die Schulleitung sieht fehlende Anwesenheitslisten je Klasse. Die Markierungen gehen in die nächste Stunde über und lassen sich dort korrigieren.',
           hint: 'Markiere jemanden als abwesend.',
         },
         booking: {
@@ -346,7 +346,7 @@ export const stories = {
         activate: {
           kicker: 'Konten',
           title: 'Die Schule legt das Konto an. Das Passwort wählst du.',
-          text: 'Die Schule gibt allen eine Aktivierungskarte. Den QR-Code auf der Karte scannen oder den Code darunter eingeben, dann Benutzername und Passwort selbst festlegen. Die App gibt es auf Türkisch und Englisch.',
+          text: 'Die Schule gibt Schülern, Lehrkräften und der Schulleitung eine Aktivierungskarte. Schüler werden gesammelt aus der e-Okul-Liste angelegt, die Karten als PDF gedruckt; die Codes gelten 3 Tage. Eltern bekommen ihren Code von der Schule, vom Kind oder vom anderen Elternteil und können ein weiteres Kind zum selben Konto hinzufügen. Den QR-Code auf der Karte scannen oder den Code darunter eingeben, dann Benutzername und Passwort selbst festlegen. Die App gibt es auf Türkisch und Englisch.',
         },
       },
     },
@@ -358,13 +358,13 @@ export const stories = {
       whoTitle: 'Kimin için',
       who: [
         ['Müşteriler', 'Mekânı bulur, uygun saati seçer, rezervasyon kartını telefonunda taşır.'],
-        ['İşletmeler', 'Masalarını, hizmetlerini ve ustalarının saatlerini tanımlar, randevuları yönetir.'],
+        ['İşletmeler', 'Başvurusu onaylanınca listede görünür. Masalarını, hizmetlerini ve ustalarının saatlerini tanımlar, gelen rezervasyonları tamamlandı ya da iptal olarak işaretler.'],
       ],
       sections: {
         explore: {
           kicker: 'Keşfet',
           title: 'Mekânı mutfağa, semte ya da hizmete göre bul.',
-          text: 'Restoranlar, berberler ve güzellik salonları kategoriye ayrılır. Her mekânın menüsü ya da hizmetleri, puanı ve yorumları görünür. Yorumu yalnız o mekânda randevusu tamamlanmış müşteri yazar. Beğenilen mekân favorilere eklenir.',
+          text: 'Restoranlar, berberler ve güzellik salonları kategoriye ayrılır. Her mekânın menüsü ya da hizmetleri, puanı ve yorumları görünür. Yorumu yalnız o mekânda randevusu tamamlanmış müşteri yazar. Liste puana göre sıralanabilir. Beğenilen mekân favorilere eklenir.',
           hint: 'Süzgeçleri dene.',
         },
         table: {
@@ -382,7 +382,7 @@ export const stories = {
         mine: {
           kicker: 'Rezervasyonlarım',
           title: 'Her rezervasyon bir QR kart.',
-          text: 'Yaklaşan ve geçmiş rezervasyonlar ayrı durur; işletmede QR kart gösterilir. Randevuya yaklaşık iki saat kala hatırlatma gelir. Hesap açmadan deneme modunda da rezervasyon yapılabilir.',
+          text: 'Yaklaşan ve geçmiş rezervasyonlar ayrı durur; işletmede QR kart gösterilir. Yaklaşan bir rezervasyon iptal edilebilir; boşalan saat yeniden açılır. Randevuya yaklaşık iki saat kala hatırlatma gelir. Hesap açmadan deneme modunda da rezervasyon yapılabilir.',
           hint: 'Sekmeler arasında geç.',
         },
       },
@@ -392,13 +392,13 @@ export const stories = {
       whoTitle: 'Who it’s for',
       who: [
         ['Customers', 'Find a place, pick a time that works, and carry the booking card on their phone.'],
-        ['Businesses', 'Set up their tables, services, and staff hours, and manage bookings.'],
+        ['Businesses', 'Are approved before they appear. They set up their tables, services, and staff hours, and mark incoming bookings as completed or cancelled.'],
       ],
       sections: {
         explore: {
           kicker: 'Explore',
           title: 'Find a place by cuisine, neighborhood, or service.',
-          text: 'Restaurants, barbers, and beauty salons are sorted by category. Each place shows its menu or services, rating, and reviews. Only customers with a completed appointment there can write a review. Places you like go to your favorites.',
+          text: 'Restaurants, barbers, and beauty salons are sorted by category. Each place shows its menu or services, rating, and reviews. Only customers with a completed appointment there can write a review. The list can be sorted by rating. Places you like go to your favorites.',
           hint: 'Try the filters.',
         },
         table: {
@@ -416,7 +416,7 @@ export const stories = {
         mine: {
           kicker: 'My reservations',
           title: 'Every booking is a QR card.',
-          text: 'Upcoming and past bookings are kept apart, and you show the QR card at the venue. A reminder arrives about two hours before an appointment. A demo mode lets you try a booking without an account.',
+          text: 'Upcoming and past bookings are kept apart, and you show the QR card at the venue. You can cancel an upcoming booking, and its time slot opens up again. A reminder arrives about two hours before an appointment. A demo mode lets you try a booking without an account.',
           hint: 'Switch tabs.',
         },
       },
@@ -426,13 +426,13 @@ export const stories = {
       whoTitle: 'Für wen',
       who: [
         ['Gäste und Kunden', 'Finden einen Ort, wählen eine passende Zeit und haben die Buchungskarte auf dem Smartphone.'],
-        ['Betriebe', 'Legen Tische, Leistungen und Arbeitszeiten fest und verwalten Buchungen.'],
+        ['Betriebe', 'Werden vor der Anzeige geprüft und freigegeben. Sie legen Tische, Leistungen und Arbeitszeiten fest und markieren eingehende Buchungen als erledigt oder storniert.'],
       ],
       sections: {
         explore: {
           kicker: 'Entdecken',
           title: 'Orte nach Küche, Viertel oder Leistung finden.',
-          text: 'Restaurants, Friseure und Kosmetikstudios sind nach Kategorien sortiert. Jeder Ort zeigt Speisekarte oder Leistungen, Bewertung und Rezensionen. Rezensieren kann nur, wer dort einen abgeschlossenen Termin hatte. Lieblingsorte landen in den Favoriten.',
+          text: 'Restaurants, Friseure und Kosmetikstudios sind nach Kategorien sortiert. Jeder Ort zeigt Speisekarte oder Leistungen, Bewertung und Rezensionen. Rezensieren kann nur, wer dort einen abgeschlossenen Termin hatte. Die Liste lässt sich nach Bewertung sortieren. Lieblingsorte landen in den Favoriten.',
           hint: 'Probiere die Filter.',
         },
         table: {
@@ -450,7 +450,7 @@ export const stories = {
         mine: {
           kicker: 'Meine Reservierungen',
           title: 'Jede Buchung ist eine QR-Karte.',
-          text: 'Kommende und vergangene Buchungen stehen getrennt; vor Ort zeigst du die QR-Karte. Etwa zwei Stunden vor dem Termin kommt eine Erinnerung. Im Demomodus geht eine Buchung auch ohne Konto.',
+          text: 'Kommende und vergangene Buchungen stehen getrennt; vor Ort zeigst du die QR-Karte. Eine kommende Buchung lässt sich stornieren; die Zeit wird wieder frei. Etwa zwei Stunden vor dem Termin kommt eine Erinnerung. Im Demomodus geht eine Buchung auch ohne Konto.',
           hint: 'Wechsle die Reiter.',
         },
       },
@@ -462,7 +462,7 @@ export const stories = {
       intro: 'Her alışkanlık bir saksı bitkisi. Tamamladıkça büyür, unutursan solar, yeniden sularsan toparlanır.',
       whoTitle: 'Kimin için',
       who: [
-        ['Yeni bir alışkanlık edinmek isteyenler', 'Günlük, haftalık ya da haftanın seçili günleri için hedef.'],
+        ['Yeni bir alışkanlık edinmek isteyenler', 'Her gün, haftada 1–7 kez ya da haftanın seçili günleri için hedef.'],
         ['Listelerden sıkılanlar', 'İlerleme bir onay işareti değil, büyüyen bir bitki.'],
         ['Hesap istemeyenler', 'Kayıt yok; uygulama internetsiz çalışır.'],
       ],
@@ -489,7 +489,7 @@ export const stories = {
         stats: {
           kicker: 'İstatistik',
           title: 'Ne kadar düzenli olduğunu gör.',
-          text: 'Son 7 ya da 30 günün günlük tamamlama oranı, haftalık oran, en uzun seri ve toplam sulama sayısı. Her alışkanlığın kendi serisi ayrıca görünür.',
+          text: 'Son 7 ya da 30 günün günlük tamamlama oranı, haftalık oran, en uzun seri ve toplam sulama sayısı. Her alışkanlığın kendi serisi ayrıca görünür. Geçmiş takviminde eski bir günü sonradan düzeltebilirsin; puan ve seri yeniden hesaplanır. Sıklığı değiştirince yeni puan, evre ve seri onaydan önce görünür.',
           hint: '7 ve 30 gün arasında geç.',
         },
         more: {
@@ -498,7 +498,7 @@ export const stories = {
           items: [
             ['Ayrı hatırlatmalar', 'Her alışkanlık için ayrı saatte yerel hatırlatma.'],
             ['İnternetsiz', 'Kayıtlar telefondaki SQLite veritabanında durur.'],
-            ['Yedek', 'Bahçeni dışa aktar, yeni telefonda içe aktar.'],
+            ['Yedek', 'Bahçeni dışa aktar, yeni telefonda içe aktar. Sıfırlamadan önce otomatik yedek alınır; sıfırlamayı geri alabilirsin.'],
           ],
         },
       },
@@ -507,7 +507,7 @@ export const stories = {
       intro: 'Every habit is a potted plant. It grows as you keep it up, wilts when you forget, and recovers when you water it again.',
       whoTitle: 'Who it’s for',
       who: [
-        ['Anyone building a new habit', 'Goals for every day, every week, or chosen weekdays.'],
+        ['Anyone building a new habit', 'Goals for every day, 1–7 times a week, or chosen weekdays.'],
         ['People tired of checklists', 'Progress isn’t a checkmark. It’s a growing plant.'],
         ['People who don’t want an account', 'No sign-up, and the app works offline.'],
       ],
@@ -534,7 +534,7 @@ export const stories = {
         stats: {
           kicker: 'Statistics',
           title: 'See how consistent you are.',
-          text: 'Daily completion rate over the last 7 or 30 days, weekly rate, longest streak, and total waterings. Each habit’s own streak is shown too.',
+          text: 'Daily completion rate over the last 7 or 30 days, weekly rate, longest streak, and total waterings. Each habit’s own streak is shown too. In the history calendar you can fix a past day later; score and streak are recalculated. When you change how often a habit repeats, you see the new score, stage, and streak before you confirm.',
           hint: 'Switch between 7 and 30 days.',
         },
         more: {
@@ -543,7 +543,7 @@ export const stories = {
           items: [
             ['Separate reminders', 'A local reminder at its own time for each habit.'],
             ['Offline', 'Data lives in an SQLite database on the phone.'],
-            ['Backup', 'Export your garden and import it on a new phone.'],
+            ['Backup', 'Export your garden and import it on a new phone. A backup is taken automatically before a reset, so you can undo it.'],
           ],
         },
       },
@@ -552,7 +552,7 @@ export const stories = {
       intro: 'Jede Gewohnheit ist eine Topfpflanze. Sie wächst, wenn du dranbleibst, welkt, wenn du sie vergisst, und erholt sich, wenn du sie wieder gießt.',
       whoTitle: 'Für wen',
       who: [
-        ['Alle, die eine neue Gewohnheit aufbauen', 'Ziele für jeden Tag, jede Woche oder ausgewählte Wochentage.'],
+        ['Alle, die eine neue Gewohnheit aufbauen', 'Ziele für jeden Tag, 1- bis 7-mal pro Woche oder ausgewählte Wochentage.'],
         ['Alle, die Checklisten satt haben', 'Fortschritt ist kein Häkchen, sondern eine wachsende Pflanze.'],
         ['Alle, die kein Konto wollen', 'Keine Anmeldung, die App funktioniert offline.'],
       ],
@@ -579,7 +579,7 @@ export const stories = {
         stats: {
           kicker: 'Statistik',
           title: 'Sieh, wie regelmäßig du bist.',
-          text: 'Tägliche Erledigungsquote der letzten 7 oder 30 Tage, Wochenquote, längste Serie und Zahl der Gießvorgänge. Auch die Serie jeder einzelnen Gewohnheit wird angezeigt.',
+          text: 'Tägliche Erledigungsquote der letzten 7 oder 30 Tage, Wochenquote, längste Serie und Zahl der Gießvorgänge. Auch die Serie jeder einzelnen Gewohnheit wird angezeigt. Im Verlaufskalender korrigierst du vergangene Tage nachträglich; Punkte und Serie werden neu berechnet. Änderst du die Häufigkeit, siehst du Punkte, Stufe und Serie nach dem neuen Plan, bevor du bestätigst.',
           hint: 'Wechsle zwischen 7 und 30 Tagen.',
         },
         more: {
@@ -588,7 +588,7 @@ export const stories = {
           items: [
             ['Eigene Erinnerungen', 'Für jede Gewohnheit eine lokale Erinnerung zu eigener Uhrzeit.'],
             ['Offline', 'Die Daten liegen in einer SQLite-Datenbank auf dem Smartphone.'],
-            ['Sicherung', 'Garten exportieren und auf einem neuen Smartphone importieren.'],
+            ['Sicherung', 'Garten exportieren und auf einem neuen Smartphone importieren. Vor dem Zurücksetzen wird automatisch gesichert, das Zurücksetzen lässt sich rückgängig machen.'],
           ],
         },
       },
@@ -614,18 +614,18 @@ export const stories = {
         modes: {
           kicker: 'Modlar',
           title: 'Aynı tahta, dört farklı oyun.',
-          text: 'Sonsuz modda rekorunu geliştirirsin. Macerada 24 bölüm var; her bölümde verilen çizgi hedefini tek tepsiyle tamamlarsın, ilk denemede geçersen üç yıldız alırsın. Günlük bulmaca takvimden seçilir, geçmiş günler de açılır. Zamana karşı modda hazır sürelerden birini ya da kendi süreni seçersin. Sonsuz ve Zamana Karşı, ayarlardan 9 × 9 ya da 10 × 10 tahtayla da oynanır.',
+          text: 'Sonsuz modda rekorunu geliştirirsin. Macerada 24 bölüm var; her bölümde verilen çizgi hedefini tek tepsiyle tamamlarsın, ilk denemede geçersen üç, en çok üç denemede geçersen iki yıldız alırsın. Günlük bulmaca takvimden seçilir, geçmiş günler de açılır. Zamana karşı modda hazır sürelerden birini ya da kendi süreni seçersin. Sonsuz ve Zamana Karşı, ayarlardan 9 × 9 ya da 10 × 10 tahtayla da oynanır.',
           hint: 'Bir moda dokun.',
         },
         versus: {
           kicker: '1’e 1 VS',
           title: 'Aynı süre, iki tahta, kim daha çok puan toplar?',
-          text: 'Bir oyuncu odayı kurar ve süreyi seçer; diğeri oda kodunu yazar. İkisi de hazır olunca maç başlar, sonunda rövanş istenir. Aynı Wi-Fi’de internet gerekmez; internet üzerinden de oynanır.',
+          text: 'Bir oyuncu odayı kurar ve süreyi seçer; diğeri oda kodunu yazar. İkisi de hazır olunca maç başlar, sonunda rövanş istenir. Maç aynı Wi-Fi ya da hotspot üzerinden, yerel ağda oynanır; internet gerekmez.',
         },
         themes: {
           kicker: 'Temalar',
-          title: 'Gece, Orman, Şafak.',
-          text: 'Üç renk teması, ses ve titreşim ayarları. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Seçtiğin tema yukarıdaki tahtaya da geçer.',
+          title: 'Gece, Orman, Şafak, Banyo.',
+          text: 'Dört tema, ses ve titreşim ayarları. Banyo teması fayans zemin, porselen çerçeve ve kendi blok çizimleriyle gelir. Ayarlardan cihazındaki bir fotoğrafı seçersen tahtanın dolu karelerinde görünür; değiştirebilir ya da kaldırabilirsin. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Gece, Orman ya da Şafak’ı seçersen yukarıdaki tahtaya da geçer.',
         },
       },
     },
@@ -647,18 +647,18 @@ export const stories = {
         modes: {
           kicker: 'Modes',
           title: 'One board, four different games.',
-          text: 'In Endless, you chase your high score. Adventure has 24 levels; each gives you a line goal to reach with a single tray, and passing on the first try earns three stars. The daily puzzle is picked from a calendar, where past days stay open. In Time Attack, choose a preset time or set your own. Endless and Time Attack can also be played on a 9 × 9 or 10 × 10 board, chosen in settings.',
+          text: 'In Endless, you chase your high score. Adventure has 24 levels; each gives you a line goal to reach with a single tray, and you earn three stars for passing on the first try, two for passing within three tries. The daily puzzle is picked from a calendar, where past days stay open. In Time Attack, choose a preset time or set your own. Endless and Time Attack can also be played on a 9 × 9 or 10 × 10 board, chosen in settings.',
           hint: 'Tap a mode.',
         },
         versus: {
           kicker: '1v1',
           title: 'Same time, two boards. Who scores more?',
-          text: 'One player creates a room and picks the time, the other types the room code. When both are ready, the match starts, and you can ask for a rematch at the end. On the same Wi-Fi no internet is needed, and it also works online.',
+          text: 'One player creates a room and picks the time, the other types the room code. When both are ready, the match starts, and you can ask for a rematch at the end. Matches run over the same Wi-Fi or hotspot on a local network, with no internet needed.',
         },
         themes: {
           kicker: 'Themes',
-          title: 'Night, Forest, Dawn.',
-          text: 'Three color themes, plus sound and vibration settings. With color-blind patterns on, each block color carries its own mark. The theme you pick also applies to the board above.',
+          title: 'Night, Forest, Dawn, Bathroom.',
+          text: 'Four themes, plus sound and vibration settings. The Bathroom theme brings a tiled background, a porcelain frame, and its own block art. Pick a photo from your device in settings and it shows in the filled squares of the board; you can change or remove it. With color-blind patterns on, each block color carries its own mark. Night, Forest, or Dawn also applies to the board above.',
         },
       },
     },
@@ -680,18 +680,18 @@ export const stories = {
         modes: {
           kicker: 'Modi',
           title: 'Ein Feld, vier verschiedene Spiele.',
-          text: 'Im Endlosmodus jagst du deinen Rekord. Das Abenteuer hat 24 Level; jedes hat ein Linienziel, das du mit einer einzigen Ablage erreichst, und wer es im ersten Versuch schafft, bekommt drei Sterne. Das tägliche Rätsel wählst du im Kalender, vergangene Tage bleiben offen. Im Zeitmodus nimmst du eine Vorgabe oder stellst deine eigene Zeit ein. Endlos- und Zeitmodus lassen sich in den Einstellungen auch auf 9 × 9 oder 10 × 10 Felder umstellen.',
+          text: 'Im Endlosmodus jagst du deinen Rekord. Das Abenteuer hat 24 Level; jedes hat ein Linienziel, das du mit einer einzigen Ablage erreichst, und wer es im ersten Versuch schafft, bekommt drei Sterne, in höchstens drei Versuchen zwei. Das tägliche Rätsel wählst du im Kalender, vergangene Tage bleiben offen. Im Zeitmodus nimmst du eine Vorgabe oder stellst deine eigene Zeit ein. Endlos- und Zeitmodus lassen sich in den Einstellungen auch auf 9 × 9 oder 10 × 10 Felder umstellen.',
           hint: 'Tippe auf einen Modus.',
         },
         versus: {
           kicker: '1 gegen 1',
           title: 'Gleiche Zeit, zwei Felder. Wer macht mehr Punkte?',
-          text: 'Eine Person eröffnet den Raum und wählt die Zeit, die andere gibt den Raumcode ein. Sind beide bereit, startet das Match; am Ende gibt es eine Revanche. Im selben WLAN braucht ihr kein Internet, online geht es auch.',
+          text: 'Eine Person eröffnet den Raum und wählt die Zeit, die andere gibt den Raumcode ein. Sind beide bereit, startet das Match; am Ende gibt es eine Revanche. Gespielt wird im selben WLAN oder Hotspot, also im lokalen Netz; Internet braucht ihr nicht.',
         },
         themes: {
           kicker: 'Themen',
-          title: 'Nacht, Wald, Morgengrauen.',
-          text: 'Drei Farbthemen sowie Ton- und Vibrationseinstellungen. Mit den Mustern für Farbenblinde trägt jede Blockfarbe ein eigenes Zeichen. Das gewählte Thema gilt auch für das Spielfeld oben.',
+          title: 'Nacht, Wald, Morgengrauen, Badezimmer.',
+          text: 'Vier Themen sowie Ton- und Vibrationseinstellungen. Das Thema Badezimmer bringt Fliesenhintergrund, Porzellanrahmen und eigene Blockgrafiken. Wählst du in den Einstellungen ein Foto vom Gerät, erscheint es in den belegten Feldern; du kannst es ändern oder entfernen. Mit den Mustern für Farbenblinde trägt jede Blockfarbe ein eigenes Zeichen. Nacht, Wald oder Morgengrauen gelten auch für das Spielfeld oben.',
         },
       },
     },
@@ -716,19 +716,19 @@ export const stories = {
         weapons: {
           kicker: 'İki silah',
           title: 'Seri top ve gecikmeli alan atışı, tek nişangâh.',
-          text: 'Ekranın ortasındaki sabit nişangâh iki silahın ortak hedefi. Mühimmat sınırsız. Seri top yaklaşık 20 atışta ısınır ve iki saniye kadar kilitlenir; ara verince soğur. Alan atışında üç hak var, sonuncusu daha güçlü; ardından sekiz saniyede dolar. Otomatik taret konvoyu destekler.',
+          text: 'Ekranın ortasındaki sabit nişangâh iki silahın ortak hedefi; silah düğmesine dokunarak ikisi arasında geçilir. Mühimmat sınırsız. Seri top yaklaşık 20 atışta ısınır ve iki saniye kadar kilitlenir; ara verince soğur. Alan atışında üç hak var, sonuncusu daha güçlü; ardından sekiz saniyede dolar. Otomatik taret konvoyu destekler.',
           hint: 'Sahneyi sürükle ya da ok tuşlarıyla bak; yaratığa dokun ya da silah düğmesine bas.',
         },
         upgrades: {
           kicker: 'Gelişim',
           title: 'Görevde kart seç, hangarda kalıcı güçlen.',
-          text: 'Seviye atlayınca üç karttan biri seçilir; görev boyunca iki yenileme hakkı var. Altı kartın dördü yeniden seçilebilir, ikisi görevde bir kez alınır. Kartlar sorti bitince sıfırlanır. Zafer ya da en az beş yaratığın düşürüldüğü bir yenilgi hangara bir parça kazandırır; parçalar taretin dört kalıcı yükseltmesine harcanır. Her zafer bir de cephane kutusu verir; içinden çıkan ekipman hangarda kuşanılır.',
+          text: 'Seviye atlayınca üç kart kendiliğinden açılır ve biri seçilir. Her kart Sıradan, Nadir ya da Destansı çıkar; gücü ve süresi buna bağlıdır. Görev boyunca iki yenileme hakkı var. Altı kartın dördü yeniden seçilebilir, ikisi görevde bir kez alınır. Kartlar sorti bitince sıfırlanır. Zafer ya da en az beş yaratığın düşürüldüğü bir yenilgi hangara bir parça kazandırır; parçalar taretin dört kalıcı yükseltmesine harcanır.',
           hint: 'Bir kart seç ya da yenile.',
         },
         story: {
           kicker: 'Hikâye',
           title: 'Japonya, Avrupa, Amerika.',
-          text: 'Subayın eşi, salgınla bağlantılı virüsü keşfeden araştırmacı. Kesik bir telsiz kaydı izini Tokyo’dan Avrupa’ya, oradan Boston’a götürür. Viyana, Prag ve Rotterdam’da her şehrin kendi görevi var; Prag ve Boston’da yolu iki evreli büyük bir mutant keser. Boston’da iki telsiz kanalından birini seçersin; seçimin iki sondan birini açar. Konuşmalar Türkçe seslendirilir ve altyazıyla gösterilir.',
+          text: 'Subayın eşi, salgınla bağlantılı virüsü keşfeden araştırmacı. Kesik bir telsiz kaydı izini Tokyo’dan Avrupa’ya, oradan Boston’a götürür. Viyana, Prag ve Rotterdam’da her şehrin kendi görevi var; Prag ve Boston’da yolu iki evreli büyük bir mutant keser. Kayıp frekans rotasında Mio ve iki yakını Liman’daki bir çadırda yardım bekler; kurtarma süreli. Görevden önce Hikâye, Standart ya da Kâbus seçilir; düşman hızı, dayanıklılığı ve konvoyun aldığı hasar buna göre değişir. Boston’da iki telsiz kanalından birini seçersin; seçimin iki sondan birini açar. Konuşmalar Türkçe seslendirilir ve altyazıyla gösterilir.',
         },
       },
     },
@@ -750,19 +750,19 @@ export const stories = {
         weapons: {
           kicker: 'Two weapons',
           title: 'An autocannon and a delayed area strike, one crosshair.',
-          text: 'The fixed crosshair in the middle of the screen aims both weapons. Ammunition is unlimited. The autocannon overheats after about 20 shots and locks for around two seconds; it cools when you ease off. The area strike has three shells, the last one stronger, and then takes eight seconds to reload. An automatic turret backs up the convoy.',
+          text: 'The fixed crosshair in the middle of the screen aims both weapons; tap a weapon button to switch between them. Ammunition is unlimited. The autocannon overheats after about 20 shots and locks for around two seconds; it cools when you ease off. The area strike has three shells, the last one stronger, and then takes eight seconds to reload. An automatic turret backs up the convoy.',
           hint: 'Drag the scene or use the arrow keys to look; tap a creature or press a weapon.',
         },
         upgrades: {
           kicker: 'Progression',
           title: 'Pick cards on the mission, grow stronger in the hangar.',
-          text: 'Each level-up offers three cards to choose from, with two rerolls per mission. Four of the six cards can be picked again; the other two can be taken once per mission. Cards reset when the sortie ends. A win, or a loss with at least five creatures down, earns a part for the hangar, where parts buy four permanent turret upgrades. Each win also earns an ammo crate, and the equipment inside can be fitted in the hangar.',
+          text: 'Each level-up turns over three cards to choose from. Each card comes up Common, Rare, or Epic, which sets its strength and duration. You get two rerolls per mission. Four of the six cards can be picked again; the other two can be taken once per mission. Cards reset when the sortie ends. A win, or a loss with at least five creatures down, earns a part for the hangar, where parts buy four permanent turret upgrades.',
           hint: 'Pick a card or reroll.',
         },
         story: {
           kicker: 'Story',
           title: 'Japan, Europe, America.',
-          text: 'The officer’s wife is the researcher who discovered the virus behind the outbreak. A broken radio recording leads her trail from Tokyo to Europe and on to Boston. Vienna, Prague, and Rotterdam each have a mission of their own, and in Prague and Boston a two-phase giant mutant blocks the road. In Boston you choose one of two radio channels, and your choice opens one of two endings. Dialogue is voiced in Turkish and shown as subtitles.',
+          text: 'The officer’s wife is the researcher who discovered the virus behind the outbreak. A broken radio recording leads her trail from Tokyo to Europe and on to Boston. Vienna, Prague, and Rotterdam each have a mission of their own, and in Prague and Boston a two-phase giant mutant blocks the road. On the Lost frequency route, Mio and two of her family wait for help in a tent at the Harbor, and the rescue is timed. Before a mission you pick Story, Standard, or Nightmare, which changes enemy speed, toughness, and the damage the convoy takes. In Boston you choose one of two radio channels, and your choice opens one of two endings. Dialogue is voiced in Turkish and shown as subtitles.',
         },
       },
     },
@@ -784,19 +784,19 @@ export const stories = {
         weapons: {
           kicker: 'Zwei Waffen',
           title: 'Maschinenkanone und verzögerter Flächenschlag, ein Fadenkreuz.',
-          text: 'Das feste Fadenkreuz in der Bildmitte ist das gemeinsame Ziel beider Waffen. Die Munition ist unbegrenzt. Die Kanone überhitzt nach etwa 20 Schuss und sperrt rund zwei Sekunden; in Feuerpausen kühlt sie ab. Der Flächenschlag hat drei Schuss, der letzte ist stärker, danach lädt er acht Sekunden nach. Ein automatisches Geschütz unterstützt den Konvoi.',
+          text: 'Das feste Fadenkreuz in der Bildmitte ist das gemeinsame Ziel beider Waffen; per Tipp auf eine Waffentaste wechselst du zwischen ihnen. Die Munition ist unbegrenzt. Die Kanone überhitzt nach etwa 20 Schuss und sperrt rund zwei Sekunden; in Feuerpausen kühlt sie ab. Der Flächenschlag hat drei Schuss, der letzte ist stärker, danach lädt er acht Sekunden nach. Ein automatisches Geschütz unterstützt den Konvoi.',
           hint: 'Ziehe die Szene oder nutze die Pfeiltasten; tippe auf eine Kreatur oder drücke eine Waffe.',
         },
         upgrades: {
           kicker: 'Fortschritt',
           title: 'Im Einsatz Karten wählen, im Hangar dauerhaft stärker werden.',
-          text: 'Bei jedem Levelaufstieg stehen drei Karten zur Wahl, pro Einsatz darf zweimal neu gezogen werden. Vier der sechs Karten lassen sich mehrfach wählen, zwei nur einmal pro Einsatz. Die Karten verfallen nach dem Einsatz. Ein Sieg oder eine Niederlage mit mindestens fünf erledigten Kreaturen bringt ein Teil für den Hangar; dort kaufen Teile vier dauerhafte Geschütz-Upgrades. Jeder Sieg bringt außerdem eine Munitionskiste; die Ausrüstung daraus legst du im Hangar an.',
+          text: 'Bei jedem Levelaufstieg decken sich drei Karten von selbst auf. Jede ist Gewöhnlich, Selten oder Episch, das bestimmt Stärke und Dauer. Eine davon wählst du, pro Einsatz darf zweimal neu gezogen werden. Vier der sechs Karten lassen sich mehrfach wählen, zwei nur einmal pro Einsatz. Die Karten verfallen nach dem Einsatz. Ein Sieg oder eine Niederlage mit mindestens fünf erledigten Kreaturen bringt ein Teil für den Hangar; dort kaufen Teile vier dauerhafte Geschütz-Upgrades.',
           hint: 'Wähle eine Karte oder ziehe neu.',
         },
         story: {
           kicker: 'Geschichte',
           title: 'Japan, Europa, Amerika.',
-          text: 'Die Frau des Offiziers ist die Forscherin, die das Virus hinter der Seuche entdeckt hat. Eine abgebrochene Funkaufnahme führt ihre Spur von Tokio nach Europa und weiter nach Boston. Wien, Prag und Rotterdam haben jeweils einen eigenen Auftrag; in Prag und Boston versperrt ein zweiphasiger Riesenmutant den Weg. In Boston wählst du einen von zwei Funkkanälen, und deine Wahl öffnet eines von zwei Enden. Die Dialoge sind auf Türkisch vertont und werden als Untertitel gezeigt.',
+          text: 'Die Frau des Offiziers ist die Forscherin, die das Virus hinter der Seuche entdeckt hat. Eine abgebrochene Funkaufnahme führt ihre Spur von Tokio nach Europa und weiter nach Boston. Wien, Prag und Rotterdam haben jeweils einen eigenen Auftrag; in Prag und Boston versperrt ein zweiphasiger Riesenmutant den Weg. Auf der Route Verlorene Frequenz warten Mio und zwei Angehörige in einem Zelt am Hafen auf Hilfe; die Rettung läuft gegen die Zeit. Vor dem Einsatz wählst du Geschichte, Standard oder Albtraum; das ändert Tempo und Zähigkeit der Gegner und den Schaden, den der Konvoi nimmt. In Boston wählst du einen von zwei Funkkanälen, und deine Wahl öffnet eines von zwei Enden. Die Dialoge sind auf Türkisch vertont und werden als Untertitel gezeigt.',
         },
       },
     },
@@ -804,18 +804,18 @@ export const stories = {
 
   'am0-engine': {
     tr: {
-      intro: 'Oyunlarımızın telefonda ve PC’de aynı çalışması için C++20 ve SDL3 üzerine kendi motorumuzu yazıyoruz. Motor, onu sınayan küçük bir oyunla birlikte büyüyor.',
+      intro: 'Oyunlarımızın telefonda ve PC’de aynı çalışması için C++20 ve SDL3 üzerine kendi motorumuzu yazıyoruz. Motor, onu sınayan üç örnek oyunla birlikte büyüyor.',
       whoTitle: 'Bir bakışta',
       who: [
         ['Neden', 'Yalnız ihtiyacımız olanı taşıyan, her satırını bildiğimiz bir motor.'],
-        ['Hedef', 'Mobil ve PC’de 2D ve 2.5D oyunlar.'],
-        ['Bugün', 'Çekirdek, platform ve çizim katmanları yazıldı.'],
+        ['Hedef', 'Mobil ve PC’de 2D, 2.5D ve 3D oyunlar.'],
+        ['Bugün', 'Ağ ve araçlar dışındaki bütün katmanlar ve sahne editörü yazıldı.'],
       ],
       sections: {
         modules: {
           kicker: 'Bölümler',
-          title: 'Üç katman yazıldı, gerisi sırada.',
-          text: 'Motor alttan üste katmanlar hâlinde kuruluyor. Yazılan katmanlar örnek oyunu çalıştırıyor; sahne, fizik, ses ve diğerleri depoda klasör olarak sırasını bekliyor.',
+          title: 'Ağ ve araçlar dışında her katman yazıldı.',
+          text: 'Motor alttan üste katmanlar hâlinde kuruluyor. Sahne, fizik, ses, varlıklar, arayüz ve kayıt yazıldı; çizim katmanı artık ışıklı 3D mesh de çiziyor. Sahne editöründe hiyerarşi, özellikler paneli, 2D ve 3D sahne görünümü var.',
         },
         loop: {
           kicker: 'Oyun döngüsü',
@@ -831,25 +831,25 @@ export const stories = {
         },
         sample: {
           kicker: 'Örnek oyun',
-          title: 'Yıldız Avı: yıldızı topla, bloktan kaç.',
-          text: 'Motorun ilk oyunu. 3 can ile başlarsın; yıldız 1 puan getirir, blok bir can götürür, en iyi skor tutulur. Zaman geçtikçe düşenler hızlanır ve sıklaşır. Testler ekran görüntülerini karşılaştırarak çizimin bozulmadığını denetler.',
-          hint: 'Bu kopya örnek oyunun kurallarıyla tarayıcıda yazıldı. Başlamak için dokun; sürükleyerek ya da ok tuşlarıyla oyna.',
+          title: 'Yıldız Avı: yıldızı topla, meteordan kaç.',
+          text: 'Motorun ilk örnek oyunu. 3 can ile başlarsın; yıldız 1 puan getirir, meteor bir can götürür, en iyi skor tutulur. Zaman geçtikçe düşenler hızlanır ve sıklaşır. Art arda üç yıldız seri göstergesini açar; oyun kumandayla da oynanır. Yanında iki örnek daha var: vinçten sandık bırakıp kule kurduğun Kutu Kulesi ve üç şeritli 3D koşu Küp Koşusu.',
+          hint: 'Bu kopya örnek oyunun kurallarıyla tarayıcıda yazıldı; meteorlar burada blok olarak çizilir. Başlamak için dokun; sürükleyerek ya da ok tuşlarıyla oyna.',
         },
       },
     },
     en: {
-      intro: 'We’re writing our own engine on C++20 and SDL3 so our games run the same on phones and PC. It grows alongside a small game that puts it to the test.',
+      intro: 'We’re writing our own engine on C++20 and SDL3 so our games run the same on phones and PC. It grows alongside three sample games that put it to the test.',
       whoTitle: 'At a glance',
       who: [
         ['Why', 'An engine that carries only what we need, and that we know line by line.'],
-        ['Goal', '2D and 2.5D games for mobile and PC.'],
-        ['Today', 'The core, platform, and render layers are written.'],
+        ['Goal', '2D, 2.5D, and 3D games for mobile and PC.'],
+        ['Today', 'Every layer except networking and tools is written, along with a scene editor.'],
       ],
       sections: {
         modules: {
           kicker: 'Modules',
-          title: 'Three layers written, the rest lined up.',
-          text: 'The engine is built bottom-up in layers. The written layers run the sample game; scene, physics, audio, and the rest wait their turn as folders in the repository.',
+          title: 'Every layer written except networking and tools.',
+          text: 'The engine is built bottom-up in layers. Scene, physics, audio, assets, UI, and saving are written; the render layer now draws lit 3D meshes too. The scene editor has a hierarchy, a properties panel, and 2D and 3D scene views.',
         },
         loop: {
           kicker: 'Game loop',
@@ -865,25 +865,25 @@ export const stories = {
         },
         sample: {
           kicker: 'Sample game',
-          title: 'Yıldız Avı: catch the stars, dodge the blocks.',
-          text: 'The engine’s first game. You start with 3 lives; a star is worth a point, a block costs a life, and your best score is kept. Over time, things fall faster and more often. Tests compare screenshots to catch rendering regressions.',
-          hint: 'This copy follows the sample game’s rules, written for the browser. Tap to start; drag or use the arrow keys.',
+          title: 'Yıldız Avı: catch the stars, dodge the meteors.',
+          text: 'The engine’s first sample game. You start with 3 lives; a star is worth a point, a meteor costs a life, and your best score is kept. Over time, things fall faster and more often. Three stars in a row show a streak meter, and you can play with a gamepad. Two more samples come with it: Kutu Kulesi, where you drop crates from a crane to build a tower, and Küp Koşusu, a three-lane 3D runner.',
+          hint: 'This copy follows the sample game’s rules, written for the browser; meteors are drawn as blocks here. Tap to start; drag or use the arrow keys.',
         },
       },
     },
     de: {
-      intro: 'Wir schreiben unsere eigene Engine auf C++20 und SDL3, damit unsere Spiele auf Smartphone und PC gleich laufen. Sie wächst mit einem kleinen Spiel, das sie auf die Probe stellt.',
+      intro: 'Wir schreiben unsere eigene Engine auf C++20 und SDL3, damit unsere Spiele auf Smartphone und PC gleich laufen. Sie wächst mit drei Beispielspielen, die sie auf die Probe stellen.',
       whoTitle: 'Auf einen Blick',
       who: [
         ['Warum', 'Eine Engine, die nur enthält, was wir brauchen, und die wir Zeile für Zeile kennen.'],
-        ['Ziel', '2D- und 2.5D-Spiele für Mobilgeräte und PC.'],
-        ['Heute', 'Kern-, Plattform- und Render-Schicht sind geschrieben.'],
+        ['Ziel', '2D-, 2.5D- und 3D-Spiele für Mobilgeräte und PC.'],
+        ['Heute', 'Alle Schichten außer Netzwerk und Werkzeugen sind geschrieben, dazu ein Szeneneditor.'],
       ],
       sections: {
         modules: {
           kicker: 'Module',
-          title: 'Drei Schichten geschrieben, der Rest steht an.',
-          text: 'Die Engine entsteht Schicht für Schicht von unten nach oben. Die fertigen Schichten tragen das Beispielspiel; Szene, Physik, Audio und der Rest warten als Ordner im Repository.',
+          title: 'Alle Schichten geschrieben, außer Netzwerk und Werkzeugen.',
+          text: 'Die Engine entsteht Schicht für Schicht von unten nach oben. Szene, Physik, Audio, Assets, Oberfläche und Speichern sind geschrieben; die Render-Schicht zeichnet jetzt auch beleuchtete 3D-Meshes. Der Szeneneditor hat eine Hierarchie, ein Eigenschaftenfenster und 2D- und 3D-Szenenansichten.',
         },
         loop: {
           kicker: 'Spielschleife',
@@ -899,9 +899,9 @@ export const stories = {
         },
         sample: {
           kicker: 'Beispielspiel',
-          title: 'Yıldız Avı: Sterne fangen, Blöcken ausweichen.',
-          text: 'Das erste Spiel der Engine. Du startest mit 3 Leben; ein Stern bringt einen Punkt, ein Block kostet ein Leben, der Rekord wird gespeichert. Mit der Zeit fällt alles schneller und häufiger. Tests vergleichen Screenshots, damit die Darstellung nicht unbemerkt kaputtgeht.',
-          hint: 'Diese Kopie folgt den Regeln des Beispielspiels und wurde für den Browser geschrieben. Zum Starten tippen; ziehen oder Pfeiltasten nutzen.',
+          title: 'Yıldız Avı: Sterne fangen, Meteoren ausweichen.',
+          text: 'Das erste Beispielspiel der Engine. Du startest mit 3 Leben; ein Stern bringt einen Punkt, ein Meteor kostet ein Leben, der Rekord wird gespeichert. Mit der Zeit fällt alles schneller und häufiger. Drei Sterne in Folge zeigen eine Serienanzeige, und du kannst mit dem Gamepad spielen. Dazu kommen zwei weitere Beispiele: Kutu Kulesi, in dem du Kisten vom Kran fallen lässt und einen Turm baust, und Küp Koşusu, ein 3D-Lauf auf drei Spuren.',
+          hint: 'Diese Kopie folgt den Regeln des Beispielspiels und wurde für den Browser geschrieben; Meteore sind hier als Blöcke gezeichnet. Zum Starten tippen; ziehen oder Pfeiltasten nutzen.',
         },
       },
     },

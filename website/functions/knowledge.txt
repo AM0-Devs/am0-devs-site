@@ -3,7 +3,7 @@ AM0 Devs, 2025’te kurulan yedi kişilik bir geliştirici ekibi. Okullar, işle
 Kuruluş: 2025. Site dilleri: Türkçe, İngilizce, Almanca.
 Günlük işler için uygulamalar: Uygulamalarımızı Flutter ile yazıyoruz. TiltMatch ve OkulNet Google Play’de; ResVasyon ve Sprout geliştiriliyor, tahmini çıkış 2027.
 İki oyun, iki ayrı araç: Kısa molalar için Blok Bulmaca’yı Godot 4 ile, Last Hope’u Unreal Engine 5 ile yapıyoruz. İkisinin de tahmini çıkışı 2027.
-Kendi oyun motorumuz: AM0 Engine’i C++20 ve SDL3 ile sıfırdan yazıyoruz. 2D ve 2.5D oyunlar için tasarlanıyor; hedef mobil ve PC. Motorla birlikte küçük bir test oyunu da büyüyor.
+Kendi oyun motorumuz: AM0 Engine’i C++20 ve SDL3 ile sıfırdan yazıyoruz. 2D, 2.5D ve 3D oyunlar için tasarlanıyor; hedef mobil ve PC. Motoru üç örnek oyunla deniyoruz.
 Nasıl çalışıyoruz: Değişiklikler pull request ile gelir. Kod ve içerik değişiklikleri GitHub’da pull request olarak açılır ve bir ekip üyesi inceler. Politikalar GitHub’da onaylanır. Bir uygulamanın politika sayfaları, yazandan farklı bir ekip üyesi pull request’i GitHub’da onaylamadan yayın için onaylı sayılmaz. Metin sonradan değişirse yeni onay gerekir. Birden çok dilde. Sitemiz Türkçe, İngilizce ve Almanca. TiltMatch, sağdan sola yazılan diller dahil 11 dilde çalışır.
 
 # Sayfalar
@@ -23,12 +23,12 @@ Durum: Google Play’de yayında. Aşama: Yayın. Sürüm: 1.2.0.
 Test katılımı: İletişim sayfasındaki formdan "Test katılımı" konusu seçilir. Talebini inceleriz. Kabul edilirse Google Play hesabın test kullanıcısı olarak eklenir.
 Reklam ve satın alma: Google AdMob reklamları gösterir. Tek seferlik uygulama içi satın alımlar var.
 Teknoloji: Flutter, Dart, Android
-Ne işe yarar: Tavla, satranç ve masa oyunları için bir oyun saati. Telefon masada yatar; hamleni bitirince saate uzanmazsın, telefonu hafifçe eğersin.
-- Hafif bir eğim yeter. Kazara sallanma saymaz. Uygulama telefonun ivmeölçerini okur. Telefon bir yana yaklaşık 8° eğilip 70 milisaniye öyle kalınca sıra o yandaki oyuncuya geçer. Aynı yöne yeniden geçmek için telefonun önce düze, 3,5°’nin altına dönmesi gerekir. Telefon masada yatmıyor, elde dik duruyorsa eğim yok sayılır.
-- Tavlanın kurallarını bilen bir saat. Her hamlede önce gecikme süresi işler; ortadaki halka bu süreyi geri sayar. Maç kaç sayıya oynanıyorsa skor ekranın altında durur, katlama küpü ve Crawford kuralı da hesaba katılır. Dijital zar, atılan sayıyı geleneksel adıyla seslendirir.
-- Turnuva süreleri tek dokunuşta. Hızlı, Normal ve Uzun tavla ayarları ile USBGF turnuva süreleri hazır gelir. Satrançta Fischer artışı, Bronstein ve ABD gecikmesi seçilir; FIDE’nin 90′ + 30″ gibi çok aşamalı süreleri de kurulur.
-- 2–4 kişi, herkes kendi saatini düz okur. Okey ve domino gibi oyunlarda her oyuncunun süresi ve puanı ayrı tutulur. Koltuklar ekranda masanın etrafına dizilir; karşıda oturanın saati ona dönük yazılır.
-- Masada işine yarayan küçük şeyler. Sesli geri sayım: Süre azalınca saat sesli sayar; ekrana bakman gerekmez. Maç geçmişi: Maçlar telefonda kalır, oyuncu başına kazanma oranı görünür. 11 dil: Sağdan sola yazılan Arapça ve Farsça dahil.
+Ne işe yarar: Tavla, satranç ve masa oyunları için bir oyun saati. Telefon masada, standda ya da elde durur; hamleni bitirince saate uzanmazsın, telefonu hafifçe eğersin ya da kendi tarafına dokunursun.
+- Hafif bir eğim yeter. Kazara sallanma saymaz. Uygulama telefonun ivmeölçerini okur. Telefon bir yana yaklaşık 8° eğilip 70 milisaniye öyle kalınca sıra o yandaki oyuncuya geçer. Aynı yöne yeniden geçmek için telefonun önce düze, 3,5°’nin altına dönmesi gerekir. Yalnız telefon tamamen dik kaldırılınca eğim yok sayılır; elde, standda ya da kucakta hafif eğik tutunca çalışır. Eğmek istemezsen kendi tarafına dokunman da sırayı geçirir; bu seçenek varsayılan açık, ayarlardan kapatılır.
+- Tavlanın kurallarını bilen bir saat. Her hamlede önce gecikme süresi işler; ortadaki halka bu süreyi geri sayar. Maç kaç sayıya oynanıyorsa skor ekranın altında durur, katlama küpü ve Crawford kuralı da hesaba katılır. Sesli anons açıkken dijital zar, atılan sayıyı geleneksel adıyla seslendirir.
+- Turnuva süreleri tek dokunuşta. Hızlı, Normal ve Uzun tavla ayarları ile USBGF turnuva süreleri hazır gelir. Satrançta Fischer artışı, Bronstein, ABD gecikmesi ya da ikisini birleştiren Hibrit mod seçilir; FIDE’nin 90′ + 30″ gibi çok aşamalı süreleri de kurulur.
+- 2–4 kişi, herkes kendi saatini düz okur. Okey ve domino gibi oyunlarda her oyuncunun süresi ve puanı ayrı tutulur. Koltuklar ekranda masanın etrafına dizilir; karşıda oturanın saati ona dönük yazılır. Skora dokunup serbest puan yazılabilir, kaçıncı elde olunduğu ortada görünür.
+- Masada işine yarayan küçük şeyler. Sesli geri sayım: Ayarlardan açılır. Süre azalınca saat sesli sayar, ekrana bakman gerekmez. Alarm Kapalı, Normal ya da Güçlü seçilir. Maç geçmişi: Maçlar telefonda kalır, oyuncu başına kazanma oranı görünür. 11 dil: Sağdan sola yazılan Arapça ve Farsça dahil.
 Belgeler: Gizlilik politikası /tiltmatch/privacy-policy.html#tr · Gizlilik bildirimi (taslak) /tiltmatch/gizlilik.html · Satın alma ve iade (taslak) /tiltmatch/satin-alma-ve-iade.html · Hesap ve veri silme (taslak) /tiltmatch/gizlilik.html#hesap-silme
 ## OkulNet (Uygulama)
 Sayfa: TR /projeler/okulnet/ · EN /en/projects/okulnet/ · DE /de/projekte/okulnet/
@@ -40,10 +40,10 @@ Teknoloji: Flutter, Dart, Firebase, Android
 Ne işe yarar: Okulun duyuruları, ders programı, yoklaması ve veli görüşmeleri tek uygulamada. Herkes kendi rolüne göre ekran görür.
 - Şu anki ders ve okulun gündemi bir bakışta. Üstte o an işleyen ders ve günün akışı, altında duyurular durur. Duyurular yeni, sınıfım, dosyalı ve resimli diye süzülür. Okul önemli duyuruyu en üste sabitler.
 - Duyuru yalnız ilgili kişilere gider. Duyuruyu yazan kişi kime gideceğini seçer: herkes, öğrenciler ya da veliler; tüm okul, bir sınıf düzeyi ya da tek şube. Resim, dosya ve anket eklenir. Duyurular 30 gün sonra kendiliğinden silinir; istenen duyuru saklanır.
-- Haftanın programı, saatleri ve derslikleriyle. Şube seçilir, gün sekmeleriyle hafta gezilir. Her derste saat, öğretmen ve derslik yazar; o an işleyen ders işaretlidir, öğle arası araya girer.
-- Yoklama birkaç dokunuşta, veli hemen haberdar. Öğretmen dersini seçer, her öğrenci için Geldi ya da Yok işaretler; “Hepsi geldi” ile tek seferde de olur. Kaydedince yok yazılan öğrencinin velisine bildirim gider. İşaretler sıradaki derse taşınır, değişen varsa düzeltilir.
+- Haftanın programı, saatleri ve derslikleriyle. Şube seçilir, gün sekmeleriyle hafta gezilir. Her derste saat, öğretmen ve derslik yazar; o an işleyen ders işaretlidir, öğle arası araya girer. Yönetici okulun programını PDF olarak yükler, okunan programı ekranda düzeltir.
+- Yoklama birkaç dokunuşta, veli hemen haberdar. Öğretmen tarihi ve şubeyi seçer, kendi dersleri kartlarda görünür. Her öğrenci için Geldi ya da Yok işaretler; “Hepsi geldi” ile tek seferde de olur. Kaydedince yok yazılan öğrencinin velisine bildirim gider ve gelmeyen numaralar deftere geçirmek için listelenir. Yönetici şube başına eksik yoklamayı görür. İşaretler sıradaki derse taşınır, değişen varsa düzeltilir.
 - Öğretmenin boş saatinden randevu. Veli öğretmeni seçer, müsait saatlerden birini ister. Öğretmen onaylayınca bildirim gelir; sıradaki randevu ekranın üstünde görünür.
-- Hesabı okul açar, şifreyi kişi kendisi seçer. Okul her kullanıcıya bir etkinleştirme kartı verir. Karttaki QR okutulur ya da altındaki kod yazılır; kullanıcı adını ve şifreyi kişi kendisi belirler. Uygulama Türkçe ve İngilizce.
+- Hesabı okul açar, şifreyi kişi kendisi seçer. Okul öğrenci, öğretmen ve yöneticiye bir etkinleştirme kartı verir. Öğrenciler e-Okul listesinden toplu eklenir, kartlar PDF olarak basılır; kodlar 3 gün geçerlidir. Veli kodunu okuldan, öğrenciden ya da diğer veliden alır ve başka bir çocuğunu da aynı hesaba ekler. Karttaki QR okutulur ya da altındaki kod yazılır; kullanıcı adını ve şifreyi kişi kendisi belirler. Uygulama Türkçe ve İngilizce.
 Belgeler: Gizlilik politikası /okulnet/privacy-policy.html · Gizlilik bildirimi (taslak) /okulnet/gizlilik.html · Hesap ve veri silme (taslak) /okulnet/gizlilik.html#hesap-silme
 ## ResVasyon (Uygulama)
 Sayfa: TR /projeler/resvasyon/ · EN /en/projects/resvasyon/ · DE /de/projekte/resvasyon/
@@ -53,10 +53,10 @@ Test katılımı: Test sürümü henüz açık değil.
 Reklam ve satın alma: Reklam eklenmesi planlanıyor.
 Teknoloji: Flutter, Dart, Firebase
 Ne işe yarar: Restoranda masa, berberde ya da güzellik salonunda randevu. İkisi de aynı uygulamadan, kayıtlı ve onaylı.
-- Mekânı mutfağa, semte ya da hizmete göre bul. Restoranlar, berberler ve güzellik salonları kategoriye ayrılır. Her mekânın menüsü ya da hizmetleri, puanı ve yorumları görünür. Yorumu yalnız o mekânda randevusu tamamlanmış müşteri yazar. Beğenilen mekân favorilere eklenir.
+- Mekânı mutfağa, semte ya da hizmete göre bul. Restoranlar, berberler ve güzellik salonları kategoriye ayrılır. Her mekânın menüsü ya da hizmetleri, puanı ve yorumları görünür. Yorumu yalnız o mekânda randevusu tamamlanmış müşteri yazar. Liste puana göre sıralanabilir. Beğenilen mekân favorilere eklenir.
 - Kişi sayısını seç, masayı uygulama bulsun. Tarih ve saat seçilir, dolu saatler kapalı görünür. Uygulama kişi sayısına uyan en küçük boş masayı kendisi atar.
 - Boş saatler, hizmetin süresine göre çıkar. Önce hizmet, sonra usta seçilir. Uygulama ustanın çalışma saatlerine ve hizmetin süresine bakar; yalnız o süreye sığan saatleri açık bırakır.
-- Her rezervasyon bir QR kart. Yaklaşan ve geçmiş rezervasyonlar ayrı durur; işletmede QR kart gösterilir. Randevuya yaklaşık iki saat kala hatırlatma gelir. Hesap açmadan deneme modunda da rezervasyon yapılabilir.
+- Her rezervasyon bir QR kart. Yaklaşan ve geçmiş rezervasyonlar ayrı durur; işletmede QR kart gösterilir. Yaklaşan bir rezervasyon iptal edilebilir; boşalan saat yeniden açılır. Randevuya yaklaşık iki saat kala hatırlatma gelir. Hesap açmadan deneme modunda da rezervasyon yapılabilir.
 Belgeler: Gizlilik politikası (taslak) /resvasyon/gizlilik.html · KVKK aydınlatma metni (taslak) /resvasyon/kvkk-aydinlatma-metni.html · Hesap ve veri silme (taslak) /resvasyon/gizlilik.html#hesap-silme
 ## Sprout (Uygulama)
 Sayfa: TR /projeler/sprout/ · EN /en/projects/sprout/ · DE /de/projekte/sprout/
@@ -69,8 +69,8 @@ Ne işe yarar: Her alışkanlık bir saksı bitkisi. Tamamladıkça büyür, unu
 - Sula’ya dokun, bitki bir sonraki evreye uzansın. Alışkanlığı tamamladığında saksı kısa bir sıçrama yapar, bitki yeni puanına doğru büyür, seri sayacı artar. Günlük tamamlama 4, haftalık 15 puan getirir. Seri sürdükçe her dönem %10 daha hızlı büyür, en fazla iki katına kadar.
 - Tohumdan tam büyümüş bitkiye. Puan 0’dan 100’e çıkar, bitki beş evreden geçer. Dört tür var: gül, ayçiçeği, elma ağacı ve kaktüs.
 - Üç gün üst üste kaçırılırsa bitki solar. Bir dönemlik kaçırma hoş görülür, sonra puan düşmeye başlar. Günlük alışkanlıkta üç gün, haftalıkta iki hafta kaçırılınca gövde sarkar, yapraklar düşer, renk solar. Yeniden sulanınca bitki toparlanır. Tatile çıkarken alışkanlık duraklatılır, seri bozulmaz.
-- Ne kadar düzenli olduğunu gör. Son 7 ya da 30 günün günlük tamamlama oranı, haftalık oran, en uzun seri ve toplam sulama sayısı. Her alışkanlığın kendi serisi ayrıca görünür.
-- Bahçen telefonunda kalır. Ayrı hatırlatmalar: Her alışkanlık için ayrı saatte yerel hatırlatma. İnternetsiz: Kayıtlar telefondaki SQLite veritabanında durur. Yedek: Bahçeni dışa aktar, yeni telefonda içe aktar.
+- Ne kadar düzenli olduğunu gör. Son 7 ya da 30 günün günlük tamamlama oranı, haftalık oran, en uzun seri ve toplam sulama sayısı. Her alışkanlığın kendi serisi ayrıca görünür. Geçmiş takviminde eski bir günü sonradan düzeltebilirsin; puan ve seri yeniden hesaplanır. Sıklığı değiştirince yeni puan, evre ve seri onaydan önce görünür.
+- Bahçen telefonunda kalır. Ayrı hatırlatmalar: Her alışkanlık için ayrı saatte yerel hatırlatma. İnternetsiz: Kayıtlar telefondaki SQLite veritabanında durur. Yedek: Bahçeni dışa aktar, yeni telefonda içe aktar. Sıfırlamadan önce otomatik yedek alınır; sıfırlamayı geri alabilirsin.
 Belgeler: Gizlilik politikası /sprout/gizlilik.html · Kullanım koşulları /sprout/kullanici-sozlesmesi.html
 ## Blok Bulmaca (Oyun)
 Sayfa: TR /projeler/blok-bulmaca/ · EN /en/projects/blok-bulmaca/ · DE /de/projekte/blok-bulmaca/
@@ -81,9 +81,9 @@ Reklam ve satın alma: Reklam ve uygulama içi satın alma planlanıyor.
 Teknoloji: Godot 4, GDScript, Android
 Ne işe yarar: Parçaları 8 × 8 tahtaya yerleştir, dolan satır ve sütunlar temizlensin. Kısa molalar için: aç, birkaç hamle yap, kaldığın yerden devam et.
 - Üç parça, bir tahta, temiz çizgiler. Tepside üç parça gelir. Parçayı sürüklerken silüeti, bırakınca nereye oturacağını gösterir. Dolan satır ve sütunlar temizlenir; aynı hamlede birden fazlası kombo yapar. Hiçbir parça sığmazsa oyun biter.
-- Aynı tahta, dört farklı oyun. Sonsuz modda rekorunu geliştirirsin. Macerada 24 bölüm var; her bölümde verilen çizgi hedefini tek tepsiyle tamamlarsın, ilk denemede geçersen üç yıldız alırsın. Günlük bulmaca takvimden seçilir, geçmiş günler de açılır. Zamana karşı modda hazır sürelerden birini ya da kendi süreni seçersin. Sonsuz ve Zamana Karşı, ayarlardan 9 × 9 ya da 10 × 10 tahtayla da oynanır.
-- Aynı süre, iki tahta, kim daha çok puan toplar? Bir oyuncu odayı kurar ve süreyi seçer; diğeri oda kodunu yazar. İkisi de hazır olunca maç başlar, sonunda rövanş istenir. Aynı Wi-Fi’de internet gerekmez; internet üzerinden de oynanır.
-- Gece, Orman, Şafak. Üç renk teması, ses ve titreşim ayarları. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Seçtiğin tema yukarıdaki tahtaya da geçer.
+- Aynı tahta, dört farklı oyun. Sonsuz modda rekorunu geliştirirsin. Macerada 24 bölüm var; her bölümde verilen çizgi hedefini tek tepsiyle tamamlarsın, ilk denemede geçersen üç, en çok üç denemede geçersen iki yıldız alırsın. Günlük bulmaca takvimden seçilir, geçmiş günler de açılır. Zamana karşı modda hazır sürelerden birini ya da kendi süreni seçersin. Sonsuz ve Zamana Karşı, ayarlardan 9 × 9 ya da 10 × 10 tahtayla da oynanır.
+- Aynı süre, iki tahta, kim daha çok puan toplar? Bir oyuncu odayı kurar ve süreyi seçer; diğeri oda kodunu yazar. İkisi de hazır olunca maç başlar, sonunda rövanş istenir. Maç aynı Wi-Fi ya da hotspot üzerinden, yerel ağda oynanır; internet gerekmez.
+- Gece, Orman, Şafak, Banyo. Dört tema, ses ve titreşim ayarları. Banyo teması fayans zemin, porselen çerçeve ve kendi blok çizimleriyle gelir. Ayarlardan cihazındaki bir fotoğrafı seçersen tahtanın dolu karelerinde görünür; değiştirebilir ya da kaldırabilirsin. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Gece, Orman ya da Şafak’ı seçersen yukarıdaki tahtaya da geçer.
 Belgeler: Gizlilik politikası (taslak) /blok-bulmaca/gizlilik.html
 ## Last Hope (Oyun)
 Sayfa: TR /projeler/last-hope/ · EN /en/projects/last-hope/ · DE /de/projekte/last-hope/
@@ -94,22 +94,22 @@ Reklam ve satın alma: Reklam ve uygulama içi satın alma planlanıyor.
 Teknoloji: Unreal Engine 5, C++, Android
 Ne işe yarar: Salgın şehirleri birbirinden koparmış. Hayatta kalanlar tank boyutunda zırhlı bir kara üssünde. Sen savaş uçağıyla havadan eşlik ediyor, sürüler yaklaşırken yolu açık tutuyorsun.
 - Kavşaktan terminale, üç dalga. Görev subayın telsiz brifingiyle başlar. İlk rota Tokyo’da: kara üssü kavşakta sağa döner ve kargo terminaline ilerler. Yolda 15, 25 ve 35 yaratıktan oluşan üç dalga üst üste biner; dokuzu baştan sokakta bekler. Yürüyenlerin yanında hızlı mutantlar, zincirleme patlayan Şişkin ve zırhlı Kabuklu gelir. Minimap rotayı, aracı ve yaratıkları gösterir.
-- Seri top ve gecikmeli alan atışı, tek nişangâh. Ekranın ortasındaki sabit nişangâh iki silahın ortak hedefi. Mühimmat sınırsız. Seri top yaklaşık 20 atışta ısınır ve iki saniye kadar kilitlenir; ara verince soğur. Alan atışında üç hak var, sonuncusu daha güçlü; ardından sekiz saniyede dolar. Otomatik taret konvoyu destekler.
-- Görevde kart seç, hangarda kalıcı güçlen. Seviye atlayınca üç karttan biri seçilir; görev boyunca iki yenileme hakkı var. Altı kartın dördü yeniden seçilebilir, ikisi görevde bir kez alınır. Kartlar sorti bitince sıfırlanır. Zafer ya da en az beş yaratığın düşürüldüğü bir yenilgi hangara bir parça kazandırır; parçalar taretin dört kalıcı yükseltmesine harcanır. Her zafer bir de cephane kutusu verir; içinden çıkan ekipman hangarda kuşanılır.
-- Japonya, Avrupa, Amerika. Subayın eşi, salgınla bağlantılı virüsü keşfeden araştırmacı. Kesik bir telsiz kaydı izini Tokyo’dan Avrupa’ya, oradan Boston’a götürür. Viyana, Prag ve Rotterdam’da her şehrin kendi görevi var; Prag ve Boston’da yolu iki evreli büyük bir mutant keser. Boston’da iki telsiz kanalından birini seçersin; seçimin iki sondan birini açar. Konuşmalar Türkçe seslendirilir ve altyazıyla gösterilir.
+- Seri top ve gecikmeli alan atışı, tek nişangâh. Ekranın ortasındaki sabit nişangâh iki silahın ortak hedefi; silah düğmesine dokunarak ikisi arasında geçilir. Mühimmat sınırsız. Seri top yaklaşık 20 atışta ısınır ve iki saniye kadar kilitlenir; ara verince soğur. Alan atışında üç hak var, sonuncusu daha güçlü; ardından sekiz saniyede dolar. Otomatik taret konvoyu destekler.
+- Görevde kart seç, hangarda kalıcı güçlen. Seviye atlayınca üç kart kendiliğinden açılır ve biri seçilir. Her kart Sıradan, Nadir ya da Destansı çıkar; gücü ve süresi buna bağlıdır. Görev boyunca iki yenileme hakkı var. Altı kartın dördü yeniden seçilebilir, ikisi görevde bir kez alınır. Kartlar sorti bitince sıfırlanır. Zafer ya da en az beş yaratığın düşürüldüğü bir yenilgi hangara bir parça kazandırır; parçalar taretin dört kalıcı yükseltmesine harcanır.
+- Japonya, Avrupa, Amerika. Subayın eşi, salgınla bağlantılı virüsü keşfeden araştırmacı. Kesik bir telsiz kaydı izini Tokyo’dan Avrupa’ya, oradan Boston’a götürür. Viyana, Prag ve Rotterdam’da her şehrin kendi görevi var; Prag ve Boston’da yolu iki evreli büyük bir mutant keser. Kayıp frekans rotasında Mio ve iki yakını Liman’daki bir çadırda yardım bekler; kurtarma süreli. Görevden önce Hikâye, Standart ya da Kâbus seçilir; düşman hızı, dayanıklılığı ve konvoyun aldığı hasar buna göre değişir. Boston’da iki telsiz kanalından birini seçersin; seçimin iki sondan birini açar. Konuşmalar Türkçe seslendirilir ve altyazıyla gösterilir.
 Belgeler: Gizlilik politikası (taslak) /last-hope/gizlilik.html
 ## AM0 Engine (Oyun motoru)
 Sayfa: TR /projeler/am0-engine/ · EN /en/projects/am0-engine/ · DE /de/projekte/am0-engine/
-Özet: Gelecek 2D ve 2.5D oyunlarımız için sıfırdan yazdığımız oyun motoru.
+Özet: Gelecek 2D, 2.5D ve 3D oyunlarımız için sıfırdan yazdığımız oyun motoru.
 Durum: Geliştiriliyor; henüz yayında değil. Tahmini çıkış: 2027. Aşama: Geliştirme. Henüz sürüm numarası yok, erken geliştirme.
 Test katılımı: Test sürümü henüz açık değil.
 Reklam ve satın alma: Reklam ve uygulama içi satın alma yok.
 Teknoloji: C++20, SDL3, Android, PC
-Ne işe yarar: Oyunlarımızın telefonda ve PC’de aynı çalışması için C++20 ve SDL3 üzerine kendi motorumuzu yazıyoruz. Motor, onu sınayan küçük bir oyunla birlikte büyüyor.
-- Üç katman yazıldı, gerisi sırada. Motor alttan üste katmanlar hâlinde kuruluyor. Yazılan katmanlar örnek oyunu çalıştırıyor; sahne, fizik, ses ve diğerleri depoda klasör olarak sırasını bekliyor.
+Ne işe yarar: Oyunlarımızın telefonda ve PC’de aynı çalışması için C++20 ve SDL3 üzerine kendi motorumuzu yazıyoruz. Motor, onu sınayan üç örnek oyunla birlikte büyüyor.
+- Ağ ve araçlar dışında her katman yazıldı. Motor alttan üste katmanlar hâlinde kuruluyor. Sahne, fizik, ses, varlıklar, arayüz ve kayıt yazıldı; çizim katmanı artık ışıklı 3D mesh de çiziyor. Sahne editöründe hiyerarşi, özellikler paneli, 2D ve 3D sahne görünümü var.
 - Oyun mantığı saniyede tam 60 adım atar. Ekran saniyede kaç kare çizerse çizsin, oyun mantığı sabit 1/60 saniyelik adımlarla ilerler. Aynı girdi her cihazda aynı sonucu verir. Oyun mantığı çizimden ayrı olduğu için testler oyunu ekran açmadan adım adım oynatır.
 - Oyun 450 × 800 düşünür, ekran neyse ona sığar. Oyun kendi sabit çözünürlüğünde çizilir. Motor bu görüntüyü telefonun, tabletin ya da monitörün oranına ölçekleyip ortalar; oyun kodu ekran boyutunu bilmek zorunda kalmaz.
-- Yıldız Avı: yıldızı topla, bloktan kaç. Motorun ilk oyunu. 3 can ile başlarsın; yıldız 1 puan getirir, blok bir can götürür, en iyi skor tutulur. Zaman geçtikçe düşenler hızlanır ve sıklaşır. Testler ekran görüntülerini karşılaştırarak çizimin bozulmadığını denetler.
+- Yıldız Avı: yıldızı topla, meteordan kaç. Motorun ilk örnek oyunu. 3 can ile başlarsın; yıldız 1 puan getirir, meteor bir can götürür, en iyi skor tutulur. Zaman geçtikçe düşenler hızlanır ve sıklaşır. Art arda üç yıldız seri göstergesini açar; oyun kumandayla da oynanır. Yanında iki örnek daha var: vinçten sandık bırakıp kule kurduğun Kutu Kulesi ve üç şeritli 3D koşu Küp Koşusu.
 Belgeler: Gizlilik bildirimi (taslak) /am0-engine/gizlilik.html
 
 # Ekip

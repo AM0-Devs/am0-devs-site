@@ -154,13 +154,13 @@ export function tiltDemo(copy) {
 export const tiltMini = (copy) => `<div class="tilt-mini"><div class="tilt-mini-phone"><span class="tilt-back"></span><span class="tilt-edge is-b"></span>
           <div class="tilt-mini-screen">${list(copy.home.tilt.players, (name, index) => `<span class="tm-side tm-${index}"><small>${name}</small><b>${index ? '4:12' : '4:37'}</b></span>`)}</div></div></div>`;
 
-// AM0 Engine'in bölümleri, alttan üste. done: kodu yazılmış bölüm; diğerleri depoda klasör olarak sırada.
+// AM0 Engine'in bölümleri, alttan üste. done: kodu yazılmış bölüm; diğerleri sırada.
 const engineLayers = [
   ['core · platform', true],
   ['render', true],
-  ['scene · physics · audio', false],
-  ['assets · ui · save · net', false],
-  ['editor · tools', false],
+  ['scene · physics · audio', true],
+  ['assets · ui · save · editor', true],
+  ['net · tools', false],
 ];
 export function engineStack(copy) {
   const t = copy.home.engine;
