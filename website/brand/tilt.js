@@ -138,7 +138,7 @@
 })();
 
 // Eğim göstergesi ([data-tilt-gauge], ürün sayfası): aynı kural sayılarla. Kaydırıcı ya da ok tuşları açıyı verir;
-// dokunulmazsa kısa bir döngü oynar. Kadranda açı 5 kat büyütülür; altındaki dik telefon gerçek açı kadar yatar.
+// dokunulmazsa kısa bir döngü oynar. Kadranda açı 5 kat büyütülür; altındaki dik telefon uzun ekseni çevresinde döner (3 kat).
 (() => {
   const ENTER = 8;
   const EXIT = 3.5;

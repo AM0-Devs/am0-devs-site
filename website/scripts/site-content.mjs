@@ -69,6 +69,9 @@ export const content = {
     // Sohbet botu (brand/chat.js). verify: contact.verify'ın üstüne yazılan, sohbete özgü doğrulama metinleri.
     chat: {
       open: 'Soru sor', title: 'AM0 Devs asistanı', close: 'Kapat',
+      greet: 'Merhaba, ben AM0’ın maskotu. Uygulamalarımızı, oyunlarımızı ve ekibimizi bana sorabilirsin.',
+      status: { ready: 'Yapay zekâ asistanı', typing: 'Yazıyor…' },
+      suggest: ['TiltMatch nedir?', 'Sprout’ta neler var?', 'Ekipte kimler var?'],
       intro: 'Yalnız AM0 Devs ve ürünleri hakkında yanıtlar. Yapay zekâ yanıtıdır, hata yapabilir.',
       privacy: 'İletiler yanıt üretmek için Anthropic’e gönderilir; kişisel bilgi yazma.',
       log: 'Sohbet', you: 'Sen', bot: 'Asistan', label: 'Sorun', placeholder: 'Örneğin: TiltMatch nedir?', send: 'Gönder', thinking: 'Yanıt yazılıyor…',
@@ -105,7 +108,7 @@ export const content = {
       whatTitle: 'Ne yapıyoruz',
       apps: { title: 'Günlük işler için uygulamalar', text: 'Uygulamalarımızı Flutter ile yazıyoruz. TiltMatch ve OkulNet Google Play’de; ResVasyon ve Sprout geliştiriliyor, tahmini çıkış 2027.', link: 'Uygulamalara bak' },
       games: { title: 'İki oyun, iki ayrı araç', text: 'Kısa molalar için Blok Bulmaca’yı Godot 4 ile, Last Hope’u Unreal Engine 5 ile yapıyoruz. İkisinin de tahmini çıkışı 2027.', link: 'Oyunlara bak' },
-      engine: { title: 'Kendi oyun motorumuz', text: 'AM0 Engine’i C++20 ve SDL3 ile sıfırdan yazıyoruz. 2D ve 2.5D oyunlar için tasarlanıyor; hedef mobil ve PC. Motorla birlikte küçük bir test oyunu da büyüyor.', link: 'AM0 Engine’i incele' },
+      engine: { title: 'Kendi oyun motorumuz', text: 'AM0 Engine’i C++20 ve SDL3 ile sıfırdan yazıyoruz. 2D, 2.5D ve 3D oyunlar için tasarlanıyor; hedef mobil ve PC. Motoru üç örnek oyunla deniyoruz.', link: 'AM0 Engine’i incele' },
       howTitle: 'Nasıl çalışıyoruz',
       how: [
         { title: 'Değişiklikler pull request ile gelir', text: 'Kod ve içerik değişiklikleri GitHub’da pull request olarak açılır ve bir ekip üyesi inceler.' },
@@ -280,6 +283,9 @@ export const content = {
     footerSocial: 'Community',
     chat: {
       open: 'Ask a question', title: 'AM0 Devs assistant', close: 'Close',
+      greet: 'Hi, I’m the AM0 mascot. Ask me about our apps, games and team.',
+      status: { ready: 'AI assistant', typing: 'Typing…' },
+      suggest: ['What is TiltMatch?', 'What can Sprout do?', 'Who is on the team?'],
       intro: 'Answers only about AM0 Devs and its products. This is an AI reply and can be wrong.',
       privacy: 'Messages are sent to Anthropic to generate replies. Don’t include personal information.',
       log: 'Conversation', you: 'You', bot: 'Assistant', label: 'Your question', placeholder: 'For example: What is TiltMatch?', send: 'Send', thinking: 'Writing a reply…',
@@ -316,7 +322,7 @@ export const content = {
       whatTitle: 'What we do',
       apps: { title: 'Apps for everyday tasks', text: 'We build our apps with Flutter. TiltMatch and OkulNet are on Google Play; ResVasyon and Sprout are in development, expected in 2027.', link: 'See the apps' },
       games: { title: 'Two games, two different tools', text: 'We’re making Blok Bulmaca, a puzzle for short breaks, in Godot 4 and Last Hope in Unreal Engine 5. Both are expected in 2027.', link: 'See the games' },
-      engine: { title: 'Our own game engine', text: 'We’re writing AM0 Engine from scratch in C++20 with SDL3. It’s designed for 2D and 2.5D games on mobile and PC, and a small test game grows alongside it.', link: 'Explore AM0 Engine' },
+      engine: { title: 'Our own game engine', text: 'We’re writing AM0 Engine from scratch in C++20 with SDL3. It’s designed for 2D, 2.5D, and 3D games on mobile and PC, and we test it with three sample games.', link: 'Explore AM0 Engine' },
       howTitle: 'How we work',
       how: [
         { title: 'Changes come in as pull requests', text: 'Code and content changes are opened as pull requests on GitHub, and a team member reviews them.' },
@@ -490,6 +496,9 @@ export const content = {
     footerSocial: 'Community',
     chat: {
       open: 'Frage stellen', title: 'AM0 Devs Assistent', close: 'Schließen',
+      greet: 'Hallo, ich bin das AM0-Maskottchen. Frag mich nach unseren Apps, Spielen und dem Team.',
+      status: { ready: 'KI-Assistent', typing: 'Schreibt…' },
+      suggest: ['Was ist TiltMatch?', 'Was kann Sprout?', 'Wer ist im Team?'],
       intro: 'Antwortet nur zu AM0 Devs und unseren Produkten. Die Antworten stammen von einer KI und können Fehler enthalten.',
       privacy: 'Nachrichten werden zur Beantwortung an Anthropic gesendet. Gib keine persönlichen Daten ein.',
       log: 'Unterhaltung', you: 'Du', bot: 'Assistent', label: 'Deine Frage', placeholder: 'Zum Beispiel: Was ist TiltMatch?', send: 'Senden', thinking: 'Antwort wird geschrieben…',
@@ -526,7 +535,7 @@ export const content = {
       whatTitle: 'Was wir machen',
       apps: { title: 'Apps für den Alltag', text: 'Unsere Apps schreiben wir mit Flutter. TiltMatch und OkulNet gibt es bei Google Play; ResVasyon und Sprout sind in Entwicklung und erscheinen voraussichtlich 2027.', link: 'Zu den Apps' },
       games: { title: 'Zwei Spiele, zwei Werkzeuge', text: 'Blok Bulmaca, ein Puzzle für kurze Pausen, entsteht mit Godot 4, Last Hope mit Unreal Engine 5. Beide erscheinen voraussichtlich 2027.', link: 'Zu den Spielen' },
-      engine: { title: 'Unsere eigene Spiel-Engine', text: 'AM0 Engine schreiben wir mit C++20 und SDL3 von Grund auf. Sie ist für 2D- und 2.5D-Spiele auf Mobilgeräten und PC gedacht; ein kleines Testspiel wächst mit ihr.', link: 'AM0 Engine ansehen' },
+      engine: { title: 'Unsere eigene Spiel-Engine', text: 'AM0 Engine schreiben wir mit C++20 und SDL3 von Grund auf. Sie ist für 2D-, 2.5D- und 3D-Spiele auf Mobilgeräten und PC gedacht; wir testen sie mit drei Beispielspielen.', link: 'AM0 Engine ansehen' },
       howTitle: 'So arbeiten wir',
       how: [
         { title: 'Änderungen kommen per Pull Request', text: 'Änderungen an Code und Inhalten werden auf GitHub als Pull Request eingereicht, und ein Teammitglied prüft sie.' },

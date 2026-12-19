@@ -68,15 +68,13 @@ function tiltGauge(ctx) {
   const tick = (v, label) => `<g class="tg-tick"><path d="M${point(v, R - 16)}L${point(v, R + 12)}"/><text x="${point(v, R + 32).split(' ')[0]}" y="${point(v, R + 32).split(' ')[1]}">${label}</text></g>`;
   const fmt = (n) => String(n).replace('.', ctx.language === 'en' ? '.' : ',');
   return `<div class="tg" data-tilt-gauge data-text='${attrJson({ states: t.states, players })}' role="group" aria-label="${t.label}">
-        <svg class="tg-svg" viewBox="-215 -205 430 402" aria-hidden="true">
+        <svg class="tg-svg" viewBox="-215 -205 430 226" aria-hidden="true">
           ${arc(-18, -8, 'tg-zone tg-l')}${arc(-8, -3.5, 'tg-zone tg-hy')}${arc(-3.5, 3.5, 'tg-zone tg-n')}${arc(3.5, 8, 'tg-zone tg-hy')}${arc(8, 18, 'tg-zone tg-r')}
           ${tick(-18, '18°')}${tick(-8, '8°')}${tick(-3.5, fmt(3.5) + '°')}${tick(0, '0°')}${tick(3.5, fmt(3.5) + '°')}${tick(8, '8°')}${tick(18, '18°')}
           <g class="tg-needle" style="--a:-10"><path d="M0 0L0 -${R - 4}"/><circle r="9"/></g>
           <text class="tg-deg" x="0" y="-62">−10°</text>
-          <path class="tg-plumb" d="M0 20V172"/>
-          <g class="tg-phone" style="--a:-10"><rect class="tg-body" x="-31" y="34" width="62" height="124" rx="12"/><rect class="tg-glass" x="-26" y="39" width="52" height="114" rx="8"/><path class="tg-ear" d="M-7 46H7"/></g>
-          <text class="tg-cap" x="0" y="190">${t.front}</text>
         </svg>
+        <div class="tg-front" aria-hidden="true"><div class="tg-phone" style="--a:-10"><i class="tg-edge is-l"></i><i class="tg-edge is-r"></i><i class="tg-glass"></i><i class="tg-ear"></i></div><span class="tg-cap">${t.front}</span></div>
         <div class="tg-turn" aria-live="polite"><span class="tg-p is-on" data-p="0">${players[0]}</span><span class="tg-state" data-state>${t.states.switched.replace('{player}', players[0])}</span><span class="tg-p" data-p="1">${players[1]}</span></div>
         <label class="tg-slider"><span>${t.left}</span><input type="range" min="-18" max="18" step="0.5" value="-10" aria-label="${t.slider}"><span>${t.right}</span></label>
       </div>`;
@@ -298,10 +296,11 @@ function hopeStory(ctx) {
 // ---------- AM0 Engine ----------
 function engineModules(ctx) {
   const m = ctx.pc.engine.modules;
-  const done = ['core', 'platform', 'render'];
-  const next = ['scene', 'physics', 'audio', 'assets', 'ui', 'save', 'net', 'editor', 'tools'];
+  const done = ['core', 'platform', 'render', 'scene', 'physics', 'audio', 'assets', 'ui', 'save', 'editor'];
+  const next = ['net', 'tools'];
+  // Kaydırma (--i) satır sayısından bağımsız 0..2 aralığında kalır; uzun listede kartlar kenardan taşmaz.
   return `<div class="em">
-        <ol class="em-done">${done.map((name, index) => `<li style="--i:${index}"><b>${name}</b><span>${m[name]}</span></li>`).join('')}</ol>
+        <ol class="em-done">${done.map((name, index) => `<li style="--i:${Math.round((index * 2) / (done.length - 1))}"><b>${name}</b><span>${m[name]}</span></li>`).join('')}</ol>
         <p class="em-label"><i class="is-done"></i>${ctx.copy.home.engine.done}<i></i>${ctx.copy.home.engine.next}</p>
         <ul class="em-next">${next.map((name) => `<li><b>${name}</b><span>${m[name]}</span></li>`).join('')}</ul>
       </div>`;
