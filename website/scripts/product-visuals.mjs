@@ -74,7 +74,7 @@ function tiltGauge(ctx) {
           <g class="tg-needle" style="--a:-10"><path d="M0 0L0 -${R - 4}"/><circle r="9"/></g>
           <text class="tg-deg" x="0" y="-62">−10°</text>
         </svg>
-        <div class="tg-front" aria-hidden="true"><div class="tg-phone" style="--a:-10"><i class="tg-edge is-l"></i><i class="tg-edge is-r"></i><i class="tg-glass"></i><i class="tg-ear"></i></div><span class="tg-cap">${t.front}</span></div>
+        <div class="tg-front" aria-hidden="true"><div class="tg-phone" style="--a:-10"><i class="tg-glass"></i><i class="tg-ear"></i></div><span class="tg-cap">${t.front}</span></div>
         <div class="tg-turn" aria-live="polite"><span class="tg-p is-on" data-p="0">${players[0]}</span><span class="tg-state" data-state>${t.states.switched.replace('{player}', players[0])}</span><span class="tg-p" data-p="1">${players[1]}</span></div>
         <label class="tg-slider"><span>${t.left}</span><input type="range" min="-18" max="18" step="0.5" value="-10" aria-label="${t.slider}"><span>${t.right}</span></label>
       </div>`;
