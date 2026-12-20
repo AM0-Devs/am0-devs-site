@@ -11,36 +11,37 @@
 
   /* Marka */
   --red: #c4281e;
-  --red-ink: light-dark(#b0231a, #ff8073);
+  --red-ink: light-dark(#a8221a, #ff8a7c);
 
-  /* Yüzeyler ve metin */
-  --bg: light-dark(#fbfaf8, #0f0d0d);
-  --surface: light-dark(#ffffff, #181414);
-  --surface-2: light-dark(#f3efeb, #211b1a);
-  --surface-3: light-dark(#e8e1dc, #2d2523);
-  --ink: light-dark(#17110f, #f5f0ee);
-  --muted: light-dark(#5b524f, #b5aba8);
-  --line: light-dark(#e3dcd7, #322a28);
-  --line-strong: light-dark(#c9beb8, #4a3f3c);
+  /* Yüzeyler ve metin: açıkta sıcak kağıt, koyuda sıcak kömür; yüzeyler katman katman yükselir */
+  --bg: light-dark(#f6f2ec, #1a1614);
+  --surface: light-dark(#fffcf8, #231e1b);
+  --surface-2: light-dark(#eee8df, #2c2622);
+  --surface-3: light-dark(#e2d9cd, #383029);
+  --ink: light-dark(#1c1411, #f4ece4);
+  --muted: light-dark(#5a4e46, #bcafa4);
+  --line: light-dark(#e0d6ca, #3a322c);
+  /* Form alanı, düğme ve ilerleme izi kenarı: zemine karşı en az 3:1 */
+  --line-strong: light-dark(#9a897b, #7a6b5f);
 
   /* Vurgu: sayfada marka kırmızısı, ürün sayfasında ürün rengi (aşağıdaki .theme-* blokları) */
   --accent: var(--red-ink);
-  --accent-fill: light-dark(#c4281e, #e0473a);
+  --accent-fill: light-dark(#c4281e, #e24b3d);
   --on-accent: light-dark(#ffffff, #1a0907);
-  --tint: light-dark(#fbebe7, #2a1613);
-  --tint-2: light-dark(#f6d9d3, #3a1c18);
-  --focus: light-dark(#b0231a, #ff9a8f);
-  --ok: light-dark(#17803d, #5ad68a);
+  --tint: light-dark(#f8e6de, #33201b);
+  --tint-2: light-dark(#f1d2c6, #45261f);
+  --focus: light-dark(#a8221a, #ffa094);
+  --ok: light-dark(#13683a, #62d892);
   /* Taslak durumu (politika sayfaları) */
-  --warn: light-dark(#8a4a00, #f2b35a);
-  --warn-bg: light-dark(#fcefd9, #2b1f0e);
+  --warn: light-dark(#7f4500, #f2b35a);
+  --warn-bg: light-dark(#f8e8cc, #33261a);
   --device: #0b0b0d;
 
-  /* Derinlik */
-  --shadow-1: 0 1px 2px light-dark(#2a17121a, #00000066), 0 2px 6px light-dark(#2a171210, #00000040);
-  --shadow-2: 0 2px 4px light-dark(#2a171212, #00000059), 0 14px 32px -10px light-dark(#2a171229, #00000099);
-  --shadow-3: 0 4px 10px light-dark(#2a171214, #00000066), 0 36px 70px -24px light-dark(#2a171240, #000000b3);
-  --edge: inset 0 0 0 1px light-dark(#17110f0d, #ffffff12);
+  /* Derinlik: gölgeler sıcak kahve (açık) / sıcak siyah (koyu) tonlu */
+  --shadow-1: 0 1px 2px light-dark(#3b22141c, #0a060573), 0 2px 8px light-dark(#3b221410, #0a06054d);
+  --shadow-2: 0 2px 4px light-dark(#3b221414, #0a060566), 0 14px 32px -10px light-dark(#3b22142e, #0a0605a6);
+  --shadow-3: 0 4px 10px light-dark(#3b221417, #0a060573), 0 36px 70px -24px light-dark(#3b221447, #0a0605bf);
+  --edge: inset 0 0 0 1px light-dark(#3b22140f, #fff3e614);
 
   /* Yazı. Kök boyut 1330 px üstünde büyür (2560'ta ~20 px); tüm rem ölçüleri onunla büyür. */
   --font: Archivo, system-ui, sans-serif;
@@ -98,14 +99,14 @@
 .theme-resvasyon { --p: light-dark(#702638, #f0b1bd); --p-bg: light-dark(#f8efea, #221217); --p-bg-2: light-dark(#f0dcd8, #331a22); --p-ink: light-dark(#281c20, #f9edef); --p-on: light-dark(#ffffff, #3a1020); }
 .theme-blok-bulmaca { --p: light-dark(#7a5a12, #e7b95f); --p-bg: light-dark(#f6efdc, #192c2c); --p-bg-2: light-dark(#ece0bf, #223a3a); --p-ink: light-dark(#28241e, #f2e9d3); --p-on: light-dark(#ffffff, #1a1408); }
 .theme-last-hope { --p: light-dark(#8a5711, #f0a84f); --p-bg: light-dark(#e7eeee, #101a1d); --p-bg-2: light-dark(#d6e1e1, #18262a); --p-ink: light-dark(#14201f, #f4ede2); --p-on: light-dark(#ffffff, #1a1209); }
-.theme-am0-engine { --p: var(--red-ink); --p-bg: light-dark(#f7ece9, #1a1111); --p-bg-2: light-dark(#efdcd7, #271817); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
+.theme-am0-engine { --p: var(--red-ink); --p-bg: light-dark(#f6e8e0, #221815); --p-bg-2: light-dark(#eed8cd, #30201b); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
 /* Ekip rütbe renkleri (ekip kartları). 1 Lider: marka kırmızısı, 2 Yardımcı lider: bronz,
    3 Kıdemli geliştirici: çelik mavisi, 4 Geliştirici: nötr gri. --p metin/vurgu (iki temada AA), --p-mark logo filigranı
    ve rütbe noktası. */
-.theme-rank-1 { --p: var(--red-ink); --p-mark: light-dark(#c4281e, #e0473a); --p-bg: light-dark(#fbebe7, #2a1613); --p-bg-2: light-dark(#f6d9d3, #3a1c18); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
+.theme-rank-1 { --p: var(--red-ink); --p-mark: light-dark(#c4281e, #e24b3d); --p-bg: light-dark(#f8e6de, #33201b); --p-bg-2: light-dark(#f1d2c6, #45261f); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
 .theme-rank-2 { --p: light-dark(#8b5220, #e8ab72); --p-mark: light-dark(#b06a2c, #d99355); --p-bg: light-dark(#f7eee4, #231a12); --p-bg-2: light-dark(#efdcc6, #34261a); --p-ink: light-dark(#2a1b0e, #f7ebde); --p-on: light-dark(#ffffff, #1c1206); }
 .theme-rank-3 { --p: light-dark(#2f5f86, #93bbe0); --p-mark: light-dark(#4a7aa6, #7ea9d4); --p-bg: light-dark(#ebf1f6, #121a23); --p-bg-2: light-dark(#d7e3ee, #1b2734); --p-ink: light-dark(#0f1d2b, #e6eef7); --p-on: light-dark(#ffffff, #0c1520); }
-.theme-rank-4 { --p: light-dark(#5d5853, #c2bab4); --p-mark: light-dark(#8c8580, #a39b96); --p-bg: light-dark(#f2f0ee, #1b1918); --p-bg-2: light-dark(#e5e1dd, #292624); --p-ink: light-dark(#1c1917, #efeae7); --p-on: light-dark(#ffffff, #161311); }
+.theme-rank-4 { --p: light-dark(#5d5853, #c2bab4); --p-mark: light-dark(#8c8580, #a39b96); --p-bg: light-dark(#f1ece6, #211d1a); --p-bg-2: light-dark(#e4ddd4, #2d2824); --p-ink: light-dark(#1c1917, #efeae7); --p-on: light-dark(#ffffff, #161311); }
 :is(.theme-okulnet, .theme-tiltmatch, .theme-sprout, .theme-resvasyon, .theme-blok-bulmaca, .theme-last-hope, .theme-am0-engine, .theme-rank-1, .theme-rank-2, .theme-rank-3, .theme-rank-4) { --accent: var(--p); --accent-fill: var(--p); --on-accent: var(--p-on); --tint: var(--p-bg); --tint-2: var(--p-bg-2); --focus: var(--p); }
 /* Her zaman koyu duran paneller (TiltMatch, Last Hope): tokenlar koyu değerlerine çözülür. */
 .is-dark { color-scheme: dark; }

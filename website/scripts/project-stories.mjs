@@ -625,7 +625,7 @@ export const stories = {
         themes: {
           kicker: 'Temalar',
           title: 'Gece, Orman, Şafak, Banyo.',
-          text: 'Dört tema, ses ve titreşim ayarları. Banyo teması fayans zemin, porselen çerçeve ve kendi blok çizimleriyle gelir. Ayarlardan cihazındaki bir fotoğrafı seçersen tahtanın dolu karelerinde görünür; değiştirebilir ya da kaldırabilirsin. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Gece, Orman ya da Şafak’ı seçersen yukarıdaki tahtaya da geçer.',
+          text: 'Dört tema, ses ve titreşim ayarları. Banyo teması fayans zemin, porselen çerçeve ve kendi blok çizimleriyle gelir. Ayarlardan cihazındaki bir fotoğrafı seçersen tahtanın dolu karelerinde görünür; değiştirebilir ya da kaldırabilirsin. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Gece, Orman ya da Şafak’ı seçersen yukarıdaki tahtaya da geçer. Banyo teması ayrıca Banyo Bulmaca adıyla ayrı bir uygulama olarak da gelir; kaydı Blok Bulmaca’dan ayrıdır.',
         },
       },
     },
@@ -658,7 +658,7 @@ export const stories = {
         themes: {
           kicker: 'Themes',
           title: 'Night, Forest, Dawn, Bathroom.',
-          text: 'Four themes, plus sound and vibration settings. The Bathroom theme brings a tiled background, a porcelain frame, and its own block art. Pick a photo from your device in settings and it shows in the filled squares of the board; you can change or remove it. With color-blind patterns on, each block color carries its own mark. Night, Forest, or Dawn also applies to the board above.',
+          text: 'Four themes, plus sound and vibration settings. The Bathroom theme brings a tiled background, a porcelain frame, and its own block art. Pick a photo from your device in settings and it shows in the filled squares of the board; you can change or remove it. With color-blind patterns on, each block color carries its own mark. Night, Forest, or Dawn also applies to the board above. The Bathroom theme also comes as a separate app, Banyo Bulmaca, with its own save.',
         },
       },
     },
@@ -691,7 +691,7 @@ export const stories = {
         themes: {
           kicker: 'Themen',
           title: 'Nacht, Wald, Morgengrauen, Badezimmer.',
-          text: 'Vier Themen sowie Ton- und Vibrationseinstellungen. Das Thema Badezimmer bringt Fliesenhintergrund, Porzellanrahmen und eigene Blockgrafiken. Wählst du in den Einstellungen ein Foto vom Gerät, erscheint es in den belegten Feldern; du kannst es ändern oder entfernen. Mit den Mustern für Farbenblinde trägt jede Blockfarbe ein eigenes Zeichen. Nacht, Wald oder Morgengrauen gelten auch für das Spielfeld oben.',
+          text: 'Vier Themen sowie Ton- und Vibrationseinstellungen. Das Thema Badezimmer bringt Fliesenhintergrund, Porzellanrahmen und eigene Blockgrafiken. Wählst du in den Einstellungen ein Foto vom Gerät, erscheint es in den belegten Feldern; du kannst es ändern oder entfernen. Mit den Mustern für Farbenblinde trägt jede Blockfarbe ein eigenes Zeichen. Nacht, Wald oder Morgengrauen gelten auch für das Spielfeld oben. Das Thema Badezimmer gibt es auch als eigene App, Banyo Bulmaca, mit eigenem Spielstand.',
         },
       },
     },
@@ -809,13 +809,13 @@ export const stories = {
       who: [
         ['Neden', 'Yalnız ihtiyacımız olanı taşıyan, her satırını bildiğimiz bir motor.'],
         ['Hedef', 'Mobil ve PC’de 2D, 2.5D ve 3D oyunlar.'],
-        ['Bugün', 'Ağ ve araçlar dışındaki bütün katmanlar ve sahne editörü yazıldı.'],
+        ['Bugün', 'Temel katmanlar ve sahne editörü yazıldı; Windows’ta deneniyor.'],
       ],
       sections: {
         modules: {
           kicker: 'Bölümler',
-          title: 'Ağ ve araçlar dışında her katman yazıldı.',
-          text: 'Motor alttan üste katmanlar hâlinde kuruluyor. Sahne, fizik, ses, varlıklar, arayüz ve kayıt yazıldı; çizim katmanı artık ışıklı 3D mesh de çiziyor. Sahne editöründe hiyerarşi, özellikler paneli, 2D ve 3D sahne görünümü var.',
+          title: 'Temel katmanların hepsi yazıldı.',
+          text: 'Motor alttan üste katmanlar hâlinde kuruluyor. Sahne, fizik, ses, varlıklar, arayüz ve kayıt yazıldı; çizim katmanı artık ışıklı 3D mesh de çiziyor. Sahne editöründe hiyerarşi, özellikler paneli, 2D ve 3D sahne görünümü var. Sırada oyun yardımcıları, 2D animasyon, tilemap ve parçacıklar var; çevrimiçi çok oyunculu plan dışında.',
         },
         loop: {
           kicker: 'Oyun döngüsü',
@@ -843,13 +843,13 @@ export const stories = {
       who: [
         ['Why', 'An engine that carries only what we need, and that we know line by line.'],
         ['Goal', '2D, 2.5D, and 3D games for mobile and PC.'],
-        ['Today', 'Every layer except networking and tools is written, along with a scene editor.'],
+        ['Today', 'The core layers and a scene editor are written; it’s being tested on Windows.'],
       ],
       sections: {
         modules: {
           kicker: 'Modules',
-          title: 'Every layer written except networking and tools.',
-          text: 'The engine is built bottom-up in layers. Scene, physics, audio, assets, UI, and saving are written; the render layer now draws lit 3D meshes too. The scene editor has a hierarchy, a properties panel, and 2D and 3D scene views.',
+          title: 'All the core layers are written.',
+          text: 'The engine is built bottom-up in layers. Scene, physics, audio, assets, UI, and saving are written; the render layer now draws lit 3D meshes too. The scene editor has a hierarchy, a properties panel, and 2D and 3D scene views. Next come gameplay helpers, 2D animation, tilemaps, and particles; online multiplayer is out of scope.',
         },
         loop: {
           kicker: 'Game loop',
@@ -877,13 +877,13 @@ export const stories = {
       who: [
         ['Warum', 'Eine Engine, die nur enthält, was wir brauchen, und die wir Zeile für Zeile kennen.'],
         ['Ziel', '2D-, 2.5D- und 3D-Spiele für Mobilgeräte und PC.'],
-        ['Heute', 'Alle Schichten außer Netzwerk und Werkzeugen sind geschrieben, dazu ein Szeneneditor.'],
+        ['Heute', 'Die Grundschichten und ein Szeneneditor sind geschrieben; getestet wird unter Windows.'],
       ],
       sections: {
         modules: {
           kicker: 'Module',
-          title: 'Alle Schichten geschrieben, außer Netzwerk und Werkzeugen.',
-          text: 'Die Engine entsteht Schicht für Schicht von unten nach oben. Szene, Physik, Audio, Assets, Oberfläche und Speichern sind geschrieben; die Render-Schicht zeichnet jetzt auch beleuchtete 3D-Meshes. Der Szeneneditor hat eine Hierarchie, ein Eigenschaftenfenster und 2D- und 3D-Szenenansichten.',
+          title: 'Alle Grundschichten sind geschrieben.',
+          text: 'Die Engine entsteht Schicht für Schicht von unten nach oben. Szene, Physik, Audio, Assets, Oberfläche und Speichern sind geschrieben; die Render-Schicht zeichnet jetzt auch beleuchtete 3D-Meshes. Der Szeneneditor hat eine Hierarchie, ein Eigenschaftenfenster und 2D- und 3D-Szenenansichten. Als Nächstes kommen Gameplay-Helfer, 2D-Animation, Tilemaps und Partikel; Online-Mehrspieler ist nicht geplant.',
         },
         loop: {
           kicker: 'Spielschleife',

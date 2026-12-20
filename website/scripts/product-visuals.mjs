@@ -297,7 +297,7 @@ function hopeStory(ctx) {
 function engineModules(ctx) {
   const m = ctx.pc.engine.modules;
   const done = ['core', 'platform', 'render', 'scene', 'physics', 'audio', 'assets', 'ui', 'save', 'editor'];
-  const next = ['net', 'tools'];
+  const next = ['gameplay', 'anim', 'tools'];
   // Kaydırma (--i) satır sayısından bağımsız 0..2 aralığında kalır; uzun listede kartlar kenardan taşmaz.
   return `<div class="em">
         <ol class="em-done">${done.map((name, index) => `<li style="--i:${Math.round((index * 2) / (done.length - 1))}"><b>${name}</b><span>${m[name]}</span></li>`).join('')}</ol>
