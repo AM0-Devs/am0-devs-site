@@ -1188,14 +1188,12 @@ ul.p-trio p { color: var(--muted); }
 .tg-deg { fill: currentColor; font: 760 30px var(--font); font-stretch: 116%; text-anchor: middle; font-variant-numeric: tabular-nums; }
 /* Karşıdan bakılan dik telefon. Masadaki telefonun uzun ekseni çevresindeki yatışı 3B dönüşle gösterilir (3 kat
    büyütülmüş): telefon dik kalır, eğilen yandaki kenarı görünür, gölgesi o yana kayar. */
-.tg-front { display: grid; justify-items: center; gap: var(--space-3); margin-top: calc(var(--space-2) * -1); perspective: 34rem; }
-.tg-phone { --r: calc(var(--a) * 2.4deg); position: relative; width: 9rem; aspect-ratio: 18 / 9; border-radius: .9rem; background: #2c2c36; box-shadow: inset 0 0 0 1.5px #6b6b7a, calc(var(--a) * -.35px) 1.1rem 1.4rem -.7rem #000a; transform-style: preserve-3d; transform: rotateY(var(--r)); }
-.tg-glass { position: absolute; inset: .3rem; border-radius: .65rem; transform: translateZ(.26rem); background: linear-gradient(calc(100deg + var(--a) * 2deg), transparent 40%, #ffffff24 50%, transparent 62%), color-mix(in oklab, #448aff 62%, #0d0d12); transition: background-color var(--dur-2); }
+.tg-front { display: grid; justify-items: center; gap: var(--space-3); margin-top: calc(var(--space-2) * -1); }
+/* Telefon ibreyle aynı yöne, kendi düzleminde döner (eğim 2 kat büyütülür). */
+.tg-phone { --r: calc(var(--a) * 2deg); position: relative; width: 9rem; aspect-ratio: 18 / 9; margin-block: 1.4rem; border-radius: .9rem; background: #2c2c36; box-shadow: inset 0 0 0 1.5px #6b6b7a, 0 1rem 1.4rem -.7rem #000a; rotate: var(--r); }
+.tg-glass { position: absolute; inset: .3rem; border-radius: .65rem; background: linear-gradient(calc(100deg + var(--a) * 2deg), transparent 40%, #ffffff24 50%, transparent 62%), color-mix(in oklab, #448aff 62%, #0d0d12); transition: background-color var(--dur-2); }
 .tg[data-active="1"] .tg-glass { background-color: color-mix(in oklab, #ff5252 62%, #0d0d12); background-image: linear-gradient(calc(100deg + var(--a) * 2deg), transparent 40%, #ffffff24 50%, transparent 62%), linear-gradient(color-mix(in oklab, #ff5252 62%, #0d0d12) 0 0); }
-.tg-ear { position: absolute; left: .65rem; top: 50%; width: .2rem; height: .9rem; border-radius: 1rem; background: #0d0d12b3; translate: 0 -50%; transform: translateZ(.27rem); }
-.tg-edge { position: absolute; top: .6rem; bottom: .6rem; width: .5rem; background: linear-gradient(90deg, #3a3a46, #7a7a8a 50%, #3a3a46); }
-.tg-edge.is-l { left: -.25rem; transform: rotateY(-90deg); }
-.tg-edge.is-r { right: -.25rem; transform: rotateY(90deg); }
+.tg-ear { position: absolute; left: .65rem; top: 50%; width: .2rem; height: .9rem; border-radius: 1rem; background: #0d0d12b3; translate: 0 -50%; }
 .tg-cap { color: color-mix(in oklab, currentColor 60%, transparent); font-size: var(--step--1); font-weight: 600; }
 .tg-turn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); width: 100%; }
 .tg-p { justify-self: start; padding: .45rem .8rem; white-space: nowrap; font-size: var(--step--1); border-radius: var(--radius-pill); background: color-mix(in oklab, currentColor 8%, transparent); font-weight: 700; transition: background-color var(--dur-2), color var(--dur-2); }
