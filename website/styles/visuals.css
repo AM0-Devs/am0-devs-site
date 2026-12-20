@@ -152,11 +152,11 @@
 /* Karşıdan bakılan dik telefon. Masadaki telefonun uzun ekseni çevresindeki yatışı 3B dönüşle gösterilir (3 kat
    büyütülmüş): telefon dik kalır, eğilen yandaki kenarı görünür, gölgesi o yana kayar. */
 .tg-front { display: grid; justify-items: center; gap: var(--space-3); margin-top: calc(var(--space-2) * -1); perspective: 34rem; }
-.tg-phone { --r: calc(var(--a) * 3deg); position: relative; width: 4.4rem; aspect-ratio: 9 / 18; border-radius: .9rem; background: #2c2c36; box-shadow: inset 0 0 0 1.5px #6b6b7a, calc(var(--a) * -.35px) 1.1rem 1.4rem -.7rem #000a; transform-style: preserve-3d; transform: rotateY(var(--r)); }
+.tg-phone { --r: calc(var(--a) * 2.4deg); position: relative; width: 9rem; aspect-ratio: 18 / 9; border-radius: .9rem; background: #2c2c36; box-shadow: inset 0 0 0 1.5px #6b6b7a, calc(var(--a) * -.35px) 1.1rem 1.4rem -.7rem #000a; transform-style: preserve-3d; transform: rotateY(var(--r)); }
 .tg-glass { position: absolute; inset: .3rem; border-radius: .65rem; transform: translateZ(.26rem); background: linear-gradient(calc(100deg + var(--a) * 2deg), transparent 40%, #ffffff24 50%, transparent 62%), color-mix(in oklab, #448aff 62%, #0d0d12); transition: background-color var(--dur-2); }
 .tg[data-active="1"] .tg-glass { background-color: color-mix(in oklab, #ff5252 62%, #0d0d12); background-image: linear-gradient(calc(100deg + var(--a) * 2deg), transparent 40%, #ffffff24 50%, transparent 62%), linear-gradient(color-mix(in oklab, #ff5252 62%, #0d0d12) 0 0); }
-.tg-ear { position: absolute; top: .65rem; left: 50%; width: .9rem; height: .2rem; border-radius: 1rem; background: #0d0d12b3; translate: -50% 0; transform: translateZ(.27rem); }
-.tg-edge { position: absolute; top: .7rem; bottom: .7rem; width: .5rem; background: linear-gradient(90deg, #3a3a46, #7a7a8a 50%, #3a3a46); }
+.tg-ear { position: absolute; left: .65rem; top: 50%; width: .2rem; height: .9rem; border-radius: 1rem; background: #0d0d12b3; translate: 0 -50%; transform: translateZ(.27rem); }
+.tg-edge { position: absolute; top: .6rem; bottom: .6rem; width: .5rem; background: linear-gradient(90deg, #3a3a46, #7a7a8a 50%, #3a3a46); }
 .tg-edge.is-l { left: -.25rem; transform: rotateY(-90deg); }
 .tg-edge.is-r { right: -.25rem; transform: rotateY(90deg); }
 .tg-cap { color: color-mix(in oklab, currentColor 60%, transparent); font-size: var(--step--1); font-weight: 600; }
