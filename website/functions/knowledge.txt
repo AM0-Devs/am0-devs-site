@@ -4,7 +4,14 @@ Kuruluş: 2025. Site dilleri: Türkçe, İngilizce, Almanca.
 Günlük işler için uygulamalar: Uygulamalarımızı Flutter ile yazıyoruz. TiltMatch ve OkulNet Google Play’de; ResVasyon ve Sprout geliştiriliyor, tahmini çıkış 2027.
 İki oyun, iki ayrı araç: Kısa molalar için Blok Bulmaca’yı Godot 4 ile, Last Hope’u Unreal Engine 5 ile yapıyoruz. İkisinin de tahmini çıkışı 2027.
 Kendi oyun motorumuz: AM0 Engine’i C++20 ve SDL3 ile sıfırdan yazıyoruz. 2D, 2.5D ve 3D oyunlar için tasarlanıyor; hedef mobil ve PC. Motoru üç örnek oyunla deniyoruz.
-Nasıl çalışıyoruz: Önce oyuncuyu düşünüyoruz. TiltMatch’i tasarlarken bir soruyla başladık. Oyuncu, hamlesini bitirince saate uzanmadan sırayı nasıl devredebilir? Fikri masada deniyoruz. Telefonu eğmek yeterli olsun istedik. Peki ya biri masaya çarparsa? Kısa bir sarsıntıyı ayırt etmek için eğimin açısını ve süresini birlikte ölçtük. Kontrolü oyuncuya bırakıyoruz. Bugün TiltMatch’te telefonu yaklaşık 8° eğip 70 milisaniye tutmak yeterli. Dilerseniz ekrana dokunarak da sırayı devredebilirsiniz.
+Dart: Flutter ile TiltMatch ve OkulNet’in mobil ekranlarını geliştiriyoruz.
+C++20: AM0 Engine’in grafik ve oyun sistemlerini SDL3 ile yazıyoruz.
+GDScript: Blok Bulmaca’da taşların yerleşimini ve puanlamayı Godot ile kodluyoruz.
+JavaScript: Bu sitedeki etkileşimli demoları ve oyun önizlemelerini çalıştırıyoruz.
+HTML: Proje sayfalarının başlıklarını, görsellerini ve bağlantılarını düzenliyoruz.
+CSS: Mobil düzenleri, açık ve koyu temaları ve animasyonları tasarlıyoruz.
+Yapay zekâ desteği: Kod yazarken, hataların nedenini araştırırken ve test senaryoları hazırlarken OpenAI Codex ve Claude Code’dan destek alıyoruz. Değişiklikleri ekip olarak inceliyoruz.
+Uygulamalardan örnekler: TiltMatch’te telefonu hafifçe eğerek sırayı diğer oyuncuya geçirebilirsiniz. OkulNet’te öğretmenler yoklama alabilir, veliler öğretmenlerle görüşmek için randevu talep edebilir.
 
 # Sayfalar
 - Ana sayfa: TR / · EN /en/ · DE /de/

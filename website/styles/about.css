@@ -2,7 +2,7 @@
    1 Açılış .ab-hero: başlık + giriş + eylemler; sağda ürün ikonlarından sahne (.ab-orbit, data-depth ile imlece göre katmanlı kayar).
    2 Ne yapıyoruz .ab-bento: uygulamalar rafı (.ab-apps, açık yüzey), oyunlar (.ab-games, Last Hope çizimi kaplar, hep koyu),
      AM0 Engine (.ab-engine, ürün renginde geniş satır, katman yığını).
-   3 Nasıl çalışıyoruz .ab-how: kenardan kenara yumuşak bant; TiltMatch örneği ve etkileşimli demo.
+   3 Kullandığımız diller .ab-languages.
    4 Ekip .ab-team: yedi portre yelpazesi (ekip sayfasıyla aynı 4:5 kırpma; fotoğrafı olmayanda baş harfler) + metin. 5 İletişim bandı (team.css: .crew-next). */
 
 /* ---------- Açılış ---------- */
@@ -73,24 +73,6 @@
   .ab-engine { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
 }
 
-/* ---------- Nasıl çalışıyoruz ---------- */
-.ab-how { margin-top: var(--space-9); padding-block: var(--space-9); background: var(--surface-2); }
-.ab-process { display: grid; gap: var(--space-7); align-items: center; }
-@media (min-width: 62rem) {
-  .ab-process { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
-}
-.ab-steps { counter-reset: step; }
-.ab-steps li { position: relative; padding-left: 3rem; counter-increment: step; }
-.ab-steps li:not(:last-child) { padding-bottom: var(--space-6); }
-.ab-steps li:not(:last-child)::after { content: ""; position: absolute; top: 2rem; bottom: 0; left: 1rem; border-left: 1px solid var(--line-strong); }
-.ab-steps li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--on-accent); background: var(--accent-fill); font-weight: 700; }
-.ab-steps h3 { font-size: var(--step-1); line-height: 1.4; }
-.ab-steps p { margin-top: var(--space-2); max-width: 56ch; color: var(--muted); }
-.ab-trial { min-width: 0; padding: clamp(1rem, 3vw, 2.5rem); background: radial-gradient(ellipse at center, #202e4e, #0c101b 85%); color: #fff; border-radius: var(--radius-l); }
-.ab-trial-name { display: flex; align-items: center; gap: .65rem; font-size: var(--step-1); font-weight: 700; }
-.ab-trial-name img { width: 2rem; height: 2rem; border-radius: .5rem; }
-.ab-trial .tilt-hint { color: #dce3f4; font-size: var(--step--1); }
-
 /* ---------- Ekip ---------- */
 .ab-team { display: grid; align-items: center; gap: var(--space-7); padding-top: var(--space-9); }
 @media (min-width: 56rem) { .ab-team { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); } }
@@ -112,4 +94,27 @@
 .ab-tech dd { max-width: 68ch; color: var(--muted); }
 @media (min-width: 56rem) {
   .ab-tech dl > div { grid-template-columns: 1fr 2fr; gap: var(--space-6); }
+}
+.ab-languages { padding-top: var(--space-9); }
+.ab-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(17rem, 26%)), 1fr)); gap: 1.25rem; padding: 0; list-style: none; }
+.ab-grid li { position: relative; isolation: isolate; overflow: hidden; padding: 1.5rem; background: var(--surface, #fff); border-radius: 1.6rem; box-shadow: var(--shadow-1, 0 6px 20px #1720340c), inset 0 0 0 1px var(--line); }
+.lang-dart { --hue: #18b7fc; }
+.lang-cplusplus { --hue: #4189f3; }
+.lang-godot { --hue: #65b9dd; }
+.lang-javascript { --hue: #f1c200; }
+.lang-html5 { --hue: #ff6337; }
+.lang-css3 { --hue: #8572f5; }
+.ab-symbol { display: grid; place-items: center; position: relative; height: 9rem; margin: -.75rem -.75rem 1.25rem; border-radius: 1.1rem; overflow: hidden; background: radial-gradient(ellipse at 50% 110%, color-mix(in srgb, var(--hue) 32%, transparent), transparent 75%), color-mix(in srgb, var(--hue) 10%, var(--surface, white)); }
+.ab-symbol::before, .ab-symbol::after { content: ""; position: absolute; width: 13rem; height: 6rem; border: 1px solid color-mix(in srgb, var(--hue) 40%, transparent); border-radius: 50%; transform: rotate(-22deg); }
+.ab-symbol::after { transform: rotate(22deg); }
+.ab-symbol img { z-index: 1; width: 5rem; height: 5rem; filter: drop-shadow(0 9px 8px #0f18402b); }
+.ab-grid h3 { font-size: 1.55rem; margin: 0 0 .5rem; }
+.ab-grid p { color: var(--muted); line-height: 1.5; margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .ab-symbol img { animation: language-float 4s ease-in-out infinite alternate; }
+  .ab-grid li:nth-child(even) img { animation-delay: -2s; }
+  .ab-symbol::before, .ab-symbol::after { transition: transform .65s ease; }
+  .ab-grid li:hover .ab-symbol::before { transform: rotate(22deg) scale(1.18); }
+  .ab-grid li:hover .ab-symbol::after { transform: rotate(-22deg) scale(1.18); }
+  @keyframes language-float { from { transform: translateY(5px) rotate(-3deg); } to { transform: translateY(-6px) rotate(3deg); } }
 }
