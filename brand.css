@@ -11,36 +11,37 @@
 
   /* Marka */
   --red: #c4281e;
-  --red-ink: light-dark(#b0231a, #ff8073);
+  --red-ink: light-dark(#a8221a, #ff8a7c);
 
-  /* Yüzeyler ve metin */
-  --bg: light-dark(#fbfaf8, #0f0d0d);
-  --surface: light-dark(#ffffff, #181414);
-  --surface-2: light-dark(#f3efeb, #211b1a);
-  --surface-3: light-dark(#e8e1dc, #2d2523);
-  --ink: light-dark(#17110f, #f5f0ee);
-  --muted: light-dark(#5b524f, #b5aba8);
-  --line: light-dark(#e3dcd7, #322a28);
-  --line-strong: light-dark(#c9beb8, #4a3f3c);
+  /* Yüzeyler ve metin: açıkta sıcak kağıt, koyuda sıcak kömür; yüzeyler katman katman yükselir */
+  --bg: light-dark(#f6f2ec, #1a1614);
+  --surface: light-dark(#fffcf8, #231e1b);
+  --surface-2: light-dark(#eee8df, #2c2622);
+  --surface-3: light-dark(#e2d9cd, #383029);
+  --ink: light-dark(#1c1411, #f4ece4);
+  --muted: light-dark(#5a4e46, #bcafa4);
+  --line: light-dark(#e0d6ca, #3a322c);
+  /* Form alanı, düğme ve ilerleme izi kenarı: zemine karşı en az 3:1 */
+  --line-strong: light-dark(#9a897b, #7a6b5f);
 
   /* Vurgu: sayfada marka kırmızısı, ürün sayfasında ürün rengi (aşağıdaki .theme-* blokları) */
   --accent: var(--red-ink);
-  --accent-fill: light-dark(#c4281e, #e0473a);
+  --accent-fill: light-dark(#c4281e, #e24b3d);
   --on-accent: light-dark(#ffffff, #1a0907);
-  --tint: light-dark(#fbebe7, #2a1613);
-  --tint-2: light-dark(#f6d9d3, #3a1c18);
-  --focus: light-dark(#b0231a, #ff9a8f);
-  --ok: light-dark(#17803d, #5ad68a);
+  --tint: light-dark(#f8e6de, #33201b);
+  --tint-2: light-dark(#f1d2c6, #45261f);
+  --focus: light-dark(#a8221a, #ffa094);
+  --ok: light-dark(#13683a, #62d892);
   /* Taslak durumu (politika sayfaları) */
-  --warn: light-dark(#8a4a00, #f2b35a);
-  --warn-bg: light-dark(#fcefd9, #2b1f0e);
+  --warn: light-dark(#7f4500, #f2b35a);
+  --warn-bg: light-dark(#f8e8cc, #33261a);
   --device: #0b0b0d;
 
-  /* Derinlik */
-  --shadow-1: 0 1px 2px light-dark(#2a17121a, #00000066), 0 2px 6px light-dark(#2a171210, #00000040);
-  --shadow-2: 0 2px 4px light-dark(#2a171212, #00000059), 0 14px 32px -10px light-dark(#2a171229, #00000099);
-  --shadow-3: 0 4px 10px light-dark(#2a171214, #00000066), 0 36px 70px -24px light-dark(#2a171240, #000000b3);
-  --edge: inset 0 0 0 1px light-dark(#17110f0d, #ffffff12);
+  /* Derinlik: gölgeler sıcak kahve (açık) / sıcak siyah (koyu) tonlu */
+  --shadow-1: 0 1px 2px light-dark(#3b22141c, #0a060573), 0 2px 8px light-dark(#3b221410, #0a06054d);
+  --shadow-2: 0 2px 4px light-dark(#3b221414, #0a060566), 0 14px 32px -10px light-dark(#3b22142e, #0a0605a6);
+  --shadow-3: 0 4px 10px light-dark(#3b221417, #0a060573), 0 36px 70px -24px light-dark(#3b221447, #0a0605bf);
+  --edge: inset 0 0 0 1px light-dark(#3b22140f, #fff3e614);
 
   /* Yazı. Kök boyut 1330 px üstünde büyür (2560'ta ~20 px); tüm rem ölçüleri onunla büyür. */
   --font: Archivo, system-ui, sans-serif;
@@ -98,14 +99,14 @@
 .theme-resvasyon { --p: light-dark(#702638, #f0b1bd); --p-bg: light-dark(#f8efea, #221217); --p-bg-2: light-dark(#f0dcd8, #331a22); --p-ink: light-dark(#281c20, #f9edef); --p-on: light-dark(#ffffff, #3a1020); }
 .theme-blok-bulmaca { --p: light-dark(#7a5a12, #e7b95f); --p-bg: light-dark(#f6efdc, #192c2c); --p-bg-2: light-dark(#ece0bf, #223a3a); --p-ink: light-dark(#28241e, #f2e9d3); --p-on: light-dark(#ffffff, #1a1408); }
 .theme-last-hope { --p: light-dark(#8a5711, #f0a84f); --p-bg: light-dark(#e7eeee, #101a1d); --p-bg-2: light-dark(#d6e1e1, #18262a); --p-ink: light-dark(#14201f, #f4ede2); --p-on: light-dark(#ffffff, #1a1209); }
-.theme-am0-engine { --p: var(--red-ink); --p-bg: light-dark(#f7ece9, #1a1111); --p-bg-2: light-dark(#efdcd7, #271817); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
+.theme-am0-engine { --p: var(--red-ink); --p-bg: light-dark(#f6e8e0, #221815); --p-bg-2: light-dark(#eed8cd, #30201b); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
 /* Ekip rütbe renkleri (ekip kartları). 1 Lider: marka kırmızısı, 2 Yardımcı lider: bronz,
    3 Kıdemli geliştirici: çelik mavisi, 4 Geliştirici: nötr gri. --p metin/vurgu (iki temada AA), --p-mark logo filigranı
    ve rütbe noktası. */
-.theme-rank-1 { --p: var(--red-ink); --p-mark: light-dark(#c4281e, #e0473a); --p-bg: light-dark(#fbebe7, #2a1613); --p-bg-2: light-dark(#f6d9d3, #3a1c18); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
+.theme-rank-1 { --p: var(--red-ink); --p-mark: light-dark(#c4281e, #e24b3d); --p-bg: light-dark(#f8e6de, #33201b); --p-bg-2: light-dark(#f1d2c6, #45261f); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
 .theme-rank-2 { --p: light-dark(#8b5220, #e8ab72); --p-mark: light-dark(#b06a2c, #d99355); --p-bg: light-dark(#f7eee4, #231a12); --p-bg-2: light-dark(#efdcc6, #34261a); --p-ink: light-dark(#2a1b0e, #f7ebde); --p-on: light-dark(#ffffff, #1c1206); }
 .theme-rank-3 { --p: light-dark(#2f5f86, #93bbe0); --p-mark: light-dark(#4a7aa6, #7ea9d4); --p-bg: light-dark(#ebf1f6, #121a23); --p-bg-2: light-dark(#d7e3ee, #1b2734); --p-ink: light-dark(#0f1d2b, #e6eef7); --p-on: light-dark(#ffffff, #0c1520); }
-.theme-rank-4 { --p: light-dark(#5d5853, #c2bab4); --p-mark: light-dark(#8c8580, #a39b96); --p-bg: light-dark(#f2f0ee, #1b1918); --p-bg-2: light-dark(#e5e1dd, #292624); --p-ink: light-dark(#1c1917, #efeae7); --p-on: light-dark(#ffffff, #161311); }
+.theme-rank-4 { --p: light-dark(#5d5853, #c2bab4); --p-mark: light-dark(#8c8580, #a39b96); --p-bg: light-dark(#f1ece6, #211d1a); --p-bg-2: light-dark(#e4ddd4, #2d2824); --p-ink: light-dark(#1c1917, #efeae7); --p-on: light-dark(#ffffff, #161311); }
 :is(.theme-okulnet, .theme-tiltmatch, .theme-sprout, .theme-resvasyon, .theme-blok-bulmaca, .theme-last-hope, .theme-am0-engine, .theme-rank-1, .theme-rank-2, .theme-rank-3, .theme-rank-4) { --accent: var(--p); --accent-fill: var(--p); --on-accent: var(--p-on); --tint: var(--p-bg); --tint-2: var(--p-bg-2); --focus: var(--p); }
 /* Her zaman koyu duran paneller (TiltMatch, Last Hope): tokenlar koyu değerlerine çözülür. */
 .is-dark { color-scheme: dark; }
@@ -1172,7 +1173,7 @@ ul.p-trio p { color: var(--muted); }
 .tm-pause .vi { width: 4cqi; height: 4cqi; fill: #f0f0f3; } .tm-exit .vi { width: 4cqi; height: 4cqi; fill: #e5484d; }
 .tm-hand { position: absolute; top: calc(50% - 10cqi); left: 50%; padding: .6cqi 2cqi; border-radius: 2cqi; background: #1b1b22; box-shadow: inset 0 0 0 .25cqi #ffffff26; font-size: 2.6cqi; font-weight: 700; translate: -50% 0; }
 
-/* Eğim göstergesi: üstte kadran (eğim 5 kat büyütülmüş), altta masadaki telefonun yandan görünüşü (gerçek açı). */
+/* Eğim göstergesi: üstte kadran (eğim 5 kat büyütülmüş), altta karşıdan bakılan dik telefon. */
 .tg { display: grid; justify-items: center; gap: var(--space-4); width: min(100%, 40rem); color: var(--p-ink, var(--ink)); }
 .tg-svg { width: 100%; overflow: visible; }
 .tg-zone { fill: none; stroke-width: 20; }
@@ -1185,14 +1186,15 @@ ul.p-trio p { color: var(--muted); }
 .tg-needle path { stroke: currentColor; stroke-width: 5; stroke-linecap: round; }
 .tg-needle circle { fill: currentColor; }
 .tg-deg { fill: currentColor; font: 760 30px var(--font); font-stretch: 116%; text-anchor: middle; font-variant-numeric: tabular-nums; }
-.tg-plumb { stroke: color-mix(in oklab, currentColor 40%, transparent); stroke-width: 2; stroke-dasharray: 4 5; }
-/* Karşıdan dik görünen telefon: kendi ortasında, ibreyle aynı yöne gerçek açı kadar döner. */
-.tg-phone { transform-box: fill-box; transform-origin: center; transform: rotate(calc(var(--a) * 1deg)); }
-.tg-body { fill: #2c2c36; stroke: #6b6b7a; stroke-width: 1.5; }
-.tg-glass { fill: color-mix(in oklab, #448aff 62%, #0d0d12); transition: fill var(--dur-2); }
-.tg[data-active="1"] .tg-glass { fill: color-mix(in oklab, #ff5252 62%, #0d0d12); }
-.tg-ear { stroke: #0d0d12; stroke-width: 3; stroke-linecap: round; opacity: .7; }
-.tg-cap { fill: color-mix(in oklab, currentColor 60%, transparent); font: 600 13px var(--font); text-anchor: middle; }
+/* Karşıdan bakılan dik telefon. Masadaki telefonun uzun ekseni çevresindeki yatışı 3B dönüşle gösterilir (3 kat
+   büyütülmüş): telefon dik kalır, eğilen yandaki kenarı görünür, gölgesi o yana kayar. */
+.tg-front { display: grid; justify-items: center; gap: var(--space-3); margin-top: calc(var(--space-2) * -1); }
+/* Telefon ibreyle aynı yöne, kendi düzleminde döner (eğim 2 kat büyütülür). */
+.tg-phone { --r: calc(var(--a) * 2deg); position: relative; width: 9rem; aspect-ratio: 18 / 9; margin-block: 1.4rem; border-radius: .9rem; background: #2c2c36; box-shadow: inset 0 0 0 1.5px #6b6b7a, 0 1rem 1.4rem -.7rem #000a; rotate: var(--r); }
+.tg-glass { position: absolute; inset: .3rem; border-radius: .65rem; background: linear-gradient(calc(100deg + var(--a) * 2deg), transparent 40%, #ffffff24 50%, transparent 62%), color-mix(in oklab, #448aff 62%, #0d0d12); transition: background-color var(--dur-2); }
+.tg[data-active="1"] .tg-glass { background-color: color-mix(in oklab, #ff5252 62%, #0d0d12); background-image: linear-gradient(calc(100deg + var(--a) * 2deg), transparent 40%, #ffffff24 50%, transparent 62%), linear-gradient(color-mix(in oklab, #ff5252 62%, #0d0d12) 0 0); }
+.tg-ear { position: absolute; left: .65rem; top: 50%; width: .2rem; height: .9rem; border-radius: 1rem; background: #0d0d12b3; translate: 0 -50%; }
+.tg-cap { color: color-mix(in oklab, currentColor 60%, transparent); font-size: var(--step--1); font-weight: 600; }
 .tg-turn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); width: 100%; }
 .tg-p { justify-self: start; padding: .45rem .8rem; white-space: nowrap; font-size: var(--step--1); border-radius: var(--radius-pill); background: color-mix(in oklab, currentColor 8%, transparent); font-weight: 700; transition: background-color var(--dur-2), color var(--dur-2); }
 .tg-p + .tg-state + .tg-p { justify-self: end; }
@@ -2089,6 +2091,15 @@ ul.p-trio p { color: var(--muted); }
 .ab-team-copy > .ab-names { color: var(--ink); font-size: var(--step-0); font-weight: 600; }
 @media (max-width: 40rem) { .ab-fan li { margin-inline: -.7rem; } }
 
+.ab-tech { padding-top: var(--space-9); }
+.ab-tech dl, .ab-tech dd { margin: 0; }
+.ab-tech dl > div { display: grid; gap: var(--space-3); padding-block: var(--space-5); border-top: 1px solid var(--line); }
+.ab-tech dt { font-size: var(--step-2); font-weight: 700; }
+.ab-tech dd { max-width: 68ch; color: var(--muted); }
+@media (min-width: 56rem) {
+  .ab-tech dl > div { grid-template-columns: 1fr 2fr; gap: var(--space-6); }
+}
+
 /* ---- styles/docs.css ---- */
 /* Politikalar: belgeler listesi (pages/docs.mjs documentsList), bütün politika sayfalarının okuma kabuğu
    (ui.mjs docBar/docFooter, pages/docs.mjs docArticle) ve uygulama klasörlerindeki elle yazılmış sayfalar
@@ -2296,45 +2307,129 @@ ul.p-trio p { color: var(--muted); }
 .doc-folder-links { margin-top: var(--space-5); }
 
 /* ---- styles/chat.css ---- */
-/* Site asistanı (brand/chat.js). Sağ altta açma düğmesi ve onun üstünde açılan, modal olmayan panel; 34rem altında
-   tam genişlik alt sayfa. Öğeleri chat.js ekler: JS yoksa ya da arka uç yoksa sayfada hiçbiri bulunmaz.
+/* Site asistanı (brand/chat.js). Sağ altta maskot yüzlü açma düğmesi ve onun üstünde açılan, modal olmayan panel;
+   34rem altında tam genişlik alt sayfa. Öğeleri chat.js ekler: JS yoksa ya da arka uç yoksa sayfada hiçbiri bulunmaz.
+   Panel sabit yüksekliktedir (ileti geldikçe büyümez); yalnız .chat-log kayar. Dar ekranda yükseklik ve alt kenar
+   ekran klavyesine göre --vvh ve --kb ile ayarlanır (chat.js: fit).
+   Maskot yüzü (.chat-face): kedi kulaklı kapüşon, kırmızı yüz, kulaklık. İfade panelin ve düğmenin data-mood'u ile
+   değişir: idle, think (gözler yukarı, ağız "o"), happy (kapalı gülen gözler), sad (asık ağız).
    Katman: üst çubuğun (50) üstünde, erişilebilirlik okuma katmanlarının (90) altında. Doğrulama düğmesi verify.css. */
 
-.chat-open { position: fixed; inset-block-end: var(--space-4); inset-inline-end: var(--space-4); z-index: 70; min-height: 2.75rem; padding: .6rem 1.15rem; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink); background: var(--surface); box-shadow: var(--shadow-2); font: inherit; font-size: var(--step--1); font-weight: 700; cursor: pointer; }
+/* Maskot */
+.chat-face { display: inline-grid; flex: none; place-items: center; }
+.chat-face svg { width: 100%; height: 100%; overflow: visible; }
+.m-hood { fill: #1b1d22; }
+.m-ear { fill: #b72c25; }
+.m-face { fill: #e3402f; }
+.m-shine { fill: #ff7a68; opacity: .55; }
+.m-eyes { fill: #11151a; transform-box: fill-box; transform-origin: center; }
+.m-glint { fill: #fff; }
+.m-cheek { fill: #ff8a7a; opacity: .8; }
+.m-smile, .m-frown, .m-joy { fill: none; stroke: #11151a; stroke-width: 2; stroke-linecap: round; }
+.m-o { fill: #11151a; }
+.m-band { fill: none; stroke: #3a3f48; stroke-width: 3.2; stroke-linecap: round; }
+.m-cup, .m-mic-tip { fill: #0b0c0f; }
+.m-pad { fill: #e3402f; }
+.m-mic { fill: none; stroke: #0b0c0f; stroke-width: 2.2; stroke-linecap: round; }
+.m-head { transform-box: fill-box; transform-origin: 50% 90%; }
+.m-joy, .m-o, .m-frown { display: none; }
+[data-mood="think"] .m-eyes { translate: 1.4px -1.6px; }
+[data-mood="think"] .m-smile { display: none; }
+[data-mood="think"] .m-o { display: inline; }
+[data-mood="happy"] .chat-face:not(.is-mini) :is(.m-eyes) { display: none; }
+[data-mood="happy"] .chat-face:not(.is-mini) .m-joy { display: inline; }
+[data-mood="sad"] .chat-face:not(.is-mini) .m-smile { display: none; }
+[data-mood="sad"] .chat-face:not(.is-mini) .m-frown { display: inline; }
+[data-mood="sad"] .chat-face:not(.is-mini) .m-eyes { translate: 0 1px; }
+
+/* Açma düğmesi */
+.chat-open { position: fixed; inset-block-end: var(--space-4); inset-inline-end: var(--space-4); z-index: 70; display: inline-flex; align-items: center; gap: .55rem; min-height: 3rem; padding: .3rem 1.1rem .3rem .3rem; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink); background: var(--surface); box-shadow: var(--shadow-2); font: inherit; font-size: var(--step--1); font-weight: 700; cursor: pointer; }
+.chat-open .chat-face { width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--tint); }
+.chat-open .chat-face svg { width: 2.15rem; height: 2.15rem; margin-top: .15rem; }
 .chat-open:hover, .chat-open[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
 .chat-open:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
-.chat-panel { position: fixed; inset-block-end: calc(var(--space-4) + 3.5rem); inset-inline-end: var(--space-4); z-index: 70; display: flex; flex-direction: column; gap: var(--space-3); width: min(24rem, 100vw - 2 * var(--space-4)); max-height: min(38rem, calc(100 * var(--svh)) - 6.5rem); padding: var(--space-4); overflow-y: auto; overscroll-behavior: contain; border-radius: var(--radius-l); color: var(--ink); background: var(--surface); box-shadow: var(--shadow-3), var(--edge); }
+/* Panel */
+.chat-panel { position: fixed; inset-block-end: calc(var(--space-4) + 3.9rem); inset-inline-end: var(--space-4); z-index: 70; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; width: min(25rem, 100vw - 2 * var(--space-4)); height: min(37rem, calc(100 * var(--svh)) - 7rem); overflow: hidden; border-radius: var(--radius-l); color: var(--ink); background: var(--surface); box-shadow: var(--shadow-3), var(--edge); }
 .chat-panel[hidden] { display: none; }
-.chat-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.chat-head h2 { font-size: var(--step-1); font-weight: 740; font-stretch: 104%; letter-spacing: -.01em; line-height: 1.15; }
-.chat-intro, .chat-privacy { color: var(--muted); font-size: var(--step--1); line-height: 1.45; }
 
-.chat-log { display: flex; flex: 1 1 auto; flex-direction: column; gap: var(--space-2); min-height: 0; overflow-y: auto; overscroll-behavior: contain; border-radius: var(--radius-s); }
-.chat-log:empty { display: none; }
-.chat-log:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.chat-msg { max-width: 92%; padding: .55rem .8rem; border-radius: var(--radius-m); line-height: 1.45; overflow-wrap: anywhere; }
-.chat-msg p { white-space: pre-wrap; }
-.chat-msg.is-user { align-self: flex-end; background: var(--tint); }
-.chat-msg.is-bot { align-self: flex-start; background: var(--surface-2); }
-.chat-msg.is-note { max-width: none; padding: 0; color: var(--muted); font-size: var(--step--1); font-weight: 600; }
+.chat-head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); background: linear-gradient(180deg, var(--tint), transparent); }
+.chat-head .chat-face { position: relative; width: 2.9rem; height: 2.9rem; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line); }
+.chat-head .chat-face svg { width: 2.55rem; height: 2.55rem; margin-top: .2rem; }
+.chat-head .chat-face::after { content: ''; position: absolute; inset-block-end: .05rem; inset-inline-end: .05rem; width: .7rem; height: .7rem; border: 2px solid var(--surface); border-radius: 50%; background: #2fbf71; }
+.chat-who { flex: 1 1 auto; min-width: 0; }
+.chat-head h2 { font-size: var(--step-0); font-weight: 740; font-stretch: 104%; letter-spacing: -.01em; line-height: 1.2; }
+.chat-status { color: var(--muted); font-size: var(--step--1); line-height: 1.3; }
+[data-mood="think"] .chat-status { color: var(--accent); }
 
+.chat-log { display: flex; flex-direction: column; gap: var(--space-2); min-height: 0; padding: var(--space-4); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.chat-log:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+
+.chat-welcome { display: grid; justify-items: center; gap: var(--space-3); margin-block: auto; padding-block: var(--space-2); text-align: center; }
+.chat-welcome[hidden] { display: none; }
+.chat-welcome .chat-face { width: 5.5rem; height: 5.5rem; border-radius: 50%; background: radial-gradient(closest-side, var(--tint-2), var(--tint) 70%, transparent); }
+.chat-welcome .chat-face svg { width: 4.6rem; height: 4.6rem; margin-top: .4rem; }
+.chat-greet { max-width: 19rem; font-weight: 650; line-height: 1.45; text-wrap: balance; }
+.chat-intro { max-width: 20rem; color: var(--muted); font-size: var(--step--1); line-height: 1.45; text-wrap: balance; }
+.chat-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
+.chat-chips[hidden] { display: none; }
+.chat-chip { min-height: 2.4rem; padding: .4rem .9rem; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink); background: var(--surface); font: inherit; font-size: var(--step--1); font-weight: 650; cursor: pointer; }
+.chat-chip:hover { border-color: var(--accent); color: var(--accent); }
+.chat-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.chat-msg { display: flex; align-items: flex-end; gap: .5rem; max-width: 88%; }
+.chat-msg p { padding: .6rem .85rem; border-radius: 1.1rem; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.chat-msg.is-user { align-self: flex-end; }
+.chat-msg.is-user p { border-end-end-radius: .35rem; color: var(--on-accent, #fff); background: var(--accent-fill); }
+.chat-msg.is-bot { align-self: flex-start; }
+.chat-msg.is-bot p { border-end-start-radius: .35rem; background: var(--surface-2); }
+.chat-msg.is-cont { padding-inline-start: 2.3rem; }
+.chat-msg .chat-face.is-mini { width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--tint); }
+.chat-msg .chat-face.is-mini svg { width: 1.6rem; height: 1.6rem; margin-top: .12rem; }
+.chat-msg.is-note { align-self: center; max-width: 94%; }
+.chat-msg.is-note p { padding: .4rem .8rem; border-radius: var(--radius-pill); color: var(--muted); background: transparent; box-shadow: inset 0 0 0 1px var(--line); font-size: var(--step--1); font-weight: 600; text-align: center; }
+.chat-msg.is-typing p { display: flex; gap: .3rem; padding-block: .85rem; }
+.chat-msg.is-typing i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--muted); opacity: .45; }
+
+.chat-foot { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4) var(--space-3); border-top: 1px solid var(--line); }
 .chat-gate .vf-title { font-size: var(--step-0); }
 .chat-gate .vf-text { margin-bottom: 0; font-size: var(--step--1); }
-.chat-form { display: grid; gap: var(--space-2); }
+.chat-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--space-2); }
 .chat-form[hidden], .chat-gate[hidden] { display: none; }
-.chat-input { width: 100%; min-height: 4.25rem; padding: .65rem .8rem; border: 1.5px solid var(--line-strong); border-radius: var(--radius-m); color: var(--ink); background: var(--bg); font: inherit; line-height: 1.4; resize: none; }
-.chat-input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.chat-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
-.chat-count { color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
-.chat-send { min-height: 2.75rem; }
-.chat-send:disabled { opacity: .55; cursor: default; }
+.chat-input { width: 100%; min-height: 2.9rem; max-height: 8.25rem; padding: .7rem 1rem; border: 1.5px solid var(--line-strong); border-radius: 1.45rem; color: var(--ink); background: var(--bg); font: inherit; line-height: 1.35; resize: none; }
+.chat-input:focus-visible { border-color: var(--accent); outline: 3px solid var(--focus); outline-offset: 1px; }
+.chat-send { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; padding: 0; border: 0; border-radius: 50%; color: var(--on-accent, #fff); background: var(--accent-fill); cursor: pointer; }
+.chat-send:hover { filter: brightness(1.08); }
+.chat-send:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.chat-send:disabled { opacity: .5; cursor: default; }
+.chat-count { grid-column: 1 / -1; justify-self: end; color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
+.chat-count[hidden] { display: none; }
+.chat-privacy { color: var(--muted); font-size: .75rem; line-height: 1.4; }
 
 @media (max-width: 34rem) {
   .chat-open[aria-expanded="true"] { display: none; }
-  .chat-panel { inset-inline: 0; inset-block-end: 0; width: auto; max-height: calc(85 * var(--svh)); padding-block-end: calc(var(--space-4) + env(safe-area-inset-bottom)); border-radius: var(--radius-l) var(--radius-l) 0 0; }
+  .chat-panel { inset-inline: 0; inset-block-end: var(--kb, 0px); width: auto; height: min(calc(var(--vvh, 100 * var(--svh)) - 3rem), 44rem); border-radius: var(--radius-l) var(--radius-l) 0 0; }
+  .chat-foot { padding-block-end: calc(var(--space-3) + env(safe-area-inset-bottom)); }
 }
+
 @media (prefers-reduced-motion: no-preference) {
-  .chat-open { transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease); }
+  .chat-open, .chat-chip { transition: border-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease); }
+  .chat-panel:not([hidden]) { animation: chat-in .22s var(--ease-out); transform-origin: 100% 100%; }
+  .chat-open .m-head { animation: chat-hop .7s 1.2s var(--ease-out) both; }
+  .chat-open:hover .m-head { animation: chat-tilt .5s var(--ease-out); }
+  .is-blink .chat-face:not(.is-mini) .m-eyes { animation: chat-blink .16s ease-in-out; }
+  [data-mood="think"] .chat-head .m-head { animation: chat-think 1.4s ease-in-out infinite; }
+  [data-mood="happy"] .chat-head .m-head, [data-mood="happy"].chat-open .m-head { animation: chat-hop .55s var(--ease-out); }
+  .chat-msg:not(.is-typing) { animation: chat-msg .22s var(--ease-out); }
+  .chat-msg.is-typing i { animation: chat-dot 1s ease-in-out infinite; }
+  .chat-msg.is-typing i:nth-child(3) { animation-delay: .15s; }
+  .chat-msg.is-typing i:nth-child(4) { animation-delay: .3s; }
 }
+@keyframes chat-in { from { opacity: 0; transform: translateY(.6rem) scale(.98); } }
+@keyframes chat-msg { from { opacity: 0; transform: translateY(.35rem); } }
+@keyframes chat-blink { 50% { transform: scaleY(.1); } }
+@keyframes chat-hop { 0%, 100% { transform: none; } 35% { transform: translateY(-9%) rotate(-5deg); } 65% { transform: translateY(0) rotate(3deg); } }
+@keyframes chat-tilt { 50% { transform: rotate(-8deg); } }
+@keyframes chat-think { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
+@keyframes chat-dot { 0%, 100% { opacity: .35; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-.2rem); } }
 @media print { .chat-open, .chat-panel { display: none; } }
