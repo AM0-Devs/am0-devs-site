@@ -20,12 +20,13 @@
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../../brand/am0-mark.svg" type="image/svg+xml">
   <link rel="preload" href="../../brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../brand.css?v=17570cbef6">
+  <link rel="stylesheet" href="../../brand.css?v=83bd3455c5">
   <script defer src="../../brand/site.js?v=1f8554e330"></script>
   <script defer src="../../brand/a11y.js?v=44104dcc1b"></script>
   <script defer src="../../brand/verify.js?v=5294f3df5d"></script>
   <script defer src="../../brand/chat.js?v=373f206e0a"></script>
   <script defer src="../../brand/motion.js?v=7569a1e640"></script>
+  <script defer src="../../brand/tilt.js?v=95a2073b7e"></script>
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/hakkimizda/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/about/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/ueber-uns/">
@@ -142,35 +143,35 @@
     </section>
 
     <section class="ab-how" aria-labelledby="ab-how">
-      <div class="container">
-        <h2 id="ab-how" class="ab-title">So arbeiten wir</h2>
-        <ol class="ab-rules">
-          <li class="reveal">
-            <div class="ab-visual ab-pr" aria-hidden="true">
-              <p class="ab-pr-head"><svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>pull request</span></p>
-              <ul><li><svg class="i i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Team-Review</li></ul>
-              <p class="ab-pr-out">main</p>
-            </div>
-            <h3>Änderungen kommen per Pull Request</h3>
-            <p>Änderungen an Code und Inhalten werden auf GitHub als Pull Request eingereicht, und ein Teammitglied prüft sie.</p>
-          </li>
-          <li class="reveal" style="--delay:80ms">
-            <div class="ab-visual ab-doc" aria-hidden="true">
-              <div class="ab-doc-page"><b>Privacy policy</b><i></i><i></i><i></i><i></i></div>
-              <p class="ab-doc-roles"><span class="is-writer"><i></i>Autor</span><span class="is-reader"><i></i>Freigabe</span></p>
-            </div>
-            <h3>Richtlinien werden auf GitHub freigegeben</h3>
-            <p>Damit die Richtlinienseiten einer App als für ein Release freigegeben gelten, genehmigt ein anderes Teammitglied als der Autor den Pull Request auf GitHub. Ändert sich der Text später, braucht es eine neue Freigabe.</p>
-          </li>
-          <li class="reveal" style="--delay:160ms">
-            <div class="ab-visual ab-lang" aria-hidden="true">
-              <p class="ab-lang-chips"><span>Türkçe</span><span>English</span><span>Deutsch</span></p>
-              <p class="ab-lang-count"><b>11</b><span>Sprachen<small>TiltMatch</small></span></p>
-            </div>
-            <h3>In mehreren Sprachen</h3>
-            <p>Unsere Website gibt es auf Türkisch, Englisch und Deutsch. TiltMatch läuft in 11 Sprachen, auch in Schriften von rechts nach links.</p>
-          </li>
-        </ol>
+      <div class="container ab-process">
+        <div>
+          <h2 id="ab-how" class="ab-title">So arbeiten wir</h2>
+          <ol class="ab-steps">
+            <li>
+              <h3>Wir beginnen beim Spielerlebnis</h3>
+              <p>Wie kann man den Zug abgeben, ohne nach der Uhr zu greifen? Für TiltMatch haben wir uns den Bewegungssensor im Smartphone angesehen.</p>
+            </li><li>
+              <h3>Wir probieren die Idee aus</h3>
+              <p>Eine Neigung sollte den Zug wechseln. Doch auch ein Stoß gegen den Tisch könnte den Wechsel auslösen. Deshalb haben wir Winkel und Dauer der Neigung gemessen.</p>
+            </li><li>
+              <h3>Wir lassen den Spielern die Wahl</h3>
+              <p>TiltMatch wechselt den Zug, wenn das Smartphone 70 Millisekunden lang um etwa 8° geneigt bleibt. Wer lieber auf die Uhr tippt, kann das weiterhin tun.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="ab-trial theme-tiltmatch is-dark">
+          <div class="ab-trial-name"><img class="app-icon" src="../../brand/tiltmatch.png" width="64" height="64" alt="" loading="lazy"> TiltMatch</div>
+          <div class="tilt-demo" data-tilt role="group" aria-label="TiltMatch-Neige-Demo">
+        <div class="tilt-stage">
+          <div class="tilt-shadow" aria-hidden="true"></div>
+          <div class="tilt-phone">
+            <span class="tilt-back" aria-hidden="true"></span><span class="tilt-edge is-l" aria-hidden="true"></span><span class="tilt-edge is-r" aria-hidden="true"></span><span class="tilt-edge is-t" aria-hidden="true"></span><span class="tilt-edge is-b" aria-hidden="true"></span>
+            <div class="tilt-screen"><button class="tilt-side" type="button" data-side="0" aria-pressed="true"><span class="tilt-name">Spieler 1</span><span class="tilt-time">5:00</span></button><button class="tilt-side" type="button" data-side="1" aria-pressed="false"><span class="tilt-name">Spieler 2</span><span class="tilt-time">5:00</span></button><span class="tilt-glare" aria-hidden="true"></span></div>
+          </div>
+        </div>
+        <p class="tilt-hint"><svg class="i i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Bewege den Mauszeiger nach links und rechts oder neige dein Smartphone: Der Zug geht an die Seite, zu der es kippt.</span><svg class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></p>
+      </div>
+        </div>
       </div>
     </section>
 

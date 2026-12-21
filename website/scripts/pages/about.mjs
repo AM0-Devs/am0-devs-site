@@ -1,10 +1,9 @@
 // Hakkımızda: açılış (kim: başlık, giriş; sağda ürün ikonlarından kurulu, imlece göre kayan sahne), ne yapıyoruz
-// (uygulamalar rafı, Last Hope çizimli oyunlar paneli, AM0 Engine katmanları), nasıl çalışıyoruz (üç kısa ilke, her biri
-// küçük bir görselle), ekip (portre yelpazesi, rütbe sırasıyla) ve iletişim bandı. Görünüm: styles/about.css.
+// (uygulamalar rafı, Last Hope çizimli oyunlar paneli, AM0 Engine katmanları), nasıl çalışıyoruz (TiltMatch örneği ve etkileşimli demo), ekip (portre yelpazesi, rütbe sırasıyla) ve iletişim bandı. Görünüm: styles/about.css.
 // Yalnız doğrulanmış bilgi: kuruluş 2025, yedi kişi, yayındaki ürünler, tahmini çıkış 2027.
 import { initials, profiles } from '../team.mjs';
 import {
-  apps, button, bySlug, casePath, content, engineStack, games, href, icon, isPublished, linkArrow, list, mark, policies, policyLanguage, productIcon,
+  apps, button, bySlug, casePath, content, engineStack, games, href, isPublished, linkArrow, list, mark, productIcon, tiltDemo,
 } from '../ui.mjs';
 
 export function about(copy, root, language) {
@@ -14,7 +13,6 @@ export function about(copy, root, language) {
   const caseHref = href(root, casePath(language, engine));
   // Açılış sahnesi: ürün ikonları farklı derinliklerde (--d) ve boyutlarda; arkada soluk logo.
   const orbit = ['tiltmatch', 'okulnet', 'last-hope', 'sprout', 'blok-bulmaca', 'resvasyon', 'am0-engine'].map(bySlug);
-  const privacy = policies.find((policy) => policy.key === 'privacy');
 
   return `<header class="container ab-hero">
       <div class="ab-hero-copy">
@@ -78,35 +76,20 @@ export function about(copy, root, language) {
     </section>
 
     <section class="ab-how" aria-labelledby="ab-how">
-      <div class="container">
-        <h2 id="ab-how" class="ab-title">${page.howTitle}</h2>
-        <ol class="ab-rules">
-          <li class="reveal">
-            <div class="ab-visual ab-pr" aria-hidden="true">
-              <p class="ab-pr-head">${icon('arrow')}<span>pull request</span></p>
-              <ul>${list(page.checks, (label) => `<li>${icon('check')}${label}</li>`)}</ul>
-              <p class="ab-pr-out">${page.release}</p>
-            </div>
-            <h3>${page.how[0].title}</h3>
-            <p>${page.how[0].text}</p>
-          </li>
-          <li class="reveal" style="--delay:80ms">
-            <div class="ab-visual ab-doc" aria-hidden="true">
-              <div class="ab-doc-page"><b>${privacy[policyLanguage(language)].title}</b><i></i><i></i><i></i><i></i></div>
-              <p class="ab-doc-roles">${list(page.roles, (role, index) => `<span class="is-${index ? 'reader' : 'writer'}"><i></i>${role}</span>`)}</p>
-            </div>
-            <h3>${page.how[1].title}</h3>
-            <p>${page.how[1].text}</p>
-          </li>
-          <li class="reveal" style="--delay:160ms">
-            <div class="ab-visual ab-lang" aria-hidden="true">
-              <p class="ab-lang-chips"><span>Türkçe</span><span>English</span><span>Deutsch</span></p>
-              <p class="ab-lang-count"><b>11</b><span>${page.languagesLabel}<small>TiltMatch</small></span></p>
-            </div>
-            <h3>${page.how[2].title}</h3>
-            <p>${page.how[2].text}</p>
-          </li>
-        </ol>
+      <div class="container ab-process">
+        <div>
+          <h2 id="ab-how" class="ab-title">${page.howTitle}</h2>
+          <ol class="ab-steps">
+            ${list(page.how, (step) => `<li>
+              <h3>${step.title}</h3>
+              <p>${step.text}</p>
+            </li>`)}
+          </ol>
+        </div>
+        <div class="ab-trial theme-tiltmatch is-dark">
+          <div class="ab-trial-name">${productIcon(bySlug('tiltmatch'), root, 64)} TiltMatch</div>
+          ${tiltDemo(copy)}
+        </div>
       </div>
     </section>
 
