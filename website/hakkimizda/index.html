@@ -20,13 +20,12 @@
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../brand/am0-mark.svg" type="image/svg+xml">
   <link rel="preload" href="../brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../brand.css?v=83bd3455c5">
+  <link rel="stylesheet" href="../brand.css?v=d03c10723e">
   <script defer src="../brand/site.js?v=1f8554e330"></script>
   <script defer src="../brand/a11y.js?v=44104dcc1b"></script>
   <script defer src="../brand/verify.js?v=5294f3df5d"></script>
   <script defer src="../brand/chat.js?v=373f206e0a"></script>
   <script defer src="../brand/motion.js?v=7569a1e640"></script>
-  <script defer src="../brand/tilt.js?v=95a2073b7e"></script>
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/hakkimizda/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/about/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/ueber-uns/">
@@ -83,7 +82,7 @@
     </header>
 
     <section class="container ab-what" aria-labelledby="ab-what">
-      <h2 id="ab-what" class="ab-title">Ne yapıyoruz</h2>
+      <h2 id="ab-what" class="ab-title">Ne işler yapıyoruz?</h2>
       <div class="ab-bento">
         <article class="ab-card ab-apps reveal" aria-labelledby="ab-apps">
           <div class="ab-card-copy">
@@ -124,55 +123,54 @@
       </div>
     </section>
 
+    <section class="container ab-languages" aria-labelledby="ab-languages">
+      <h2 id="ab-languages" class="ab-title">Kullandığımız diller</h2>
+      <ul class="ab-grid">
+        <li class="lang-dart reveal">
+          <div class="ab-symbol"><img src="../brand/languages/dart.svg" alt="" loading="lazy" width="88" height="88"></div>
+          <h3>Dart</h3>
+          <p>Flutter ile TiltMatch ve OkulNet’in mobil ekranlarını geliştiriyoruz.</p>
+        </li>
+        <li class="lang-cplusplus reveal">
+          <div class="ab-symbol"><img src="../brand/languages/cplusplus.svg" alt="" loading="lazy" width="88" height="88"></div>
+          <h3>C++20</h3>
+          <p>AM0 Engine’in grafik ve oyun sistemlerini SDL3 ile yazıyoruz.</p>
+        </li>
+        <li class="lang-godot reveal">
+          <div class="ab-symbol"><img src="../brand/languages/godot.svg" alt="" loading="lazy" width="88" height="88"></div>
+          <h3>GDScript</h3>
+          <p>Blok Bulmaca’da taşların yerleşimini ve puanlamayı Godot ile kodluyoruz.</p>
+        </li>
+        <li class="lang-javascript reveal">
+          <div class="ab-symbol"><img src="../brand/languages/javascript.svg" alt="" loading="lazy" width="88" height="88"></div>
+          <h3>JavaScript</h3>
+          <p>Bu sitedeki etkileşimli demoları ve oyun önizlemelerini çalıştırıyoruz.</p>
+        </li>
+        <li class="lang-html5 reveal">
+          <div class="ab-symbol"><img src="../brand/languages/html5.svg" alt="" loading="lazy" width="88" height="88"></div>
+          <h3>HTML</h3>
+          <p>Proje sayfalarının başlıklarını, görsellerini ve bağlantılarını düzenliyoruz.</p>
+        </li>
+        <li class="lang-css3 reveal">
+          <div class="ab-symbol"><img src="../brand/languages/css3.svg" alt="" loading="lazy" width="88" height="88"></div>
+          <h3>CSS</h3>
+          <p>Mobil düzenleri, açık ve koyu temaları ve animasyonları tasarlıyoruz.</p>
+        </li>
+      </ul>
+    </section>
+
     <section class="container ab-tech" aria-labelledby="ab-tech">
-      <h2 id="ab-tech" class="ab-title">Geliştirme araçlarımız ve ürün özellikleri</h2>
+      <h2 id="ab-tech" class="ab-title">Yapay zekâ ve uygulama özellikleri</h2>
       <dl>
         <div>
           <dt>Yapay zekâ desteği</dt>
           <dd>Kod yazarken, hataların nedenini araştırırken ve test senaryoları hazırlarken OpenAI Codex ve Claude Code’dan destek alıyoruz. Değişiklikleri ekip olarak inceliyoruz.</dd>
         </div>
         <div>
-          <dt>Programlama dilleri</dt>
-          <dd>Mobil uygulamalarımızı Flutter ile Dart dilinde yazıyoruz. Blok Bulmaca’da Godot ve GDScript, AM0 Engine’de C++20 ve SDL3 kullanıyoruz. Bu sitenin sayfalarını JavaScript ile oluşturuyoruz.</dd>
-        </div>
-        <div>
           <dt>Uygulamalardan örnekler</dt>
           <dd>TiltMatch’te telefonu hafifçe eğerek sırayı diğer oyuncuya geçirebilirsiniz. OkulNet’te öğretmenler yoklama alabilir, veliler öğretmenlerle görüşmek için randevu talep edebilir.</dd>
         </div>
       </dl>
-    </section>
-
-    <section class="ab-how" aria-labelledby="ab-how">
-      <div class="container ab-process">
-        <div>
-          <h2 id="ab-how" class="ab-title">Nasıl çalışıyoruz</h2>
-          <ol class="ab-steps">
-            <li>
-              <h3>Önce oyuncuyu düşünüyoruz</h3>
-              <p>TiltMatch’i tasarlarken bir soruyla başladık. Oyuncu, hamlesini bitirince saate uzanmadan sırayı nasıl devredebilir?</p>
-            </li><li>
-              <h3>Fikri masada deniyoruz</h3>
-              <p>Telefonu eğmek yeterli olsun istedik. Peki ya biri masaya çarparsa? Kısa bir sarsıntıyı ayırt etmek için eğimin açısını ve süresini birlikte ölçtük.</p>
-            </li><li>
-              <h3>Kontrolü oyuncuya bırakıyoruz</h3>
-              <p>Bugün TiltMatch’te telefonu yaklaşık 8° eğip 70 milisaniye tutmak yeterli. Dilerseniz ekrana dokunarak da sırayı devredebilirsiniz.</p>
-            </li>
-          </ol>
-        </div>
-        <div class="ab-trial theme-tiltmatch is-dark">
-          <div class="ab-trial-name"><img class="app-icon" src="../brand/tiltmatch.png" width="64" height="64" alt="" loading="lazy"> TiltMatch</div>
-          <div class="tilt-demo" data-tilt role="group" aria-label="TiltMatch eğme demosu">
-        <div class="tilt-stage">
-          <div class="tilt-shadow" aria-hidden="true"></div>
-          <div class="tilt-phone">
-            <span class="tilt-back" aria-hidden="true"></span><span class="tilt-edge is-l" aria-hidden="true"></span><span class="tilt-edge is-r" aria-hidden="true"></span><span class="tilt-edge is-t" aria-hidden="true"></span><span class="tilt-edge is-b" aria-hidden="true"></span>
-            <div class="tilt-screen"><button class="tilt-side" type="button" data-side="0" aria-pressed="true"><span class="tilt-name">1. oyuncu</span><span class="tilt-time">5:00</span></button><button class="tilt-side" type="button" data-side="1" aria-pressed="false"><span class="tilt-name">2. oyuncu</span><span class="tilt-time">5:00</span></button><span class="tilt-glare" aria-hidden="true"></span></div>
-          </div>
-        </div>
-        <p class="tilt-hint"><svg class="i i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Fareyi sağa sola götür ya da telefonunu eğ: telefon hangi yana eğilirse sıra o oyuncuya geçer.</span><svg class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></p>
-      </div>
-        </div>
-      </div>
     </section>
 
     <section class="container ab-team reveal" aria-labelledby="ab-team">

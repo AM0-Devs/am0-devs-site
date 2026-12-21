@@ -1,9 +1,9 @@
 // Hakkımızda: açılış (kim: başlık, giriş; sağda ürün ikonlarından kurulu, imlece göre kayan sahne), ne yapıyoruz
-// (uygulamalar rafı, Last Hope çizimli oyunlar paneli, AM0 Engine katmanları), nasıl çalışıyoruz (TiltMatch örneği ve etkileşimli demo), ekip (portre yelpazesi, rütbe sırasıyla) ve iletişim bandı. Görünüm: styles/about.css.
+// (uygulamalar rafı, Last Hope çizimli oyunlar paneli, AM0 Engine katmanları), kullandığımız diller, ekip (portre yelpazesi, rütbe sırasıyla) ve iletişim bandı. Görünüm: styles/about.css.
 // Yalnız doğrulanmış bilgi: kuruluş 2025, yedi kişi, yayındaki ürünler, tahmini çıkış 2027.
 import { initials, profiles } from '../team.mjs';
 import {
-  apps, button, bySlug, casePath, content, engineStack, games, href, isPublished, linkArrow, list, mark, productIcon, tiltDemo,
+  apps, button, bySlug, casePath, content, engineStack, games, href, isPublished, linkArrow, list, mark, productIcon,
 } from '../ui.mjs';
 
 export function about(copy, root, language) {
@@ -65,6 +65,17 @@ export function about(copy, root, language) {
       </div>
     </section>
 
+    <section class="container ab-languages" aria-labelledby="ab-languages">
+      <h2 id="ab-languages" class="ab-title">${page.codeTitle}</h2>
+      <ul class="ab-grid">${list(page.languages, ([logo, name, text]) => `
+        <li class="lang-${logo} reveal">
+          <div class="ab-symbol"><img src="${root}brand/languages/${logo}.svg" alt="" loading="lazy" width="88" height="88"></div>
+          <h3>${name}</h3>
+          <p>${text}</p>
+        </li>`)}
+      </ul>
+    </section>
+
     <section class="container ab-tech" aria-labelledby="ab-tech">
       <h2 id="ab-tech" class="ab-title">${page.techTitle}</h2>
       <dl>${list(page.tech, ([title, text]) => `
@@ -73,24 +84,6 @@ export function about(copy, root, language) {
           <dd>${text}</dd>
         </div>`)}
       </dl>
-    </section>
-
-    <section class="ab-how" aria-labelledby="ab-how">
-      <div class="container ab-process">
-        <div>
-          <h2 id="ab-how" class="ab-title">${page.howTitle}</h2>
-          <ol class="ab-steps">
-            ${list(page.how, (step) => `<li>
-              <h3>${step.title}</h3>
-              <p>${step.text}</p>
-            </li>`)}
-          </ol>
-        </div>
-        <div class="ab-trial theme-tiltmatch is-dark">
-          <div class="ab-trial-name">${productIcon(bySlug('tiltmatch'), root, 64)} TiltMatch</div>
-          ${tiltDemo(copy)}
-        </div>
-      </div>
     </section>
 
     <section class="container ab-team reveal" aria-labelledby="ab-team">
