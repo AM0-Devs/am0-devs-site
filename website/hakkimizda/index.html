@@ -20,12 +20,13 @@
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../brand/am0-mark.svg" type="image/svg+xml">
   <link rel="preload" href="../brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../brand.css?v=17570cbef6">
+  <link rel="stylesheet" href="../brand.css?v=83bd3455c5">
   <script defer src="../brand/site.js?v=1f8554e330"></script>
   <script defer src="../brand/a11y.js?v=44104dcc1b"></script>
   <script defer src="../brand/verify.js?v=5294f3df5d"></script>
   <script defer src="../brand/chat.js?v=373f206e0a"></script>
   <script defer src="../brand/motion.js?v=7569a1e640"></script>
+  <script defer src="../brand/tilt.js?v=95a2073b7e"></script>
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/hakkimizda/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/about/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/ueber-uns/">
@@ -142,35 +143,35 @@
     </section>
 
     <section class="ab-how" aria-labelledby="ab-how">
-      <div class="container">
-        <h2 id="ab-how" class="ab-title">Nasıl çalışıyoruz</h2>
-        <ol class="ab-rules">
-          <li class="reveal">
-            <div class="ab-visual ab-pr" aria-hidden="true">
-              <p class="ab-pr-head"><svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>pull request</span></p>
-              <ul><li><svg class="i i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ekip incelemesi</li></ul>
-              <p class="ab-pr-out">main</p>
-            </div>
-            <h3>Değişiklikler pull request ile gelir</h3>
-            <p>Kod ve içerik değişiklikleri GitHub’da pull request olarak açılır ve bir ekip üyesi inceler.</p>
-          </li>
-          <li class="reveal" style="--delay:80ms">
-            <div class="ab-visual ab-doc" aria-hidden="true">
-              <div class="ab-doc-page"><b>Gizlilik politikası</b><i></i><i></i><i></i><i></i></div>
-              <p class="ab-doc-roles"><span class="is-writer"><i></i>Yazan</span><span class="is-reader"><i></i>Onaylayan</span></p>
-            </div>
-            <h3>Politikalar GitHub’da onaylanır</h3>
-            <p>Bir uygulamanın politika sayfaları, yazandan farklı bir ekip üyesi pull request’i GitHub’da onaylamadan yayın için onaylı sayılmaz. Metin sonradan değişirse yeni onay gerekir.</p>
-          </li>
-          <li class="reveal" style="--delay:160ms">
-            <div class="ab-visual ab-lang" aria-hidden="true">
-              <p class="ab-lang-chips"><span>Türkçe</span><span>English</span><span>Deutsch</span></p>
-              <p class="ab-lang-count"><b>11</b><span>dil<small>TiltMatch</small></span></p>
-            </div>
-            <h3>Birden çok dilde</h3>
-            <p>Sitemiz Türkçe, İngilizce ve Almanca. TiltMatch, sağdan sola yazılan diller dahil 11 dilde çalışır.</p>
-          </li>
-        </ol>
+      <div class="container ab-process">
+        <div>
+          <h2 id="ab-how" class="ab-title">Nasıl çalışıyoruz</h2>
+          <ol class="ab-steps">
+            <li>
+              <h3>Önce oyuncuyu düşünüyoruz</h3>
+              <p>TiltMatch’i tasarlarken bir soruyla başladık. Oyuncu, hamlesini bitirince saate uzanmadan sırayı nasıl devredebilir?</p>
+            </li><li>
+              <h3>Fikri masada deniyoruz</h3>
+              <p>Telefonu eğmek yeterli olsun istedik. Peki ya biri masaya çarparsa? Kısa bir sarsıntıyı ayırt etmek için eğimin açısını ve süresini birlikte ölçtük.</p>
+            </li><li>
+              <h3>Kontrolü oyuncuya bırakıyoruz</h3>
+              <p>Bugün TiltMatch’te telefonu yaklaşık 8° eğip 70 milisaniye tutmak yeterli. Dilerseniz ekrana dokunarak da sırayı devredebilirsiniz.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="ab-trial theme-tiltmatch is-dark">
+          <div class="ab-trial-name"><img class="app-icon" src="../brand/tiltmatch.png" width="64" height="64" alt="" loading="lazy"> TiltMatch</div>
+          <div class="tilt-demo" data-tilt role="group" aria-label="TiltMatch eğme demosu">
+        <div class="tilt-stage">
+          <div class="tilt-shadow" aria-hidden="true"></div>
+          <div class="tilt-phone">
+            <span class="tilt-back" aria-hidden="true"></span><span class="tilt-edge is-l" aria-hidden="true"></span><span class="tilt-edge is-r" aria-hidden="true"></span><span class="tilt-edge is-t" aria-hidden="true"></span><span class="tilt-edge is-b" aria-hidden="true"></span>
+            <div class="tilt-screen"><button class="tilt-side" type="button" data-side="0" aria-pressed="true"><span class="tilt-name">1. oyuncu</span><span class="tilt-time">5:00</span></button><button class="tilt-side" type="button" data-side="1" aria-pressed="false"><span class="tilt-name">2. oyuncu</span><span class="tilt-time">5:00</span></button><span class="tilt-glare" aria-hidden="true"></span></div>
+          </div>
+        </div>
+        <p class="tilt-hint"><svg class="i i-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Fareyi sağa sola götür ya da telefonunu eğ: telefon hangi yana eğilirse sıra o oyuncuya geçer.</span><svg class="i i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></p>
+      </div>
+        </div>
       </div>
     </section>
 

@@ -4,7 +4,7 @@ Kuruluş: 2025. Site dilleri: Türkçe, İngilizce, Almanca.
 Günlük işler için uygulamalar: Uygulamalarımızı Flutter ile yazıyoruz. TiltMatch ve OkulNet Google Play’de; ResVasyon ve Sprout geliştiriliyor, tahmini çıkış 2027.
 İki oyun, iki ayrı araç: Kısa molalar için Blok Bulmaca’yı Godot 4 ile, Last Hope’u Unreal Engine 5 ile yapıyoruz. İkisinin de tahmini çıkışı 2027.
 Kendi oyun motorumuz: AM0 Engine’i C++20 ve SDL3 ile sıfırdan yazıyoruz. 2D, 2.5D ve 3D oyunlar için tasarlanıyor; hedef mobil ve PC. Motoru üç örnek oyunla deniyoruz.
-Nasıl çalışıyoruz: Değişiklikler pull request ile gelir. Kod ve içerik değişiklikleri GitHub’da pull request olarak açılır ve bir ekip üyesi inceler. Politikalar GitHub’da onaylanır. Bir uygulamanın politika sayfaları, yazandan farklı bir ekip üyesi pull request’i GitHub’da onaylamadan yayın için onaylı sayılmaz. Metin sonradan değişirse yeni onay gerekir. Birden çok dilde. Sitemiz Türkçe, İngilizce ve Almanca. TiltMatch, sağdan sola yazılan diller dahil 11 dilde çalışır.
+Nasıl çalışıyoruz: Önce oyuncuyu düşünüyoruz. TiltMatch’i tasarlarken bir soruyla başladık. Oyuncu, hamlesini bitirince saate uzanmadan sırayı nasıl devredebilir? Fikri masada deniyoruz. Telefonu eğmek yeterli olsun istedik. Peki ya biri masaya çarparsa? Kısa bir sarsıntıyı ayırt etmek için eğimin açısını ve süresini birlikte ölçtük. Kontrolü oyuncuya bırakıyoruz. Bugün TiltMatch’te telefonu yaklaşık 8° eğip 70 milisaniye tutmak yeterli. Dilerseniz ekrana dokunarak da sırayı devredebilirsiniz.
 
 # Sayfalar
 - Ana sayfa: TR / · EN /en/ · DE /de/

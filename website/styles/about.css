@@ -2,7 +2,7 @@
    1 Açılış .ab-hero: başlık + giriş + eylemler; sağda ürün ikonlarından sahne (.ab-orbit, data-depth ile imlece göre katmanlı kayar).
    2 Ne yapıyoruz .ab-bento: uygulamalar rafı (.ab-apps, açık yüzey), oyunlar (.ab-games, Last Hope çizimi kaplar, hep koyu),
      AM0 Engine (.ab-engine, ürün renginde geniş satır, katman yığını).
-   3 Nasıl çalışıyoruz .ab-how: kenardan kenara yumuşak bant; üç ilke, her birinin üstünde küçük, gerçek içerikli görsel.
+   3 Nasıl çalışıyoruz .ab-how: kenardan kenara yumuşak bant; TiltMatch örneği ve etkileşimli demo.
    4 Ekip .ab-team: yedi portre yelpazesi (ekip sayfasıyla aynı 4:5 kırpma; fotoğrafı olmayanda baş harfler) + metin. 5 İletişim bandı (team.css: .crew-next). */
 
 /* ---------- Açılış ---------- */
@@ -75,46 +75,21 @@
 
 /* ---------- Nasıl çalışıyoruz ---------- */
 .ab-how { margin-top: var(--space-9); padding-block: var(--space-9); background: var(--surface-2); }
-.ab-rules { display: grid; gap: var(--space-8) clamp(1.25rem, 2.5vw, 2.5rem); }
-@media (min-width: 56rem) { .ab-rules { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-/* Orta genişlikte her ilke yatay: görsel solda, metin sağda. */
-@media (min-width: 40rem) and (max-width: 55.99rem) {
-  .ab-rules > li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; column-gap: var(--space-6); }
-  .ab-rules > li > .ab-visual { grid-row: span 2; }
-  .ab-rules > li > h3 { align-self: end; margin-top: 0; }
-  .ab-rules > li > p { align-self: start; }
+.ab-process { display: grid; gap: var(--space-7); align-items: center; }
+@media (min-width: 62rem) {
+  .ab-process { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
 }
-.ab-rules > li { display: grid; align-content: start; gap: var(--space-3); }
-.ab-rules h3 { margin-top: var(--space-4); font-size: var(--step-2); }
-.ab-rules > li > p { max-width: 30rem; color: var(--muted); }
-.ab-visual { position: relative; display: grid; align-content: center; height: clamp(11rem, 14vw, 14rem); padding: clamp(1rem, 2vw, 1.75rem); overflow: hidden; border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); }
-
-.ab-pr { gap: .8rem; justify-items: start; }
-.ab-pr-head { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font: 600 .9rem/1.2 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-.ab-pr-head svg { width: 1rem; height: 1rem; }
-.ab-pr ul { display: flex; flex-wrap: wrap; gap: .45rem; }
-.ab-pr li { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .75rem .35rem .55rem; border-radius: var(--radius-pill); color: var(--ok); background: color-mix(in oklab, var(--ok) 13%, var(--surface)); font-size: .88rem; font-weight: 680; }
-.ab-pr li svg { width: 1rem; height: 1rem; stroke-width: 3; }
-.ab-pr-out { padding: .4rem 1rem; border-radius: var(--radius-pill); color: var(--on-accent); background: var(--accent-fill); font-size: .88rem; font-weight: 700; }
-
-.ab-doc { place-items: center; }
-.ab-doc-page { display: grid; align-content: start; gap: .5rem; width: min(62%, 13rem); height: 112%; margin-top: 18%; padding: 1rem; border-radius: .9rem; background: var(--bg); box-shadow: var(--shadow-2), var(--edge); rotate: -4deg; }
-.ab-doc-page b { margin-bottom: .2rem; font-size: .85rem; line-height: 1.25; }
-.ab-doc-page i { height: .45rem; border-radius: var(--radius-pill); background: var(--line); }
-.ab-doc-page i:nth-of-type(2) { width: 82%; }
-.ab-doc-page i:nth-of-type(4) { width: 64%; }
-.ab-doc-roles { position: absolute; right: clamp(.75rem, 1.6vw, 1.25rem); bottom: clamp(.75rem, 1.6vw, 1.25rem); display: grid; justify-items: end; gap: .4rem; }
-.ab-doc-roles span { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .8rem .3rem .35rem; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); font-size: .85rem; font-weight: 650; }
-.ab-doc-roles i { width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--line-strong); }
-.ab-doc-roles .is-reader i { background: var(--ok); }
-
-.ab-lang { gap: 1rem; }
-.ab-lang-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
-.ab-lang-chips span { padding: .3rem .8rem; border-radius: var(--radius-pill); background: var(--surface-2); font-size: .88rem; font-weight: 650; }
-.ab-lang-count { display: flex; align-items: center; gap: .8rem; }
-.ab-lang-count b { color: var(--accent); font-size: clamp(3.5rem, 5vw, 5rem); font-stretch: var(--display-stretch); font-weight: 780; letter-spacing: -.03em; line-height: 1; }
-.ab-lang-count span { display: grid; font-size: var(--step-1); font-weight: 720; line-height: 1.2; }
-.ab-lang-count small { color: var(--muted); font-size: var(--step--1); font-weight: 600; }
+.ab-steps { counter-reset: step; }
+.ab-steps li { position: relative; padding-left: 3rem; counter-increment: step; }
+.ab-steps li:not(:last-child) { padding-bottom: var(--space-6); }
+.ab-steps li:not(:last-child)::after { content: ""; position: absolute; top: 2rem; bottom: 0; left: 1rem; border-left: 1px solid var(--line-strong); }
+.ab-steps li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--on-accent); background: var(--accent-fill); font-weight: 700; }
+.ab-steps h3 { font-size: var(--step-1); line-height: 1.4; }
+.ab-steps p { margin-top: var(--space-2); max-width: 56ch; color: var(--muted); }
+.ab-trial { min-width: 0; padding: clamp(1rem, 3vw, 2.5rem); background: radial-gradient(ellipse at center, #202e4e, #0c101b 85%); color: #fff; border-radius: var(--radius-l); }
+.ab-trial-name { display: flex; align-items: center; gap: .65rem; font-size: var(--step-1); font-weight: 700; }
+.ab-trial-name img { width: 2rem; height: 2rem; border-radius: .5rem; }
+.ab-trial .tilt-hint { color: #dce3f4; font-size: var(--step--1); }
 
 /* ---------- Ekip ---------- */
 .ab-team { display: grid; align-items: center; gap: var(--space-7); padding-top: var(--space-9); }
