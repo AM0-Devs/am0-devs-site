@@ -67,6 +67,16 @@ export function about(copy, root, language) {
       </div>
     </section>
 
+    <section class="container ab-tech" aria-labelledby="ab-tech">
+      <h2 id="ab-tech" class="ab-title">${page.techTitle}</h2>
+      <dl>${list(page.tech, ([title, text]) => `
+        <div>
+          <dt>${title}</dt>
+          <dd>${text}</dd>
+        </div>`)}
+      </dl>
+    </section>
+
     <section class="ab-how" aria-labelledby="ab-how">
       <div class="container">
         <h2 id="ab-how" class="ab-title">${page.howTitle}</h2>

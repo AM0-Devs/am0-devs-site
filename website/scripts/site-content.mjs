@@ -109,6 +109,12 @@ export const content = {
       apps: { title: 'Günlük işler için uygulamalar', text: 'Uygulamalarımızı Flutter ile yazıyoruz. TiltMatch ve OkulNet Google Play’de; ResVasyon ve Sprout geliştiriliyor, tahmini çıkış 2027.', link: 'Uygulamalara bak' },
       games: { title: 'İki oyun, iki ayrı araç', text: 'Kısa molalar için Blok Bulmaca’yı Godot 4 ile, Last Hope’u Unreal Engine 5 ile yapıyoruz. İkisinin de tahmini çıkışı 2027.', link: 'Oyunlara bak' },
       engine: { title: 'Kendi oyun motorumuz', text: 'AM0 Engine’i C++20 ve SDL3 ile sıfırdan yazıyoruz. 2D, 2.5D ve 3D oyunlar için tasarlanıyor; hedef mobil ve PC. Motoru üç örnek oyunla deniyoruz.', link: 'AM0 Engine’i incele' },
+      techTitle: 'Geliştirme araçlarımız ve ürün özellikleri',
+      tech: [
+        ['Yapay zekâ desteği', 'Kod yazarken, hataların nedenini araştırırken ve test senaryoları hazırlarken OpenAI Codex ve Claude Code’dan destek alıyoruz. Değişiklikleri ekip olarak inceliyoruz.'],
+        ['Programlama dilleri', 'Mobil uygulamalarımızı Flutter ile Dart dilinde yazıyoruz. Blok Bulmaca’da Godot ve GDScript, AM0 Engine’de C++20 ve SDL3 kullanıyoruz. Bu sitenin sayfalarını JavaScript ile oluşturuyoruz.'],
+        ['Uygulamalardan örnekler', 'TiltMatch’te telefonu hafifçe eğerek sırayı diğer oyuncuya geçirebilirsiniz. OkulNet’te öğretmenler yoklama alabilir, veliler öğretmenlerle görüşmek için randevu talep edebilir.'],
+      ],
       howTitle: 'Nasıl çalışıyoruz',
       how: [
         { title: 'Değişiklikler pull request ile gelir', text: 'Kod ve içerik değişiklikleri GitHub’da pull request olarak açılır ve bir ekip üyesi inceler.' },
@@ -323,6 +329,12 @@ export const content = {
       apps: { title: 'Apps for everyday tasks', text: 'We build our apps with Flutter. TiltMatch and OkulNet are on Google Play; ResVasyon and Sprout are in development, expected in 2027.', link: 'See the apps' },
       games: { title: 'Two games, two different tools', text: 'We’re making Blok Bulmaca, a puzzle for short breaks, in Godot 4 and Last Hope in Unreal Engine 5. Both are expected in 2027.', link: 'See the games' },
       engine: { title: 'Our own game engine', text: 'We’re writing AM0 Engine from scratch in C++20 with SDL3. It’s designed for 2D, 2.5D, and 3D games on mobile and PC, and we test it with three sample games.', link: 'Explore AM0 Engine' },
+      techTitle: 'Our development tools and product features',
+      tech: [
+        ['AI assistants', 'We use OpenAI Codex and Claude Code to write code, investigate bugs and design test cases. Our team reviews the changes.'],
+        ['Programming languages', 'We write our mobile apps in Dart with Flutter. We use GDScript with Godot for Blok Bulmaca and C++20 with SDL3 for AM0 Engine. JavaScript generates the pages on this site.'],
+        ['Features in our apps', 'In TiltMatch, a slight tilt of the phone passes the turn to the other player. In OkulNet, teachers can take attendance and parents can request meetings with teachers.'],
+      ],
       howTitle: 'How we work',
       how: [
         { title: 'Changes come in as pull requests', text: 'Code and content changes are opened as pull requests on GitHub, and a team member reviews them.' },
@@ -536,6 +548,12 @@ export const content = {
       apps: { title: 'Apps für den Alltag', text: 'Unsere Apps schreiben wir mit Flutter. TiltMatch und OkulNet gibt es bei Google Play; ResVasyon und Sprout sind in Entwicklung und erscheinen voraussichtlich 2027.', link: 'Zu den Apps' },
       games: { title: 'Zwei Spiele, zwei Werkzeuge', text: 'Blok Bulmaca, ein Puzzle für kurze Pausen, entsteht mit Godot 4, Last Hope mit Unreal Engine 5. Beide erscheinen voraussichtlich 2027.', link: 'Zu den Spielen' },
       engine: { title: 'Unsere eigene Spiel-Engine', text: 'AM0 Engine schreiben wir mit C++20 und SDL3 von Grund auf. Sie ist für 2D-, 2.5D- und 3D-Spiele auf Mobilgeräten und PC gedacht; wir testen sie mit drei Beispielspielen.', link: 'AM0 Engine ansehen' },
+      techTitle: 'Unsere Werkzeuge und App-Funktionen',
+      tech: [
+        ['KI-Assistenten', 'OpenAI Codex und Claude Code helfen uns beim Programmieren, bei der Fehlersuche und beim Entwerfen von Testfällen. Unser Team prüft die Änderungen.'],
+        ['Programmiersprachen', 'Unsere mobilen Apps schreiben wir in Dart mit Flutter. Für Blok Bulmaca nutzen wir GDScript mit Godot, für die AM0 Engine C++20 mit SDL3. Die Seiten dieser Website erzeugen wir mit JavaScript.'],
+        ['Beispiele aus unseren Apps', 'Bei TiltMatch genügt eine leichte Neigung des Handys, um den Zug an die andere Person abzugeben. In OkulNet können Lehrkräfte die Anwesenheit erfassen und Eltern Gesprächstermine anfragen.'],
+      ],
       howTitle: 'So arbeiten wir',
       how: [
         { title: 'Änderungen kommen per Pull Request', text: 'Änderungen an Code und Inhalten werden auf GitHub als Pull Request eingereicht, und ein Teammitglied prüft sie.' },

@@ -2091,6 +2091,15 @@ ul.p-trio p { color: var(--muted); }
 .ab-team-copy > .ab-names { color: var(--ink); font-size: var(--step-0); font-weight: 600; }
 @media (max-width: 40rem) { .ab-fan li { margin-inline: -.7rem; } }
 
+.ab-tech { padding-top: var(--space-9); }
+.ab-tech dl, .ab-tech dd { margin: 0; }
+.ab-tech dl > div { display: grid; gap: var(--space-3); padding-block: var(--space-5); border-top: 1px solid var(--line); }
+.ab-tech dt { font-size: var(--step-2); font-weight: 700; }
+.ab-tech dd { max-width: 68ch; color: var(--muted); }
+@media (min-width: 56rem) {
+  .ab-tech dl > div { grid-template-columns: 1fr 2fr; gap: var(--space-6); }
+}
+
 /* ---- styles/docs.css ---- */
 /* Politikalar: belgeler listesi (pages/docs.mjs documentsList), bütün politika sayfalarının okuma kabuğu
    (ui.mjs docBar/docFooter, pages/docs.mjs docArticle) ve uygulama klasörlerindeki elle yazılmış sayfalar
