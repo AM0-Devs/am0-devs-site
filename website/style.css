@@ -402,9 +402,9 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 
 /* AM0 Engine katman yığını (ui.mjs: engineStack). Alttan üste motorun bölümleri; dolu katman hazır, kesikli katman sırada. */
 .engine-stack { --spread: 0; container-type: inline-size; display: grid; justify-items: center; gap: var(--space-5); width: 100%; }
-.engine-scene { display: grid; place-items: center; width: min(100%, 30rem); aspect-ratio: 1 / .92; perspective: 1600px; }
+.engine-scene { container-type: inline-size; display: grid; place-items: center; width: min(100%, 30rem); aspect-ratio: 1 / .92; perspective: 1600px; }
 .engine-layers { position: relative; width: 58%; aspect-ratio: 1; transform-style: preserve-3d; transform: translateY(18%) rotateX(56deg) rotateZ(calc(-42deg + var(--px, 0) * 8deg)); transition: transform .6s var(--ease-out); }
-.engine-layer { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 6% 9%; border-radius: 16%; font-size: clamp(.8rem, 3.9cqi, 1.3rem); font-weight: 720; line-height: 1.15; transform: translateZ(calc(var(--i) * (min(3.1rem, 10cqi) + var(--spread) * 1.2rem))); transition: transform .6s var(--ease-out); }
+.engine-layer { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 6% 9%; border-radius: 16%; font-size: min(3.2cqi, 1.3rem); font-weight: 720; white-space: nowrap; line-height: 1.15; transform: translateZ(calc(var(--i) * (min(3.1rem, 10cqi) + var(--spread) * 1.2rem))); transition: transform .6s var(--ease-out); }
 .engine-layer.is-done { color: #fff; background: linear-gradient(140deg, #e3402f, #a31d15); box-shadow: 0 0 0 1px #ffffff2e inset, -.6rem .9rem 1.6rem -.4rem #3a0b0766; }
 .engine-layer.is-next { color: var(--p-ink, var(--ink)); background: color-mix(in oklab, var(--surface) 78%, transparent); border: 2px dashed color-mix(in oklab, var(--accent) 55%, transparent); box-shadow: -.6rem .9rem 1.6rem -.6rem #00000033; }
 .engine-stack:hover, .engine-stack:focus-within { --spread: 1; }
