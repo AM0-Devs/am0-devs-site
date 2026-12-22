@@ -146,7 +146,7 @@ export function tiltDemo(copy) {
             <div class="tilt-screen">${side(0)}${side(1)}<span class="tilt-glare" aria-hidden="true"></span></div>
           </div>
         </div>
-        <p class="tilt-hint">${icon('left')}<span>${t.hint}</span>${icon('right')}</p>
+        <p class="tilt-hint">${icon('left')}<span class="is-mouse">${t.hint}</span><span class="is-touch">${t.touch}</span>${icon('right')}</p>
       </div>`;
 }
 
@@ -324,16 +324,21 @@ ${reading ? docBar(language, root, reading) : `  <a class="skip" href="#main">${
 `}  <main id="main" tabindex="-1"${reading ? ' class="doc"' : ''}>
     ${body}
   </main>
-${reading ? docFooter(language, root) : `  <footer class="site-footer container">
-    <div class="footer-panel">
+${reading ? docFooter(language, root) : `  <footer class="site-footer is-dark">
+    ${mark('footer-mark')}
+    <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="${href(root, copy.home.path)}">${mark('mark')}<span>AM0 Devs</span></a>${isHome ? '' : `
           <a class="footer-mail" href="mailto:${email}">${email}</a>`}
         </div>
-        <nav class="footer-col" aria-label="${copy.footer}">
+        ${list([[copy.projects, apps], [copy.games, games]], ([group, items]) => `<nav class="footer-col" aria-label="${group.label}">
+          <h2><a href="${href(root, group.path)}">${group.label}${icon('arrow')}</a></h2>
+          ${list(items, (project) => `<a href="${href(root, casePath(language, project))}">${project.name}</a>`)}
+        </nav>
+        `)}<nav class="footer-col" aria-label="${copy.footer}">
           <h2>${copy.footerSite}</h2>
-          ${list(navItems.filter(([name]) => name !== 'documents'), ([, link]) => link.replace(/ aria-current="[^"]+"/, ''))}
+          ${list(navItems.filter(([name]) => !['documents', 'projects', 'games'].includes(name)), ([, link]) => link.replace(/ aria-current="[^"]+"/, ''))}
         </nav>
         <nav class="footer-col" aria-label="${copy.footerPolicies}">
           <h2><a href="${href(root, copy.documents.path)}">${copy.footerPolicies}${icon('arrow')}</a></h2>

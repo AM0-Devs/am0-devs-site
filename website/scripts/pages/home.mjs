@@ -46,7 +46,7 @@ export function home(copy, root, language) {
         </div>
       </div>
       <div class="hero-scene" data-depth aria-hidden="true" inert>
-        ${mark('hero-mark', true)}
+        <div class="hero-stage">${mark('hero-mark', true)}</div>
         <img class="hs-layer hs-hope" src="${root}brand/art/last-hope.svg" width="1600" height="1000" alt="">
         <div class="hs-layer hs-okulnet">${phones('okulnet', language, '', 1)}</div>
         <div class="hs-layer hs-tilt">${tiltMini(copy)}</div>

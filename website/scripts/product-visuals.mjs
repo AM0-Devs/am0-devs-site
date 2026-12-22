@@ -309,7 +309,7 @@ function engineModules(ctx) {
 function engineLoop(ctx) {
   const l = ctx.pc.engine.loop;
   const rates = [30, 60, 144];
-  const ticks = (n, className) => `<span class="el-row ${className}" style="--n:${n}">${Array.from({ length: n }, (_, i) => `<i style="--k:${i / n}"></i>`).join('')}</span>`;
+  const ticks = (n, className) => `<span class="el-row ${className}" style="--n:${n}">${Array.from({ length: n }, () => '<i></i>').join('')}</span>`;
   return `<div class="el" data-engine-loop data-rate="144">
         <div class="el-rates" role="group" aria-label="${l.rate}">${rates.map((rate) => `<button type="button" data-rate="${rate}" aria-pressed="${rate === 144}">${rate} Hz</button>`).join('')}</div>
         <div class="el-track">

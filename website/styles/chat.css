@@ -98,6 +98,9 @@
 .chat-privacy { color: var(--muted); font-size: .75rem; line-height: 1.4; }
 
 @media (max-width: 34rem) {
+  /* Dar ekranda yalnız maskot: yazı içeriğin üstünü kapatmasın. Adı ekran okuyucuda kalır. */
+  .chat-open { padding: .3rem; }
+  .chat-open-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .chat-open[aria-expanded="true"] { display: none; }
   .chat-panel { inset-inline: 0; inset-block-end: var(--kb, 0px); width: auto; height: min(calc(var(--vvh, 100 * var(--svh)) - 3rem), 44rem); border-radius: var(--radius-l) var(--radius-l) 0 0; }
   .chat-foot { padding-block-end: calc(var(--space-3) + env(safe-area-inset-bottom)); }

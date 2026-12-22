@@ -5,7 +5,7 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { documents } from './site-content.mjs';
-import { casePath, company, content, github, isPublished, languages, linkedin, policies, policyPath, projects, repoRoot, sections } from './ui.mjs';
+import { bySlug, casePath, company, content, github, isPublished, languages, linkedin, policies, policyPath, projects, repoRoot, sections } from './ui.mjs';
 import { profiles } from './team.mjs';
 
 const MAX_CHARS = 32000; // sistem istemi ucuz kalsın; aşılırsa kaynak metinler kısaltılmalı
@@ -67,6 +67,7 @@ export function botKnowledge() {
     ...['apps', 'games', 'engine'].map((key) => `${copy.about[key].title}: ${plain(copy.about[key].text)}`),
     ...copy.about.languages.map(([, name, text]) => `${name}: ${plain(text)}`),
     ...copy.about.tech.map(([name, text]) => `${name}: ${plain(text)}`),
+    ...Object.entries(copy.about.examples).map(([slug, text]) => `${bySlug(slug).name}: ${plain(text)}`),
     '',
     '# Sayfalar',
     ...sections.map((key) => `- ${copy[key].label}: ${paths((language) => site(content[language][key].path))}`),

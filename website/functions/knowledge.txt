@@ -11,7 +11,8 @@ JavaScript: Bu sitedeki etkileşimli demoları ve oyun önizlemelerini çalışt
 HTML: Proje sayfalarının başlıklarını, görsellerini ve bağlantılarını düzenliyoruz.
 CSS: Mobil düzenleri, açık ve koyu temaları ve animasyonları tasarlıyoruz.
 Yapay zekâ desteği: Kod yazarken, hataların nedenini araştırırken ve test senaryoları hazırlarken OpenAI Codex ve Claude Code’dan destek alıyoruz. Değişiklikleri ekip olarak inceliyoruz.
-Uygulamalardan örnekler: TiltMatch’te telefonu hafifçe eğerek sırayı diğer oyuncuya geçirebilirsiniz. OkulNet’te öğretmenler yoklama alabilir, veliler öğretmenlerle görüşmek için randevu talep edebilir.
+TiltMatch: Telefonu hafifçe eğince sıra diğer oyuncuya geçer.
+OkulNet: Öğretmen yoklama alır, veli öğretmenden randevu ister.
 
 # Sayfalar
 - Ana sayfa: TR / · EN /en/ · DE /de/

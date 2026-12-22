@@ -484,19 +484,20 @@
 .el-track > p { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--step--1); }
 .el-track > p small { color: var(--muted); font-variant-numeric: tabular-nums; }
 .el-track > p:nth-of-type(2) { margin-top: var(--space-3); }
-.el-row { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 1px; height: 2.4rem; }
+.el-row { position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 1px; height: 2.4rem; }
 .el-row i { border-radius: 1px; background: color-mix(in oklab, var(--ink) 35%, transparent); }
 .el-logic i { background: var(--red); }
 .el-frames .el-row { display: none; }
 .el[data-rate="30"] .el-r30, .el[data-rate="60"] .el-r60, .el[data-rate="144"] .el-r144 { display: grid; }
-.el-head { position: absolute; top: 0; bottom: 0; left: var(--space-5); width: 2px; background: var(--accent); opacity: 0; }
+.el-head { position: absolute; inset: 0 var(--space-5); border-inline-start: 2px solid var(--accent); opacity: 0; pointer-events: none; }
 .el-second { display: flex; justify-content: space-between; color: var(--muted); font-size: var(--step--1); }
 @media (prefers-reduced-motion: no-preference) {
   .el-head { opacity: .9; animation: el-sweep 2s linear infinite; }
-  .el-row i { animation: el-tick 2s linear infinite; animation-delay: calc(var(--k) * 2s); }
+  /* Sönük örtü: ibrenin hemen arkasında kısa parlak iz bırakır. Çizgi başına değil satır başına tek animasyon. */
+  .el-row::after { content: ''; position: absolute; inset: 0 auto 0 -100%; width: 200%; background: linear-gradient(90deg, var(--veil) 46%, #0000 50%, var(--veil) 50%); animation: el-sweep-veil 2s linear infinite; --veil: color-mix(in oklab, var(--surface) 65%, transparent); }
 }
-@keyframes el-sweep { from { left: var(--space-5); } to { left: calc(100% - var(--space-5)); } }
-@keyframes el-tick { 0% { opacity: 1; } 8%, 100% { opacity: .35; } }
+@keyframes el-sweep { to { transform: translateX(100%); } }
+@keyframes el-sweep-veil { to { transform: translateX(50%); } }
 
 .er { display: grid; justify-items: center; gap: var(--space-5); width: 100%; }
 .er-devices { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-2); }
