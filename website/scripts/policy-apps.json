@@ -3,6 +3,10 @@
     "blok-bulmaca/gizlilik.html",
     "blok-bulmaca/privacy-policy.html"
   ],
+  "block-splash": [
+    "block-splash/gizlilik.html",
+    "block-splash/privacy-policy.html"
+  ],
   "last-hope": [
     "last-hope/gizlilik.html",
     "last-hope/privacy-policy.html"
