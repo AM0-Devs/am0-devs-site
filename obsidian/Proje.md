@@ -24,7 +24,7 @@ AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin mo
 - Üretilen HTML'i kaynakla birlikte commit et.
 - `app-ads.txt` iki kopyada eşleşmeli; hem `website` hem `pages-entry` yayımlanır.
 - Politika değişiklikleri PR ile ve `website/scripts/POLICY-APPROVAL.md` akışıyla.
-- Proje kataloğu ve vaka metinleri `website/scripts/projects.mjs`, ekip `team.mjs`, şirket politikaları `policies.mjs` (TR/EN; DE sayfaları EN'e bağlanır), kurum künyesi `site-content.mjs > company` (boş alan gösterilmez).
+- Proje kataloğu ve vaka metinleri `website/scripts/projects.mjs`, ekip `team.mjs`, şirket politikaları `policies.mjs` (TR/EN; gizlilik ve çerez DE de var, öteki DE sayfaları EN'e bağlanır), kurum künyesi `site-content.mjs > company` (boş alan gösterilmez).
 - Şirket politikaları `draft: true` iken noindex + "Taslak" rozetiyle çıkar; ekip onayından sonra false yap.
 - Asıl canlı adres https://am0-devs-site.web.app/ (Firebase); canonical burayı gösterir. GitHub Pages kopyaları ayrı yayımlanır, biri güncellenince diğeri kendiliğinden güncellenmez.
 - AM0 özel bir ekip: sitede staj/başvuru yok. Gizli depolar ve iç araçlar katalogda yer almaz.

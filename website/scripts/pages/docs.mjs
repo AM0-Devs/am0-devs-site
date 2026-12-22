@@ -3,7 +3,7 @@
 // Politika metinleri scripts/policies.mjs ve scripts/app-policies.mjs'te; burada yalnız çerçeve var, metin değişmez.
 // Uygulama klasörlerindeki sayfalar (tiltmatch/*.html vb.) scripts/policy-pages.mjs ile aynı kabuğa alınır.
 import { documents } from '../site-content.mjs';
-import { bySlug, casePath, content, contributingUrl, fill, href, icon, isPublished, languageNames, list, mark, policies, policyHref, policyLanguage, policyPath, productIcon, statusTag } from '../ui.mjs';
+import { bySlug, casePath, content, contributingUrl, fill, href, icon, isPublished, languageNames, list, mark, policies, policyHref, policyLanguage, policyLanguages, policyPath, productIcon, statusTag } from '../ui.mjs';
 
 // Başlıktan bölüm kimliği (içindekiler bağlantıları için).
 export const slugify = (text) => text.toLocaleLowerCase('tr').normalize('NFKD').replace(/[̀-ͯ]/g, '')
@@ -61,7 +61,6 @@ export function docRow(doc, language, root, app) {
 export function documentsList(copy, root, language) {
   const page = copy.documents;
   const apps = documents.map((entry) => ({ ...entry, project: bySlug(entry.slug) }));
-  const foreign = policyLanguage(language) !== language;
   const jump = `<nav class="dl-jump container" aria-label="${page.jump}">
       <a href="#genel">${mark('mark')}<span>${page.companyTitle}</span></a>${list(apps, ({ project }) => `
       <a href="#${project.slug}">${productIcon(project, root, 28)}<span>${project.name}</span></a>`)}
@@ -102,12 +101,13 @@ export function documentsList(copy, root, language) {
           <p>${page.companyLead}</p>
         </header>
         <ul class="dl-general">${list(policies, (policy) => {
-          const text = policy[policyLanguage(language)];
+          const foreign = policyLanguage(language, policy) !== language;
+          const text = policy[policyLanguage(language, policy)];
           return `
           <li class="dl-card">
             <h3><a href="${policyHref(root, language, policy)}"${foreign ? ' hreflang="en" lang="en"' : ''}>${text.title}</a>${foreign ? ' <span class="lang-tag">EN</span>' : ''}</h3>
             <p${foreign ? ' lang="en"' : ''}>${text.description}</p>
-            <p class="dl-card-foot">${policy.draft ? draftTag(language) : ''}<span class="dl-langs">${list(['tr', 'en'], (lang) => `<a href="${href(root, policyPath(lang, policy))}" hreflang="${lang}" aria-label="${text.title} · ${languageNames[lang]}">${lang.toUpperCase()}</a>`)}</span></p>
+            <p class="dl-card-foot">${policy.draft ? draftTag(language) : ''}<span class="dl-langs">${list(policyLanguages(policy), (lang) => `<a href="${href(root, policyPath(lang, policy))}" hreflang="${lang}" aria-label="${text.title} · ${languageNames[lang]}">${lang.toUpperCase()}</a>`)}</span></p>
           </li>`;
         })}
           <li class="dl-card is-external">
@@ -123,8 +123,11 @@ export function documentsList(copy, root, language) {
 export function policyMenu(policy, language, root) {
   const page = content[language].documents;
   return [
-    { title: page.languageGroup, links: ['tr', 'en'].map((lang) => ({ href: href(root, policyPath(lang, policy)), label: languageNames[lang], lang, hreflang: true, current: lang === language })) },
-    { title: page.generalGroup, links: policies.map((item) => ({ href: href(root, policyPath(language, item)), label: item[language].title, current: item === policy })) },
+    { title: page.languageGroup, links: policyLanguages(policy).map((lang) => ({ href: href(root, policyPath(lang, policy)), label: languageNames[lang], lang, hreflang: true, current: lang === language })) },
+    { title: page.generalGroup, links: policies.map((item) => {
+      const lang = policyLanguage(language, item);
+      return { href: policyHref(root, language, item), label: item[lang].title, ...(lang === language ? {} : { lang, hreflang: true }), current: item === policy };
+    }) },
   ];
 }
 
@@ -134,7 +137,7 @@ export function policyPage(policy, language) {
   const text = policy[language];
   return {
     section: 'documents',
-    paths: { tr: policyPath('tr', policy), en: policyPath('en', policy) },
+    paths: Object.fromEntries(policyLanguages(policy).map((code) => [code, policyPath(code, policy)])),
     title: text.title,
     description: text.description,
     noindex: policy.draft,

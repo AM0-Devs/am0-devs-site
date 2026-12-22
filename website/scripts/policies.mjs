@@ -1,4 +1,5 @@
-// AM0 Devs geneli politikalar. Her politika TR ve EN olarak oluşturulur; Almanca sayfa İngilizce sürüme bağlanır.
+// AM0 Devs geneli politikalar. Her politika TR ve EN olarak oluşturulur. `de` metni olanların Almanca sayfası da üretilir
+// (gizlilik, çerez); ötekiler için Almanca site İngilizce sürüme bağlanır.
 // `draft: true` olan sayfalar "Taslak" rozetiyle ve noindex ile yayımlanır. Ekip incelemesinden sonra
 // `draft` değerini false yapın ve `updated` tarihini değiştirin.
 // Metinler hukuki danışmanlık yerine geçmez; tüzel kişilik ve adres bilgisi site-content.mjs > company içindedir.
@@ -9,7 +10,7 @@ const mail = `<a href="mailto:${email}">${email}</a>`;
 export const policies = [
   {
     key: 'privacy',
-    slug: { tr: 'gizlilik', en: 'privacy' },
+    slug: { tr: 'gizlilik', en: 'privacy', de: 'datenschutz' },
     draft: true,
     updated: '2026-12-22',
     tr: {
@@ -94,6 +95,47 @@ export const policies = [
         ]],
       ],
     },
+    de: {
+      title: 'Datenschutzerklärung',
+      description: 'Welche Daten auf der Website von AM0 Devs, in unseren GitHub-Repositorys und bei E-Mails an uns verarbeitet werden.',
+      sections: [
+        ['Geltungsbereich', [
+          'Diese Erklärung gilt für die Website von AM0 Devs, die Organisation AM0-Devs auf GitHub und für Bewerbungen und Anfragen, die du uns per E-Mail schickst. Jede App und jedes Spiel hat eigene Datenschutzhinweise auf der Seite <a href="{root}de/dokumente/">Richtlinien und Dokumente</a>. Verantwortlich für die Verarbeitung ist AM0 Devs.',
+        ]],
+        ['Diese Website', [
+          'Die Website hat keine Konten, keine Werbung und keine Analysewerkzeuge. Was du in das Kontaktformular eingibst, wird an keinen Server gesendet; das Formular öffnet nur einen ausgefüllten Entwurf in deinem Mailprogramm. Schriften und Bilder kommen von dieser Website, Skripte von Dritten laufen nicht. Die Schaltfläche zum Kopieren der E-Mail-Adresse schreibt die Adresse nur in die Zwischenablage deines Geräts.',
+          'Deine Auswahl für Design und Barrierefreiheit bleibt in deinem Browser. Wenn du bestätigst, dass du ein Mensch bist, bekommst du ein Sicherheits-Cookie, das 2 Stunden gilt. Der <a href="{root}de/dokumente/cookies/">Cookie-Hinweis</a> führt alles einzeln auf.',
+          'Die Website liegt bei Firebase Hosting von Google, eine Kopie bei GitHub Pages. Google und GitHub können Serverprotokolle wie IP-Adressen und Browserangaben speichern, um den Dienst zu betreiben und zu schützen. Wir nutzen diese Protokolle nicht, um Besucher zu erkennen oder zu verfolgen. Einzelheiten stehen in den <a href="https://firebase.google.com/support/privacy">Datenschutzinformationen von Firebase</a> und in der <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.',
+        ]],
+        ['Bestätigung und Chat mit Zero', [
+          'Vor dem Kontaktformular und dem Chat bestätigst du per Schaltfläche, dass du ein Mensch bist. Dabei sendet dein Browser eine Prüfanfrage an unseren Server bei Google Cloud. Sie enthält einen einmaligen Code, die Art, wie du gedrückt hast, und die Dauer, aber nichts aus dem Formular. Auf der Kopie bei GitHub Pages gibt es weder den Chat noch die Prüfung durch den Server.',
+          'Um Missbrauch zu verhindern, zählen wir Anfragen aus demselben Netz und derselben Sitzung. Die Zähler liegen in der Datenbank Firestore von Google. Deine IP-Adresse steht dort nicht; stattdessen speichern wir einen Code, der mit einem geheimen Schlüssel aus ihr berechnet wird. Ein Zähler wird nach höchstens 25 Stunden zum Löschen freigegeben, das Löschen durch Google kann etwas länger dauern.',
+          'Was du Zero schreibst, wird zusammen mit dem letzten Teil des Gesprächs (höchstens 6 Nachrichten) an den KI-Dienst Anthropic gesendet, der die Antwort erzeugt. Deine IP-Adresse und dein Cookie fügen wir nicht hinzu. Nachrichten und Antworten speichern wir nicht auf unserem Server; das Gespräch besteht nur auf der geöffneten Seite und ist weg, wenn du sie verlässt. Gib im Chat keine persönlichen Daten ein.',
+          'Zu Chat-Anfragen protokolliert unser Server Sprache, Anzahl der Nachrichten, Länge der letzten Nachricht, Ergebnis und Kosten. Der Inhalt der Nachricht und deine IP-Adresse gehören nicht dazu. Die eigenen Anfrageprotokolle von Google Cloud können deine IP-Adresse und Browserangaben enthalten.',
+        ]],
+        ['Unsere GitHub-Repositorys', [
+          'Unser Quellcode und unsere Teamarbeit liegen in der Organisation AM0-Devs auf GitHub. Wenn du in einem Repository ein Issue, einen Pull Request, einen Kommentar oder einen Commit einreichst, werden dein GitHub-Benutzername, die öffentlichen Angaben deines Profils und dein Beitrag dort gespeichert. In öffentlichen Repositorys kann das jeder sehen.',
+          'GitHub verarbeitet diese Daten nach der eigenen <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung</a>. Beiträge bleiben Teil des Repository-Verlaufs. Hast du versehentlich persönliche Daten geteilt, schreib uns; wir bearbeiten oder entfernen den Kommentar oder Inhalt.',
+        ]],
+        ['Bewerbungen und Anfragen per E-Mail', [
+          `Kontaktlinks auf dieser Website öffnen in deinem Mailprogramm eine Nachricht mit fertigem Betreff; bei uns kommt erst etwas an, wenn du sie abschickst. Wenn du an ${mail} schreibst, verwenden wir deine E-Mail-Adresse, deinen Namen, deine Nachricht und Anhänge (etwa Lebenslauf oder Portfolio) nur, um dir zu antworten und deine Bewerbung oder Anfrage zu prüfen.`,
+          'Nachrichten liegen in Gmail, dem Dienst unseres E-Mail-Anbieters Google. Wir bewahren sie auf, bis die Anfrage erledigt ist. Danach löschen wir sie, sofern sie nicht für eine laufende Arbeit nötig sind. Auf deinen Wunsch löschen wir sie früher.',
+        ]],
+        ['Tests und Google Play', [
+          'Wenn du an der Testversion einer App teilnehmen möchtest, verwenden wir die E-Mail-Adresse deines Google-Kontos, um dich in der Google Play Console als Tester einzutragen. Für das Testprogramm gelten die Bedingungen von Google Play, und während des Tests verarbeitet Google Play die Daten, die in den Datenschutzhinweisen der App stehen.',
+          'Wir entfernen deine Adresse aus der Testerliste, wenn der Test endet oder sobald du es verlangst. Dein Feedback bewahren wir auf, solange es zum Beheben des gemeldeten Fehlers nötig ist.',
+        ]],
+        ['Weitergabe', [
+          'Wir verkaufen diese Daten nicht und nutzen sie nicht für Werbung. Nur die oben genannten Dienstleister verarbeiten sie: Google, GitHub und, für Chatnachrichten, Anthropic. Ihre Server können außerhalb deines Landes stehen.',
+        ]],
+        ['Deine Rechte', [
+          `Schreib an ${mail}, wenn du wissen möchtest, welche Daten wir über dich haben, oder wenn du sie berichtigen oder löschen lassen willst. In der Europäischen Union kannst du deine Rechte nach der DSGVO ausüben, in der Türkei die Rechte nach dem Datenschutzgesetz KVKK. Einzelheiten dazu stehen in den <a href="{root}en/documents/kvkk-notice/" hreflang="en">KVKK-Hinweisen auf Englisch</a>.`,
+        ]],
+        ['Änderungen', [
+          'Wenn wir diese Erklärung ändern, aktualisieren wir das Datum oben auf der Seite.',
+        ]],
+      ],
+    },
   },
   {
     key: 'kvkk',
@@ -157,7 +199,7 @@ export const policies = [
   },
   {
     key: 'cookies',
-    slug: { tr: 'cerezler', en: 'cookies' },
+    slug: { tr: 'cerezler', en: 'cookies', de: 'cookies' },
     draft: true,
     updated: '2026-12-22',
     tr: {
@@ -209,6 +251,32 @@ export const policies = [
         ]],
         ['Apps', [
           'This statement covers the website only. TiltMatch and Sprout show Google AdMob ads; the advertising ID and personalization choices are explained in each app’s own privacy notice. All app notices are on the <a href="{root}en/documents/">Policies and documents</a> page.',
+        ]],
+      ],
+    },
+    de: {
+      title: 'Cookie-Hinweis',
+      description: 'Wie die Website von AM0 Devs Cookies und ähnliche Techniken nutzt.',
+      sections: [
+        ['Unser einziges Cookie', [
+          'Die Website nutzt ein einziges Sicherheits-Cookie mit dem Namen <code>__session</code>. Du bekommst es, wenn du vor dem Kontaktformular oder dem Chat mit Zero bestätigst, dass du ein Mensch bist. Es läuft nach 2 Stunden ab.',
+          'Es enthält eine zufällige Sitzungsnummer, den Ablaufzeitpunkt und unsere Signatur, aber weder deinen Namen noch deine E-Mail-Adresse oder IP-Adresse. Dein Browser sendet es nur bei Prüf- und Chat-Anfragen an unseren Server. Es hilft, Missbrauch des Chats zu verhindern.',
+          'Werbe- und Analyse-Cookies, Zählpixel und Tracking-Skripte nutzen wir nicht.',
+        ]],
+        ['Weitere Einträge in deinem Browser', [
+          '<code>am0-theme</code>: helles oder dunkles Design, wenn du es umschaltest. Bleibt, bis du es löschst.',
+          '<code>am0-a11y</code>: deine Auswahl im Barrierefreiheit-Menü. Bleibt, bis du sie löschst.',
+          '<code>am0-verified</code>: dass du die Bestätigung in diesem Tab abgeschlossen hast. Wird beim Schließen des Tabs gelöscht.',
+          '<code>am0-session</code>: wann das Sicherheits-Cookie abläuft. Wird beim Schließen des Tabs gelöscht.',
+        ]],
+        ['Löschen und Einwilligung', [
+          'Diese vier Einträge sind keine Cookies und werden an keinen Server gesendet. Weder das Cookie noch die Einträge dienen dem Tracking. Du kannst alles entfernen, indem du die Websitedaten in deinem Browser löschst. Weil die Funktionen, die du nutzt, sie brauchen, fragen wir nicht nach einer Einwilligung.',
+        ]],
+        ['Externe Links', [
+          'Wenn du einem Link zu Google Play, GitHub oder LinkedIn folgst, gelten die Cookie-Richtlinien dieser Websites.',
+        ]],
+        ['Apps', [
+          'Dieser Hinweis gilt nur für die Website. TiltMatch und Sprout zeigen Werbung über Google AdMob; Werbe-ID und Einstellungen zur Personalisierung erklären die Datenschutzhinweise der jeweiligen App. Alle App-Texte findest du unter <a href="{root}de/dokumente/">Richtlinien und Dokumente</a>.',
         ]],
       ],
     },

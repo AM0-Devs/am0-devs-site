@@ -5,7 +5,7 @@
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { documents } from './site-content.mjs';
-import { casePath, company, content, github, isPublished, languages, linkedin, policies, policyPath, projects, repoRoot, sections } from './ui.mjs';
+import { casePath, company, content, github, isPublished, languages, linkedin, policies, policyLanguages, policyPath, projects, repoRoot, sections } from './ui.mjs';
 import { profiles } from './team.mjs';
 
 const MAX_CHARS = 32000; // sistem istemi ucuz kalsın; aşılırsa kaynak metinler kısaltılmalı
@@ -80,8 +80,8 @@ export function botKnowledge() {
     `${copy.team.rulesTitle}: ${copy.team.rules.map((rule, index) => `${index + 1}) ${plain(rule)}`).join(' ')}`,
     '',
     '# Politikalar ve belgeler',
-    `Tüm politikalar ve uygulama belgeleri: ${paths((language) => site(content[language].documents.path))}. Almanca sayfalar İngilizce metne bağlanır. "Taslak" yazan metinler ekip incelemesinden sonra yürürlüğe girer.`,
-    ...policies.map((policy) => `- ${policy.tr.title}${policy.draft ? ' (taslak)' : ''}: TR ${site(policyPath('tr', policy))} · EN ${site(policyPath('en', policy))}. ${plain(policy.tr.description)}`),
+    `Tüm politikalar ve uygulama belgeleri: ${paths((language) => site(content[language].documents.path))}. Almancası olmayan metinler İngilizce açılır. "Taslak" yazan metinler ekip incelemesinden sonra yürürlüğe girer.`,
+    ...policies.map((policy) => `- ${policy.tr.title}${policy.draft ? ' (taslak)' : ''}: ${policyLanguages(policy).map((language) => `${language.toUpperCase()} ${site(policyPath(language, policy))}`).join(' · ')}. ${plain(policy.tr.description)}`),
     '',
     '# İletişim ve destek',
     `İletişim sayfası: ${paths((language) => site(content[language].contact.path))}. ${plain(copy.contact.description)}`,
