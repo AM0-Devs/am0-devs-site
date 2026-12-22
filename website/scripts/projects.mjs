@@ -125,6 +125,7 @@ const catalog = [
   },
   {
     slug: 'optik-net',
+    policies: [['privacy', { tr: 'optik-net/gizlilik.html', en: 'optik-net/privacy-policy.html' }]],
     name: 'Optik Net',
     hidden: true, // Açık sitede gösterilmez.
     type: 'apps',
