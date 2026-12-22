@@ -1,27 +1,29 @@
 /* Ana sayfa (scripts/pages/home.mjs): açılış, öne çıkan dört ürün, tüm projeler, ekip ve iletişim kapanışı. */
 
-/* Açılış: solda başlık, sağda gerçek ürünlerden kurulu sahne (OkulNet telefonu, TiltMatch saati, Last Hope çizimi).
-   Arkada büyük, soluk ve açılışta çizilen AM0 işareti. Katmanlar imlece göre farklı derinlikte kayar (brand/motion.js: --px/--py).
-   Ekran yüksekliğine sığar; altındaki OkulNet paneli ilk ekranın altından görünür. */
+/* Açılış: solda başlık, sağda marka kırmızısı sahne. Sahnenin içinde açılışta çizilen AM0 işareti; önünde gerçek ürünler
+   (Last Hope kartı, OkulNet telefonu, TiltMatch saati) kenarlardan taşar. Katmanlar imlece göre farklı derinlikte kayar
+   (brand/motion.js: --px/--py). Ekran yüksekliğine sığar; altındaki OkulNet paneli ilk ekranın altından görünür. */
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: var(--space-6); min-height: min(calc((100 * var(--svh)) - var(--header-h) - 2.5rem), 60rem); padding-block: var(--space-5) var(--space-7); }
 .hero h1 { font-size: min(var(--step-5), 4.7vw, (6.2 * var(--svh)) + 1.2rem); line-height: 1.02; }
 .hero h1 span { display: block; text-wrap: wrap; }
 .hero .lead { margin-block: var(--space-5) var(--space-6); }
 
 .hero-scene { --px: 0; --py: 0; --du: 1px; --s: min(100cqi, 100cqh); position: relative; justify-self: end; width: min(100%, calc((100 * var(--svh)) - var(--header-h) - 5rem), 46rem); aspect-ratio: 1 / .96; container-type: size; perspective: 1400px; }
+.hero-stage { position: absolute; inset: 7% 0 5% 5%; overflow: hidden; border-radius: var(--radius-xl); background: radial-gradient(90% 80% at 78% 12%, #e4503f, transparent 70%), linear-gradient(200deg, #c4281e, #8f1a13); box-shadow: var(--shadow-3); }
 .hs-layer, .hero-mark { position: absolute; translate: calc(var(--px) * var(--d) * var(--du)) calc(var(--py) * var(--d) * var(--du) * .7); }
-.hero-mark { --d: 10; inset: 4% 0 8% 2%; width: 98%; overflow: visible; fill: var(--red); opacity: .13; }
-.hs-hope { --d: 22; top: 8%; left: 0; width: 64%; border-radius: 6cqi; box-shadow: var(--shadow-3); rotate: -7deg; }
-.hs-okulnet { --d: 38; top: 4%; left: 41%; width: 30%; rotate: 4deg; }
+.hero-mark { --d: 10; top: -9%; left: -16%; width: 132%; overflow: visible; fill: #fff; opacity: .2; }
+.hs-hope { --d: 22; top: 15%; left: 0; width: 47%; height: 56%; border-radius: 5cqi; object-fit: cover; object-position: 63% 50%; box-shadow: 0 0 0 .8cqi #fffcf8, 0 4cqi 8cqi -2cqi #2b060366; rotate: -6deg; }
+.hs-okulnet { --d: 38; top: 0; left: 51%; width: 35%; rotate: 5deg; }
 .hs-okulnet .phones { display: block; perspective: none; }
 .hs-okulnet .phone { transform: none; }
 .hs-okulnet .phone-frame { border-width: 1.4cqi; border-radius: 6cqi; }
 .hs-okulnet figcaption { display: none; }
-.hs-tilt { --d: 60; right: 0; bottom: 4%; width: 60%; }
+.hs-tilt { --d: 60; left: 13%; bottom: 0; width: 62%; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-mark path { stroke: var(--red); stroke-width: 6px; stroke-dasharray: 1; animation: hero-draw 1.8s cubic-bezier(.65, 0, .35, 1) both; }
+  .hero-mark path { stroke: #fff; stroke-width: 6px; stroke-dasharray: 1; animation: hero-draw 1.8s cubic-bezier(.65, 0, .35, 1) both; }
   .hero-mark path:nth-child(2) { animation-delay: .12s; }
   .hero-mark path:nth-child(3) { animation-delay: .24s; }
+  .hero-stage { animation: hero-in .8s var(--ease-out) both; }
   .hs-hope { animation: hero-in .9s .35s var(--ease-out) both; }
   .hs-okulnet { animation: hero-in .9s .15s var(--ease-out) both; }
   .hs-tilt { animation: hero-in .9s .55s var(--ease-out) both; }
@@ -58,10 +60,10 @@
   .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: var(--space-6) var(--space-7); }
   .hero h1 { font-size: clamp(1.85rem, 8.8vw, var(--step-5)); }
   /* Dar ekranda sahne kenara yak�n: derinlik kaymas� sahneye oranl� (en derin katman ~5cqi), telefon e�ilince ekran d���na ��kmaz. */
-  .hero-scene { --du: .08cqi; justify-self: start; width: min(100%, 34rem); aspect-ratio: 1 / .82; }
-  .hs-okulnet { top: 0; width: 29%; }
-  .hs-hope { top: 10%; }
-  .hs-tilt { right: 4%; width: 56%; }
+  .hero-scene { --du: .08cqi; justify-self: start; width: min(100%, 34rem); aspect-ratio: 1 / .92; }
+  .hero-stage { inset-inline: 0; }
+  .hs-hope { left: 4%; }
+  .hs-okulnet { width: 33%; }
 }
 
 /* Öne çıkan ürünler. Her biri farklı kalıpta: OkulNet renkli panel, TiltMatch tam genişlik koyu bant,
@@ -86,6 +88,8 @@
 }
 @media (max-width: 55.99rem) {
   .feature-side { display: contents; }
+  /* Telefon şeridi panelin kenarından kenarına kayar; yarım görünen telefon devamı olduğunu gösterir. */
+  .f-okulnet .phones-fan { margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scroll-padding-inline: var(--pad); }
   .feature-copy { order: 1; }
   .feature-media { order: 2; }
   .feature-actions { order: 3; }

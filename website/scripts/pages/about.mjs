@@ -3,8 +3,12 @@
 // Yalnız doğrulanmış bilgi: kuruluş 2025, yedi kişi, yayındaki ürünler, tahmini çıkış 2027.
 import { initials, profiles } from '../team.mjs';
 import {
-  apps, button, bySlug, casePath, content, engineStack, games, href, isPublished, linkArrow, list, mark, productIcon,
+  apps, button, bySlug, casePath, content, engineStack, games, href, icon, isPublished, linkArrow, list, mark, productIcon, tiltMini,
 } from '../ui.mjs';
+import { phoneSet } from '../product-visuals.mjs';
+
+// Yapay zekâ panelinin görseli: değişiklik satırları (oran, tür) ve altında onu inceleyen ekip.
+const diff = [[62, ''], [84, 'add'], [48, 'add'], [71, 'del'], [90, 'add'], [36, '']];
 
 export function about(copy, root, language) {
   const page = copy.about;
@@ -78,12 +82,28 @@ export function about(copy, root, language) {
 
     <section class="container ab-tech" aria-labelledby="ab-tech">
       <h2 id="ab-tech" class="ab-title">${page.techTitle}</h2>
-      <dl>${list(page.tech, ([title, text]) => `
-        <div>
-          <dt>${title}</dt>
-          <dd>${text}</dd>
-        </div>`)}
-      </dl>
+      <div class="ab-tech-grid">${list(page.tech, ([title, text]) => `
+        <article class="ab-card ab-ai reveal">
+          <div class="ab-card-copy">
+            <h3>${title}</h3>
+            <p>${text}</p>
+          </div>
+          <div class="ab-diff" aria-hidden="true">
+            <div class="ab-diff-lines">${list(diff, ([width, kind], index) => `<i class="${kind}" style="--w:${width}%;--k:${index}"></i>`)}</div>
+            <div class="ab-diff-review">${list(profiles.filter((profile) => profile.photo).slice(0, 4), (profile) => `<img src="${root}brand/team/${profile.photo}" width="224" height="224" alt="" loading="lazy">`)}<b>${icon('check')}</b></div>
+          </div>
+        </article>`)}
+        <article class="ab-card ab-try ab-try-tilt theme-tiltmatch is-dark reveal" style="--delay:80ms">
+          <div class="ab-try-visual" aria-hidden="true">${tiltMini(copy)}</div>
+          <h3><a href="${href(root, casePath(language, bySlug('tiltmatch')))}">TiltMatch</a></h3>
+          <p>${page.examples.tiltmatch}</p>
+        </article>
+        <article class="ab-card ab-try ab-try-school theme-okulnet reveal" style="--delay:140ms">
+          <div class="ab-try-visual" aria-hidden="true" inert>${phoneSet('okulnet', language, ['attendance'])}</div>
+          <h3><a href="${href(root, casePath(language, bySlug('okulnet')))}">OkulNet</a></h3>
+          <p>${page.examples.okulnet}</p>
+        </article>
+      </div>
     </section>
 
     <section class="container ab-team reveal" aria-labelledby="ab-team">

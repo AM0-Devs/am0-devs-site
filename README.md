@@ -10,11 +10,11 @@ sh scripts/publish-pages.sh
 
 Mağaza bağlantıları geçiş aşamasındayken eski adresler ayrı yayınlarla açık kalır. Yeni politika incelemeleri için [monorepo onay akışını](website/scripts/POLICY-APPROVAL.md) kullanın.
 
-[AM0 Devs web sitesinin](https://am0-devs.github.io/) kaynakları bu monorepodadır. Üç kaynak deponun Git geçmişi korunarak içeri alındı.
+[AM0 Devs web sitesinin](https://am0-devs-site.web.app/) kaynakları bu monorepodadır. Üç kaynak deponun Git geçmişi korunarak içeri alındı.
 
 | Klasör | İçerik | Yayın hedefi |
 | --- | --- | --- |
-| `website/` | Site, Türkçe/İngilizce/Almanca sayfalar, uygulama belgeleri, politika ön kontrolü ve Firebase Hosting yapılandırması | [app-policies](https://github.com/AM0-Devs/app-policies) |
+| `website/` | Site, Türkçe/İngilizce/Almanca sayfalar, uygulama belgeleri, politika ön kontrolü ve Firebase Hosting yapılandırması | Firebase Hosting: [am0-devs-site.web.app](https://am0-devs-site.web.app/) |
 | `pages-entry/` | Ana adresin siteye yönlendirmesi ve kök `app-ads.txt` | [am0-devs.github.io](https://github.com/AM0-Devs/am0-devs.github.io) |
 | `github-org/` | GitHub organizasyon profili ve katkı kuralları | [.github](https://github.com/AM0-Devs/.github) |
 
@@ -32,17 +32,17 @@ python3 -m http.server 8765 --directory .firebase-public
 
 ## Geçiş sırasında eski adreslerin yayını
 
-Oluşturulan HTML dosyalarını kaynak değişiklikleriyle birlikte commit edin. Monorepo kökünden önce yayın farkını kontrol edin, sonra değişiklik olan hedefi gönderin. Hedef olarak `website`, `pages-entry` veya `github-org` seçilebilir.
+Oluşturulan HTML dosyalarını kaynak değişiklikleriyle birlikte commit edin. Monorepo kökünden önce yayın farkını kontrol edin, sonra değişiklik olan hedefi gönderin. Hedef olarak `pages-entry` veya `github-org` seçilebilir. [app-policies](https://github.com/AM0-Devs/app-policies) artık siteyi yayımlamaz: eski site sayfalarını yeni adrese yönlendirir, mağazalarda bağlantısı olan politika belgelerini aynı adreste tutar.
 
 ```sh
-sh scripts/publish.sh website
-sh scripts/publish.sh website --push
+sh scripts/publish.sh github-org
+sh scripts/publish.sh github-org --push
 ```
 
-`app-ads.txt` değişirse iki kopyayı eşleştirin ve hem `website` hem `pages-entry` hedefini yayımlayın. Eski depolarda yeni bir commit varsa yayın komutu ilerlemez. Bu değişikliği ilgili klasöre `git subtree pull` ile alın ve normal yayın komutunu yeniden çalıştırın.
+`app-ads.txt` değişirse iki kopyayı eşleştirin, siteyi ve `pages-entry` hedefini yayımlayın. Eski depolarda yeni bir commit varsa yayın komutu ilerlemez. Bu değişikliği ilgili klasöre `git subtree pull` ile alın ve normal yayın komutunu yeniden çalıştırın.
 
 ```sh
-git subtree pull --prefix=website https://github.com/AM0-Devs/app-policies.git main
+git subtree pull --prefix=github-org https://github.com/AM0-Devs/.github.git main
 ```
 
 ## Politika incelemesi

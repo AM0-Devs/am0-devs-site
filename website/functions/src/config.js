@@ -32,17 +32,21 @@ export const CHALLENGE_MAX_MS = 2 * 60 * 1000;
 export const SESSION_MS = 2 * 60 * 60 * 1000;
 export const COOKIE = '__session'; // Firebase Hosting işleve yalnız bu adlı çerezi iletir
 
-// Hız sınırları: sabit pencereler. `id` Firestore belge adının önekidir.
+// Hız sınırları: sabit pencereler. `id` Firestore belge adının önekidir. `ip` ziyaretçinin, `peer` bağlantıyı açan son
+// makinenin adresidir (guard.js: clientIps). `peer` Hosting ziyaretçileri arasında ortak olduğu için sınırı geniştir;
+// loglarda scope:'peer' sık görünürse gerçek ziyaretçiler takılıyor demektir, sınır büyütülmeli.
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 export const CHAT_LIMITS = {
   session: [{ id: 's5', limit: 8, ms: 5 * MINUTE }, { id: 'sd', limit: 30, ms: DAY }],
   ip: [{ id: 'ih', limit: 20, ms: HOUR }, { id: 'id', limit: 60, ms: DAY }],
+  peer: [{ id: 'ph', limit: 300, ms: HOUR }, { id: 'pd', limit: 1000, ms: DAY }],
   global: [{ id: 'gm', limit: 30, ms: MINUTE }],
 };
 export const VERIFY_LIMITS = {
   ip: [{ id: 'vh', limit: 10, ms: HOUR }],
+  peer: [{ id: 'vp', limit: 120, ms: HOUR }],
   global: [{ id: 'vm', limit: 20, ms: MINUTE }],
 };
 

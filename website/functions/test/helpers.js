@@ -1,15 +1,17 @@
 // Testler için bellek içi depo (limits.js'in beklediği arayüz) ve istek kurucu.
 export function memoryStore() {
   const docs = new Map();
+  let reads = 0;
   let broken = false;
   const check = () => { if (broken) throw new Error('store down'); };
   return {
     docs,
+    get reads() { return reads; },
     fail(value = true) { broken = value; },
     async transact(fn) {
       check();
       const writes = [];
-      const result = await fn({ get: async (key) => structuredClone(docs.get(key)), set: (key, data) => writes.push([key, data]) });
+      const result = await fn({ get: async (key) => { reads++; return structuredClone(docs.get(key)); }, set: (key, data) => writes.push([key, data]) });
       for (const [key, data] of writes) docs.set(key, structuredClone(data));
       return result;
     },

@@ -42,10 +42,12 @@ export const published = apps.filter(isPublished);
 export const development = apps.filter((project) => !isPublished(project));
 export const games = projects.filter((project) => project.type !== 'apps');
 export const casePath = (language, project) => `${content[language].projects.path}/${project.slug}`;
-// Almanca politika yoktur; Almanca sayfalar İngilizce metne bağlanır.
-export const policyLanguage = (language) => language === 'de' ? 'en' : language;
+// Almancası olmayan politikalarda Almanca sayfalar İngilizce metne bağlanır. Şirket politikası (policies.mjs) verilirse onun
+// kendi dillerine bakılır; uygulama belgelerinin Almancası yoktur.
+export const policyLanguage = (language, policy) => language === 'de' && !policy?.de ? 'en' : language;
+export const policyLanguages = (policy) => languages.filter((language) => policy[language]);
 export const policyPath = (language, policy) => `${content[language].documents.path}/${policy.slug[language]}`;
-export const policyHref = (root, language, policy) => href(root, policyPath(policyLanguage(language), policy));
+export const policyHref = (root, language, policy) => href(root, policyPath(policyLanguage(language, policy), policy));
 export const fill = (text, root) => text.replaceAll('{root}', root).replaceAll('{company}', company.legalName || 'AM0 Devs');
 
 // Logo. pathLength="1" üst menü logosunun çizilerek belirmesi içindir (styles/layout.css: mark-draw).
@@ -146,7 +148,7 @@ export function tiltDemo(copy) {
             <div class="tilt-screen">${side(0)}${side(1)}<span class="tilt-glare" aria-hidden="true"></span></div>
           </div>
         </div>
-        <p class="tilt-hint">${icon('left')}<span>${t.hint}</span>${icon('right')}</p>
+        <p class="tilt-hint">${icon('left')}<span class="is-mouse">${t.hint}</span><span class="is-touch">${t.touch}</span>${icon('right')}</p>
       </div>`;
 }
 
@@ -324,20 +326,25 @@ ${reading ? docBar(language, root, reading) : `  <a class="skip" href="#main">${
 `}  <main id="main" tabindex="-1"${reading ? ' class="doc"' : ''}>
     ${body}
   </main>
-${reading ? docFooter(language, root) : `  <footer class="site-footer container">
-    <div class="footer-panel">
+${reading ? docFooter(language, root) : `  <footer class="site-footer is-dark">
+    ${mark('footer-mark')}
+    <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="${href(root, copy.home.path)}">${mark('mark')}<span>AM0 Devs</span></a>${isHome ? '' : `
           <a class="footer-mail" href="mailto:${email}">${email}</a>`}
         </div>
-        <nav class="footer-col" aria-label="${copy.footer}">
+        ${list([[copy.projects, apps], [copy.games, games]], ([group, items]) => `<nav class="footer-col" aria-label="${group.label}">
+          <h2><a href="${href(root, group.path)}">${group.label}${icon('arrow')}</a></h2>
+          ${list(items, (project) => `<a href="${href(root, casePath(language, project))}">${project.name}</a>`)}
+        </nav>
+        `)}<nav class="footer-col" aria-label="${copy.footer}">
           <h2>${copy.footerSite}</h2>
-          ${list(navItems.filter(([name]) => name !== 'documents'), ([, link]) => link.replace(/ aria-current="[^"]+"/, ''))}
+          ${list(navItems.filter(([name]) => !['documents', 'projects', 'games'].includes(name)), ([, link]) => link.replace(/ aria-current="[^"]+"/, ''))}
         </nav>
         <nav class="footer-col" aria-label="${copy.footerPolicies}">
           <h2><a href="${href(root, copy.documents.path)}">${copy.footerPolicies}${icon('arrow')}</a></h2>
-          ${list(policies, (policy) => policyLanguage(language) === language
+          ${list(policies, (policy) => policyLanguage(language, policy) === language
             ? `<a href="${policyHref(root, language, policy)}">${policy[language].title}</a>`
             : `<a href="${policyHref(root, language, policy)}" hreflang="en"><span lang="en">${policy.en.title}</span> <span class="lang-tag">EN</span></a>`)}
         </nav>

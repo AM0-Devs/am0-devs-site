@@ -6,7 +6,7 @@ AM0 Claude oturumu bu özeti otomatik okur. Kalıcı bilgi değişince aynı iş
 AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin monoreposu. Monorepo yayını `gh-pages` dalından sunulur.
 
 ## Klasörler ve yayın hedefleri
-- `website/` → app-policies: site (TR/EN/DE), uygulama belgeleri, politikalar, Firebase Hosting.
+- `website/` → Firebase Hosting (am0-devs-site.web.app): site (TR/EN/DE), uygulama belgeleri, politikalar, Firebase Hosting.
 - `pages-entry/` → am0-devs.github.io: ana adres yönlendirmesi ve kök `app-ads.txt`.
 - `github-org/` → .github: organizasyon profili ve katkı kuralları.
 - `obsidian/` yalnız bu depodadır; hiçbir hedefe yayımlanmaz.
@@ -16,7 +16,7 @@ AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin mo
 - `node scripts/policy-approval.mjs validate`
 - `sh scripts/stage-hosting.sh` → `python3 -m http.server 8765 --directory .firebase-public`
 - Monorepo yayını: `sh scripts/publish-pages.sh`
-- Hedef yayını: `sh scripts/publish.sh website` (fark), `--push` (gönder).
+- Hedef yayını: `sh scripts/publish.sh github-org` (fark), `--push` (gönder).
 - Firebase (asıl canlı): `cd website && npx -y firebase-tools deploy --only hosting --project am0-devs-site` (giriş bu bilgisayarda kayıtlı; .firebaserc yok, --project şart).
 
 ## Tuzaklar ve kurallar
@@ -24,7 +24,7 @@ AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin mo
 - Üretilen HTML'i kaynakla birlikte commit et.
 - `app-ads.txt` iki kopyada eşleşmeli; hem `website` hem `pages-entry` yayımlanır.
 - Politika değişiklikleri PR ile ve `website/scripts/POLICY-APPROVAL.md` akışıyla.
-- Proje kataloğu ve vaka metinleri `website/scripts/projects.mjs`, ekip `team.mjs`, şirket politikaları `policies.mjs` (TR/EN; DE sayfaları EN'e bağlanır), kurum künyesi `site-content.mjs > company` (boş alan gösterilmez).
+- Proje kataloğu ve vaka metinleri `website/scripts/projects.mjs`, ekip `team.mjs`, şirket politikaları `policies.mjs` (TR/EN; gizlilik ve çerez DE de var, öteki DE sayfaları EN'e bağlanır), kurum künyesi `site-content.mjs > company` (boş alan gösterilmez).
 - Şirket politikaları `draft: true` iken noindex + "Taslak" rozetiyle çıkar; ekip onayından sonra false yap.
 - Asıl canlı adres https://am0-devs-site.web.app/ (Firebase); canonical burayı gösterir. GitHub Pages kopyaları ayrı yayımlanır, biri güncellenince diğeri kendiliğinden güncellenmez.
 - AM0 özel bir ekip: sitede staj/başvuru yok. Gizli depolar ve iç araçlar katalogda yer almaz.

@@ -6,7 +6,7 @@ Site kaynakları [AM0 Devs Site monoreposunda](https://github.com/AM0-Devs/am0-d
 
 ## GitHub depoları
 
-- [app-policies](https://github.com/AM0-Devs/app-policies) siteyi, proje ve ekip verilerini, uygulama belgelerini ve Firebase Hosting hazırlığını barındırır.
+- [app-policies](https://github.com/AM0-Devs/app-policies) eski github.io adreslerini siteye yönlendirir ve mağazalarda bağlantısı olan politika belgelerini aynı adreste tutar.
 - [am0-devs.github.io](https://github.com/AM0-Devs/am0-devs.github.io) ana alan adından siteye yönlendirir ve kök `app-ads.txt` dosyasını sunar.
 - [.github](https://github.com/AM0-Devs/.github) organizasyon profilini barındırır. Ekip rolleri güncellendiğinde bu profil ile `scripts/team.mjs` birlikte güncellenir.
 

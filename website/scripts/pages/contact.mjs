@@ -110,7 +110,7 @@ export function contact(copy, root, language) {
           <li><a class="ct-channel" href="${github}" rel="noopener">${logo('github')}<span><b>GitHub</b><small>${page.github}</small></span>${icon('arrow')}</a></li>
           <li><a class="ct-channel" href="${linkedin}" rel="noopener">${logo('linkedin')}<span><b>LinkedIn</b><small>${page.linkedin}</small></span>${icon('arrow')}</a></li>
         </ul>
-        <p class="ct-security">${page.security} <a href="${policyHref(root, language, security)}">${security[policyLanguage(language)].title}</a></p>
+        <p class="ct-security">${page.security} <a href="${policyHref(root, language, security)}">${security[policyLanguage(language, security)].title}</a></p>
       </aside>
     </div>`;
 }

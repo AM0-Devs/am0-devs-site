@@ -20,12 +20,13 @@
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../../brand/am0-mark.svg" type="image/svg+xml">
   <link rel="preload" href="../../brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../brand.css?v=d03c10723e">
+  <link rel="stylesheet" href="../../brand.css?v=4ceb93b7c2">
   <script defer src="../../brand/site.js?v=1f8554e330"></script>
   <script defer src="../../brand/a11y.js?v=44104dcc1b"></script>
   <script defer src="../../brand/verify.js?v=5294f3df5d"></script>
   <script defer src="../../brand/chat.js?v=373f206e0a"></script>
   <script defer src="../../brand/motion.js?v=7569a1e640"></script>
+  <script defer src="../../brand/screens.js?v=f18e41ab49"></script>
   <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/hakkimizda/">
   <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/about/">
   <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/ueber-uns/">
@@ -161,16 +162,57 @@
 
     <section class="container ab-tech" aria-labelledby="ab-tech">
       <h2 id="ab-tech" class="ab-title">AI and app features</h2>
-      <dl>
-        <div>
-          <dt>AI assistants</dt>
-          <dd>We use OpenAI Codex and Claude Code to write code, investigate bugs and design test cases. Our team reviews the changes.</dd>
-        </div>
-        <div>
-          <dt>Features in our apps</dt>
-          <dd>In TiltMatch, a slight tilt of the phone passes the turn to the other player. In OkulNet, teachers can take attendance and parents can request meetings with teachers.</dd>
-        </div>
-      </dl>
+      <div class="ab-tech-grid">
+        <article class="ab-card ab-ai reveal">
+          <div class="ab-card-copy">
+            <h3>AI assistants</h3>
+            <p>We use OpenAI Codex and Claude Code to write code, investigate bugs and design test cases. Our team reviews the changes.</p>
+          </div>
+          <div class="ab-diff" aria-hidden="true">
+            <div class="ab-diff-lines"><i class="" style="--w:62%;--k:0"></i><i class="add" style="--w:84%;--k:1"></i><i class="add" style="--w:48%;--k:2"></i><i class="del" style="--w:71%;--k:3"></i><i class="add" style="--w:90%;--k:4"></i><i class="" style="--w:36%;--k:5"></i></div>
+            <div class="ab-diff-review"><img src="../../brand/team/ahmet.png" width="224" height="224" alt="" loading="lazy"><img src="../../brand/team/mehmet.jpg" width="224" height="224" alt="" loading="lazy"><img src="../../brand/team/omer.jpg" width="224" height="224" alt="" loading="lazy"><img src="../../brand/team/egehan.png" width="224" height="224" alt="" loading="lazy"><b><svg class="i i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></b></div>
+          </div>
+        </article>
+        <article class="ab-card ab-try ab-try-tilt theme-tiltmatch is-dark reveal" style="--delay:80ms">
+          <div class="ab-try-visual" aria-hidden="true"><div class="tilt-mini"><div class="tilt-mini-phone"><span class="tilt-back"></span><span class="tilt-edge is-b"></span>
+          <div class="tilt-mini-screen"><span class="tm-side tm-0"><small>Player 1</small><b>4:37</b></span><span class="tm-side tm-1"><small>Player 2</small><b>4:12</b></span></div></div></div></div>
+          <h3><a href="../../en/projects/tiltmatch/">TiltMatch</a></h3>
+          <p>A slight tilt of the phone passes the turn to the other player.</p>
+        </article>
+        <article class="ab-card ab-try ab-try-school theme-okulnet reveal" style="--delay:140ms">
+          <div class="ab-try-visual" aria-hidden="true" inert><div class="phones">
+      <figure class="phone"><div class="phone-frame"><div class="screen screen-okulnet screen-okulnet-attendance" lang="en">
+    <div class="on-block on-block-slim">
+      <div class="on-bar"><strong>Attendance</strong><span class="on-cell" role="img" aria-label="Attendance History"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></span></div>
+      <p class="on-kicker">Today · Lesson 3, 10:10</p>
+      <p class="on-big">10-A</p>
+      <p class="on-sub">Physics · Ahmet Yılmaz</p>
+    </div>
+    <div class="on-body on-att-body" data-attendance data-notify-label="Parents will be notified for">
+      <div class="on-att-head"><span>8 students</span><button type="button" data-all><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>All present</button></div>
+      <ul class="on-att">
+        <li><span class="on-no">112</span><span class="on-name">Ayşe Kaya</span><span class="on-seg" role="group" aria-label="Ayşe Kaya"><button type="button" data-mark="1" aria-pressed="true">Present</button><button type="button" data-mark="0" aria-pressed="false">Absent</button></span></li>
+        <li><span class="on-no">119</span><span class="on-name">Can Demir</span><span class="on-seg" role="group" aria-label="Can Demir"><button type="button" data-mark="1" aria-pressed="false">Present</button><button type="button" data-mark="0" aria-pressed="true">Absent</button></span></li>
+        <li><span class="on-no">126</span><span class="on-name">Elif Şahin</span><span class="on-seg" role="group" aria-label="Elif Şahin"><button type="button" data-mark="1" aria-pressed="true">Present</button><button type="button" data-mark="0" aria-pressed="false">Absent</button></span></li>
+        <li><span class="on-no">133</span><span class="on-name">Mert Arslan</span><span class="on-seg" role="group" aria-label="Mert Arslan"><button type="button" data-mark="1" aria-pressed="true">Present</button><button type="button" data-mark="0" aria-pressed="false">Absent</button></span></li>
+        <li><span class="on-no">140</span><span class="on-name">Zeynep Çelik</span><span class="on-seg" role="group" aria-label="Zeynep Çelik"><button type="button" data-mark="1" aria-pressed="true">Present</button><button type="button" data-mark="0" aria-pressed="false">Absent</button></span></li>
+        <li><span class="on-no">147</span><span class="on-name">Deniz Aydın</span><span class="on-seg" role="group" aria-label="Deniz Aydın"><button type="button" data-mark="1" aria-pressed="true">Present</button><button type="button" data-mark="0" aria-pressed="false">Absent</button></span></li>
+        <li><span class="on-no">154</span><span class="on-name">Selin Koç</span><span class="on-seg" role="group" aria-label="Selin Koç"><button type="button" data-mark="1" aria-pressed="true">Present</button><button type="button" data-mark="0" aria-pressed="false">Absent</button></span></li>
+        <li><span class="on-no">161</span><span class="on-name">Ahmet Yılmaz</span><span class="on-seg" role="group" aria-label="Ahmet Yılmaz"><button type="button" data-mark="1" aria-pressed="true">Present</button><button type="button" data-mark="0" aria-pressed="false">Absent</button></span></li>
+      </ul>
+    </div>
+    <div class="on-dock">
+      <p class="on-notify" data-notify>Parents will be notified for: Can Demir</p>
+      <button type="button" class="on-submit" data-toast="okulnet-26-att-toast">Save attendance</button>
+    </div>
+    <p class="rv-toast on-toast" id="okulnet-26-att-toast" role="status" data-text="Attendance saved."></p>
+    <div class="on-nav" aria-hidden="true"><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></b>Home</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10H7v2h10v-2zm2-7h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-5-5H7v2h7v-2z"/></svg></b>Schedule</span><span class="on"><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h11.5l-.5-2 .5-2.5C11.2 14.1 10 14 9 14zm7.47 6.5L13 17.07l1.4-1.41 2.07 2.08 5.13-5.17 1.4 1.41z"/></svg></b>Attendance</span><span><b><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg></b>Account</span></div>
+      </div></div><figcaption>Attendance</figcaption></figure>
+    </div></div>
+          <h3><a href="../../en/projects/okulnet/">OkulNet</a></h3>
+          <p>Teachers take attendance, parents request meetings.</p>
+        </article>
+      </div>
     </section>
 
     <section class="container ab-team reveal" aria-labelledby="ab-team">
@@ -201,16 +243,25 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer container">
-    <div class="footer-panel">
+  <footer class="site-footer is-dark">
+    <svg class="footer-mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg>
+    <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
           <a class="brand" href="../../en/"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
           <a class="footer-mail" href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a>
         </div>
+        <nav class="footer-col" aria-label="Apps">
+          <h2><a href="../../en/projects/">Apps<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
+          <a href="../../en/projects/tiltmatch/">TiltMatch</a><a href="../../en/projects/okulnet/">OkulNet</a><a href="../../en/projects/resvasyon/">ResVasyon</a><a href="../../en/projects/sprout/">Sprout</a>
+        </nav>
+        <nav class="footer-col" aria-label="Games">
+          <h2><a href="../../en/games/">Games<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
+          <a href="../../en/projects/blok-bulmaca/">Blok Bulmaca</a><a href="../../en/projects/last-hope/">Last Hope</a><a href="../../en/projects/am0-engine/">AM0 Engine</a>
+        </nav>
         <nav class="footer-col" aria-label="Footer links">
           <h2>Pages</h2>
-          <a href="../../en/games/">Games</a><a href="../../en/projects/">Apps</a><a href="../../en/about/">About</a><a href="../../en/team/">Team</a><a href="../../en/contact/">Contact</a>
+          <a href="../../en/about/">About</a><a href="../../en/team/">Team</a><a href="../../en/contact/">Contact</a>
         </nav>
         <nav class="footer-col" aria-label="Policies">
           <h2><a href="../../en/documents/">Policies<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
