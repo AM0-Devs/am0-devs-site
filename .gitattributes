@@ -1,0 +1,8 @@
+# Keep LF line endings in every checkout, including Windows.
+# build-site.mjs derives cache-busting versions (?v=) from file contents and
+# policy-approval.mjs hashes policy pages, so CRLF checkouts change both.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.woff2 binary

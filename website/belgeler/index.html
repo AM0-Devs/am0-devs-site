@@ -4,135 +4,326 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ef">
-  <meta name="description" content="Gizlilik, kullanım koşulları ve diğer belgeler. Her satırda belgenin mevcut dillerini görebilirsin.">
-  <title>Belgeler | AM0 Devs</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f0d0d" media="(prefers-color-scheme: dark)">
+  <meta name="darkreader-lock">
+  <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('am0-theme');if(t==='light'||t==='dark')d.dataset.theme=t;var a=JSON.parse(localStorage.getItem('am0-a11y')||'[]');for(var i=0;i<a.length;i++)if(/^[a-z]+$/.test(a[i]))d.classList.add('a11y-'+a[i])}catch(e){}})(document.documentElement)</script>
+  <meta name="description" content="Genel politikalarımız ve her uygulamanın gizlilik politikası, kullanım koşulları ve diğer belgeleri.">
+  <title>Politikalar | AM0 Devs</title>
+  <link rel="canonical" href="https://am0-devs-site.web.app/belgeler/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AM0 Devs">
+  <meta property="og:title" content="Politikalar | AM0 Devs">
+  <meta property="og:description" content="Genel politikalarımız ve her uygulamanın gizlilik politikası, kullanım koşulları ve diğer belgeleri.">
+  <meta property="og:url" content="https://am0-devs-site.web.app/belgeler/">
+  <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../brand/am0-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../brand.css?v=7f8f457a03">
-  <link rel="alternate" hreflang="tr" href="../belgeler/">
-  <link rel="alternate" hreflang="en" href="../en/documents/">
-  <link rel="alternate" hreflang="de" href="../de/dokumente/">
+  <link rel="preload" href="../brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../brand.css?v=4ceb93b7c2">
+  <script defer src="../brand/site.js?v=1f8554e330"></script>
+  <script defer src="../brand/a11y.js?v=44104dcc1b"></script>
+  <script defer src="../brand/verify.js?v=5294f3df5d"></script>
+  <script defer src="../brand/chat.js?v=373f206e0a"></script>
+  <link rel="alternate" hreflang="tr" href="https://am0-devs-site.web.app/belgeler/">
+  <link rel="alternate" hreflang="en" href="https://am0-devs-site.web.app/en/documents/">
+  <link rel="alternate" hreflang="de" href="https://am0-devs-site.web.app/de/dokumente/">
 </head>
-<body class="page-documents">
+<body class="page-documents" data-chat="{&quot;lang&quot;:&quot;tr&quot;,&quot;open&quot;:&quot;Soru sor&quot;,&quot;title&quot;:&quot;Zero&quot;,&quot;close&quot;:&quot;Kapat&quot;,&quot;greet&quot;:&quot;Merhaba, ben Zero, AM0’ın maskotu. Uygulamalarımızı, oyunlarımızı ve ekibimizi bana sorabilirsin.&quot;,&quot;status&quot;:{&quot;ready&quot;:&quot;Yapay zekâ asistanı&quot;,&quot;typing&quot;:&quot;Yazıyor…&quot;},&quot;suggest&quot;:[&quot;TiltMatch nedir?&quot;,&quot;Sprout’ta neler var?&quot;,&quot;Ekipte kimler var?&quot;],&quot;intro&quot;:&quot;Yalnız AM0 Devs ve ürünleri hakkında yanıtlar. Yapay zekâ yanıtıdır, hata yapabilir.&quot;,&quot;privacy&quot;:&quot;İletiler yanıt üretmek için Anthropic’e gönderilir; kişisel bilgi yazma.&quot;,&quot;log&quot;:&quot;Sohbet&quot;,&quot;you&quot;:&quot;Sen&quot;,&quot;bot&quot;:&quot;Zero&quot;,&quot;label&quot;:&quot;Sorun&quot;,&quot;placeholder&quot;:&quot;Örneğin: TiltMatch nedir?&quot;,&quot;send&quot;:&quot;Gönder&quot;,&quot;thinking&quot;:&quot;Yanıt yazılıyor…&quot;,&quot;errors&quot;:{&quot;rate&quot;:&quot;Çok hızlı gittin. Biraz sonra yeniden dene.&quot;,&quot;closed_day&quot;:&quot;Zero bugünlük kapandı. Yarın yeniden dene ya da iletişim sayfasından yaz.&quot;,&quot;closed_month&quot;:&quot;Zero bu ay kapalı. İletişim sayfasından yazabilirsin.&quot;,&quot;session&quot;:&quot;Oturumun doldu. Devam etmek için yeniden doğrula.&quot;,&quot;other&quot;:&quot;Şu an yanıt veremiyorum. Biraz sonra yeniden dene.&quot;},&quot;verify&quot;:{&quot;title&quot;:&quot;Önce insan olduğunu doğrula&quot;,&quot;text&quot;:&quot;Soru sormak için düğmeyi 3 saniye basılı tut.&quot;,&quot;hold&quot;:&quot;Basılı tut&quot;,&quot;holding&quot;:&quot;Basılı tutmaya devam et.&quot;,&quot;early&quot;:&quot;Erken bıraktın. Çubuk dolana kadar basılı tut.&quot;,&quot;done&quot;:&quot;Doğrulandı&quot;,&quot;progress&quot;:&quot;Doğrulama ilerlemesi&quot;,&quot;altOn&quot;:&quot;Basılı tutamıyorum&quot;,&quot;altOff&quot;:&quot;Basılı tutmaya dön&quot;,&quot;tap&quot;:&quot;3 kez bas&quot;,&quot;tapText&quot;:&quot;Soru sormak için düğmeye art arda 3 kez bas.&quot;,&quot;tapCount&quot;:&quot;{n} / 3&quot;,&quot;checking&quot;:&quot;Denetleniyor…&quot;,&quot;failed&quot;:&quot;Doğrulanamadı. Yeniden dene.&quot;}}">
   <a class="skip" href="#main">İçeriğe geç</a>
-  <header class="masthead">
-    <div class="wrap masthead-inner">
-      <a class="wordmark" aria-label="AM0 Devs · Ana sayfa" href="../"><img src="../brand/am0-mark.svg" alt="" width="36" height="36"><span>AM0 Devs</span></a>
-      <nav class="menu desktop-menu" aria-label="Ana menü">
-        <a href="../hakkimizda/">Hakkımızda</a>
-        <a href="../projeler/">Projeler</a>
-        <a href="../ekip/">Ekip</a>
-        <a href="../belgeler/" aria-current="page">Belgeler</a>
-        <a href="../iletisim/">İletişim</a>
+  <header class="site-header">
+    <div class="container header-bar">
+      <a class="brand" aria-label="AM0 Devs · Ana sayfa" href="../"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path pathLength="1" d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path pathLength="1" d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path pathLength="1" d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
+      <nav class="nav" aria-label="Ana menü">
+        <ul><li><a href="../oyunlar/">Oyunlar</a></li><li><a href="../projeler/">Uygulamalar</a></li><li><a href="../hakkimizda/">Hakkımızda</a></li><li><a href="../ekip/">Ekip</a></li><li><a href="../belgeler/" aria-current="page">Politikalar</a></li><li><a href="../iletisim/">İletişim</a></li></ul>
       </nav>
-      <nav class="languages" aria-label="Site dili">
-        <a href="../belgeler/" lang="tr" hreflang="tr" aria-current="true">Türkçe</a>
-        <a href="../en/documents/" lang="en" hreflang="en">English</a>
-        <a href="../de/dokumente/" lang="de" hreflang="de">Deutsch</a>
-      </nav>
-      <details class="mobile-menu">
-        <summary>Menü</summary>
-        <nav class="menu" aria-label="Ana menü">
-          <a href="../hakkimizda/">Hakkımızda</a>
-        <a href="../projeler/">Projeler</a>
-        <a href="../ekip/">Ekip</a>
-        <a href="../belgeler/" aria-current="page">Belgeler</a>
-        <a href="../iletisim/">İletişim</a>
-        </nav>
-      </details>
+      <div class="header-tools">
+        <details class="lang-menu">
+          <summary aria-label="Site dili: Türkçe"><svg class="i i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span aria-hidden="true">TR</span><svg class="i i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+          <nav class="popover" aria-label="Site dili">
+          <a href="../belgeler/" lang="tr" hreflang="tr" aria-current="true">Türkçe</a>
+          <a href="../en/documents/" lang="en" hreflang="en">English</a>
+          <a href="../de/dokumente/" lang="de" hreflang="de">Deutsch</a>
+          </nav>
+        </details>
+        <button class="icon-btn a11y-open" type="button" aria-haspopup="dialog" aria-controls="a11y-panel" aria-label="Erişilebilirlik menüsü" hidden><svg class="i i-access" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.8"/><path d="M5 8.5l7 1.5 7-1.5M12 10v4.5M12 14.5 8.5 21M12 14.5l3.5 6.5"/></svg></button>
+        <dialog class="a11y-panel" id="a11y-panel" aria-labelledby="a11y-title">
+          <div class="a11y-head"><h2 id="a11y-title">Erişilebilirlik</h2><button class="icon-btn a11y-close" type="button" aria-label="Kapat"><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+          <div class="a11y-grid"><button class="a11y-tile" type="button" data-a11y="read" aria-pressed="false"><svg class="i i-ax-read" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4zM16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><span>Sesli okuma</span></button><button class="a11y-tile" type="button" data-a11y="links" aria-pressed="false"><svg class="i i-ax-links" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><span>Bağlantıları vurgula</span></button><button class="a11y-tile" type="button" data-a11y="big" aria-pressed="false"><svg class="i i-ax-big" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V5h11v2M9.5 5v14M7.5 19h4M15 13v-1.5h6V13M18 11.5V19M17 19h2"/></svg><span>Büyük metin</span></button><button class="a11y-tile" type="button" data-a11y="cursor" aria-pressed="false"><svg class="i i-ax-cursor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5l13.5 7.2-6 1.6-2.7 5.7L5 3.5z"/><path d="M12.5 12.3 18 19"/></svg><span>Büyük imleç</span></button><button class="a11y-tile" type="button" data-a11y="guide" aria-pressed="false"><svg class="i i-ax-guide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 18h18"/><rect x="2.5" y="10" width="19" height="4" rx="1"/></svg><span>Okuma kılavuzu</span></button><button class="a11y-tile" type="button" data-a11y="mask" aria-pressed="false"><svg class="i i-ax-mask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M2.5 9.5h19M2.5 14.5h19"/></svg><span>Okuma maskesi</span></button><button class="a11y-tile" type="button" data-a11y="left" aria-pressed="false"><svg class="i i-ax-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></svg><span>Sola hizala</span></button><button class="a11y-tile" type="button" data-a11y="dyslexia" aria-pressed="false"><svg class="i i-ax-dyslexia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 10 5l5 14M6.8 14h6.4M17 19V9M15 9h4"/></svg><span>Disleksi dostu</span></button><button class="a11y-tile" type="button" data-a11y="contrast" aria-pressed="false"><svg class="i i-ax-contrast" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg><span>Yüksek kontrast</span></button><button class="a11y-tile" type="button" data-a11y="gray" aria-pressed="false"><svg class="i i-ax-gray" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/></svg><span>Gri tonlama</span></button><button class="a11y-tile" type="button" data-a11y="lowsat" aria-pressed="false"><svg class="i i-ax-lowsat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10z"/></svg><span>Düşük doygunluk</span></button><button class="a11y-tile" type="button" data-a11y="highsat" aria-pressed="false"><svg class="i i-ax-highsat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3 3.6 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6.4 5.5-10z" fill="currentColor"/></svg><span>Yüksek doygunluk</span></button><button class="a11y-tile" type="button" data-a11y="noimg" aria-pressed="false"><svg class="i i-ax-noimg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4M3 3l18 18"/></svg><span>Resimleri gizle</span></button><button class="a11y-tile" type="button" data-a11y="motion" aria-pressed="false"><svg class="i i-ax-motion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="5" width="3.5" height="14" rx="1"/><rect x="14" y="5" width="3.5" height="14" rx="1"/></svg><span>Animasyonları durdur</span></button></div>
+          <button class="btn btn-primary a11y-reset" type="button"><svg class="i i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg><span>Ayarları sıfırla</span></button>
+          <p class="a11y-note">Seçimler bu tarayıcıda saklanır.</p>
+        </dialog>
+        <button class="icon-btn theme-toggle" type="button" data-to-dark="Koyu temaya geç" data-to-light="Açık temaya geç" aria-label="Koyu temaya geç" hidden><svg class="i i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><svg class="i i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <details class="menu-toggle">
+          <summary class="icon-btn" aria-label="Menü"><svg class="i i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="i i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary>
+          <nav class="nav-sheet" aria-label="Ana menü">
+            <a href="../oyunlar/">Oyunlar</a><a href="../projeler/">Uygulamalar</a><a href="../hakkimizda/">Hakkımızda</a><a href="../ekip/">Ekip</a><a href="../belgeler/" aria-current="page">Politikalar</a><a href="../iletisim/">İletişim</a>
+          </nav>
+        </details>
+      </div>
     </div>
   </header>
-  <main id="main" class="wrap inner" tabindex="-1">
-    <header class="page-title"><h1>Uygulama belgeleri</h1><p class="lead">Gizlilik, kullanım koşulları ve diğer belgeler. Her satırda belgenin mevcut dillerini görebilirsin.</p></header>
-    <div class="document-list">
-        <section class="document-card">
-          <header>
-            <img src="../brand/resvasyon.png" alt="" width="42" height="42" loading="lazy">
-            <h2>ResVasyon</h2><span class="draft-badge">Taslak</span>
-          </header>
-          <ul><li>
-              <span>Gizlilik politikası</span>
-              <div><a href="../resvasyon/gizlilik.html" hreflang="tr" aria-label="ResVasyon · Gizlilik politikası · Türkçe">TR</a><a href="../resvasyon/privacy-policy.html" hreflang="en" aria-label="ResVasyon · Gizlilik politikası · İngilizce">EN</a></div>
-            </li><li>
-              <span>KVKK aydınlatma metni</span>
-              <div><a href="../resvasyon/kvkk-aydinlatma-metni.html" hreflang="tr" aria-label="ResVasyon · KVKK aydınlatma metni · Türkçe">TR</a><a href="../resvasyon/kvkk-privacy-notice.html" hreflang="en" aria-label="ResVasyon · KVKK aydınlatma metni · İngilizce">EN</a></div>
-            </li></ul>
-        </section>
-        <section class="document-card">
-          <header>
-            <img src="../brand/sprout.png" alt="" width="42" height="42" loading="lazy">
-            <h2>Sprout</h2>
-          </header>
-          <ul><li>
-              <span>Gizlilik politikası</span>
-              <div><a href="../sprout/gizlilik.html" hreflang="tr" aria-label="Sprout · Gizlilik politikası · Türkçe">TR</a><a href="../sprout/privacy-policy.html" hreflang="en" aria-label="Sprout · Gizlilik politikası · İngilizce">EN</a></div>
-            </li><li>
-              <span>Kullanım koşulları</span>
-              <div><a href="../sprout/kullanici-sozlesmesi.html" hreflang="tr" aria-label="Sprout · Kullanım koşulları · Türkçe">TR</a><a href="../sprout/terms-of-use.html" hreflang="en" aria-label="Sprout · Kullanım koşulları · İngilizce">EN</a></div>
-            </li></ul>
-        </section>
-        <section class="document-card">
-          <header>
-            <img src="../brand/okulnet.png" alt="" width="42" height="42" loading="lazy">
-            <h2>OkulNet</h2>
-          </header>
-          <ul><li>
-              <span>Gizlilik politikası</span>
-              <div><a href="../okulnet/privacy-policy.html" hreflang="en" aria-label="OkulNet · Gizlilik politikası · İngilizce">EN</a></div>
-            </li><li>
-              <span>Gizlilik bildirimi (taslak)</span>
-              <div><a href="../okulnet/gizlilik.html" hreflang="tr" aria-label="OkulNet · Gizlilik bildirimi (taslak) · Türkçe">TR</a><a href="../okulnet/privacy-notice-draft.html" hreflang="en" aria-label="OkulNet · Gizlilik bildirimi (taslak) · İngilizce">EN</a></div>
-            </li></ul>
-        </section>
-        <section class="document-card">
-          <header>
-            <img src="../brand/optik-net.svg" alt="" width="42" height="42" loading="lazy">
-            <h2>Optik Net</h2>
-          </header>
-          <ul><li>
-              <span>Gizlilik politikası</span>
-              <div><a href="../optik-net/gizlilik.html" hreflang="tr" aria-label="Optik Net · Gizlilik politikası · Türkçe">TR</a><a href="../optik-net/privacy-policy.html" hreflang="en" aria-label="Optik Net · Gizlilik politikası · İngilizce">EN</a></div>
-            </li></ul>
-        </section>
-        <section class="document-card">
-          <header>
-            <img src="../brand/tiltmatch.png" alt="" width="42" height="42" loading="lazy">
-            <h2>TiltMatch Premium</h2>
-          </header>
-          <ul><li>
-              <span>Gizlilik politikası</span>
-              <div><a href="../tiltmatch-premium/privacy-policy.html" aria-label="TiltMatch Premium · Gizlilik politikası · Türkçe / English">TR / EN</a><a href="../tiltmatch-tournament/privacy-policy.html#ar" hreflang="ar" aria-label="TiltMatch Premium · Gizlilik politikası · Arapça">AR</a><a href="../tiltmatch-tournament/privacy-policy.html#fa" hreflang="fa" aria-label="TiltMatch Premium · Gizlilik politikası · Farsça">FA</a><a href="../tiltmatch-tournament/privacy-policy.html#el" hreflang="el" aria-label="TiltMatch Premium · Gizlilik politikası · Yunanca">EL</a><a href="../tiltmatch-tournament/privacy-policy.html#es" hreflang="es" aria-label="TiltMatch Premium · Gizlilik politikası · İspanyolca">ES</a><a href="../tiltmatch-tournament/privacy-policy.html#de" hreflang="de" aria-label="TiltMatch Premium · Gizlilik politikası · Almanca">DE</a><a href="../tiltmatch-tournament/privacy-policy.html#ru" hreflang="ru" aria-label="TiltMatch Premium · Gizlilik politikası · Rusça">RU</a><a href="../tiltmatch-tournament/privacy-policy.html#fr" hreflang="fr" aria-label="TiltMatch Premium · Gizlilik politikası · Fransızca">FR</a><a href="../tiltmatch-tournament/privacy-policy.html#it" hreflang="it" aria-label="TiltMatch Premium · Gizlilik politikası · İtalyanca">IT</a><a href="../tiltmatch-tournament/privacy-policy.html#pt" hreflang="pt" aria-label="TiltMatch Premium · Gizlilik politikası · Portekizce">PT</a></div>
-            </li></ul>
-        </section>
-        <section class="document-card">
-          <header>
-            <img src="../brand/tiltmatch.png" alt="" width="42" height="42" loading="lazy">
-            <h2>TiltMatch Tournament</h2>
-          </header>
-          <ul><li>
-              <span>Gizlilik politikası</span>
-              <div><a href="../tiltmatch-tournament/privacy-policy.html" aria-label="TiltMatch Tournament · Gizlilik politikası · Türkçe / English">TR / EN</a><a href="../tiltmatch-tournament/privacy-policy.html#ar" hreflang="ar" aria-label="TiltMatch Tournament · Gizlilik politikası · Arapça">AR</a><a href="../tiltmatch-tournament/privacy-policy.html#fa" hreflang="fa" aria-label="TiltMatch Tournament · Gizlilik politikası · Farsça">FA</a><a href="../tiltmatch-tournament/privacy-policy.html#el" hreflang="el" aria-label="TiltMatch Tournament · Gizlilik politikası · Yunanca">EL</a><a href="../tiltmatch-tournament/privacy-policy.html#es" hreflang="es" aria-label="TiltMatch Tournament · Gizlilik politikası · İspanyolca">ES</a><a href="../tiltmatch-tournament/privacy-policy.html#de" hreflang="de" aria-label="TiltMatch Tournament · Gizlilik politikası · Almanca">DE</a><a href="../tiltmatch-tournament/privacy-policy.html#ru" hreflang="ru" aria-label="TiltMatch Tournament · Gizlilik politikası · Rusça">RU</a><a href="../tiltmatch-tournament/privacy-policy.html#fr" hreflang="fr" aria-label="TiltMatch Tournament · Gizlilik politikası · Fransızca">FR</a><a href="../tiltmatch-tournament/privacy-policy.html#it" hreflang="it" aria-label="TiltMatch Tournament · Gizlilik politikası · İtalyanca">IT</a><a href="../tiltmatch-tournament/privacy-policy.html#pt" hreflang="pt" aria-label="TiltMatch Tournament · Gizlilik politikası · Portekizce">PT</a></div>
-            </li><li>
-              <span>Satın alma koşulları</span>
-              <div><a href="../tiltmatch-tournament/satin-alma-kosullari-v1.0.html" hreflang="tr" aria-label="TiltMatch Tournament · Satın alma koşulları · Türkçe">TR</a><a href="../tiltmatch-tournament/purchase-terms-v1.0.html" hreflang="en" aria-label="TiltMatch Tournament · Satın alma koşulları · İngilizce">EN</a></div>
-            </li><li>
-              <span>İade politikası</span>
-              <div><a href="../tiltmatch-tournament/iade-politikasi.html" hreflang="tr" aria-label="TiltMatch Tournament · İade politikası · Türkçe">TR</a><a href="../tiltmatch-tournament/refund-policy.html" hreflang="en" aria-label="TiltMatch Tournament · İade politikası · İngilizce">EN</a></div>
-            </li><li>
-              <span>Hesap ve veri silme</span>
-              <div><a href="../tiltmatch-tournament/hesap-ve-veri-silme.html" hreflang="tr" aria-label="TiltMatch Tournament · Hesap ve veri silme · Türkçe">TR</a><a href="../tiltmatch-tournament/account-and-data-deletion.html" hreflang="en" aria-label="TiltMatch Tournament · Hesap ve veri silme · İngilizce">EN</a></div>
-            </li></ul>
-        </section>
-      </div>
+  <main id="main" tabindex="-1">
+    <header class="page-head container"><h1>Politikalar ve belgeler</h1><p class="lead">Genel politikalarımız ve her uygulamanın gizlilik politikası, kullanım koşulları ve diğer belgeleri.</p></header>
+    <nav class="dl-jump container" aria-label="Bu sayfada">
+      <a href="#genel"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>Genel politikalar</span></a>
+      <a href="#tiltmatch"><img class="app-icon" src="../brand/tiltmatch.png" width="28" height="28" alt="" loading="lazy"><span>TiltMatch</span></a>
+      <a href="#okulnet"><img class="app-icon" src="../brand/okulnet.png" width="28" height="28" alt="" loading="lazy"><span>OkulNet</span></a>
+      <a href="#sprout"><img class="app-icon" src="../brand/sprout.png" width="28" height="28" alt="" loading="lazy"><span>Sprout</span></a>
+      <a href="#resvasyon"><img class="app-icon" src="../brand/resvasyon.png" width="28" height="28" alt="" loading="lazy"><span>ResVasyon</span></a>
+      <a href="#blok-bulmaca"><img class="app-icon" src="../brand/blok-bulmaca.svg" width="28" height="28" alt="" loading="lazy"><span>Block Splash</span></a>
+      <a href="#last-hope"><img class="app-icon app-icon-art" src="../brand/art/last-hope.svg" width="28" height="28" alt="" loading="lazy"><span>Last Hope</span></a>
+      <a href="#am0-engine"><span class="app-icon app-icon-tile theme-am0-engine"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg></span><span>AM0 Engine</span></a>
+    </nav>
+    <div class="container docs">
+      <section class="dl-section" aria-labelledby="app-documents">
+        <header class="dl-section-head">
+          <h2 id="app-documents">Uygulama belgeleri</h2>
+          <p>Her uygulamanın gizlilik metni ve diğer belgeleri. Dil kısaltmasına basınca o dildeki metin açılır.</p>
+          <p class="dl-legend"><em class="draft-tag">Taslak</em><span>Ekip incelemesinden ve GitHub onayından sonra yürürlüğe girer.</span></p>
+        </header>
+        <div class="dl-apps">
+          <section class="dl-app theme-tiltmatch" id="tiltmatch" aria-labelledby="dl-tiltmatch">
+            <header class="dl-app-head">
+              <img class="app-icon" src="../brand/tiltmatch.png" width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h3 id="dl-tiltmatch">TiltMatch</h3>
+                <p class="tag is-live">Google Play’de yayında</p>
+              </div>
+              <p class="dl-app-links"><a href="../projeler/tiltmatch/">Ürün sayfası<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../tiltmatch/">Belge klasörü<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </header>
+            <ul class="dl-docs">
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Gizlilik politikası</span></p>
+                <p class="dl-langs"><a href="../tiltmatch/privacy-policy.html#tr" hreflang="tr" aria-label="TiltMatch · Gizlilik politikası · Türkçe">TR</a><a href="../tiltmatch/privacy-policy.html#en" hreflang="en" aria-label="TiltMatch · Gizlilik politikası · İngilizce">EN</a><a href="../tiltmatch/privacy-policy.html#de" hreflang="de" aria-label="TiltMatch · Gizlilik politikası · Almanca">DE</a><span class="dl-more">+8 dil</span></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Gizlilik bildirimi</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../tiltmatch/gizlilik.html" hreflang="tr" aria-label="TiltMatch · Gizlilik bildirimi · Türkçe">TR</a><a href="../tiltmatch/privacy-notice.html" hreflang="en" aria-label="TiltMatch · Gizlilik bildirimi · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Satın alma ve iade</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../tiltmatch/satin-alma-ve-iade.html" hreflang="tr" aria-label="TiltMatch · Satın alma ve iade · Türkçe">TR</a><a href="../tiltmatch/purchases-and-refunds.html" hreflang="en" aria-label="TiltMatch · Satın alma ve iade · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Hesap ve veri silme</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../tiltmatch/gizlilik.html#hesap-silme" hreflang="tr" aria-label="TiltMatch · Hesap ve veri silme · Türkçe">TR</a><a href="../tiltmatch/privacy-notice.html#account-deletion" hreflang="en" aria-label="TiltMatch · Hesap ve veri silme · İngilizce">EN</a></p>
+              </li>
+            </ul>
+            <details class="dl-older">
+              <summary><svg class="i i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Önceki TiltMatch belgeleri</span></summary>
+              <p>TiltMatch Premium ve TiltMatch Tournament için yayımlanmış belgeler. Yerlerini yukarıdaki tek TiltMatch belge seti alacak.</p>
+              <ul class="dl-docs">
+              <li class="dl-doc">
+                <p class="dl-doc-title"><small>TiltMatch Tournament</small><span>Gizlilik politikası</span></p>
+                <p class="dl-langs"><a href="../tiltmatch-tournament/privacy-policy.html#tr" hreflang="tr" aria-label="TiltMatch Tournament · Gizlilik politikası · Türkçe">TR</a><a href="../tiltmatch-tournament/privacy-policy.html#en" hreflang="en" aria-label="TiltMatch Tournament · Gizlilik politikası · İngilizce">EN</a><a href="../tiltmatch-tournament/privacy-policy.html#de" hreflang="de" aria-label="TiltMatch Tournament · Gizlilik politikası · Almanca">DE</a><span class="dl-more">+8 dil</span></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><small>TiltMatch Tournament</small><span>Satın alma koşulları</span></p>
+                <p class="dl-langs"><a href="../tiltmatch-tournament/satin-alma-kosullari-v1.0.html" hreflang="tr" aria-label="TiltMatch Tournament · Satın alma koşulları · Türkçe">TR</a><a href="../tiltmatch-tournament/purchase-terms-v1.0.html" hreflang="en" aria-label="TiltMatch Tournament · Satın alma koşulları · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><small>TiltMatch Tournament</small><span>İade politikası</span></p>
+                <p class="dl-langs"><a href="../tiltmatch-tournament/iade-politikasi.html" hreflang="tr" aria-label="TiltMatch Tournament · İade politikası · Türkçe">TR</a><a href="../tiltmatch-tournament/refund-policy.html" hreflang="en" aria-label="TiltMatch Tournament · İade politikası · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><small>TiltMatch Tournament</small><span>Hesap ve veri silme</span></p>
+                <p class="dl-langs"><a href="../tiltmatch-tournament/hesap-ve-veri-silme.html" hreflang="tr" aria-label="TiltMatch Tournament · Hesap ve veri silme · Türkçe">TR</a><a href="../tiltmatch-tournament/account-and-data-deletion.html" hreflang="en" aria-label="TiltMatch Tournament · Hesap ve veri silme · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><small>TiltMatch Premium</small><span>Gizlilik politikası</span></p>
+                <p class="dl-langs"><a href="../tiltmatch-premium/privacy-policy.html#tr" hreflang="tr" aria-label="TiltMatch Premium · Gizlilik politikası · Türkçe">TR</a><a href="../tiltmatch-premium/privacy-policy.html#en" hreflang="en" aria-label="TiltMatch Premium · Gizlilik politikası · İngilizce">EN</a></p>
+              </li>
+              </ul>
+            </details>
+          </section>
+          <section class="dl-app theme-okulnet" id="okulnet" aria-labelledby="dl-okulnet">
+            <header class="dl-app-head">
+              <img class="app-icon" src="../brand/okulnet.png" width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h3 id="dl-okulnet">OkulNet</h3>
+                <p class="tag is-live">Google Play’de yayında</p>
+              </div>
+              <p class="dl-app-links"><a href="../projeler/okulnet/">Ürün sayfası<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../okulnet/">Belge klasörü<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </header>
+            <ul class="dl-docs">
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Gizlilik politikası</span></p>
+                <p class="dl-langs"><a href="../okulnet/privacy-policy.html" hreflang="en" aria-label="OkulNet · Gizlilik politikası · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Gizlilik bildirimi</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../okulnet/gizlilik.html" hreflang="tr" aria-label="OkulNet · Gizlilik bildirimi · Türkçe">TR</a><a href="../okulnet/privacy-notice-draft.html" hreflang="en" aria-label="OkulNet · Gizlilik bildirimi · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Hesap ve veri silme</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../okulnet/gizlilik.html#hesap-silme" hreflang="tr" aria-label="OkulNet · Hesap ve veri silme · Türkçe">TR</a><a href="../okulnet/privacy-notice-draft.html#account-deletion" hreflang="en" aria-label="OkulNet · Hesap ve veri silme · İngilizce">EN</a></p>
+              </li>
+            </ul>
+          </section>
+          <section class="dl-app theme-sprout" id="sprout" aria-labelledby="dl-sprout">
+            <header class="dl-app-head">
+              <img class="app-icon" src="../brand/sprout.png" width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h3 id="dl-sprout">Sprout</h3>
+                <p class="tag">Geliştiriliyor · Tahmini çıkış 2027</p>
+              </div>
+              <p class="dl-app-links"><a href="../projeler/sprout/">Ürün sayfası<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../sprout/">Belge klasörü<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </header>
+            <ul class="dl-docs">
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Gizlilik politikası</span></p>
+                <p class="dl-langs"><a href="../sprout/gizlilik.html" hreflang="tr" aria-label="Sprout · Gizlilik politikası · Türkçe">TR</a><a href="../sprout/privacy-policy.html" hreflang="en" aria-label="Sprout · Gizlilik politikası · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Kullanım koşulları</span></p>
+                <p class="dl-langs"><a href="../sprout/kullanici-sozlesmesi.html" hreflang="tr" aria-label="Sprout · Kullanım koşulları · Türkçe">TR</a><a href="../sprout/terms-of-use.html" hreflang="en" aria-label="Sprout · Kullanım koşulları · İngilizce">EN</a></p>
+              </li>
+            </ul>
+          </section>
+          <section class="dl-app theme-resvasyon" id="resvasyon" aria-labelledby="dl-resvasyon">
+            <header class="dl-app-head">
+              <img class="app-icon" src="../brand/resvasyon.png" width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h3 id="dl-resvasyon">ResVasyon</h3>
+                <p class="tag">Geliştiriliyor · Tahmini çıkış 2027</p>
+              </div>
+              <p class="dl-app-links"><a href="../projeler/resvasyon/">Ürün sayfası<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="../resvasyon/">Belge klasörü<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </header>
+            <ul class="dl-docs">
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Gizlilik politikası</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../resvasyon/gizlilik.html" hreflang="tr" aria-label="ResVasyon · Gizlilik politikası · Türkçe">TR</a><a href="../resvasyon/privacy-policy.html" hreflang="en" aria-label="ResVasyon · Gizlilik politikası · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>KVKK aydınlatma metni</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../resvasyon/kvkk-aydinlatma-metni.html" hreflang="tr" aria-label="ResVasyon · KVKK aydınlatma metni · Türkçe">TR</a><a href="../resvasyon/kvkk-privacy-notice.html" hreflang="en" aria-label="ResVasyon · KVKK aydınlatma metni · İngilizce">EN</a></p>
+              </li>
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Hesap ve veri silme</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../resvasyon/gizlilik.html#hesap-silme" hreflang="tr" aria-label="ResVasyon · Hesap ve veri silme · Türkçe">TR</a><a href="../resvasyon/privacy-policy.html#account-deletion" hreflang="en" aria-label="ResVasyon · Hesap ve veri silme · İngilizce">EN</a></p>
+              </li>
+            </ul>
+          </section>
+          <section class="dl-app theme-blok-bulmaca" id="blok-bulmaca" aria-labelledby="dl-blok-bulmaca">
+            <header class="dl-app-head">
+              <img class="app-icon" src="../brand/blok-bulmaca.svg" width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h3 id="dl-blok-bulmaca">Block Splash</h3>
+                <p class="tag">Geliştiriliyor · Tahmini çıkış 2027</p>
+              </div>
+              <p class="dl-app-links"><a href="../projeler/blok-bulmaca/">Ürün sayfası<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </header>
+            <ul class="dl-docs">
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Gizlilik politikası</span></p>
+                <p class="dl-langs"><a href="../block-splash/gizlilik.html" hreflang="tr" aria-label="Block Splash · Gizlilik politikası · Türkçe">TR</a><a href="../block-splash/privacy-policy.html" hreflang="en" aria-label="Block Splash · Gizlilik politikası · İngilizce">EN</a></p>
+              </li>
+            </ul>
+          </section>
+          <section class="dl-app theme-last-hope" id="last-hope" aria-labelledby="dl-last-hope">
+            <header class="dl-app-head">
+              <img class="app-icon app-icon-art" src="../brand/art/last-hope.svg" width="64" height="64" alt="" loading="lazy">
+              <div>
+                <h3 id="dl-last-hope">Last Hope</h3>
+                <p class="tag">Geliştiriliyor · Tahmini çıkış 2027</p>
+              </div>
+              <p class="dl-app-links"><a href="../projeler/last-hope/">Ürün sayfası<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </header>
+            <ul class="dl-docs">
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Gizlilik politikası</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../last-hope/gizlilik.html" hreflang="tr" aria-label="Last Hope · Gizlilik politikası · Türkçe">TR</a><a href="../last-hope/privacy-policy.html" hreflang="en" aria-label="Last Hope · Gizlilik politikası · İngilizce">EN</a></p>
+              </li>
+            </ul>
+          </section>
+          <section class="dl-app theme-am0-engine" id="am0-engine" aria-labelledby="dl-am0-engine">
+            <header class="dl-app-head">
+              <span class="app-icon app-icon-tile theme-am0-engine"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg></span>
+              <div>
+                <h3 id="dl-am0-engine">AM0 Engine</h3>
+                <p class="tag">Geliştiriliyor · Tahmini çıkış 2027</p>
+              </div>
+              <p class="dl-app-links"><a href="../projeler/am0-engine/">Ürün sayfası<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+            </header>
+            <ul class="dl-docs">
+              <li class="dl-doc">
+                <p class="dl-doc-title"><span>Gizlilik bildirimi</span><em class="draft-tag">Taslak</em></p>
+                <p class="dl-langs"><a href="../am0-engine/gizlilik.html" hreflang="tr" aria-label="AM0 Engine · Gizlilik bildirimi · Türkçe">TR</a><a href="../am0-engine/privacy-policy.html" hreflang="en" aria-label="AM0 Engine · Gizlilik bildirimi · İngilizce">EN</a></p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </section>
+
+      <section class="dl-section" id="genel" aria-labelledby="company-policies">
+        <header class="dl-section-head">
+          <h2 id="company-policies">Genel politikalar</h2>
+          <p>Web sitesi, GitHub depolarımız ve bize yazdığın e-postalar için.</p>
+        </header>
+        <ul class="dl-general">
+          <li class="dl-card">
+            <h3><a href="../belgeler/gizlilik/">Gizlilik politikası</a></h3>
+            <p>AM0 Devs web sitesinde, GitHub depolarımızda ve bize e-posta ile ulaştığında hangi verilerin işlendiğini açıklar.</p>
+            <p class="dl-card-foot"><em class="draft-tag">Taslak</em><span class="dl-langs"><a href="../belgeler/gizlilik/" hreflang="tr" aria-label="Gizlilik politikası · Türkçe">TR</a><a href="../en/documents/privacy/" hreflang="en" aria-label="Gizlilik politikası · English">EN</a><a href="../de/dokumente/datenschutz/" hreflang="de" aria-label="Gizlilik politikası · Deutsch">DE</a></span></p>
+          </li>
+          <li class="dl-card">
+            <h3><a href="../belgeler/kvkk-aydinlatma/">KVKK aydınlatma metni</a></h3>
+            <p>AM0 Devs web sitesi ve iletişim kanalları için 6698 sayılı Kanun kapsamında aydınlatma metni.</p>
+            <p class="dl-card-foot"><em class="draft-tag">Taslak</em><span class="dl-langs"><a href="../belgeler/kvkk-aydinlatma/" hreflang="tr" aria-label="KVKK aydınlatma metni · Türkçe">TR</a><a href="../en/documents/kvkk-notice/" hreflang="en" aria-label="KVKK aydınlatma metni · English">EN</a></span></p>
+          </li>
+          <li class="dl-card">
+            <h3><a href="../belgeler/cerezler/">Çerez beyanı</a></h3>
+            <p>AM0 Devs web sitesinde çerez ve benzeri teknolojilerin kullanımı.</p>
+            <p class="dl-card-foot"><em class="draft-tag">Taslak</em><span class="dl-langs"><a href="../belgeler/cerezler/" hreflang="tr" aria-label="Çerez beyanı · Türkçe">TR</a><a href="../en/documents/cookies/" hreflang="en" aria-label="Çerez beyanı · English">EN</a><a href="../de/dokumente/cookies/" hreflang="de" aria-label="Çerez beyanı · Deutsch">DE</a></span></p>
+          </li>
+          <li class="dl-card">
+            <h3><a href="../belgeler/davranis-kurallari/">Davranış kuralları</a></h3>
+            <p>AM0 Devs ekibi, katkı verenler ve topluluğumuz için ortak davranış kuralları.</p>
+            <p class="dl-card-foot"><em class="draft-tag">Taslak</em><span class="dl-langs"><a href="../belgeler/davranis-kurallari/" hreflang="tr" aria-label="Davranış kuralları · Türkçe">TR</a><a href="../en/documents/code-of-conduct/" hreflang="en" aria-label="Davranış kuralları · English">EN</a></span></p>
+          </li>
+          <li class="dl-card">
+            <h3><a href="../belgeler/guvenlik/">Güvenlik açığı bildirimi</a></h3>
+            <p>Uygulamalarımızda veya sitemizde bulduğun bir güvenlik açığını bize nasıl bildirebileceğin.</p>
+            <p class="dl-card-foot"><em class="draft-tag">Taslak</em><span class="dl-langs"><a href="../belgeler/guvenlik/" hreflang="tr" aria-label="Güvenlik açığı bildirimi · Türkçe">TR</a><a href="../en/documents/security/" hreflang="en" aria-label="Güvenlik açığı bildirimi · English">EN</a></span></p>
+          </li>
+          <li class="dl-card is-external">
+            <h3><a href="https://github.com/AM0-Devs/.github/blob/main/CONTRIBUTING.md" hreflang="tr">Katkı ve yayın kuralları<svg class="i i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg></a></h3>
+            <p>GitHub’da</p>
+          </li>
+        </ul>
+      </section>
+    </div>
   </main>
-  <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <a class="footer-brand" href="../"><img src="../brand/am0-mark.svg" width="34" height="29" alt="">AM0 Devs</a>
-      <nav aria-label="Alt menü">
-        <a href="../projeler/#development">Geliştirmedeki projeler</a>
-        <a href="../belgeler/">Belgeler</a>
-        <a href="../iletisim/">İletişim</a>
-      </nav>
+  <footer class="site-footer is-dark">
+    <svg class="footer-mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg>
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="../"><svg class="mark" viewBox="70 60 590 470" aria-hidden="true"><g transform="translate(100 68)"><path d="M126 128 200 9l61 100-21 70-40-64-40 64z"/><path d="M322 204l99 156c-16 11-46 14-61 7l-63-99z"/><path d="M-25 449 112 151l88 132c28-32 48-68 61-110l21-67C303 41 342 8 396 8c80 0 129 69 129 163v113c0 99-55 168-137 168-67 0-118-38-141-95l41-65c7 64 45 105 100 105 53 0 83-47 83-116V174c0-67-27-113-75-113-37 0-57 20-71 63l-21 67c-19 59-52 113-103 190l-89-128-45 74h66l36 53H64l-30 61-9 8z"/></g></svg><span>AM0 Devs</span></a>
+          <a class="footer-mail" href="mailto:am0.d3vs.info@gmail.com">am0.d3vs.info@gmail.com</a>
+        </div>
+        <nav class="footer-col" aria-label="Uygulamalar">
+          <h2><a href="../projeler/">Uygulamalar<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
+          <a href="../projeler/tiltmatch/">TiltMatch</a><a href="../projeler/okulnet/">OkulNet</a><a href="../projeler/resvasyon/">ResVasyon</a><a href="../projeler/sprout/">Sprout</a>
+        </nav>
+        <nav class="footer-col" aria-label="Oyunlar">
+          <h2><a href="../oyunlar/">Oyunlar<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
+          <a href="../projeler/blok-bulmaca/">Block Splash</a><a href="../projeler/last-hope/">Last Hope</a><a href="../projeler/am0-engine/">AM0 Engine</a>
+        </nav>
+        <nav class="footer-col" aria-label="Alt menü">
+          <h2>Sayfalar</h2>
+          <a href="../hakkimizda/">Hakkımızda</a><a href="../ekip/">Ekip</a><a href="../iletisim/">İletişim</a>
+        </nav>
+        <nav class="footer-col" aria-label="Politikalar">
+          <h2><a href="../belgeler/">Politikalar<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
+          <a href="../belgeler/gizlilik/">Gizlilik politikası</a><a href="../belgeler/kvkk-aydinlatma/">KVKK aydınlatma metni</a><a href="../belgeler/cerezler/">Çerez beyanı</a><a href="../belgeler/davranis-kurallari/">Davranış kuralları</a><a href="../belgeler/guvenlik/">Güvenlik açığı bildirimi</a>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 AM0 Devs</p>
+        <nav aria-label="Topluluk"><a href="https://github.com/AM0-Devs">GitHub</a><a href="https://www.linkedin.com/groups/19180009/">LinkedIn</a></nav>
+      </div>
     </div>
   </footer>
 </body>

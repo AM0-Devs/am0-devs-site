@@ -10,7 +10,7 @@ Mağazaya yeni bir uygulama sürümü gönderilmeden önce, uygulamanın kulland
 4. PR’ın **son commit’i** için başka bir yetkili ekip üyesinden GitHub’da **Approve** isteyin ve ardından birleştirin. Belgeler sonradan değişirse yeni parmak izi ve yeni onay gerekir.
 5. GitHub Pages yayını tamamlandıktan sonra sürüm kontrolü onaylı içeriği canlı sayfayla karşılaştırır.
 
-Onay listesi boş başladığı için kurulum sırasında hiçbir paket onaylanmış sayılmaz. Politika paketi henüz tanımlanmamışsa kontrol sürümü engeller. Optik, Tarayıcı ve Blok Bulmaca için paketler, onaya sunulacak belgeler hazırlandığında eklenir.
+Onay listesi boş başladığı için kurulum sırasında hiçbir paket onaylanmış sayılmaz. Politika paketi henüz tanımlanmamışsa kontrol sürümü engeller. Blok Bulmaca ve Last Hope paketleri ile TiltMatch ve OkulNet’in yeni metinleri şu an taslaktır. Uygulama taslakları `node scripts/app-policies.mjs` ile üretilir; onaya sunmadan önce ilgili belgede `draft` değerini kaldırıp sayfaları yeniden üretin.
 
 ## GitHub Actions ile bağlama
 

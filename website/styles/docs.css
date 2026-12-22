@@ -1,0 +1,204 @@
+/* Politikalar: belgeler listesi (pages/docs.mjs documentsList), bütün politika sayfalarının okuma kabuğu
+   (ui.mjs docBar/docFooter, pages/docs.mjs docArticle) ve uygulama klasörlerindeki elle yazılmış sayfalar
+   (scripts/policy-pages.mjs: .doc-frame > main.doc-legacy). Uygulama klasörleri bunu style.css üzerinden alır. */
+
+/* ---------- Üst çubuk: logo → ana sayfa, ← Politikalar → belgeler, belge adı, dil/belge menüsü, tema ---------- */
+.doc-bar .header-bar { gap: clamp(.35rem, 1.2vw, 1rem); }
+.doc-back { display: inline-flex; flex: none; align-items: center; gap: .4rem; min-height: 2.75rem; padding: 0 1.05rem 0 .8rem; border-radius: var(--radius-pill); color: var(--accent); background: var(--tint); font-size: .95rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background-color var(--dur-1) var(--ease); }
+.doc-back svg { width: 1.1em; height: 1.1em; stroke-width: 2.4; transition: translate var(--dur-2) var(--ease-out); }
+.doc-back:hover { background: var(--tint-2); }
+.doc-back:hover svg { translate: -.2em 0; }
+.doc-crumb { display: flex; flex: 1; align-items: center; gap: .55rem; min-width: 0; padding-inline-start: clamp(.25rem, 1vw, .75rem); color: var(--muted); font-size: .92rem; white-space: nowrap; }
+.doc-crumb span { flex: none; }
+.doc-crumb span::after { content: '/'; margin-inline-start: .55rem; opacity: .5; }
+.doc-crumb b { overflow: hidden; color: var(--ink); font-weight: 650; text-overflow: ellipsis; }
+.doc-crumb .draft-tag { flex: none; }
+.doc-bar .header-tools { margin-inline-start: auto; }
+.doc-menu .popover { width: max-content; min-width: 14rem; max-width: min(22rem, calc(100vw - 2 * var(--gutter))); max-height: calc(100dvh - var(--header-h) - 2rem); overflow-y: auto; }
+.popover-label { padding: .6rem .85rem .25rem; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.popover-label ~ .popover-label { margin-top: .35rem; border-top: 1px solid var(--line); padding-top: .8rem; }
+.doc-menu .popover a { line-height: 1.25; }
+.doc-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .doc-progress { position: absolute; inset: auto 0 0; display: block; height: 2px; background: var(--accent-fill); transform-origin: 0 50%; animation: doc-progress linear both; animation-timeline: scroll(root); }
+  @keyframes doc-progress { from { scale: 0 1; } to { scale: 1 1; } }
+}
+@media (max-width: 55.99rem) { .doc-crumb { display: none; } }
+@media (max-width: 25.99rem) {
+  .doc-bar .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .doc-back { padding-inline: .65rem .85rem; }
+}
+@container site-header (max-width: 22rem) {
+  .doc-back { padding-inline: .8rem; }
+  .doc-back svg { display: none; }
+}
+
+/* Taslak etiketi ve notu */
+.draft-tag { display: inline-flex; align-items: center; gap: .4rem; padding: .15rem .65rem; border-radius: var(--radius-pill); color: var(--warn); background: var(--warn-bg); font-size: .8rem; font-style: normal; font-weight: 700; line-height: 1.5; letter-spacing: .01em; white-space: nowrap; }
+.draft-tag::before { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
+
+/* ---------- Makale: başlık, içindekiler, metin ---------- */
+.doc-page { --toc-w: 15rem; --body-w: 44rem; --col-gap: clamp(2.5rem, 5vw, 5rem); max-width: calc(var(--toc-w) + var(--col-gap) + var(--body-w) + 2 * var(--gutter)); padding-block: var(--space-7) var(--space-8); }
+.doc-page:has(.no-toc), .doc-folder { max-width: calc(var(--body-w) + 2 * var(--gutter)); }
+.doc-head { display: grid; justify-items: start; gap: var(--space-4); max-width: var(--body-w); margin-bottom: var(--space-7); }
+.doc-kicker { display: inline-flex; align-items: center; gap: .6rem; color: var(--muted); font-size: .95rem; font-weight: 680; }
+.doc-kicker .app-icon { width: 2rem; height: 2rem; border-radius: 26%; }
+.doc-kicker .app-icon-tile .mark { width: 1.3rem; }
+.doc-kicker > .mark { width: 1.9rem; }
+.doc-head h1 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.6rem); line-height: 1.04; }
+.doc-lead { color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+.doc-meta { color: var(--muted); font-size: var(--step--1); line-height: 1.8; }
+.doc-meta .draft-tag { margin-inline-start: .5rem; }
+.doc-notice { padding: .9rem 1.15rem; border-radius: var(--radius-m); color: var(--ink); background: var(--warn-bg); box-shadow: inset 3px 0 var(--warn); font-size: .95rem; line-height: 1.5; }
+.doc-notice:dir(rtl) { box-shadow: inset -3px 0 var(--warn); }
+.doc-tabs { display: flex; flex-wrap: wrap; gap: .35rem; padding: .3rem; border-radius: var(--radius-pill); background: var(--surface-2); }
+.doc-tabs a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1.1rem; border-radius: var(--radius-pill); color: var(--muted); font-size: .95rem; font-weight: 650; text-decoration: none; }
+.doc-tabs a:hover { color: var(--ink); }
+.doc-tabs a[aria-current] { color: var(--ink); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); }
+
+.doc-layout { display: grid; gap: var(--space-6); }
+.doc-toc { align-self: start; padding: 1.1rem 1.25rem; border-radius: var(--radius-l); background: var(--surface-2); }
+.doc-toc p { margin-bottom: .5rem; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.doc-toc ol { display: grid; gap: .1rem; }
+.doc-toc a { display: flex; align-items: center; min-height: 2.5rem; padding: .3rem .75rem; border-radius: var(--radius-s); color: var(--muted); font-size: .93rem; font-weight: 600; line-height: 1.3; text-decoration: none; }
+.doc-toc a:hover { color: var(--ink); background: var(--surface); }
+.doc-toc a[aria-current] { color: var(--accent); background: var(--surface); box-shadow: var(--edge); }
+@media (max-width: 63.99rem) {
+  .doc-toc ol { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .doc-toc a { min-height: 2.75rem; padding-inline: .9rem; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--edge); font-size: .88rem; }
+  /* Elle yazılmış sayfalarda içindekiler başlığın üstüne düşerdi; dar ekranda gösterilmez (çok dilli sayfada metindeki dil gezintisi ve üst menü var). */
+  .doc-frame > .doc-toc { display: none; }
+}
+@media (min-width: 64rem) {
+  .doc-page:not(:has(.no-toc), .doc-folder) .doc-head { margin-inline-start: calc(var(--toc-w) + var(--col-gap)); }
+  .doc-layout:not(.no-toc), .doc-frame:has(> .doc-toc:not([hidden])) { grid-template-columns: var(--toc-w) minmax(0, var(--body-w)); column-gap: var(--col-gap); }
+  .doc-toc { position: sticky; top: calc(var(--header-h) + 1.5rem); max-height: calc(100dvh - var(--header-h) - 3rem); overflow-y: auto; padding: 0; background: none; }
+  .doc-toc p { padding-inline: .75rem; }
+  .doc-toc a { border-radius: 0 var(--radius-s) var(--radius-s) 0; box-shadow: inset 2px 0 var(--line); }
+  .doc-toc a:hover { background: var(--surface-2); }
+  .doc-toc a[aria-current] { background: var(--tint); box-shadow: inset 2px 0 var(--accent); }
+}
+
+/* Metin: ~70 karakterlik satır, başlık ritmi. Elle yazılmış sayfalarda (main.doc-legacy) aynı kurallar <main>'in içine uygulanır. */
+.doc-body, .doc-legacy { max-width: var(--body-w); font-size: clamp(1rem, .97rem + .14vw, 1.1rem); line-height: 1.72; }
+:is(.doc-body, .doc-legacy) :is(p, ul, ol) + :is(p, ul, ol) { margin-top: var(--space-4); }
+:is(.doc-body, .doc-legacy) h2 { margin-top: var(--space-7); margin-bottom: var(--space-3); font-size: var(--step-2); line-height: 1.15; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+:is(.doc-body, .doc-legacy) h3 { margin-top: var(--space-6); margin-bottom: var(--space-2); font-size: var(--step-1); font-stretch: 105%; scroll-margin-top: calc(var(--header-h) + 1.5rem); }
+:is(.doc-body, .doc-legacy) h2:target, :is(.doc-body, .doc-legacy) h3:target { color: var(--accent); }
+:is(.doc-body, .doc-legacy) ul { padding-inline-start: 1.3rem; list-style: disc; }
+:is(.doc-body, .doc-legacy) ol { padding-inline-start: 1.5rem; list-style: decimal; }
+:is(.doc-body, .doc-legacy) li + li { margin-top: var(--space-2); }
+:is(.doc-body, .doc-legacy) li::marker { color: var(--accent); }
+:is(.doc-body, .doc-legacy) a { color: var(--accent); font-weight: 600; text-decoration-thickness: .06em; overflow-wrap: anywhere; }
+:is(.doc-body, .doc-legacy) a:hover { text-decoration-thickness: .12em; }
+:is(.doc-body, .doc-legacy) strong { font-weight: 720; }
+:is(.doc-body, .doc-legacy) table { width: 100%; margin-block: var(--space-5); border-collapse: collapse; font-size: .95em; }
+:is(.doc-body, .doc-legacy) :is(th, td) { padding: .6rem .8rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
+:is(.doc-body, .doc-legacy) th { color: var(--muted); font-size: .85em; font-weight: 700; }
+:is(.doc-body, .doc-legacy) code { padding: .1em .35em; border-radius: .3em; background: var(--surface-2); font-size: .9em; overflow-wrap: anywhere; }
+.doc-body > p:first-child { color: var(--ink); font-size: 1.08em; }
+.doc-body > section:first-of-type > h2, .doc-body > p:first-child + h2 { margin-top: var(--space-6); }
+
+/* Elle yazılmış sayfalar: <main> içi değişmez; düzeni sarmalayıcı .doc-frame kurar. */
+.doc-frame { display: grid; max-width: calc(15rem + clamp(2.5rem, 5vw, 5rem) + 44rem + 2 * var(--gutter)); padding-block: var(--space-7) var(--space-8); }
+.doc-frame:not(:has(> .doc-toc:not([hidden]))) { max-width: calc(44rem + 2 * var(--gutter)); }
+.doc-frame > .doc-toc { margin-bottom: var(--space-6); }
+.doc-frame { --toc-w: 15rem; --body-w: 44rem; --col-gap: clamp(2.5rem, 5vw, 5rem); }
+.doc-legacy { min-width: 0; }
+.doc-legacy > h1 { margin-bottom: var(--space-5); font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); line-height: 1.06; }
+.doc-legacy .meta { color: var(--muted); font-size: var(--step--1); line-height: 1.55; }
+.doc-legacy > .meta + .meta { margin-top: var(--space-2); }
+.doc-legacy > .meta:last-child { margin-top: var(--space-7); }
+.doc-legacy > h1 + h2 { margin-top: var(--space-5); }
+.doc-legacy > section { margin-top: var(--space-7); }
+.doc-legacy > section > h2:first-child { margin-top: 0; }
+.doc-legacy > section[lang] + section[lang] { padding-top: var(--space-7); border-top: 1px solid var(--line); }
+.doc-legacy > section[dir="rtl"] { font-family: var(--font); line-height: 1.85; }
+@media (min-width: 64rem) { .doc-frame > .doc-toc { margin-bottom: 0; } }
+
+/* Çok dilli sayfadaki dil gezintisi (metnin parçası) */
+.policy-languages { margin-block: var(--space-5) var(--space-6); }
+.policy-languages ul { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0 !important; list-style: none !important; }
+.policy-languages li { margin: 0 !important; }
+.policy-languages li::marker { content: none; }
+.policy-languages a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1rem; border-radius: var(--radius-pill); color: var(--ink) !important; background: var(--surface); box-shadow: var(--edge), var(--shadow-1); font-size: .92rem; font-weight: 650 !important; text-decoration: none; }
+.policy-languages a:hover { background: var(--surface-2); }
+
+/* ---------- Alt dönüş ---------- */
+.doc-foot { padding-block: var(--space-6) var(--space-7); }
+.doc-foot-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--space-4); max-width: calc(15rem + clamp(2.5rem, 5vw, 5rem) + 44rem); margin-inline: auto; }
+.doc-foot-link { display: flex; align-items: center; gap: 1rem; min-height: 5rem; padding: 1.1rem 1.4rem; border-radius: var(--radius-l); background: var(--surface-2); font-size: var(--step-1); font-weight: 740; line-height: 1.2; text-decoration: none; transition: background-color var(--dur-1) var(--ease), translate var(--dur-2) var(--ease-out); }
+.doc-foot-link span { display: grid; gap: .15rem; }
+.doc-foot-link small { color: var(--muted); font-size: var(--step--1); font-weight: 600; }
+.doc-foot-link > svg { flex: none; width: 1.6rem; height: 1.6rem; color: var(--accent); }
+.doc-foot-link .mark { width: 2.6rem; }
+.doc-foot-link:hover { background: var(--surface-3); translate: 0 -2px; }
+.doc-foot-link.is-home { justify-content: flex-end; text-align: end; }
+.doc-foot-link.is-home .mark { order: 2; }
+
+/* ---------- Belgeler listesi ---------- */
+.dl-jump { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: calc(var(--space-7) * -1 + var(--space-2)); margin-bottom: var(--space-8); }
+.dl-jump a { display: inline-flex; align-items: center; gap: .55rem; min-height: 2.75rem; padding: .3rem 1rem .3rem .35rem; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--edge), var(--shadow-1); font-size: .93rem; font-weight: 650; text-decoration: none; transition: translate var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease); }
+.dl-jump a:hover { translate: 0 -2px; box-shadow: var(--edge), var(--shadow-2); }
+.dl-jump .app-icon { width: 1.9rem; height: 1.9rem; border-radius: 28%; box-shadow: none; }
+.dl-jump .app-icon-tile .mark { width: 1.2rem; }
+.dl-jump > a > .mark { width: 1.9rem; padding: .25rem; }
+@media (max-width: 39.99rem) {
+  .dl-jump { flex-wrap: nowrap; overflow-x: auto; margin-inline: 0; padding-block: .4rem .8rem; scrollbar-width: none; }
+  .dl-jump a { flex: none; }
+}
+
+.docs { display: grid; gap: var(--space-9); padding-bottom: var(--space-6); }
+.dl-section { scroll-margin-top: calc(var(--header-h) + 1rem); }
+.dl-section-head { display: grid; gap: var(--space-3); max-width: 46rem; margin-bottom: var(--space-6); }
+.dl-section-head h2 { font-size: var(--step-3); }
+.dl-section-head p { color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+.dl-section-head .dl-legend { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; font-size: var(--step--1); }
+
+.dl-apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 34rem), 1fr)); align-items: start; gap: clamp(1rem, 2vw, 1.5rem); }
+.dl-app { display: grid; gap: .4rem; padding: clamp(.5rem, 1.2vw, .75rem); border-radius: var(--radius-xl); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.dl-app-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-4); margin-bottom: .35rem; padding: clamp(1rem, 2vw, 1.4rem); border-radius: calc(var(--radius-xl) - .4rem); color: var(--p-ink); background: var(--p-bg); }
+.dl-app-head .app-icon { width: 3.5rem; height: 3.5rem; }
+.dl-app-head h3 { margin-bottom: .4rem; font-size: var(--step-2); }
+.dl-app-head .tag { padding-block: .3rem; background: color-mix(in oklab, var(--surface) 70%, transparent); }
+.dl-app-links { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 0 var(--space-5); margin-bottom: -.5rem; }
+.dl-app-links a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: var(--p); font-size: .93rem; font-weight: 680; text-decoration: none; }
+.dl-app-links a:hover { text-decoration: underline; }
+.dl-app-links svg { width: 1em; height: 1em; }
+@media (min-width: 30rem) {
+  .dl-app-head { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .dl-app-links { grid-column: 3; flex-direction: column; align-items: flex-end; gap: 0; margin: -.4rem 0; }
+  .dl-app-links a { min-height: 2.5rem; }
+}
+
+.dl-docs { display: grid; gap: .4rem; align-content: start; }
+.dl-doc { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem var(--space-4); padding: .65rem .65rem .65rem 1.1rem; border-radius: var(--radius-m); background: color-mix(in oklab, var(--surface-2) 70%, transparent); }
+.dl-doc-title { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .6rem; min-width: min(100%, 12rem); font-weight: 680; line-height: 1.3; }
+.dl-doc-title small { flex-basis: 100%; color: var(--muted); font-size: .8rem; font-weight: 600; }
+.dl-langs { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.dl-langs a { display: inline-grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; padding-inline: .6rem; border-radius: var(--radius-pill); color: var(--ink); background: var(--surface); box-shadow: var(--edge); font-size: .82rem; font-weight: 740; letter-spacing: .03em; text-decoration: none; transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease); }
+.dl-langs a:hover { color: var(--on-accent); background: var(--accent-fill); }
+.dl-more { padding-inline: .35rem; color: var(--muted); font-size: .82rem; font-weight: 600; }
+
+.dl-older { padding-inline: clamp(.25rem, 1vw, .5rem); }
+.dl-older summary { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding-inline: .6rem 1rem; border-radius: var(--radius-pill); color: var(--muted); font-size: .93rem; font-weight: 680; cursor: pointer; }
+.dl-older summary:hover { color: var(--ink); background: var(--surface-2); }
+.dl-older summary svg { width: 1.1rem; height: 1.1rem; transition: rotate var(--dur-1) var(--ease); }
+.dl-older[open] summary svg { rotate: 180deg; }
+.dl-older > p { max-width: 40rem; margin: .25rem .6rem .75rem; color: var(--muted); font-size: var(--step--1); }
+
+.dl-general { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
+.dl-card { display: grid; grid-template-rows: auto 1fr auto; gap: var(--space-3); padding: clamp(1.25rem, 2.2vw, 1.75rem); border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); }
+.dl-card h3 { font-size: var(--step-1); line-height: 1.2; }
+.dl-card h3 a { display: inline-flex; align-items: center; gap: .4rem; min-height: 2.75rem; text-decoration: none; }
+.dl-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.dl-card h3 svg { width: .9em; height: .9em; }
+.dl-card > p { color: var(--muted); font-size: .95rem; line-height: 1.5; }
+.dl-card-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; }
+.dl-card-foot .dl-langs { margin-inline-start: auto; }
+.dl-card.is-external { background: var(--tint); box-shadow: var(--edge); }
+
+/* Klasör dizini (tiltmatch/, okulnet/ ...) */
+.doc-folder .doc-head .tag { margin-top: var(--space-1); }
+.doc-folder-list { padding: clamp(.5rem, 1.4vw, .85rem); }
+.doc-folder-links { margin-top: var(--space-5); }

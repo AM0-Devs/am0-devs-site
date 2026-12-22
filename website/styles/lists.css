@@ -1,0 +1,108 @@
+/* Uygulamalar ve Oyunlar listeleri, 404 (scripts/pages/lists.mjs).
+   Sayfa başı (.ls-head): başlık, somut giriş, ürün dizini (.ls-index). Gruplar (.ls-group): iki ürünlük asimetrik satır
+   (.ls-row 7/5, .is-flip 5/7). Ürün (.ls-item): ürün renginde canlı görsel sahnesi (.ls-stage) + metin (.ls-body).
+   Sahne yüksekliği tek değişkenden (--stage-h); içindeki görseller ona göre ölçeklenir. */
+
+/* ---------- Sayfa başı ---------- */
+.ls-head { display: grid; gap: var(--space-5) var(--space-8); padding-block: var(--space-7) var(--space-6); }
+.ls-head h1 { font-size: min(var(--step-5), 8vw); overflow-wrap: normal; }
+.ls-intro { max-width: 34rem; font-size: var(--step-1); line-height: 1.5; color: var(--muted); }
+.ls-index { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: var(--space-3); }
+.ls-index a { display: inline-flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: .45rem 1.25rem .45rem .45rem; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); text-decoration: none; transition: translate var(--dur-2) var(--ease-out), background-color var(--dur-1) var(--ease); }
+.ls-index a:hover { translate: 0 -2px; background: var(--tint); }
+.ls-index .app-icon { width: 2.6rem; height: 2.6rem; }
+.ls-index .app-icon-tile { font-size: .8rem; }
+.ls-index span { display: grid; line-height: 1.2; }
+.ls-index b { font-weight: 720; }
+.ls-index small { color: var(--muted); font-size: var(--step--1); font-weight: 600; }
+@media (min-width: 56rem) {
+  .ls-head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; }
+  .ls-head h1 { grid-column: 1 / -1; }
+  .ls-index { justify-content: flex-end; margin-top: 0; }
+}
+
+/* ---------- Gruplar ---------- */
+.ls-group { --stage-h: clamp(19rem, 26vw + 6rem, 38rem); padding-top: var(--space-8); }
+.ls-group-title { margin-bottom: var(--space-5); color: var(--muted); font-size: var(--step-1); font-weight: 700; font-stretch: 100%; letter-spacing: 0; }
+.ls-row { display: grid; gap: var(--space-8) var(--space-6); }
+@media (min-width: 60rem) {
+  .ls-row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .ls-row.is-flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+
+/* ---------- Ürün ---------- */
+.ls-item { display: grid; align-content: start; gap: var(--space-5); min-width: 0; }
+.ls-stage { position: relative; isolation: isolate; display: grid; place-items: center; height: var(--stage-h); overflow: hidden; border-radius: var(--radius-xl); color: var(--p-ink); background: radial-gradient(70% 80% at 50% 100%, var(--p-bg-2), transparent 72%), var(--p-bg); box-shadow: var(--edge); }
+.ls-body { container-type: inline-size; display: grid; justify-items: start; gap: var(--space-3); min-width: 0; }
+.ls-name { display: flex; align-items: center; gap: .85rem; }
+.ls-name .app-icon { width: 3.25rem; height: 3.25rem; }
+/* Ad: iki sütunda aynı boyda kalsın, dar sütunda "Blok Bulmaca" tek satıra sığsın (10cqi). */
+.ls-name h3 { font-size: min(clamp(1.9rem, 1.1rem + 2.6vw, 4rem), 10cqi); line-height: 1.02; }
+.ls-text { max-width: 32rem; font-size: var(--step-1); line-height: 1.45; }
+.ls-body .actions { margin-top: var(--space-2); }
+
+/* Orta genişlik: tek sütun, her ürün yatay (sahne solda, metin sağda). */
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .ls-group { --stage-h: clamp(18rem, 42vw, 25rem); }
+  .ls-row { gap: var(--space-7); }
+  .ls-item { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); align-items: center; gap: var(--space-6); }
+  .ls-name h3 { font-size: min(var(--step-3), 10cqi); }
+}
+@media (max-width: 39.99rem) {
+  .ls-group { --stage-h: clamp(17rem, 88vw, 22rem); }
+  .ls-name h3 { font-size: min(var(--step-3), 10cqi); }
+}
+
+/* TiltMatch: koyu sahne, eğme demosu (fare/ok tuşu/cihaz eğimi). */
+.ls-stage.is-dark { background: radial-gradient(60% 80% at 50% 60%, #1f3160 0%, transparent 72%), #0d0d12; box-shadow: 0 0 0 1px #ffffff1a; }
+.ls-stage .tilt-demo { width: min(92%, calc((var(--stage-h) - 3.5rem) * 1.75)); }
+.ls-stage .tilt-stage { margin-block: -7cqi -5cqi; }
+.ls-stage .tilt-hint { font-size: var(--step--1); }
+
+/* Telefonlar sahnenin altından yükselir; alt kısımları sahne kenarında kesilir. */
+.ls-stage .phones-peek { --phone-w: calc(var(--stage-h) * .56); position: absolute; inset: 11% 0 auto; justify-content: center; gap: calc(var(--stage-h) * .06); }
+.ls-stage .phones-peek .phone { flex-basis: var(--phone-w); }
+.ls-stage .phones-peek figcaption { display: none; }
+.ls-resvasyon .phone { --turn: -5deg; translate: 12% 0; }
+.ls-sprout .phone:nth-child(2) { margin-top: calc(var(--stage-h) * .1); }
+@media (max-width: 39.99rem) {
+  .ls-sprout .phones-peek { --phone-w: calc(var(--stage-h) * .44); }
+}
+
+/* Oyun çizimleri: Last Hope sahneyi kaplar, Blok Bulmaca tahtası ortada. */
+.ls-art { width: auto; height: calc(var(--stage-h) * .86); filter: drop-shadow(0 24px 40px light-dark(#28241e33, #00000080)); }
+.ls-last-hope .ls-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 44%; filter: none; }
+.ls-note { position: absolute; top: var(--space-4); right: var(--space-4); padding: .3rem .75rem; border-radius: var(--radius-pill); color: var(--p-ink); background: color-mix(in oklab, var(--p-bg) 72%, transparent); font-size: var(--step--1); font-weight: 600; }
+.ls-stage.is-dark { color: var(--p-ink); }
+.ls-last-hope .ls-stage.is-dark { background: #101a1d; }
+
+/* AM0 Engine: oyun değil, motor. Kutusuz, yatay tek satır: metin solda, katman yığını sağda. */
+.ls-engine-group { --stage-h: clamp(18rem, 18vw + 8rem, 30rem); }
+.ls-am0-engine .ls-stage { overflow: visible; background: radial-gradient(closest-side, var(--p-bg-2), transparent); box-shadow: none; }
+.ls-am0-engine .engine-scene { width: min(100%, calc((var(--stage-h) - 3rem) / .92)); }
+@media (min-width: 40rem) {
+  .ls-am0-engine { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: var(--space-7); }
+  .ls-am0-engine .ls-stage { order: 2; }
+}
+
+/* ---------- 404 ---------- */
+.nf { display: grid; align-items: center; gap: var(--space-7); min-height: min(calc((100 * var(--svh)) - var(--header-h) - 4rem), 52rem); padding-block: var(--space-8); }
+.nf-copy { display: grid; justify-items: start; gap: var(--space-4); }
+/* Logo büyük ve soluk; hareket açıksa çizilerek belirir (home.css: hero-draw). */
+.nf-mark { justify-self: center; width: min(100%, 34rem); overflow: visible; fill: var(--red); opacity: .14; }
+@media (prefers-reduced-motion: no-preference) {
+  .nf-mark path { stroke: var(--red); stroke-width: 6px; stroke-dasharray: 1; animation: hero-draw 1.8s cubic-bezier(.65, 0, .35, 1) both; }
+}
+@media (min-width: 56rem) {
+  .nf { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .nf-mark { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 55.99rem) { .nf-mark { display: none; } }
+.nf-code { color: var(--accent); font-size: clamp(5rem, 3rem + 12vw, 13rem); font-weight: 800; font-stretch: var(--display-stretch); line-height: .85; letter-spacing: -.04em; }
+.nf h1 { font-size: var(--step-5); }
+.nf-text { max-width: 34rem; color: var(--muted); font-size: var(--step-1); }
+.nf .actions { margin-top: var(--space-3); }
+.nf-other { display: grid; gap: var(--space-2); margin-top: var(--space-6); color: var(--muted); font-size: var(--step--1); }
+.nf-other p { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.nf-other span { color: var(--ink); font-weight: 650; }
+.nf-other a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-weight: 650; }

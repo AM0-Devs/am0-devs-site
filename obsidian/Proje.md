@@ -1,0 +1,36 @@
+# AM0 Devs Site · Proje belleği
+
+AM0 Claude oturumu bu özeti otomatik okur. Kalıcı bilgi değişince aynı işte güncelle (en çok 40 satır).
+
+## Ne
+AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin monoreposu. Monorepo yayını `gh-pages` dalından sunulur.
+
+## Klasörler ve yayın hedefleri
+- `website/` → Firebase Hosting (am0-devs-site.web.app): site (TR/EN/DE), uygulama belgeleri, politikalar, Firebase Hosting.
+- `pages-entry/` → am0-devs.github.io: ana adres yönlendirmesi ve kök `app-ads.txt`.
+- `github-org/` → .github: organizasyon profili ve katkı kuralları.
+- `obsidian/` yalnız bu depodadır; hiçbir hedefe yayımlanmaz.
+
+## Komutlar
+- `cd website && node scripts/build-site.mjs`
+- `node scripts/policy-approval.mjs validate`
+- `sh scripts/stage-hosting.sh` → `python3 -m http.server 8765 --directory .firebase-public`
+- Monorepo yayını: `sh scripts/publish-pages.sh`
+- Hedef yayını: `sh scripts/publish.sh github-org` (fark), `--push` (gönder).
+- Firebase (asıl canlı): `cd website && npx -y firebase-tools deploy --only hosting --project am0-devs-site` (giriş bu bilgisayarda kayıtlı; .firebaserc yok, --project şart).
+
+## Tuzaklar ve kurallar
+- Değişikliğe her zaman burada başla; hedef depolara doğrudan commit yayını kilitler. Kilitlenirse `git subtree pull --prefix=<klasör> <depo> main` sonra yeniden yayımla.
+- Üretilen HTML'i kaynakla birlikte commit et.
+- `app-ads.txt` iki kopyada eşleşmeli; hem `website` hem `pages-entry` yayımlanır.
+- Politika değişiklikleri PR ile ve `website/scripts/POLICY-APPROVAL.md` akışıyla.
+- Proje kataloğu ve vaka metinleri `website/scripts/projects.mjs`, ekip `team.mjs`, şirket politikaları `policies.mjs` (TR/EN; gizlilik ve çerez DE de var, öteki DE sayfaları EN'e bağlanır), kurum künyesi `site-content.mjs > company` (boş alan gösterilmez).
+- Şirket politikaları `draft: true` iken noindex + "Taslak" rozetiyle çıkar; ekip onayından sonra false yap.
+- Asıl canlı adres https://am0-devs-site.web.app/ (Firebase); canonical burayı gösterir. GitHub Pages kopyaları ayrı yayımlanır, biri güncellenince diğeri kendiliğinden güncellenmez.
+- AM0 özel bir ekip: sitede staj/başvuru yok. Gizli depolar ve iç araçlar katalogda yer almaz.
+- TiltMatch tek uygulama: belgesi `website/tiltmatch/`. Eski premium/tournament politika dosyaları mağaza bağlantıları için durur, siteden bağlanmaz.
+- Yayından önce `node scripts/check-links.mjs --external`; oyun çizimleri `scripts/build-art.mjs`.
+- Satır sonları LF (`.gitattributes`).
+- Kişi ayrıntı sayfaları yok (2026-12-18): ekip kartında yalnız GitHub/LinkedIn; fotoğrafı ya da hesabı olmayan üye baş harf ve e-postayla çıkar.
+- Görsel kontrol: Chromium yok; `firefox --headless --screenshot <dosya> --window-size=G,Y <url>` (tek tek çalıştır).
+- Sohbet botu (2026-12-18): `website/functions/` (Functions 2. nesil, europe-west1, `/api/**` rewrite; Claude Haiku 5.5), istemci `brand/chat.js` + `brand/verify.js`. Sınırlar ve fiyat `functions/src/config.js`; bilgi metni `functions/knowledge.txt` derlemede üretilir (`scripts/build-bot-knowledge.mjs`). Test: `cd website/functions && npm test`. Sırlar: `ANTHROPIC_API_KEY`, `AM0_BOT_HMAC`. Bot yalnız Firebase alan adlarında görünür; localhost da sayılır (yerel deneme: sessionStorage `am0-session` ileri tarih + fetch taklidi). Botun adı Zero (2026-12-20; site-content.mjs chat ve prompt.js). Arayüzde AM0 maskotu var (ifade `data-mood`), panel sabit yükseklikte.

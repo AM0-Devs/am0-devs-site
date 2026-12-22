@@ -1,5 +1,19 @@
 {
+  "blok-bulmaca": [
+    "blok-bulmaca/gizlilik.html",
+    "blok-bulmaca/privacy-policy.html"
+  ],
+  "block-splash": [
+    "block-splash/gizlilik.html",
+    "block-splash/privacy-policy.html"
+  ],
+  "last-hope": [
+    "last-hope/gizlilik.html",
+    "last-hope/privacy-policy.html"
+  ],
   "okulnet": [
+    "okulnet/gizlilik.html",
+    "okulnet/privacy-notice-draft.html",
     "okulnet/privacy-policy.html"
   ],
   "optik": [
@@ -17,6 +31,13 @@
     "sprout/kullanici-sozlesmesi.html",
     "sprout/privacy-policy.html",
     "sprout/terms-of-use.html"
+  ],
+  "tiltmatch": [
+    "tiltmatch/gizlilik.html",
+    "tiltmatch/privacy-notice.html",
+    "tiltmatch/privacy-policy.html",
+    "tiltmatch/purchases-and-refunds.html",
+    "tiltmatch/satin-alma-ve-iade.html"
   ],
   "tiltmatch-premium": [
     "tiltmatch-premium/privacy-policy.html",
