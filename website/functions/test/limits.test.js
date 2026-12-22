@@ -7,7 +7,7 @@ import { memoryStore } from './helpers.js';
 const T0 = Date.UTC(2026, 11, 18, 10, 0, 0);
 const MINUTE = 60_000;
 const chat = (store, now, scopes = {}, reserveNano = 1000) =>
-  admit(store, { specs: CHAT_LIMITS, scopes: { session: 's1', ip: 'ip1', global: '', ...scopes }, now, reserveNano });
+  admit(store, { specs: CHAT_LIMITS, scopes: { session: 's1', ip: 'ip1', peer: 'p1', global: '', ...scopes }, now, reserveNano });
 
 test('maliyet: usage alanları Haiku 5.5 fiyatıyla çarpılır', () => {
   assert.deepEqual(PRICE, { input: 100, cacheWrite: 125, cacheRead: 10, output: 500 });
@@ -90,7 +90,7 @@ test('sayaç belgeleri TTL alanı taşır', async () => {
   const store = memoryStore();
   await chat(store, T0);
   const counters = [...store.docs].filter(([key]) => key.startsWith('botState/'));
-  assert.equal(counters.length, 5);
+  assert.equal(counters.length, 7);
   for (const [, doc] of counters) assert.ok(doc.expireAt > new Date(T0));
 });
 
