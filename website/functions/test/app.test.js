@@ -24,7 +24,7 @@ function setup({ model } = {}) {
     const done = await handle(post('/api/verify/finish', { challenge: body.challenge, mode: 'hold', heldMs: 3000 }, headers));
     return { done, cookie: done.headers['Set-Cookie']?.split(';')[0] };
   };
-  const ask = (cookie, text = 'TiltMatch nedir?', extra = {}) => handle(post('/api/chat', { messages: [{ role: 'user', content: text }], lang: 'tr', ...extra }, cookie ? { cookie } : {}));
+  const ask = (cookie, text = 'TiltMatch nedir?', extra = {}, headers = {}) => handle(post('/api/chat', { messages: [{ role: 'user', content: text }], lang: 'tr', ...extra }, { ...headers, ...(cookie ? { cookie } : {}) }));
   return { clock, store, calls, logs, handle, verify, ask };
 }
 
@@ -68,6 +68,44 @@ test('doğrulama: IP başına saatte 10 oturum', async () => {
   assert.equal(done.status, 429);
   assert.equal(done.headers['Set-Cookie'], undefined);
   assert.equal((await verify({ 'x-forwarded-for': '198.51.100.9, 151.101.1.1' })).done.status, 200);
+});
+
+// İşlev adresi doğrudan çağrılınca Google yalnız son girdiyi (gerçek adres) ekler; öncekileri istemci yazar.
+const spoofed = (i, peer = '192.0.2.50') => ({ 'x-forwarded-for': `10.0.${i >> 8}.${i & 255}, ${peer}` });
+
+test('doğrulama: uydurma X-Forwarded-For ile sınır aşılmaz, gerçek adres saatte 120 oturumda durur', async () => {
+  const { clock, verify } = setup();
+  clock.now = T0 - 3000;
+  for (let i = 0; i < 120; i++) {
+    assert.equal((await verify(spoofed(i))).done.status, 200);
+    clock.now += 27_000 - 3000; // küresel dakika sınırına takılmadan saatin içinde kal
+  }
+  const { done } = await verify(spoofed(500));
+  assert.deepEqual([done.status, done.body.scope], [429, 'peer']);
+  assert.equal((await verify(spoofed(500, '192.0.2.51'))).done.status, 200);
+});
+
+test('sohbet: uydurma X-Forwarded-For ve yeni oturumlarla gerçek adres saatte 300 iletide durur', async () => {
+  const { ask, calls, clock, verify } = setup();
+  let cookie;
+  for (let i = 0; i < 300; i++) {
+    clock.now = T0 + 1000 + i * 11_000;
+    if (i % 8 === 0) {
+      clock.now -= 3000; // verify saati 3 sn ilerletir
+      ({ cookie } = await verify(spoofed(i)));
+    }
+    assert.equal((await ask(cookie, 'soru', {}, spoofed(1000 + i))).status, 200);
+  }
+  const blocked = await ask((await verify(spoofed(400))).cookie, 'soru', {}, spoofed(2000));
+  assert.deepEqual([blocked.status, blocked.body.scope], [429, 'peer']);
+  assert.equal(calls.length, 300);
+});
+
+test('doğrulama: aynı kenar sunucusundan gelen ziyaretçiler birbirinin dar sınırına takılmaz', async () => {
+  const { verify } = setup();
+  for (let i = 0; i < 10; i++) assert.equal((await verify()).done.status, 200);
+  assert.equal((await verify()).done.body.scope, 'ip');
+  for (let i = 1; i <= 5; i++) assert.equal((await verify({ 'x-forwarded-for': `198.51.100.${i}, 151.101.1.1` })).done.status, 200);
 });
 
 test('sohbet: oturum yoksa ya da geçersizse 401, model çağrılmaz', async () => {
@@ -122,11 +160,26 @@ test('sohbet: 9. iletide 429 ve yeniden deneme süresi', async () => {
   assert.equal(calls.length, 8);
 });
 
+test('sınırı dolan istekler depo okuması yapmaz (sohbet ve doğrulama)', async () => {
+  const { ask, store, verify } = setup();
+  const { cookie } = await verify();
+  for (let i = 0; i < 9; i++) await ask(cookie);
+  let { reads } = store;
+  for (let i = 0; i < 20; i++) assert.equal((await ask(cookie)).status, 429);
+  assert.equal(store.reads, reads);
+
+  for (let i = 0; i < 10; i++) await verify();
+  ({ reads } = store);
+  for (let i = 0; i < 20; i++) assert.equal((await verify()).done.status, 429);
+  assert.equal(store.reads, reads);
+});
+
 test('sohbet: bütçe dolduysa model çağrılmadan kapalı yanıtı döner', async () => {
-  const { ask, calls, store, verify } = setup();
+  const { ask, calls, clock, store, verify } = setup();
   const { cookie } = await verify();
   store.docs.set('bot/usage-2026-12', { spentNano: BUDGET.month, requests: 1, days: {} });
   assert.deepEqual([(await ask(cookie)).status, (await ask(cookie)).body], [503, { error: 'closed_month' }]);
+  clock.now += 30_000; // bütçe reddi 30 sn bellekte tutulur
   store.docs.set('bot/usage-2026-12', { spentNano: BUDGET.day, requests: 1, days: { 18: BUDGET.day } });
   assert.deepEqual((await ask(cookie)).body, { error: 'closed_day' });
   assert.equal(calls.length, 0);
@@ -142,13 +195,22 @@ test('sohbet: depo çalışmıyorsa kapalı davranır, model çağrılmaz', asyn
   assert.equal((await handle(post('/api/verify/finish', { challenge: body.challenge, mode: 'tap' }))).status, 400);
 });
 
-test('sohbet: model hatasında genel hata döner, ayrılan bütçe geri verilir, ayrıntı sızmaz', async () => {
+test('sohbet: API hata kodu dönerse genel hata döner, ayrılan bütçe geri verilir, ayrıntı sızmaz', async () => {
   const { ask, logs, store, verify } = setup({ model: () => { throw Object.assign(new Error('401 invalid x-api-key sk-ant-GIZLI'), { status: 401, name: 'AuthenticationError' }); } });
   const { cookie } = await verify();
   const response = await ask(cookie);
   assert.deepEqual([response.status, response.body], [502, { error: 'unavailable' }]);
   assert.equal(store.docs.get('bot/usage-2026-12').spentNano, 0);
   assert.ok(!JSON.stringify(logs).includes('GIZLI'));
+});
+
+test('sohbet: zaman aşımı ve bağlantı hatasında ayrılan tutar bütçede kalır (çağrı ücretlenmiş olabilir)', async () => {
+  const { ask, store, verify } = setup({ model: () => { throw Object.assign(new Error('Request timed out.'), { status: undefined, name: 'APIConnectionTimeoutError' }); } });
+  const { cookie } = await verify();
+  assert.equal((await ask(cookie)).status, 502);
+  const { spentNano, days } = store.docs.get('bot/usage-2026-12');
+  assert.ok(spentNano > 0);
+  assert.equal(days[18], spentNano);
 });
 
 test('sohbet: çıktı süzgeci uygulanır (sızıntı, e-posta, model reddi)', async () => {

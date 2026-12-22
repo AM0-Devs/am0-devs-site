@@ -132,10 +132,10 @@ Yedi kişilik bir ekibiz. 2025’te kurulduk; uygulamalarımızı ve oyunlarım�
 Ekip içi kurallar: 1) Türkçe müzik yasak. 2) AM0’ın ne anlama geldiğini ve hikâyesini anlatmak yasak. 3) Herkes katılım seremonisini yapmak zorundadır. 4) İlk kural esnetilebilir. 5) Toplantıda gereksiz şeylerle uğraşmayın.
 
 # Politikalar ve belgeler
-Tüm politikalar ve uygulama belgeleri: TR /belgeler/ · EN /en/documents/ · DE /de/dokumente/. Almanca sayfalar İngilizce metne bağlanır. "Taslak" yazan metinler ekip incelemesinden sonra yürürlüğe girer.
-- Gizlilik politikası (taslak): TR /belgeler/gizlilik/ · EN /en/documents/privacy/. AM0 Devs web sitesinde, GitHub depolarımızda ve bize e-posta ile ulaştığında hangi verilerin işlendiğini açıklar.
+Tüm politikalar ve uygulama belgeleri: TR /belgeler/ · EN /en/documents/ · DE /de/dokumente/. Almancası olmayan metinler İngilizce açılır. "Taslak" yazan metinler ekip incelemesinden sonra yürürlüğe girer.
+- Gizlilik politikası (taslak): TR /belgeler/gizlilik/ · EN /en/documents/privacy/ · DE /de/dokumente/datenschutz/. AM0 Devs web sitesinde, GitHub depolarımızda ve bize e-posta ile ulaştığında hangi verilerin işlendiğini açıklar.
 - KVKK aydınlatma metni (taslak): TR /belgeler/kvkk-aydinlatma/ · EN /en/documents/kvkk-notice/. AM0 Devs web sitesi ve iletişim kanalları için 6698 sayılı Kanun kapsamında aydınlatma metni.
-- Çerez beyanı (taslak): TR /belgeler/cerezler/ · EN /en/documents/cookies/. AM0 Devs web sitesinde çerez ve benzeri teknolojilerin kullanımı.
+- Çerez beyanı (taslak): TR /belgeler/cerezler/ · EN /en/documents/cookies/ · DE /de/dokumente/cookies/. AM0 Devs web sitesinde çerez ve benzeri teknolojilerin kullanımı.
 - Davranış kuralları (taslak): TR /belgeler/davranis-kurallari/ · EN /en/documents/code-of-conduct/. AM0 Devs ekibi, katkı verenler ve topluluğumuz için ortak davranış kuralları.
 - Güvenlik açığı bildirimi (taslak): TR /belgeler/guvenlik/ · EN /en/documents/security/. Uygulamalarımızda veya sitemizde bulduğun bir güvenlik açığını bize nasıl bildirebileceğin.
 

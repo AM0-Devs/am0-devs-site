@@ -20,8 +20,9 @@ initializeApp();
 
 // Araç yok, düşünme kapalı (çıktı tavanı tam max_tokens olsun), sistem istemi önbellekli. Haiku 5.5 varsayılan dışı
 // temperature/top_p/top_k değerlerini reddeder; tutarlılık istemle ve düşük effort ile sağlanır.
+// Kendiliğinden yeniden deneme kapalı: zaman aşımına düşen ilk deneme ücretlenmiş olabilir ama usage'a yansımaz.
 function modelCaller(apiKey) {
-  const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 12_000 });
+  const client = new Anthropic({ apiKey, maxRetries: 0, timeout: 12_000 });
   return async ({ system, messages }) => {
     const response = await client.messages.create({
       model: MODEL,

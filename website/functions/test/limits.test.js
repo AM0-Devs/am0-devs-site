@@ -7,7 +7,7 @@ import { memoryStore } from './helpers.js';
 const T0 = Date.UTC(2026, 11, 18, 10, 0, 0);
 const MINUTE = 60_000;
 const chat = (store, now, scopes = {}, reserveNano = 1000) =>
-  admit(store, { specs: CHAT_LIMITS, scopes: { session: 's1', ip: 'ip1', global: '', ...scopes }, now, reserveNano });
+  admit(store, { specs: CHAT_LIMITS, scopes: { session: 's1', ip: 'ip1', peer: 'p1', global: '', ...scopes }, now, reserveNano });
 
 test('maliyet: usage alanları Haiku 5.5 fiyatıyla çarpılır', () => {
   assert.deepEqual(PRICE, { input: 100, cacheWrite: 125, cacheRead: 10, output: 500 });
@@ -57,6 +57,50 @@ test('geri çevrilen istek sayaçları ve bütçeyi değiştirmez', async () => 
   assert.equal(JSON.stringify([...store.docs]), before);
 });
 
+test('dolu sayaç bellekte tutulur: sonraki retler depoyu okumaz, pencere bitince yeniden bakılır', async () => {
+  const store = memoryStore();
+  const refused = new Map();
+  const send = (now, session = 's1') => admit(store, { specs: CHAT_LIMITS, scopes: { session, ip: 'ip1', peer: 'p1', global: '' }, now, reserveNano: 1000, refused });
+  for (let i = 0; i < 8; i++) await send(T0);
+  await send(T0 + 1000);
+  const { reads } = store;
+  for (let i = 0; i < 50; i++) assert.deepEqual(await send(T0 + 2000), { ok: false, reason: 'rate', scope: 'session', retryAfter: 298 });
+  assert.equal(store.reads, reads);
+  assert.equal((await send(T0 + 2000, 's2')).ok, true);
+  assert.equal((await send(T0 + 5 * MINUTE)).ok, true);
+});
+
+test('bütçe reddi 30 saniye bellekte tutulur, sonra yeniden bakılır', async () => {
+  const store = memoryStore();
+  const refused = new Map();
+  const send = (now) => admit(store, { specs: CHAT_LIMITS, scopes: { session: 's1', ip: 'ip1', peer: 'p1', global: '' }, now, reserveNano: 4000, refused });
+  store.docs.set('bot/usage-2026-12', { spentNano: BUDGET.day, requests: 9, days: { 18: BUDGET.day } });
+  await send(T0);
+  const { reads } = store;
+  for (let i = 0; i < 50; i++) assert.deepEqual(await send(T0 + 29_000), { ok: false, reason: 'budget', scope: 'day' });
+  assert.equal(store.reads, reads);
+  store.docs.set('bot/usage-2026-12', { spentNano: 0, requests: 9, days: {} }); // settle tutarı geri verdi
+  assert.equal((await send(T0 + 30_000)).ok, true);
+});
+
+test('bütçe reddi gün değişince geçerliliğini yitirir', async () => {
+  const store = memoryStore();
+  const refused = new Map();
+  const midnight = Date.UTC(2026, 11, 19);
+  const send = (now) => admit(store, { specs: CHAT_LIMITS, scopes: { session: 's1', ip: 'ip1', peer: 'p1', global: '' }, now, reserveNano: 4000, refused });
+  store.docs.set('bot/usage-2026-12', { spentNano: BUDGET.day, requests: 9, days: { 18: BUDGET.day } });
+  assert.equal((await send(midnight - 1000)).ok, false);
+  assert.equal((await send(midnight)).ok, true);
+});
+
+test('ret belleği sınırlıdır', async () => {
+  const store = memoryStore();
+  const refused = new Map();
+  const specs = { ip: [{ id: 'x', limit: 0, ms: MINUTE }] };
+  for (let i = 0; i < 1500; i++) await admit(store, { specs, scopes: { ip: `ip${i}` }, now: T0, refused });
+  assert.equal(refused.size, 1000);
+});
+
 test('bütçe: ayrılan tutar gün ve ay toplamına yazılır, settle gerçek maliyetle değiştirir', async () => {
   const store = memoryStore();
   const first = await chat(store, T0, {}, 5000);
@@ -90,7 +134,7 @@ test('sayaç belgeleri TTL alanı taşır', async () => {
   const store = memoryStore();
   await chat(store, T0);
   const counters = [...store.docs].filter(([key]) => key.startsWith('botState/'));
-  assert.equal(counters.length, 5);
+  assert.equal(counters.length, 7);
   for (const [, doc] of counters) assert.ok(doc.expireAt > new Date(T0));
 });
 

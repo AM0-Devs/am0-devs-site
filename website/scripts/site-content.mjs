@@ -637,7 +637,7 @@ export const content = {
       jump: 'Auf dieser Seite',
       appsLead: 'Datenschutzhinweise und weitere Dokumente jeder App. Ein Sprachkürzel öffnet die Fassung in dieser Sprache; Deutsch gibt es nur bei TiltMatch.',
       draftLegend: 'Entwurf: gilt erst nach Prüfung durch das Team und Freigabe auf GitHub.',
-      companyLead: 'Für diese Website, unsere GitHub-Repositorys und E-Mails, die du uns schickst. Die Texte gibt es auf Türkisch und Englisch.',
+      companyLead: 'Für diese Website, unsere GitHub-Repositorys und E-Mails, die du uns schickst. Datenschutzerklärung und Cookie-Hinweis gibt es auf Deutsch, die übrigen Texte auf Englisch und Türkisch.',
       productPage: 'Produktseite',
       folder: 'Dokumentordner',
       older: 'Frühere TiltMatch-Dokumente',

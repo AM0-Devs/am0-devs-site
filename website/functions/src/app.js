@@ -5,7 +5,7 @@
 //   POST /api/chat           { messages, lang } → { reply }
 import { filterReply, parseChat } from './chat.js';
 import { CHALLENGE_MAX_MS, CHALLENGE_MIN_MS, CHAT_LIMITS, FALLBACK, VERIFY_LIMITS } from './config.js';
-import { clientIp, readCookie, rejectRequest, sessionCookie } from './guard.js';
+import { clientIps, readCookie, rejectRequest, sessionCookie } from './guard.js';
 import { admit, costOf, settle, useNonce, worstCaseCost } from './limits.js';
 import { languageNote, RULES, systemPrompt } from './prompt.js';
 import { checkChallenge, ipKey, issueChallenge, issueSession, readSession } from './tokens.js';
@@ -17,12 +17,13 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
   if (typeof hmacKey !== 'string' || hmacKey.length < 32) throw new Error('AM0_BOT_HMAC en az 32 karakter olmalı.');
   const system = systemPrompt(knowledge);
   const reserveNano = worstCaseCost(system.length);
+  const refused = new Map(); // verilmiş retler (limits.js: admit)
 
   // Sayaçları (ve verilirse bütçeyi) denetler; geçerse { usage }, geçmezse { response }.
   async function gate(event, specs, scopes, reserve) {
     let result;
     try {
-      result = await admit(store, { specs, scopes, now: now(), reserveNano: reserve });
+      result = await admit(store, { specs, scopes, now: now(), reserveNano: reserve, refused });
     } catch {
       log({ event, decision: 'store_error' });
       return { response: fail(503, 'unavailable') };
@@ -31,6 +32,11 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
     log({ event, decision: result.reason, scope: result.scope });
     return { response: result.reason === 'budget' ? fail(503, `closed_${result.scope}`) : fail(429, 'rate_limited', { scope: result.scope, retryAfter: result.retryAfter }) };
   }
+
+  const ipScopes = (request) => {
+    const { ip, peer } = clientIps(request.headers);
+    return { ip: ipKey(hmacKey, ip), peer: ipKey(hmacKey, peer) };
+  };
 
   function start() {
     return reply(200, { challenge: issueChallenge(hmacKey, now()) });
@@ -44,7 +50,7 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
     const held = mode === 'tap' || (mode === 'hold' && Number.isFinite(heldMs) && heldMs >= CHALLENGE_MIN_MS && heldMs <= CHALLENGE_MAX_MS);
     if (!held) return fail(400, 'challenge_invalid');
 
-    const gated = await gate('verify', VERIFY_LIMITS, { ip: ipKey(hmacKey, clientIp(request.headers)), global: '' });
+    const gated = await gate('verify', VERIFY_LIMITS, { ...ipScopes(request), global: '' });
     if (gated.response) return gated.response;
     let fresh;
     try {
@@ -66,7 +72,7 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
     const input = parseChat(request.body);
     if (!input) return fail(400, 'bad_request');
 
-    const gated = await gate('chat', CHAT_LIMITS, { session: sessionId, ip: ipKey(hmacKey, clientIp(request.headers)), global: '' }, reserveNano);
+    const gated = await gate('chat', CHAT_LIMITS, { session: sessionId, ...ipScopes(request), global: '' }, reserveNano);
     if (gated.response) return gated.response;
 
     const shape = { lang: input.lang, messages: input.messages.length, chars: input.messages.at(-1).content.length };
@@ -74,8 +80,9 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
     try {
       result = await callModel({ system, messages: [...input.messages, { role: 'system', content: languageNote(input.lang) }] });
     } catch (error) {
-      // Çağrı ücretlendirilmedi: ayrılan tutar geri verilir. Hatanın yalnız türü ve durum kodu loglanır.
-      await settle(store, gated.usage, reserveNano, 0).catch(() => {});
+      // Claude API hata kodu döndüyse çağrı ücretlendirilmemiştir, ayrılan tutar geri verilir. Durum kodu yoksa (zaman
+      // aşımı, kopan bağlantı) istek sunucuda tamamlanmış olabilir, tutar bütçede kalır. Yalnız tür ve kod loglanır.
+      if (error?.status) await settle(store, gated.usage, reserveNano, 0).catch(() => {});
       log({ event: 'chat', decision: 'model_error', status: error?.status, name: error?.name, ...shape });
       return fail(502, 'unavailable');
     }

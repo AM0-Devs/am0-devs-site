@@ -42,10 +42,12 @@ export const published = apps.filter(isPublished);
 export const development = apps.filter((project) => !isPublished(project));
 export const games = projects.filter((project) => project.type !== 'apps');
 export const casePath = (language, project) => `${content[language].projects.path}/${project.slug}`;
-// Almanca politika yoktur; Almanca sayfalar İngilizce metne bağlanır.
-export const policyLanguage = (language) => language === 'de' ? 'en' : language;
+// Almancası olmayan politikalarda Almanca sayfalar İngilizce metne bağlanır. Şirket politikası (policies.mjs) verilirse onun
+// kendi dillerine bakılır; uygulama belgelerinin Almancası yoktur.
+export const policyLanguage = (language, policy) => language === 'de' && !policy?.de ? 'en' : language;
+export const policyLanguages = (policy) => languages.filter((language) => policy[language]);
 export const policyPath = (language, policy) => `${content[language].documents.path}/${policy.slug[language]}`;
-export const policyHref = (root, language, policy) => href(root, policyPath(policyLanguage(language), policy));
+export const policyHref = (root, language, policy) => href(root, policyPath(policyLanguage(language, policy), policy));
 export const fill = (text, root) => text.replaceAll('{root}', root).replaceAll('{company}', company.legalName || 'AM0 Devs');
 
 // Logo. pathLength="1" üst menü logosunun çizilerek belirmesi içindir (styles/layout.css: mark-draw).
@@ -342,7 +344,7 @@ ${reading ? docFooter(language, root) : `  <footer class="site-footer is-dark">
         </nav>
         <nav class="footer-col" aria-label="${copy.footerPolicies}">
           <h2><a href="${href(root, copy.documents.path)}">${copy.footerPolicies}${icon('arrow')}</a></h2>
-          ${list(policies, (policy) => policyLanguage(language) === language
+          ${list(policies, (policy) => policyLanguage(language, policy) === language
             ? `<a href="${policyHref(root, language, policy)}">${policy[language].title}</a>`
             : `<a href="${policyHref(root, language, policy)}" hreflang="en"><span lang="en">${policy.en.title}</span> <span class="lang-tag">EN</span></a>`)}
         </nav>
