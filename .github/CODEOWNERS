@@ -1,16 +1,3 @@
-# AM0 Devs administrators who can review changes to application policies.
-/website/okulnet/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/optik-net/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/resvasyon/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/sprout/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/tiltmatch/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/tiltmatch-premium/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/tiltmatch-tournament/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/am0-engine/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/blok-bulmaca/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/block-splash/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/last-hope/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/functions/ @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/website/scripts/policy-* @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/.github/CODEOWNERS @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
-/.github/workflows/policy-*.yml @Ahmet-Asan @egehankara @MehmetAkifUgur @Omerkyy @Youzwf
+# Bilerek boş: buraya yazılan herkese her PR'da otomatik inceleme isteği ve e-posta gider.
+# İnceleme gerekiyorsa PR'da tek bir kişiyi seçin. Politika onayı verebilenlerin listesi
+# policy-approval.mjs içindeki "reviewers" kümesindedir.
