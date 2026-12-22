@@ -199,7 +199,7 @@ function blokBoard(ctx) {
 function blokModes(ctx) {
   const t = ctx.pc.blok;
   return `<div class="bb-phone bb-t-gece" data-bb-modes>
-        <p class="bb-logo">Blok Bulmaca</p>
+        <p class="bb-logo">Block Splash</p>
         <div class="bb-menu" role="group" aria-label="${ctx.story.sections.modes.kicker}">${t.modes.map(([name], index) => `<button type="button" aria-pressed="${index === 1}" data-detail="${index}">${name}</button>`).join('')}</div>
         <p class="bb-detail" aria-live="polite">${t.modes[1][1]}</p>
         <template>${t.modes.map(([, detail]) => `<span>${detail}</span>`).join('')}</template>
