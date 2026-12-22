@@ -231,15 +231,15 @@ details > summary::-webkit-details-marker { display: none; }
 .page-head .lead { margin-top: var(--space-5); }
 
 /* Alt bölüm */
-.site-footer { padding-block: var(--space-9) var(--space-4); }
-.footer-panel { display: grid; gap: var(--space-7); padding: var(--space-8) clamp(1.25rem, 4vw, 4rem) var(--space-5); border-radius: var(--radius-xl); background: var(--surface-2); }
-.footer-top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); gap: var(--space-7) var(--space-6); }
+.site-footer { position: relative; isolation: isolate; color-scheme: dark; overflow: hidden; margin-top: var(--space-9); padding-block: var(--space-8) var(--space-4); color: var(--ink); background: light-dark(#1c1411, #100d0b); }
+.footer-mark { position: absolute; z-index: -1; top: 12%; left: -7rem; width: clamp(24rem, 46vw, 48rem); fill: var(--red); opacity: .15; }
+.footer-top { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, .85fr)) minmax(0, 1.25fr); gap: var(--space-6); padding-bottom: var(--space-7); }
 .footer-brand { display: grid; align-content: start; justify-items: start; gap: var(--space-4); }
 .footer-brand .brand { font-size: 1.25rem; }
 .footer-brand .mark { width: 2.8rem; }
 .footer-mail { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-weight: 650; overflow-wrap: anywhere; }
 .footer-col h2 { margin-bottom: var(--space-2); color: var(--muted); font-size: var(--step--1); font-stretch: 100%; font-weight: 650; letter-spacing: .02em; }
-.footer-col a { display: flex; align-items: center; min-height: 2.75rem; padding-block: .3rem; font-weight: 550; line-height: 1.3; text-decoration: none; }
+.footer-col a { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; padding-block: .3rem; font-weight: 550; line-height: 1.3; text-decoration: none; }
 .footer-col a:hover { color: var(--accent); text-decoration: underline; }
 .footer-col h2 a { display: inline-flex; gap: .35rem; min-height: 2.75rem; margin-block: -.93rem; color: inherit; font-weight: inherit; }
 .footer-col h2 svg { width: 1em; height: 1em; }
@@ -247,7 +247,9 @@ details > summary::-webkit-details-marker { display: none; }
 .footer-bottom nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-4); }
 .footer-bottom a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
 .footer-bottom a:hover { color: var(--ink); text-decoration: underline; }
-@media (max-width: 48rem) { .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } .footer-brand { grid-column: 1 / -1; } }
+@media (hover: hover) and (min-width: 64.01rem) { .footer-col > a { min-height: 2.1rem; } }
+@media (max-width: 64rem) { .footer-top { grid-template-columns: repeat(4, minmax(0, 1fr)); } .footer-brand { grid-column: 1 / -1; } }
+@media (max-width: 48rem) { .footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 
 /* Erişilebilirlik menüsü (ui.mjs: a11yMenu, brand/a11y.js). Sağdan açılan panel, iki sütun seçenek kutusu. */
@@ -356,7 +358,7 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 .phones-fan .phone:only-child { --turn: 0deg; margin-top: 0; }
 @media (max-width: 47.99rem) {
   .phones-fan { justify-self: stretch; width: auto; justify-content: flex-start; overflow-x: auto; padding: 1rem var(--gutter) 1.5rem; margin-inline: calc(var(--gutter) * -1); scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin; }
-  .phones-fan .phone { flex: 0 0 min(14rem, 64vw); margin-top: 0; --turn: 0deg; scroll-snap-align: start; }
+  .phones-fan .phone:nth-child(n) { flex: 0 0 min(14rem, 64vw); margin-top: 0; --turn: 0deg; scroll-snap-align: start; }
 }
 
 /* TiltMatch eğme demosu (ui.mjs: tiltDemo, brand/tilt.js). Yatay telefon karşıdan, dik görünür; eğim sağa-sola
@@ -386,6 +388,9 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 .tilt-name { font-size: max(.7rem, 3.4cqi); font-weight: 700; letter-spacing: .02em; }
 .tilt-time { font-size: 11.5cqi; font-stretch: 62%; font-weight: 720; font-variant-numeric: tabular-nums; line-height: 1; letter-spacing: .01em; }
 .tilt-hint { display: flex; align-items: center; justify-content: center; gap: .6rem; max-width: 34rem; font-size: var(--step-0); font-weight: 600; line-height: 1.4; text-align: center; text-wrap: balance; }
+.tilt-demo { touch-action: pan-y; }
+.tilt-hint .is-touch { display: none; }
+@media (hover: none) and (pointer: coarse) { .tilt-hint .is-mouse { display: none; } .tilt-hint .is-touch { display: inline; } }
 .tilt-hint svg { flex: none; width: 1.3rem; height: 1.3rem; opacity: .7; }
 @media (prefers-reduced-motion: no-preference) {
   /* Sıra geçince: telefon kısaca titrer, seçilen yarıda halka genişler. */
@@ -397,9 +402,9 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 
 /* AM0 Engine katman yığını (ui.mjs: engineStack). Alttan üste motorun bölümleri; dolu katman hazır, kesikli katman sırada. */
 .engine-stack { --spread: 0; container-type: inline-size; display: grid; justify-items: center; gap: var(--space-5); width: 100%; }
-.engine-scene { display: grid; place-items: center; width: min(100%, 30rem); aspect-ratio: 1 / .92; perspective: 1600px; }
+.engine-scene { container-type: inline-size; display: grid; place-items: center; width: min(100%, 30rem); aspect-ratio: 1 / .92; perspective: 1600px; }
 .engine-layers { position: relative; width: 58%; aspect-ratio: 1; transform-style: preserve-3d; transform: translateY(18%) rotateX(56deg) rotateZ(calc(-42deg + var(--px, 0) * 8deg)); transition: transform .6s var(--ease-out); }
-.engine-layer { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 9%; border-radius: 16%; font-size: clamp(.7rem, 3.3cqi, 1.05rem); font-weight: 720; line-height: 1.15; transform: translateZ(calc(var(--i) * (min(3.1rem, 10cqi) + var(--spread) * 1.2rem))); transition: transform .6s var(--ease-out); }
+.engine-layer { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 6% 9%; border-radius: 16%; font-size: min(3.2cqi, 1.3rem); font-weight: 720; white-space: nowrap; line-height: 1.15; transform: translateZ(calc(var(--i) * (min(3.1rem, 10cqi) + var(--spread) * 1.2rem))); transition: transform .6s var(--ease-out); }
 .engine-layer.is-done { color: #fff; background: linear-gradient(140deg, #e3402f, #a31d15); box-shadow: 0 0 0 1px #ffffff2e inset, -.6rem .9rem 1.6rem -.4rem #3a0b0766; }
 .engine-layer.is-next { color: var(--p-ink, var(--ink)); background: color-mix(in oklab, var(--surface) 78%, transparent); border: 2px dashed color-mix(in oklab, var(--accent) 55%, transparent); box-shadow: -.6rem .9rem 1.6rem -.6rem #00000033; }
 .engine-stack:hover, .engine-stack:focus-within { --spread: 1; }

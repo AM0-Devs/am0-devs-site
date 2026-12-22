@@ -108,7 +108,8 @@
     document.addEventListener('visibilitychange', start);
 
     addEventListener('pointermove', (event) => {
-      if (event.pointerType === 'touch' || !visible) return;
+      // Parmak yalnız demonun üstünde yönlendirir; dikey kaydırma tarayıcıda kalır (touch-action: pan-y).
+      if (!visible || (event.pointerType === 'touch' && !demo.contains(event.target))) return;
       const box = demo.getBoundingClientRect();
       goal = clamp(((event.clientX - (box.left + box.width / 2)) / (box.width / 2)) * MAX, MAX);
       lastInput = performance.now();
