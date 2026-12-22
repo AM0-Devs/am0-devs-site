@@ -17,7 +17,7 @@ find brand -type f ! -name '.*' \( -name '*.js' -o -name '*.svg' -o -name '*.png
   cp "$file" "$output/$file"
 done
 
-for app in okulnet resvasyon sprout tiltmatch tiltmatch-premium tiltmatch-tournament blok-bulmaca last-hope am0-engine; do
+for app in okulnet resvasyon sprout tiltmatch tiltmatch-premium tiltmatch-tournament blok-bulmaca block-splash last-hope am0-engine; do
   mkdir "$output/$app"
   cp "$app"/*.html "$output/$app/"
 done
