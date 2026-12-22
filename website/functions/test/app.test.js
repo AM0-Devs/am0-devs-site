@@ -195,13 +195,22 @@ test('sohbet: depo çalışmıyorsa kapalı davranır, model çağrılmaz', asyn
   assert.equal((await handle(post('/api/verify/finish', { challenge: body.challenge, mode: 'tap' }))).status, 400);
 });
 
-test('sohbet: model hatasında genel hata döner, ayrılan bütçe geri verilir, ayrıntı sızmaz', async () => {
+test('sohbet: API hata kodu dönerse genel hata döner, ayrılan bütçe geri verilir, ayrıntı sızmaz', async () => {
   const { ask, logs, store, verify } = setup({ model: () => { throw Object.assign(new Error('401 invalid x-api-key sk-ant-GIZLI'), { status: 401, name: 'AuthenticationError' }); } });
   const { cookie } = await verify();
   const response = await ask(cookie);
   assert.deepEqual([response.status, response.body], [502, { error: 'unavailable' }]);
   assert.equal(store.docs.get('bot/usage-2026-12').spentNano, 0);
   assert.ok(!JSON.stringify(logs).includes('GIZLI'));
+});
+
+test('sohbet: zaman aşımı ve bağlantı hatasında ayrılan tutar bütçede kalır (çağrı ücretlenmiş olabilir)', async () => {
+  const { ask, store, verify } = setup({ model: () => { throw Object.assign(new Error('Request timed out.'), { status: undefined, name: 'APIConnectionTimeoutError' }); } });
+  const { cookie } = await verify();
+  assert.equal((await ask(cookie)).status, 502);
+  const { spentNano, days } = store.docs.get('bot/usage-2026-12');
+  assert.ok(spentNano > 0);
+  assert.equal(days[18], spentNano);
 });
 
 test('sohbet: çıktı süzgeci uygulanır (sızıntı, e-posta, model reddi)', async () => {

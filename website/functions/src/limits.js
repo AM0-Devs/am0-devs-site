@@ -70,7 +70,7 @@ export async function admit(store, { specs, scopes, now, reserveNano = 0, refuse
   });
 }
 
-// Çağrı bitince ayrılan tutarı gerçek maliyetle değiştirir. Çağrı hiç yapılamadıysa actualNano 0 verilir.
+// Çağrı bitince ayrılan tutarı gerçek maliyetle değiştirir. Claude API hata kodu döndüyse actualNano 0 verilir.
 // Bu adım çalışmazsa ayrılan tutar bütçede kalır: hata harcamayı fazla sayar, eksik saymaz.
 export function settle(store, usage, reserveNano, actualNano) {
   const delta = actualNano - reserveNano;

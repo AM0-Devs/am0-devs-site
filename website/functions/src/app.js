@@ -80,8 +80,9 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
     try {
       result = await callModel({ system, messages: [...input.messages, { role: 'system', content: languageNote(input.lang) }] });
     } catch (error) {
-      // Çağrı ücretlendirilmedi: ayrılan tutar geri verilir. Hatanın yalnız türü ve durum kodu loglanır.
-      await settle(store, gated.usage, reserveNano, 0).catch(() => {});
+      // Claude API hata kodu döndüyse çağrı ücretlendirilmemiştir, ayrılan tutar geri verilir. Durum kodu yoksa (zaman
+      // aşımı, kopan bağlantı) istek sunucuda tamamlanmış olabilir, tutar bütçede kalır. Yalnız tür ve kod loglanır.
+      if (error?.status) await settle(store, gated.usage, reserveNano, 0).catch(() => {});
       log({ event: 'chat', decision: 'model_error', status: error?.status, name: error?.name, ...shape });
       return fail(502, 'unavailable');
     }
