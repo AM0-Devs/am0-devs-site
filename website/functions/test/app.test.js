@@ -160,11 +160,26 @@ test('sohbet: 9. iletide 429 ve yeniden deneme süresi', async () => {
   assert.equal(calls.length, 8);
 });
 
+test('sınırı dolan istekler depo okuması yapmaz (sohbet ve doğrulama)', async () => {
+  const { ask, store, verify } = setup();
+  const { cookie } = await verify();
+  for (let i = 0; i < 9; i++) await ask(cookie);
+  let { reads } = store;
+  for (let i = 0; i < 20; i++) assert.equal((await ask(cookie)).status, 429);
+  assert.equal(store.reads, reads);
+
+  for (let i = 0; i < 10; i++) await verify();
+  ({ reads } = store);
+  for (let i = 0; i < 20; i++) assert.equal((await verify()).done.status, 429);
+  assert.equal(store.reads, reads);
+});
+
 test('sohbet: bütçe dolduysa model çağrılmadan kapalı yanıtı döner', async () => {
-  const { ask, calls, store, verify } = setup();
+  const { ask, calls, clock, store, verify } = setup();
   const { cookie } = await verify();
   store.docs.set('bot/usage-2026-12', { spentNano: BUDGET.month, requests: 1, days: {} });
   assert.deepEqual([(await ask(cookie)).status, (await ask(cookie)).body], [503, { error: 'closed_month' }]);
+  clock.now += 30_000; // bütçe reddi 30 sn bellekte tutulur
   store.docs.set('bot/usage-2026-12', { spentNano: BUDGET.day, requests: 1, days: { 18: BUDGET.day } });
   assert.deepEqual((await ask(cookie)).body, { error: 'closed_day' });
   assert.equal(calls.length, 0);

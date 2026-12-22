@@ -17,12 +17,13 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
   if (typeof hmacKey !== 'string' || hmacKey.length < 32) throw new Error('AM0_BOT_HMAC en az 32 karakter olmalı.');
   const system = systemPrompt(knowledge);
   const reserveNano = worstCaseCost(system.length);
+  const refused = new Map(); // verilmiş retler (limits.js: admit)
 
   // Sayaçları (ve verilirse bütçeyi) denetler; geçerse { usage }, geçmezse { response }.
   async function gate(event, specs, scopes, reserve) {
     let result;
     try {
-      result = await admit(store, { specs, scopes, now: now(), reserveNano: reserve });
+      result = await admit(store, { specs, scopes, now: now(), reserveNano: reserve, refused });
     } catch {
       log({ event, decision: 'store_error' });
       return { response: fail(503, 'unavailable') };
