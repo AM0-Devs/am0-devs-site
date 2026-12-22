@@ -44,6 +44,9 @@ const folders = {
     { kind: 'privacy', file: { tr: 'gizlilik.html', en: 'privacy-policy.html' } },
     { kind: 'terms', file: { tr: 'kullanici-sozlesmesi.html', en: 'terms-of-use.html' } },
   ] },
+  'block-splash': { app: 'Block Splash', slug: 'blok-bulmaca', docs: [
+    { kind: 'privacy', file: { tr: 'gizlilik.html', en: 'privacy-policy.html' } },
+  ] },
 };
 
 const files = (doc) => typeof doc.file === 'string' ? { many: doc.file } : doc.file;

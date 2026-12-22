@@ -625,7 +625,7 @@ export const stories = {
         themes: {
           kicker: 'Temalar',
           title: 'Gece, Orman, Şafak, Banyo.',
-          text: 'Dört tema, ses ve titreşim ayarları. Banyo teması fayans zemin, porselen çerçeve ve kendi blok çizimleriyle gelir. Ayarlardan cihazındaki bir fotoğrafı seçersen tahtanın dolu karelerinde görünür; değiştirebilir ya da kaldırabilirsin. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Gece, Orman ya da Şafak’ı seçersen yukarıdaki tahtaya da geçer. Banyo teması ayrıca Banyo Bulmaca adıyla ayrı bir uygulama olarak da gelir; kaydı Blok Bulmaca’dan ayrıdır.',
+          text: 'Dört tema, ses ve titreşim ayarları. Banyo teması fayans zemin, porselen çerçeve ve kendi blok çizimleriyle gelir. Ayarlardan cihazındaki bir fotoğrafı seçersen tahtanın dolu karelerinde görünür; değiştirebilir ya da kaldırabilirsin. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Gece, Orman ya da Şafak’ı seçersen yukarıdaki tahtaya da geçer. Banyo teması ayrıca Banyo Bulmaca adıyla ayrı bir uygulama olarak da gelir; kaydı Block Splash’ten ayrıdır.',
         },
       },
     },
