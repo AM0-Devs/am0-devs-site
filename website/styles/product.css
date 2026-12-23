@@ -25,7 +25,7 @@
    sığar: 9/19.5 oranlı telefon + %20 kayma ≈ 2.38 × genişlik. Çok geniş ekranda genişlikle büyür. */
 .phones-pair { --phone-w: min(max(21rem, 17vw), calc((var(--hero-h) - 2 * var(--hero-pad) - 3rem) / 2.38)); align-items: flex-start; }
 .phones-pair .phone:nth-child(1) { z-index: 2; }
-.phones-pair .phone:nth-child(2) { --turn: 4deg; margin-top: calc(var(--phone-w) * .2); margin-inline-start: calc(var(--phone-w) * -.16); }
+.phones-pair .phone:nth-child(2) { margin-top: calc(var(--phone-w) * .18); }
 .phones-pair .phone:nth-child(2):hover { z-index: 3; }
 
 /* TiltMatch: koyu bant, eğme demosu büyük ve ortada; metin üstte tek satırda. Bant zemini sayfa temasını izler. */
@@ -164,6 +164,7 @@ ul.p-trio p { color: var(--muted); }
 /* ---------- Durum ---------- */
 .p-status { padding-block: var(--space-8) 0; }
 .p-status-panel { display: grid; gap: var(--space-7); padding: clamp(1.5rem, 4.5vw, 4rem); border-radius: var(--radius-xl); background: var(--surface-2); box-shadow: var(--edge); }
+.p-status-panel .chip { background: var(--surface-3); }
 .p-status-head { display: grid; gap: var(--space-3); }
 .p-status-head h2 { font-size: var(--step-4); }
 .p-steps { --dot: 1.1rem; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -207,7 +208,7 @@ ul.p-trio p { color: var(--muted); }
 .p-next-text { display: grid; flex: 1; gap: var(--space-1); min-width: 0; }
 .p-next-link small { color: var(--p); font-size: var(--step--1); font-weight: 700; }
 .p-next-link b { overflow-wrap: anywhere; font-size: min(var(--step-4), 9.5vw); font-weight: 760; font-stretch: var(--display-stretch); line-height: 1.05; letter-spacing: -.02em; }
-.p-next-text > span { color: color-mix(in oklab, var(--p-ink) 75%, transparent); }
+.p-next-text > span { text-wrap: pretty; color: color-mix(in oklab, var(--p-ink) 75%, transparent); }
 .p-next-link > .i-arrow { flex: none; width: 2rem; height: 2rem; color: var(--p); transition: translate var(--dur-2) var(--ease-out); }
 .p-next-link:hover > .i-arrow { translate: .4rem 0; }
 .p-next-link .app-icon { width: clamp(3rem, 6vw, 4.5rem); height: clamp(3rem, 6vw, 4.5rem); }

@@ -8,7 +8,7 @@
 .ls-head h1 { font-size: min(var(--step-5), 8vw); overflow-wrap: normal; }
 .ls-intro { max-width: 34rem; font-size: var(--step-1); line-height: 1.5; color: var(--muted); }
 .ls-index { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: var(--space-3); }
-.ls-index a { display: inline-flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: .45rem 1.25rem .45rem .45rem; border-radius: var(--radius-pill); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); text-decoration: none; transition: translate var(--dur-2) var(--ease-out), background-color var(--dur-1) var(--ease); }
+.ls-index a { display: inline-flex; align-items: center; gap: .75rem; min-height: 3.5rem; padding: .45rem 1.25rem .45rem .45rem; border-radius: var(--radius-m); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); text-decoration: none; transition: translate var(--dur-2) var(--ease-out), background-color var(--dur-1) var(--ease); }
 .ls-index a:hover { translate: 0 -2px; background: var(--tint); }
 .ls-index .app-icon { width: 2.6rem; height: 2.6rem; }
 .ls-index .app-icon-tile { font-size: .8rem; }
@@ -71,7 +71,6 @@
 .ls-stage .phones-peek { --phone-w: calc(var(--stage-h) * .56); position: absolute; inset: 11% 0 auto; justify-content: center; gap: calc(var(--stage-h) * .06); }
 .ls-stage .phones-peek .phone { flex-basis: var(--phone-w); }
 .ls-stage .phones-peek figcaption { display: none; }
-.ls-resvasyon .phone { --turn: -5deg; translate: 12% 0; }
 .ls-sprout .phone:nth-child(2) { margin-top: calc(var(--stage-h) * .1); }
 @media (max-width: 39.99rem) {
   .ls-sprout .phones-peek { --phone-w: calc(var(--stage-h) * .44); }

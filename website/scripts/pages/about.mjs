@@ -1,22 +1,28 @@
-// Hakkımızda: açılış (kim: başlık, giriş; sağda ürün ikonlarından kurulu, imlece göre kayan sahne), ne yapıyoruz
-// (uygulamalar rafı, Last Hope çizimli oyunlar paneli, AM0 Engine katmanları), kullandığımız diller, ekip (portre yelpazesi, rütbe sırasıyla) ve iletişim bandı. Görünüm: styles/about.css.
-// Yalnız doğrulanmış bilgi: kuruluş 2025, yedi kişi, yayındaki ürünler; tahmini yıl yalnız kaydında yazan üründe.
-import { initials, profiles } from '../team.mjs';
+// Hakkımızda: açılış (kim: başlık, giriş; sağda AM0 işaretinin çevresinde ürün simgeleri), ne yapıyoruz (uygulamalar rafı,
+// Last Hope çizimli oyunlar paneli, AM0 Engine katmanları), kullandığımız diller ve araçlar, ekip ve iletişim bandı.
+// Görünüm: styles/about.css. Yalnız doğrulanmış bilgi: kuruluş 2025, yedi kişi, yayındaki ürünler; tahmini yıl yalnız kaydında yazan üründe.
+import { faces } from './team.mjs';
 import {
-  apps, button, bySlug, casePath, content, engineStack, etaText, games, href, icon, isPublished, linkArrow, list, mark, productIcon, tiltMini,
+  apps, button, bySlug, casePath, content, engineStack, etaText, games, href, isPublished, linkArrow, list, mark, productIcon,
 } from '../ui.mjs';
-import { phoneSet } from '../product-visuals.mjs';
 
-// Yapay zekâ panelinin görseli: değişiklik satırları (oran, tür) ve altında onu inceleyen ekip.
-const diff = [[62, ''], [84, 'add'], [48, 'add'], [71, 'del'], [90, 'add'], [36, '']];
+// Her dilin kullanıldığı ürünler (projects.mjs ve products/*: tech). Boş liste: yalnız bu site.
+const usedIn = {
+  dart: ['tiltmatch', 'okulnet', 'resvasyon', 'sprout'],
+  kotlin: ['optik-net', 'solma'],
+  godot: ['blok-bulmaca', 'bug-survivor'],
+  cplusplus: ['last-hope', 'am0-engine'],
+  javascript: ['katabasis'],
+  html5: [],
+};
 
 export function about(copy, root, language) {
   const page = copy.about;
   const path = (key) => href(root, content[language][key].path);
   const engine = bySlug('am0-engine');
   const caseHref = href(root, casePath(language, engine));
-  // Açılış sahnesi: ürün ikonları farklı derinliklerde (--d) ve boyutlarda; arkada soluk logo.
-  const orbit = ['tiltmatch', 'okulnet', 'last-hope', 'sprout', 'blok-bulmaca', 'resvasyon', 'am0-engine', 'katabasis', 'bug-survivor', 'solma', 'optik-net'].map(bySlug);
+  // Açılış sahnesi: ortada tek AM0 işareti, çevresinde eşit aralıklı ürün simgeleri (--a: açı).
+  const orbit = ['tiltmatch', 'last-hope', 'okulnet', 'katabasis', 'sprout', 'bug-survivor', 'resvasyon', 'blok-bulmaca', 'optik-net', 'solma'].map(bySlug);
 
   return `<header class="container ab-hero">
       <div class="ab-hero-copy">
@@ -27,9 +33,9 @@ export function about(copy, root, language) {
           ${button({ href: path('team'), label: page.teamLink, variant: 'secondary' })}
         </div>
       </div>
-      <div class="ab-orbit" data-depth aria-hidden="true">
-        ${mark('ab-orbit-mark')}
-        ${list(orbit, (project, index) => `<span class="ab-tile ab-tile-${index + 1}">${productIcon(project, root, 128)}</span>`)}
+      <div class="ab-orbit" aria-hidden="true">
+        ${mark('ab-orbit-mark', true)}
+        ${list(orbit, (project, index) => `<span class="ab-tile" style="--a:${(index * 360) / orbit.length}deg;--i:${index}">${productIcon(project, root, 128, true)}</span>`)}
       </div>
     </header>
 
@@ -71,55 +77,32 @@ export function about(copy, root, language) {
 
     <section class="container ab-languages" aria-labelledby="ab-languages">
       <h2 id="ab-languages" class="ab-title">${page.codeTitle}</h2>
-      <ul class="ab-grid">${list(page.languages, ([logo, name, text]) => `
-        <li class="lang-${logo} reveal">
-          <div class="ab-symbol"><img src="${root}brand/languages/${logo}.svg" alt="" loading="lazy" width="88" height="88"></div>
+      <ul class="ab-grid">${list(page.languages, ([key, name, tool, text], index) => `
+        <li class="reveal" style="--delay:${(index % 3) * 70}ms">
+          <div class="ab-lang-top"><img src="${root}brand/languages/${key}.svg" alt="" loading="lazy" width="56" height="56"><span>${tool}</span></div>
           <h3>${name}</h3>
           <p>${text}</p>
+          <ul class="ab-used">${usedIn[key].length ? list(usedIn[key].map(bySlug), (project) => `
+            <li><a href="${href(root, casePath(language, project))}">${productIcon(project, root, 32)}${project.name}</a></li>`) : `
+            <li><span>${page.site}</span></li>`}
+          </ul>
         </li>`)}
       </ul>
-    </section>
-
-    <section class="container ab-tech" aria-labelledby="ab-tech">
-      <h2 id="ab-tech" class="ab-title">${page.techTitle}</h2>
-      <div class="ab-tech-grid">${list(page.tech, ([title, text]) => `
-        <article class="ab-card ab-ai reveal">
-          <div class="ab-card-copy">
-            <h3>${title}</h3>
-            <p>${text}</p>
-          </div>
-          <div class="ab-diff" aria-hidden="true">
-            <div class="ab-diff-lines">${list(diff, ([width, kind], index) => `<i class="${kind}" style="--w:${width}%;--k:${index}"></i>`)}</div>
-            <div class="ab-diff-review">${list(profiles.filter((profile) => profile.photo).slice(0, 4), (profile) => `<img src="${root}brand/team/${profile.photo}" width="224" height="224" alt="" loading="lazy">`)}<b>${icon('check')}</b></div>
-          </div>
-        </article>`)}
-        <article class="ab-card ab-try ab-try-tilt theme-tiltmatch is-dark reveal" style="--delay:80ms">
-          <div class="ab-try-visual" aria-hidden="true">${tiltMini(copy)}</div>
-          <h3><a href="${href(root, casePath(language, bySlug('tiltmatch')))}">TiltMatch</a></h3>
-          <p>${page.examples.tiltmatch}</p>
-        </article>
-        <article class="ab-card ab-try ab-try-school theme-okulnet reveal" style="--delay:140ms">
-          <div class="ab-try-visual" aria-hidden="true" inert>${phoneSet('okulnet', language, ['attendance'])}</div>
-          <h3><a href="${href(root, casePath(language, bySlug('okulnet')))}">OkulNet</a></h3>
-          <p>${page.examples.okulnet}</p>
-        </article>
+      <div class="ab-ai reveal">
+        <h3>${page.ai[0]}</h3>
+        <p>${page.ai[1]}</p>
       </div>
     </section>
 
     <section class="container ab-team reveal" aria-labelledby="ab-team">
-      <ul class="ab-fan" aria-hidden="true">${list(profiles, (profile, index) => {
-        // Yelpaze ortadan iki yana açılır; ortadakiler önde.
-        const offset = index - (profiles.length - 1) / 2;
-        return `
-        <li style="--i:${offset};--y:${Math.abs(offset)};--z:${Math.round(10 - Math.abs(offset) * 2)}">${profile.photo ? `<img src="${root}brand/team/${profile.photo}" width="224" height="224" alt=""${profile.focus ? ` style="object-position:${profile.focus}"` : ''} loading="lazy">` : `<span>${initials(profile)}</span>`}</li>`;
-      })}
-      </ul>
       <div class="ab-team-copy">
-        <h2 id="ab-team">${page.teamTitle}</h2>
-        <p>${page.teamText}</p>
-        <p class="ab-names">${new Intl.ListFormat(language, { type: 'conjunction' }).format(profiles.map((profile) => profile.name))}</p>
+        <div>
+          <h2 id="ab-team">${page.teamTitle}</h2>
+          <p>${page.teamText}</p>
+        </div>
         ${linkArrow(path('team'), page.teamLink)}
       </div>
+      ${faces(root, language)}
     </section>
 
     <section class="container crew-next reveal" aria-labelledby="ab-next">

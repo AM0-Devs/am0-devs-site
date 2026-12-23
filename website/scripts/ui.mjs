@@ -156,10 +156,6 @@ export function tiltDemo(copy) {
       </div>`;
 }
 
-// Açılıştaki küçük TiltMatch telefonu: yalnız CSS ile iki yana eğilip sırayı değiştirir (ana sayfa sahnesi, süs).
-export const tiltMini = (copy) => `<div class="tilt-mini"><div class="tilt-mini-phone"><span class="tilt-back"></span><span class="tilt-edge is-b"></span>
-          <div class="tilt-mini-screen">${list(copy.home.tilt.players, (name, index) => `<span class="tm-side tm-${index}"><small>${name}</small><b>${index ? '4:12' : '4:37'}</b></span>`)}</div></div></div>`;
-
 // AM0 Engine'in bölümleri, alttan üste. done: kodu yazılmış bölüm; diğerleri sırada.
 const engineLayers = [
   ['core · platform · render', true],
@@ -286,8 +282,7 @@ export function layout(language, page, assets) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#fbfaf8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0f0d0d" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#260d09">
   <meta name="darkreader-lock">
   ${themeScript}
   <meta name="description" content="${page.description}">${page.noindex ? `
@@ -335,8 +330,7 @@ ${reading ? docBar(language, root, reading) : `  <a class="skip" href="#main">${
 `}  <main id="main" tabindex="-1"${reading ? ' class="doc"' : ''}>
     ${body}
   </main>
-${reading ? docFooter(language, root) : `  <footer class="site-footer is-dark">
-    ${mark('footer-mark')}
+${reading ? docFooter(language, root) : `  <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">

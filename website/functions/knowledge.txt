@@ -1,6 +1,6 @@
 # AM0 Devs
 AM0 Devs, 2025’te kurulan yedi kişilik bir geliştirici ekibi. Okullar, işletmeler ve oyuncular için Android uygulamaları ve oyunlar yapıyoruz; oyunlarımız için de kendi motorumuzu yazıyoruz.
-Kullandığımız diller: Dart, C++20, GDScript, JavaScript, HTML, CSS.
+Kullandığımız diller ve araçlar: Dart (Flutter), Kotlin (Android), GDScript (Godot 4), C++ (Unreal Engine 5, SDL3), JavaScript (WebGL2), HTML ve CSS (Web).
 Kodu yapay zekâ mı yazıyor: Kod yazarken, hataların nedenini araştırırken ve test senaryoları hazırlarken OpenAI Codex ve Claude Code’dan destek alıyoruz. Değişiklikleri ekip olarak inceliyoruz.
 
 # Sayfalar
@@ -12,7 +12,7 @@ Uygulamalar, Block Splash ve Last Hope yalnız Android içindir; iPhone, iPad, b
 Çıkmış uygulamalar: TiltMatch, OkulNet. Henüz çıkmamış: ResVasyon, Sprout, Optik Net, Solma.
 Çıkmış oyunlar: yok. Henüz çıkmamış: Block Splash, Last Hope, Katabasis, Bug Survivor.
 Çıkmış oyun motoru: yok. Henüz çıkmamış: AM0 Engine.
-Bilgi yok, ekip yanıtlar: dışarıya iş yapma ve ücreti, staj ve iş başvurusu, iş birliği, bağış, hediyelik ürün, ön sipariş, kullanıcı ve okul sayısı, OkulNet’in okula maliyeti, OkulNet’te not ve karne, hangi üyenin hangi ürüne çalıştığı, ResVasyon’da kapora ve gelmeyenden ücret alınıp alınmadığı, bir hatanın bilinip bilinmediği, güvenlik açığı bildirene ödül verilip verilmediği.
+Bilgi yok, ekip yanıtlar: dışarıya iş yapma ve ücreti, staj ve iş başvurusu, iş birliği, bağış, hediyelik ürün, ön sipariş, kullanıcı ve okul sayısı, OkulNet’in okula maliyeti, OkulNet’te not ve karne, ResVasyon’da kapora ve gelmeyenden ücret alınıp alınmadığı, bir hatanın bilinip bilinmediği, güvenlik açığı bildirene ödül verilip verilmediği.
 TiltMatch ve OkulNet oyun değil, uygulamadır.
 ## TiltMatch (uygulama) [[tiltmatch]]
 Google Play’de yayında, test başvurusu açık. Sürüm: 1.2.0. Google AdMob reklamları gösterir. Tek seferlik uygulama içi satın alımlar var. İndirmesi ücretsiz. Teknoloji: Flutter, Dart, Android.
@@ -134,6 +134,7 @@ Belgeler: Gizlilik bildirimi (taslak) [[am0-engine-privacynotice]]
 
 # Ekip
 Kişinin işareti onun herkese açık profil düğmelerini (GitHub, LinkedIn) gösterir.
+Her projede yedi kişinin de emeği var. “Bunu kim yaptı?” sorusuna birlikte yaptığımızı söyle; hiçbir projeyi bir kişiye bağlama.
 - Ahmet Asan: Kurucu ve Lider [[ahmet-asan]]
 - Mehmet Akif Uğur: Yardımcı Lider [[mehmet-akif-ugur]]
 - Ömer Faruk Kaya: Kıdemli Geliştirici [[omer-faruk-kaya]]

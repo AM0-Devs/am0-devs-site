@@ -88,8 +88,8 @@ export function botKnowledge() {
   const text = [
     '# AM0 Devs',
     plain(copy.about.intro),
-    `${copy.about.codeTitle}: ${copy.about.languages.map(([, name]) => name).join(', ')}.`,
-    `Kodu yapay zekâ mı yazıyor: ${plain(copy.about.tech.find(([name]) => /yapay zek/i.test(name))[1])}`,
+    `${copy.about.codeTitle}: ${copy.about.languages.map(([, name, tool]) => `${name} (${tool})`).join(', ')}.`,
+    `Kodu yapay zekâ mı yazıyor: ${plain(copy.about.ai[1])}`,
     '',
     '# Sayfalar',
     sections.map((key) => `${copy[key].label} ${button(pageIds[key], (language) => ({ label: content[language][key].label, href: site(content[language][key].path) }))}`).join(', '),
@@ -101,12 +101,13 @@ export function botKnowledge() {
       const names = (published) => listed.filter((project) => project.type === type && isPublished(project) === published).map(({ name }) => name).join(', ') || 'yok';
       return `Çıkmış ${label}: ${names(true)}. Henüz çıkmamış: ${names(false)}.`;
     }),
-    'Bilgi yok, ekip yanıtlar: dışarıya iş yapma ve ücreti, staj ve iş başvurusu, iş birliği, bağış, hediyelik ürün, ön sipariş, kullanıcı ve okul sayısı, OkulNet’in okula maliyeti, OkulNet’te not ve karne, hangi üyenin hangi ürüne çalıştığı, ResVasyon’da kapora ve gelmeyenden ücret alınıp alınmadığı, bir hatanın bilinip bilinmediği, güvenlik açığı bildirene ödül verilip verilmediği.',
+    'Bilgi yok, ekip yanıtlar: dışarıya iş yapma ve ücreti, staj ve iş başvurusu, iş birliği, bağış, hediyelik ürün, ön sipariş, kullanıcı ve okul sayısı, OkulNet’in okula maliyeti, OkulNet’te not ve karne, ResVasyon’da kapora ve gelmeyenden ücret alınıp alınmadığı, bir hatanın bilinip bilinmediği, güvenlik açığı bildirene ödül verilip verilmediği.',
     'TiltMatch ve OkulNet oyun değil, uygulamadır.',
     ...listed.map(product),
     '',
     '# Ekip',
     'Kişinin işareti onun herkese açık profil düğmelerini (GitHub, LinkedIn) gösterir.',
+    'Her projede yedi kişinin de emeği var. “Bunu kim yaptı?” sorusuna birlikte yaptığımızı söyle; hiçbir projeyi bir kişiye bağlama.',
     ...profiles.map(person),
     `Unvanlar (EN / DE): ${[...new Map(profiles.map((profile) => [profile.tr, `${profile.tr} = ${profile.en} / ${profile.de}`])).values()].join('; ')}.`,
     `${copy.team.rulesTitle}: ${copy.team.rules.map((rule, index) => `${index + 1}) ${plain(rule)}`).join(' ')}`,
