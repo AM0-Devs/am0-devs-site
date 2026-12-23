@@ -17,8 +17,8 @@ export const facts = {
 - Okey ve domino: 2–4 oyuncu, her birinin süresi ve puanı ayrı; burada eğim çalışmaz, sıra dokununca geçer. Skora dokunup serbest puan yazarsın, kaçıncı elde olduğunuz görünür.
 - Oyunculara farklı başlangıç süresi verebilirsin. Uygulama kapanırsa maç duraklatılmış olarak geri gelir; duraklatınca süreleri 30 saniyelik adımlarla düzeltirsin.
 - Sesli geri sayım ayarlardan açılır; alarm Kapalı, Normal ya da Güçlü olur. Maç geçmişi ve kazanma oranları telefonda kalır. 11 dil var, Arapça ve Farsça dahil.
-- Ücretsiz planda reklamlı satranç saati var. Tek seferlik Premium tavla dahil bütün oyunları açar ve reklamları kaldırır; fiyatını uygulamada görürsün. Turnuva planında organizatör cihaz paketi alır, oyuncular kodla katılır.
-- Premium aldığı hâlde reklam gören, iletişim sayfasından Destek konusuyla yazar. İade önce Google Play’den istenir; Satın alma ve iade belgesi yalnız Turnuva paketlerini anlatır.
+- Ücretsiz planda reklamlı satranç saati var. Tek seferlik Premium tavla dahil bütün oyunları açar ve reklamları kaldırır; fiyatını uygulamada görürsün. Turnuva planında organizatör cihaz paketi alır, oyuncular kodla katılır; paketin kaç oyuncuya yettiğini ekip yanıtlar.
+- Premium aldığı hâlde reklam gören, iletişim sayfasından Destek konusuyla yazar. Yanlışlıkla alınan Premium’un iadesi önce Google Play’den istenir; bunda [[tiltmatch]] düğmesi göster. Satın alma ve iade belgesi yalnız Turnuva paketleri içindir.
 - Hesap gerekmez. Android 7.0 ve üstü.`,
   },
   okulnet: {
@@ -59,7 +59,7 @@ export const facts = {
 - Modlar: Sonsuz (rekor; yarım kalan oyununa devam edersin), Macera (24 bölüm; çizgi hedefini tek tepsiyle tamamlarsın), Günlük bulmaca (takvimden, geçmiş günler de açık), Zamana Karşı (hazır süre ya da kendi süren) ve iki kişilik maç. Sonsuz ve Zamana Karşı 9 × 9 ya da 10 × 10 tahtayla da oynanır.
 - Macera yıldızları: Bölümü ilk denemede geçersen üç, ikinci ya da üçüncü denemede iki, daha sonra bir yıldız alırsın.
 - İki kişilik maç: Biri oda kurup süreyi seçer, öteki oda kodunu yazar. İki telefon aynı Wi-Fi ya da hotspot’ta olmalı; uzaktaki biriyle internet üzerinden maç yok.
-- Hesap gerekmez, bütün modlar internetsiz oynanır. Reklam oyun sırasında değil, Sonsuz ve Zamana Karşı’da bitirdiğin iki oyunda bir çıkar; Macera, Günlük bulmaca ve iki kişilik maçta reklam yok. Biten Sonsuz oyununa istersen reklam izleyip bir kez devam edersin.
+- Hesap gerekmez, bütün modlar internetsiz oynanır. Reklam oyun sırasında değil, Sonsuz ve Zamana Karşı’da biten her ikinci oyunun sonunda çıkar; Macera, Günlük bulmaca ve iki kişilik maçta reklam yok. Biten Sonsuz oyununa istersen reklam izleyip bir kez devam edersin.
 - Temalar: Gece, Orman, Şafak, Banyo. Kendi fotoğrafını seçersen tahtanın dolu karelerinde görünür, arka plan olmaz. Renk körlüğü desenleri, ses ve titreşim ayarları var. Dil: Türkçe.`,
   },
   'last-hope': {

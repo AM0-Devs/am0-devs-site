@@ -23,8 +23,8 @@ Tavla, satranç ve masa oyunları için oyun saati. Oyun masada gerçek taşlarl
 - Okey ve domino: 2–4 oyuncu, her birinin süresi ve puanı ayrı; burada eğim çalışmaz, sıra dokununca geçer. Skora dokunup serbest puan yazarsın, kaçıncı elde olduğunuz görünür.
 - Oyunculara farklı başlangıç süresi verebilirsin. Uygulama kapanırsa maç duraklatılmış olarak geri gelir; duraklatınca süreleri 30 saniyelik adımlarla düzeltirsin.
 - Sesli geri sayım ayarlardan açılır; alarm Kapalı, Normal ya da Güçlü olur. Maç geçmişi ve kazanma oranları telefonda kalır. 11 dil var, Arapça ve Farsça dahil.
-- Ücretsiz planda reklamlı satranç saati var. Tek seferlik Premium tavla dahil bütün oyunları açar ve reklamları kaldırır; fiyatını uygulamada görürsün. Turnuva planında organizatör cihaz paketi alır, oyuncular kodla katılır.
-- Premium aldığı hâlde reklam gören, iletişim sayfasından Destek konusuyla yazar. İade önce Google Play’den istenir; Satın alma ve iade belgesi yalnız Turnuva paketlerini anlatır.
+- Ücretsiz planda reklamlı satranç saati var. Tek seferlik Premium tavla dahil bütün oyunları açar ve reklamları kaldırır; fiyatını uygulamada görürsün. Turnuva planında organizatör cihaz paketi alır, oyuncular kodla katılır; paketin kaç oyuncuya yettiğini ekip yanıtlar.
+- Premium aldığı hâlde reklam gören, iletişim sayfasından Destek konusuyla yazar. Yanlışlıkla alınan Premium’un iadesi önce Google Play’den istenir; bunda [[tiltmatch]] düğmesi göster. Satın alma ve iade belgesi yalnız Turnuva paketleri içindir.
 - Hesap gerekmez. Android 7.0 ve üstü.
 Belgeler: Gizlilik politikası [[tiltmatch-privacy]], Gizlilik bildirimi (taslak) [[tiltmatch-privacynotice]], Satın alma ve iade (taslak) [[tiltmatch-purchaserefund]], Hesap ve veri silme (taslak) [[tiltmatch-deletion]]
 ## OkulNet (uygulama) [[okulnet]]
@@ -40,7 +40,7 @@ Okulun duyuruları, ders programı, yoklaması ve veli randevuları tek uygulama
 - Yalnız Türkçe ve İngilizce. İnternet gerekir. Android 7.0 ve üstü.
 Belgeler: Gizlilik politikası [[okulnet-privacy]], Gizlilik bildirimi (taslak) [[okulnet-privacynotice]], Hesap ve veri silme (taslak) [[okulnet-deletion]]
 ## ResVasyon (uygulama) [[resvasyon]]
-Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 1.0.0. Reklam eklenmesi planlanıyor. Fiyat: açıklanmadı. Teknoloji: Flutter, Dart, Firebase.
+Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 1.0.0. Reklam olacak. Fiyat: açıklanmadı. Teknoloji: Flutter, Dart, Firebase.
 Restoranda masa, berberde ve güzellik salonunda randevu ayırtma uygulaması. İşletmeler başvurur, onaylanınca listede görünür.
 - Restoran: Tarih, saat ve kişi sayısını seçersin; uygulama kişi sayısına uyan en küçük boş masayı 90 dakikalığına atar, masayı sen seçemezsin.
 - Berber ve salon: Önce hizmeti, sonra ustayı seçersin; işletmenin çalışma saatlerine, ustanın dolu randevularına ve hizmetin süresine uyan saatler açık kalır.
@@ -82,16 +82,16 @@ Ana ekranında yaşayan piksel bir çiçek. Gerçek hava durumuna bakıp her gü
 - Görünüm: 6 çiçek, 6 saksı, 4 kap, 8 arka plan, 7 çerçeve.
 - Hesap gerekmez. Bildirim yok. Yalnız Türkçe. Android 8.0 ve üstü.
 ## Block Splash (oyun) [[block-splash]]
-Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 1.14.0. Google AdMob reklamları gösterir. Uygulama içi satın alma planlanıyor. Fiyat: açıklanmadı. Teknoloji: Godot 4, GDScript, Android.
+Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 1.14.0. Google AdMob reklamları gösterir. Uygulama içi satın alma olacak. Fiyat: açıklanmadı. Teknoloji: Godot 4, GDScript, Android.
 8 × 8 tahtaya blok yerleştirdiğin bulmaca oyunu. Tepside üç parça gelir; dolan satır ve sütunlar temizlenir. Aynı hamlede birkaç çizgi ya da art arda hamlelerde çizgi temizlersen kombo büyür. Sonsuz’da hiçbir parça sığmazsa oyun biter; Zamana Karşı ve iki kişilik maçta tahta yenilenir, puanın kalır.
 - Modlar: Sonsuz (rekor; yarım kalan oyununa devam edersin), Macera (24 bölüm; çizgi hedefini tek tepsiyle tamamlarsın), Günlük bulmaca (takvimden, geçmiş günler de açık), Zamana Karşı (hazır süre ya da kendi süren) ve iki kişilik maç. Sonsuz ve Zamana Karşı 9 × 9 ya da 10 × 10 tahtayla da oynanır.
 - Macera yıldızları: Bölümü ilk denemede geçersen üç, ikinci ya da üçüncü denemede iki, daha sonra bir yıldız alırsın.
 - İki kişilik maç: Biri oda kurup süreyi seçer, öteki oda kodunu yazar. İki telefon aynı Wi-Fi ya da hotspot’ta olmalı; uzaktaki biriyle internet üzerinden maç yok.
-- Hesap gerekmez, bütün modlar internetsiz oynanır. Reklam oyun sırasında değil, Sonsuz ve Zamana Karşı’da bitirdiğin iki oyunda bir çıkar; Macera, Günlük bulmaca ve iki kişilik maçta reklam yok. Biten Sonsuz oyununa istersen reklam izleyip bir kez devam edersin.
+- Hesap gerekmez, bütün modlar internetsiz oynanır. Reklam oyun sırasında değil, Sonsuz ve Zamana Karşı’da biten her ikinci oyunun sonunda çıkar; Macera, Günlük bulmaca ve iki kişilik maçta reklam yok. Biten Sonsuz oyununa istersen reklam izleyip bir kez devam edersin.
 - Temalar: Gece, Orman, Şafak, Banyo. Kendi fotoğrafını seçersen tahtanın dolu karelerinde görünür, arka plan olmaz. Renk körlüğü desenleri, ses ve titreşim ayarları var. Dil: Türkçe.
 Belgeler: Gizlilik politikası [[block-splash-privacy]]
 ## Last Hope (oyun) [[last-hope]]
-Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 0.6.0-on19. Reklam ve uygulama içi satın alma planlanıyor. Fiyat: açıklanmadı. Teknoloji: Unreal Engine 5, C++, Android.
+Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 0.6.0-on19. Reklam ve uygulama içi satın alma olacak. Fiyat: açıklanmadı. Teknoloji: Unreal Engine 5, C++, Android.
 Salgın sonrası bir dünyada, hayatta kalanları taşıyan zırhlı konvoyu savaş uçağıyla havadan korursun.
 - Silahlar: Silah değiştirme düğmesi yok; iki silahın da kendi düğmesi var. Kullanmak istediğinin düğmesine dokununca ateş eder, basılı tutunca sürdürür. Toplam mühimmat sınırı yok. Seri top yaklaşık 20 atışta ısınıp iki saniye kadar kilitlenir, ara verince soğur. Alan atışında üç hak var; bitince sekiz saniyede yeniden dolar. Otomatik taret konvoyu destekler.
 - Düşmanlar: yürüyenler, hızlı mutantlar, zincirleme patlayan Şişkin, zırhlı Kabuklu; Prag ve Boston’da iki evreli büyük bir mutant. İlk rota Tokyo’da üç dalga gelir (15, 25 ve 35 yaratık).
@@ -104,7 +104,7 @@ Salgın sonrası bir dünyada, hayatta kalanları taşıyan zırhlı konvoyu sav
 - Dil: Konuşmalar ve altyazı yalnız Türkçe, İngilizcesi yok.
 Belgeler: Gizlilik politikası (taslak) [[last-hope-privacy]]
 ## Katabasis (oyun) [[katabasis]]
-Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Çıkış tarihi açıklanmadı, yılı da belli değil. Sürüm: 1.0. Reklam ve uygulama içi satın alma yok. Fiyat: açıklanmadı. Teknoloji: JavaScript, WebGL2, Web Audio, Electron.
+Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Çıkış tarihi açıklanmadı, yılı da belli değil. Sürüm: 1.0. Uygulama içi satın alma olacak. Fiyat: açıklanmadı. Teknoloji: JavaScript, WebGL2, Web Audio, Electron.
 Yunan mitolojisinin yeraltında geçen bir hayatta kalma oyunu. Silahların kendiliğinden saldırır; sen yürür, atılır, kart seçer ve tanrını çağırırsın.
 - Koşu: 3, 6, 9 ve 12. dakikalarda boss gelir, sonuncusu hep Ölüm’dür (Thanatos). Onu yenince kazanırsın, istersen sonsuz modda sürdürürsün. Yedi boss, 13 düşman türü ve dört bölge var.
 - Kahramanlar: Aster, Ione, Damon ve Nyssa. Her birinin kendi silahı, özelliği, atılması ve tanrı çağrısı var.
@@ -154,5 +154,5 @@ Almancası olmayan metinler İngilizce açılır. Taslaklar ekip incelemesinden 
 - Güvenlik açığı bildirimi (taslak) [[site-security]]
 
 # İletişim ve destek
-Konular: Destek, Test katılımı, Diğer. Gönder, e‑posta uygulamanı dolu bir taslakla açar; mesajı oradan sen gönderirsin. Oradan gönderilmeyen mesaj bize ulaşmaz; yanıt gelmediyse önce gönderilmiş postalarına bak. E-posta adresi iletişim sayfasında, doğrulamadan sonra görünür.
+Konular: Destek, Test katılımı, Diğer. Gönder, e‑posta uygulamanı dolu bir taslakla açar; mesajı oradan sen gönderirsin. Oradan gönderilmeyen mesaj bize ulaşmaz; yanıt gelmediyse önce gönderilmiş postalarına bak. E-posta adresi iletişim sayfasında, doğrulamadan sonra görünür. Form çalışmazsa o adrese ya da LinkedIn grubundan yazılır.
 Diğer kanallar: GitHub [[github]], LinkedIn grubu [[linkedin]]

@@ -1,7 +1,7 @@
 // Sohbet botunun bütün sabitleri tek yerde. Kod herkese açık: güvenlik bu değerlerin gizliliğine dayanmaz.
 
 export const MODEL = 'claude-haiku-5-5';
-export const MAX_OUTPUT_TOKENS = 1200; // kısa düşünme dahil; yanıtın uzunluğunu kurallar belirler (ortalama ~220 token; bütün ürünleri sıralayan yanıt 900’e sığmadı)
+export const MAX_OUTPUT_TOKENS = 2000; // kısa düşünme dahil; yanıtın uzunluğunu kurallar belirler (ortalama ~220 token; ender uzun düşünme 1200’e sığmadı, yanıt boş kaldı)
 
 // Claude Haiku 5.5 fiyatı, 100.000 token'a kadar olan istemler için (istemimiz bunun çok altında).
 // Kaynak: https://platform.claude.com/docs/en/about-claude/pricing (2026-12-18'de okundu).

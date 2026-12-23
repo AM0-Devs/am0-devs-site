@@ -119,6 +119,13 @@ test('filterReply: tırnak, madde, numara, kalın yazı ya da emojiyle biten yan
   }
 });
 
+test('filterReply: modelin kendi üslubuna düştüğü düzeltme notu ziyaretçiye gitmez', () => {
+  const result = filter('Bir hesap yeter.\n\nDüzeltme: "siz" dedim, kurallara göre "sen" demeliydim. Hepsini tek hesaba eklersin.\n[[okulnet]]');
+  assert.deepEqual([result.reply, labels(result)], ['Bir hesap yeter.', ['OkulNet']]);
+  assert.equal(filter('No, only after a visit.\n\nWait, I should correct my last answer: the site info says less.', 'en').reply, 'No, only after a visit.');
+  assert.equal(filter('Düzeltme: fiyat açıklanmadı.').reply, 'Düzeltme: fiyat açıklanmadı.');
+});
+
 test('filterReply: unutulan düğme eklenir', () => {
   assert.deepEqual(labels(filter('Bunu bilmiyorum ama ekip yanıtlayabilir.')), ['İletişim']);
   assert.deepEqual(labels(filter('Destek için iletişim sayfasından yaz.\n[[tiltmatch]]')), ['İletişim', 'TiltMatch']);

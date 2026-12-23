@@ -10,7 +10,7 @@ export default {
     step: 'development',
     version: '1.0',
     ads: false,
-    purchases: false,
+    purchases: 'planned',
     tech: ['JavaScript', 'WebGL2', 'Web Audio', 'Electron'],
     tr: 'Yeraltına in, silahların kendiliğinden saldırırken sürülerden sıyrıl, on ikinci dakikada gelen Ölüm’ü devir.',
     en: 'Descend into the underworld, slip through the hordes while your weapons attack on their own, and bring down Death at minute twelve.',
