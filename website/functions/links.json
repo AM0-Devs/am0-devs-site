@@ -1,0 +1,902 @@
+{
+ "ana-sayfa": {
+  "tr": [
+   {
+    "label": "Ana sayfa",
+    "href": "/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Home",
+    "href": "/en/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Startseite",
+    "href": "/de/"
+   }
+  ]
+ },
+ "oyunlar": {
+  "tr": [
+   {
+    "label": "Oyunlar",
+    "href": "/oyunlar/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Games",
+    "href": "/en/games/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Spiele",
+    "href": "/de/spiele/"
+   }
+  ]
+ },
+ "uygulamalar": {
+  "tr": [
+   {
+    "label": "Uygulamalar",
+    "href": "/projeler/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Apps",
+    "href": "/en/projects/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Apps",
+    "href": "/de/projekte/"
+   }
+  ]
+ },
+ "hakkimizda": {
+  "tr": [
+   {
+    "label": "Hakkımızda",
+    "href": "/hakkimizda/"
+   }
+  ],
+  "en": [
+   {
+    "label": "About",
+    "href": "/en/about/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Über uns",
+    "href": "/de/ueber-uns/"
+   }
+  ]
+ },
+ "ekip": {
+  "tr": [
+   {
+    "label": "Ekip",
+    "href": "/ekip/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Team",
+    "href": "/en/team/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Team",
+    "href": "/de/team/"
+   }
+  ]
+ },
+ "politikalar": {
+  "tr": [
+   {
+    "label": "Politikalar",
+    "href": "/belgeler/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Policies",
+    "href": "/en/documents/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Richtlinien",
+    "href": "/de/dokumente/"
+   }
+  ]
+ },
+ "iletisim": {
+  "tr": [
+   {
+    "label": "İletişim",
+    "href": "/iletisim/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Contact",
+    "href": "/en/contact/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Kontakt",
+    "href": "/de/kontakt/"
+   }
+  ]
+ },
+ "tiltmatch": {
+  "tr": [
+   {
+    "label": "TiltMatch",
+    "href": "/projeler/tiltmatch/"
+   }
+  ],
+  "en": [
+   {
+    "label": "TiltMatch",
+    "href": "/en/projects/tiltmatch/"
+   }
+  ],
+  "de": [
+   {
+    "label": "TiltMatch",
+    "href": "/de/projekte/tiltmatch/"
+   }
+  ]
+ },
+ "tiltmatch-privacy": {
+  "tr": [
+   {
+    "label": "TiltMatch: Gizlilik politikası",
+    "href": "/tiltmatch/privacy-policy.html#tr"
+   }
+  ],
+  "en": [
+   {
+    "label": "TiltMatch: Privacy policy",
+    "href": "/tiltmatch/privacy-policy.html#en"
+   }
+  ],
+  "de": [
+   {
+    "label": "TiltMatch: Datenschutzerklärung",
+    "href": "/tiltmatch/privacy-policy.html#de"
+   }
+  ]
+ },
+ "tiltmatch-privacynotice": {
+  "tr": [
+   {
+    "label": "TiltMatch: Gizlilik bildirimi",
+    "href": "/tiltmatch/gizlilik.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "TiltMatch: Privacy notice",
+    "href": "/tiltmatch/privacy-notice.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "TiltMatch: Datenschutzhinweise",
+    "href": "/tiltmatch/privacy-notice.html"
+   }
+  ]
+ },
+ "tiltmatch-purchaserefund": {
+  "tr": [
+   {
+    "label": "TiltMatch: Satın alma ve iade",
+    "href": "/tiltmatch/satin-alma-ve-iade.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "TiltMatch: Purchases and refunds",
+    "href": "/tiltmatch/purchases-and-refunds.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "TiltMatch: Käufe und Erstattungen",
+    "href": "/tiltmatch/purchases-and-refunds.html"
+   }
+  ]
+ },
+ "tiltmatch-deletion": {
+  "tr": [
+   {
+    "label": "TiltMatch: Hesap ve veri silme",
+    "href": "/tiltmatch/gizlilik.html#hesap-silme"
+   }
+  ],
+  "en": [
+   {
+    "label": "TiltMatch: Account and data deletion",
+    "href": "/tiltmatch/privacy-notice.html#account-deletion"
+   }
+  ],
+  "de": [
+   {
+    "label": "TiltMatch: Konto- und Datenlöschung",
+    "href": "/tiltmatch/privacy-notice.html#account-deletion"
+   }
+  ]
+ },
+ "okulnet": {
+  "tr": [
+   {
+    "label": "OkulNet",
+    "href": "/projeler/okulnet/"
+   }
+  ],
+  "en": [
+   {
+    "label": "OkulNet",
+    "href": "/en/projects/okulnet/"
+   }
+  ],
+  "de": [
+   {
+    "label": "OkulNet",
+    "href": "/de/projekte/okulnet/"
+   }
+  ]
+ },
+ "okulnet-privacy": {
+  "tr": [
+   {
+    "label": "OkulNet: Gizlilik politikası",
+    "href": "/okulnet/privacy-policy.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "OkulNet: Privacy policy",
+    "href": "/okulnet/privacy-policy.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "OkulNet: Datenschutzerklärung",
+    "href": "/okulnet/privacy-policy.html"
+   }
+  ]
+ },
+ "okulnet-privacynotice": {
+  "tr": [
+   {
+    "label": "OkulNet: Gizlilik bildirimi",
+    "href": "/okulnet/gizlilik.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "OkulNet: Privacy notice",
+    "href": "/okulnet/privacy-notice-draft.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "OkulNet: Datenschutzhinweise",
+    "href": "/okulnet/privacy-notice-draft.html"
+   }
+  ]
+ },
+ "okulnet-deletion": {
+  "tr": [
+   {
+    "label": "OkulNet: Hesap ve veri silme",
+    "href": "/okulnet/gizlilik.html#hesap-silme"
+   }
+  ],
+  "en": [
+   {
+    "label": "OkulNet: Account and data deletion",
+    "href": "/okulnet/privacy-notice-draft.html#account-deletion"
+   }
+  ],
+  "de": [
+   {
+    "label": "OkulNet: Konto- und Datenlöschung",
+    "href": "/okulnet/privacy-notice-draft.html#account-deletion"
+   }
+  ]
+ },
+ "resvasyon": {
+  "tr": [
+   {
+    "label": "ResVasyon",
+    "href": "/projeler/resvasyon/"
+   }
+  ],
+  "en": [
+   {
+    "label": "ResVasyon",
+    "href": "/en/projects/resvasyon/"
+   }
+  ],
+  "de": [
+   {
+    "label": "ResVasyon",
+    "href": "/de/projekte/resvasyon/"
+   }
+  ]
+ },
+ "resvasyon-privacy": {
+  "tr": [
+   {
+    "label": "ResVasyon: Gizlilik politikası",
+    "href": "/resvasyon/gizlilik.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "ResVasyon: Privacy policy",
+    "href": "/resvasyon/privacy-policy.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "ResVasyon: Datenschutzerklärung",
+    "href": "/resvasyon/privacy-policy.html"
+   }
+  ]
+ },
+ "resvasyon-kvkk": {
+  "tr": [
+   {
+    "label": "ResVasyon: KVKK aydınlatma metni",
+    "href": "/resvasyon/kvkk-aydinlatma-metni.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "ResVasyon: KVKK privacy notice",
+    "href": "/resvasyon/kvkk-privacy-notice.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "ResVasyon: Datenschutzhinweise nach dem türkischen KVKK",
+    "href": "/resvasyon/kvkk-privacy-notice.html"
+   }
+  ]
+ },
+ "resvasyon-deletion": {
+  "tr": [
+   {
+    "label": "ResVasyon: Hesap ve veri silme",
+    "href": "/resvasyon/gizlilik.html#hesap-silme"
+   }
+  ],
+  "en": [
+   {
+    "label": "ResVasyon: Account and data deletion",
+    "href": "/resvasyon/privacy-policy.html#account-deletion"
+   }
+  ],
+  "de": [
+   {
+    "label": "ResVasyon: Konto- und Datenlöschung",
+    "href": "/resvasyon/privacy-policy.html#account-deletion"
+   }
+  ]
+ },
+ "sprout": {
+  "tr": [
+   {
+    "label": "Sprout",
+    "href": "/projeler/sprout/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Sprout",
+    "href": "/en/projects/sprout/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Sprout",
+    "href": "/de/projekte/sprout/"
+   }
+  ]
+ },
+ "sprout-privacy": {
+  "tr": [
+   {
+    "label": "Sprout: Gizlilik politikası",
+    "href": "/sprout/gizlilik.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "Sprout: Privacy policy",
+    "href": "/sprout/privacy-policy.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "Sprout: Datenschutzerklärung",
+    "href": "/sprout/privacy-policy.html"
+   }
+  ]
+ },
+ "sprout-terms": {
+  "tr": [
+   {
+    "label": "Sprout: Kullanım koşulları",
+    "href": "/sprout/kullanici-sozlesmesi.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "Sprout: Terms of use",
+    "href": "/sprout/terms-of-use.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "Sprout: Nutzungsbedingungen",
+    "href": "/sprout/terms-of-use.html"
+   }
+  ]
+ },
+ "block-splash": {
+  "tr": [
+   {
+    "label": "Block Splash",
+    "href": "/projeler/blok-bulmaca/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Block Splash",
+    "href": "/en/projects/blok-bulmaca/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Block Splash",
+    "href": "/de/projekte/blok-bulmaca/"
+   }
+  ]
+ },
+ "block-splash-privacy": {
+  "tr": [
+   {
+    "label": "Block Splash: Gizlilik politikası",
+    "href": "/block-splash/gizlilik.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "Block Splash: Privacy policy",
+    "href": "/block-splash/privacy-policy.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "Block Splash: Datenschutzerklärung",
+    "href": "/block-splash/privacy-policy.html"
+   }
+  ]
+ },
+ "last-hope": {
+  "tr": [
+   {
+    "label": "Last Hope",
+    "href": "/projeler/last-hope/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Last Hope",
+    "href": "/en/projects/last-hope/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Last Hope",
+    "href": "/de/projekte/last-hope/"
+   }
+  ]
+ },
+ "last-hope-privacy": {
+  "tr": [
+   {
+    "label": "Last Hope: Gizlilik politikası",
+    "href": "/last-hope/gizlilik.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "Last Hope: Privacy policy",
+    "href": "/last-hope/privacy-policy.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "Last Hope: Datenschutzerklärung",
+    "href": "/last-hope/privacy-policy.html"
+   }
+  ]
+ },
+ "am0-engine": {
+  "tr": [
+   {
+    "label": "AM0 Engine",
+    "href": "/projeler/am0-engine/"
+   }
+  ],
+  "en": [
+   {
+    "label": "AM0 Engine",
+    "href": "/en/projects/am0-engine/"
+   }
+  ],
+  "de": [
+   {
+    "label": "AM0 Engine",
+    "href": "/de/projekte/am0-engine/"
+   }
+  ]
+ },
+ "am0-engine-privacynotice": {
+  "tr": [
+   {
+    "label": "AM0 Engine: Gizlilik bildirimi",
+    "href": "/am0-engine/gizlilik.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "AM0 Engine: Privacy notice",
+    "href": "/am0-engine/privacy-policy.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "AM0 Engine: Datenschutzhinweise",
+    "href": "/am0-engine/privacy-policy.html"
+   }
+  ]
+ },
+ "ahmet-asan": {
+  "tr": [
+   {
+    "label": "Ahmet Asan: GitHub",
+    "href": "https://github.com/Ahmet-Asan"
+   },
+   {
+    "label": "Ahmet Asan: LinkedIn",
+    "href": "https://www.linkedin.com/in/ahmet-asan-a792bb387/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Ahmet Asan: GitHub",
+    "href": "https://github.com/Ahmet-Asan"
+   },
+   {
+    "label": "Ahmet Asan: LinkedIn",
+    "href": "https://www.linkedin.com/in/ahmet-asan-a792bb387/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Ahmet Asan: GitHub",
+    "href": "https://github.com/Ahmet-Asan"
+   },
+   {
+    "label": "Ahmet Asan: LinkedIn",
+    "href": "https://www.linkedin.com/in/ahmet-asan-a792bb387/"
+   }
+  ]
+ },
+ "mehmet-akif-ugur": {
+  "tr": [
+   {
+    "label": "Mehmet Akif Uğur: GitHub",
+    "href": "https://github.com/MehmetAkifUgur"
+   },
+   {
+    "label": "Mehmet Akif Uğur: LinkedIn",
+    "href": "https://www.linkedin.com/in/mehmet-akif-u%C4%9Fur-317292387/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Mehmet Akif Uğur: GitHub",
+    "href": "https://github.com/MehmetAkifUgur"
+   },
+   {
+    "label": "Mehmet Akif Uğur: LinkedIn",
+    "href": "https://www.linkedin.com/in/mehmet-akif-u%C4%9Fur-317292387/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Mehmet Akif Uğur: GitHub",
+    "href": "https://github.com/MehmetAkifUgur"
+   },
+   {
+    "label": "Mehmet Akif Uğur: LinkedIn",
+    "href": "https://www.linkedin.com/in/mehmet-akif-u%C4%9Fur-317292387/"
+   }
+  ]
+ },
+ "omer-faruk-kaya": {
+  "tr": [
+   {
+    "label": "Ömer Faruk Kaya: GitHub",
+    "href": "https://github.com/Omerkyy"
+   },
+   {
+    "label": "Ömer Faruk Kaya: LinkedIn",
+    "href": "https://www.linkedin.com/in/%C3%B6mer-faruk-kaya-070316402/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Ömer Faruk Kaya: GitHub",
+    "href": "https://github.com/Omerkyy"
+   },
+   {
+    "label": "Ömer Faruk Kaya: LinkedIn",
+    "href": "https://www.linkedin.com/in/%C3%B6mer-faruk-kaya-070316402/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Ömer Faruk Kaya: GitHub",
+    "href": "https://github.com/Omerkyy"
+   },
+   {
+    "label": "Ömer Faruk Kaya: LinkedIn",
+    "href": "https://www.linkedin.com/in/%C3%B6mer-faruk-kaya-070316402/"
+   }
+  ]
+ },
+ "egehan-kara": {
+  "tr": [
+   {
+    "label": "Egehan Kara: GitHub",
+    "href": "https://github.com/egehankara"
+   }
+  ],
+  "en": [
+   {
+    "label": "Egehan Kara: GitHub",
+    "href": "https://github.com/egehankara"
+   }
+  ],
+  "de": [
+   {
+    "label": "Egehan Kara: GitHub",
+    "href": "https://github.com/egehankara"
+   }
+  ]
+ },
+ "yusuf-karatepe": {
+  "tr": [
+   {
+    "label": "Yusuf Karatepe: GitHub",
+    "href": "https://github.com/Youzwf"
+   },
+   {
+    "label": "Yusuf Karatepe: LinkedIn",
+    "href": "https://www.linkedin.com/in/yusuf-karatepe-54228a387/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Yusuf Karatepe: GitHub",
+    "href": "https://github.com/Youzwf"
+   },
+   {
+    "label": "Yusuf Karatepe: LinkedIn",
+    "href": "https://www.linkedin.com/in/yusuf-karatepe-54228a387/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Yusuf Karatepe: GitHub",
+    "href": "https://github.com/Youzwf"
+   },
+   {
+    "label": "Yusuf Karatepe: LinkedIn",
+    "href": "https://www.linkedin.com/in/yusuf-karatepe-54228a387/"
+   }
+  ]
+ },
+ "emin-kurutas": {
+  "tr": [
+   {
+    "label": "Emin Kurutaş: GitHub",
+    "href": "https://github.com/EminKurutas"
+   },
+   {
+    "label": "Emin Kurutaş: LinkedIn",
+    "href": "https://www.linkedin.com/in/emin-kuruta%C5%9F-878496387/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Emin Kurutaş: GitHub",
+    "href": "https://github.com/EminKurutas"
+   },
+   {
+    "label": "Emin Kurutaş: LinkedIn",
+    "href": "https://www.linkedin.com/in/emin-kuruta%C5%9F-878496387/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Emin Kurutaş: GitHub",
+    "href": "https://github.com/EminKurutas"
+   },
+   {
+    "label": "Emin Kurutaş: LinkedIn",
+    "href": "https://www.linkedin.com/in/emin-kuruta%C5%9F-878496387/"
+   }
+  ]
+ },
+ "site-privacy": {
+  "tr": [
+   {
+    "label": "Gizlilik politikası",
+    "href": "/belgeler/gizlilik/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Privacy policy",
+    "href": "/en/documents/privacy/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Datenschutzerklärung",
+    "href": "/de/dokumente/datenschutz/"
+   }
+  ]
+ },
+ "site-kvkk": {
+  "tr": [
+   {
+    "label": "KVKK aydınlatma metni",
+    "href": "/belgeler/kvkk-aydinlatma/"
+   }
+  ],
+  "en": [
+   {
+    "label": "KVKK privacy notice",
+    "href": "/en/documents/kvkk-notice/"
+   }
+  ],
+  "de": [
+   {
+    "label": "KVKK privacy notice",
+    "href": "/en/documents/kvkk-notice/"
+   }
+  ]
+ },
+ "site-cookies": {
+  "tr": [
+   {
+    "label": "Çerez beyanı",
+    "href": "/belgeler/cerezler/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Cookie statement",
+    "href": "/en/documents/cookies/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Cookie-Hinweis",
+    "href": "/de/dokumente/cookies/"
+   }
+  ]
+ },
+ "site-conduct": {
+  "tr": [
+   {
+    "label": "Davranış kuralları",
+    "href": "/belgeler/davranis-kurallari/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Code of conduct",
+    "href": "/en/documents/code-of-conduct/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Code of conduct",
+    "href": "/en/documents/code-of-conduct/"
+   }
+  ]
+ },
+ "site-security": {
+  "tr": [
+   {
+    "label": "Güvenlik açığı bildirimi",
+    "href": "/belgeler/guvenlik/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Security disclosure",
+    "href": "/en/documents/security/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Security disclosure",
+    "href": "/en/documents/security/"
+   }
+  ]
+ },
+ "github": {
+  "tr": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/AM0-Devs"
+   }
+  ],
+  "en": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/AM0-Devs"
+   }
+  ],
+  "de": [
+   {
+    "label": "GitHub",
+    "href": "https://github.com/AM0-Devs"
+   }
+  ]
+ },
+ "linkedin": {
+  "tr": [
+   {
+    "label": "LinkedIn",
+    "href": "https://www.linkedin.com/groups/19180009/"
+   }
+  ],
+  "en": [
+   {
+    "label": "LinkedIn",
+    "href": "https://www.linkedin.com/groups/19180009/"
+   }
+  ],
+  "de": [
+   {
+    "label": "LinkedIn",
+    "href": "https://www.linkedin.com/groups/19180009/"
+   }
+  ]
+ }
+}

@@ -2,7 +2,7 @@
 // sahtelerini bağlar. handle(istek) → { status, headers, body }. İstemciye yalnız sabit hata kodları döner.
 //   POST /api/verify/start   → { challenge }
 //   POST /api/verify/finish  { challenge, mode, heldMs } → oturum çerezi + { expires }
-//   POST /api/chat           { messages, lang } → { reply }
+//   POST /api/chat           { messages, lang } → { reply, links: [{ label, href }] }
 import { filterReply, parseChat } from './chat.js';
 import { CHALLENGE_MAX_MS, CHALLENGE_MIN_MS, CHAT_LIMITS, FALLBACK, VERIFY_LIMITS } from './config.js';
 import { clientIps, readCookie, rejectRequest, sessionCookie } from './guard.js';
@@ -13,7 +13,7 @@ import { checkChallenge, ipKey, issueChallenge, issueSession, readSession } from
 const reply = (status, body, headers = {}) => ({ status, body, headers: { 'Cache-Control': 'no-store', ...headers } });
 const fail = (status, error, extra) => reply(status, { error, ...extra });
 
-export function createApp({ store, callModel, hmacKey, knowledge, emulator = false, now = Date.now, log = () => {} }) {
+export function createApp({ store, callModel, hmacKey, knowledge, links = {}, emulator = false, now = Date.now, log = () => {} }) {
   if (typeof hmacKey !== 'string' || hmacKey.length < 32) throw new Error('AM0_BOT_HMAC en az 32 karakter olmalı.');
   const system = systemPrompt(knowledge);
   const reserveNano = worstCaseCost(system.length);
@@ -90,10 +90,10 @@ export function createApp({ store, callModel, hmacKey, knowledge, emulator = fal
     const costNano = costOf(result.usage);
     const settled = await settle(store, gated.usage, reserveNano, costNano).then(() => true, () => false);
     const filtered = result.stopReason === 'refusal'
-      ? { reply: FALLBACK[input.lang], filtered: 'refusal' }
-      : filterReply(result.text, { lang: input.lang, rules: RULES });
+      ? { reply: FALLBACK[input.lang], links: [], filtered: 'refusal' }
+      : filterReply(result.text, { lang: input.lang, rules: RULES, links });
     log({ event: 'chat', decision: 'ok', ...shape, stop: result.stopReason, filtered: filtered.filtered, costNano, settled, usage: result.usage });
-    return reply(200, { reply: filtered.reply });
+    return reply(200, { reply: filtered.reply, links: filtered.links });
   }
 
   const routes = { '/api/verify/start': start, '/api/verify/finish': finish, '/api/chat': chat };

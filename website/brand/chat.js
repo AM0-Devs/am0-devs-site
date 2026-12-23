@@ -119,7 +119,14 @@
     log.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
   }
 
-  function show(kind, text) {
+  // Yanıtın altındaki düğmeler. Konuşma sayfadan ayrılınca silindiği için yeni sekmede açılır.
+  function buttons(links) {
+    const safe = (Array.isArray(links) ? links : []).filter((link) => typeof link?.label === 'string' && /^(\/(?!\/)|https:\/\/)/.test(link.href));
+    return safe.length ? [el('div', { className: 'chat-links' }, ...safe.map(({ label, href }) =>
+      el('a', { className: 'chat-link', href, target: '_blank', rel: 'noopener', textContent: label }, el('span', { className: 'sr-only', textContent: ` (${t.newTab})` }))))] : [];
+  }
+
+  function show(kind, text, links) {
     const names = { user: t.you, bot: t.bot };
     welcome.hidden = true;
     const last = log.lastElementChild;
@@ -127,7 +134,7 @@
     if (kind === 'bot' && !last?.classList.contains('is-bot')) item.append(face('is-mini'));
     if (kind === 'bot' && last?.classList.contains('is-bot')) item.classList.add('is-cont');
     if (names[kind]) item.append(el('span', { className: 'sr-only', textContent: `${names[kind]}: ` }));
-    item.append(el('p', { textContent: text }));
+    item.append(el('div', { className: 'chat-body' }, el('p', { textContent: text }), ...buttons(links)));
     log.append(item);
     const shown = log.querySelectorAll('.chat-msg');
     for (let i = 0; i < shown.length - MAX_SHOWN; i += 1) shown[i].remove();
@@ -224,7 +231,7 @@
       if (!error) {
         history.push({ role: 'assistant', content: data.reply });
         waiting.remove();
-        show('bot', data.reply);
+        show('bot', data.reply, data.links);
         mood('happy', 1600);
       }
     } catch { /* ağ hatası: genel ileti */ }

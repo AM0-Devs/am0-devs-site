@@ -1,5 +1,5 @@
 // Sohbet isteğinin doğrulanması ve model yanıtının süzülmesi. Saf işlevler.
-import { CONTACT_PATH, FALLBACK, LANGUAGES, MAX_HISTORY_CHARS, MAX_HISTORY_MESSAGES, MAX_REPLY_CHARS, MAX_USER_CHARS, MAX_USER_WORDS } from './config.js';
+import { CONTACT, FALLBACK, LANGUAGES, MAX_HISTORY_CHARS, MAX_HISTORY_MESSAGES, MAX_LINKS, MAX_REPLY_CHARS, MAX_USER_CHARS, MAX_USER_WORDS } from './config.js';
 
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
 const words = (text) => text.split(/\s+/).length;
@@ -41,17 +41,28 @@ function quotesRules(reply, rules) {
 }
 
 // Model yanıtını istemciye gitmeden önce süzer: boşsa ya da kuralları alıntılıyorsa sabit metin döner; e-posta
-// adresleri iletişim sayfasının yoluyla değiştirilir, Markdown işaretleri atılır, uzunluk sınırlanır.
-// Dönen: { reply, filtered } (filtered: 'empty' | 'leak' | null).
-export function filterReply(text, { lang, rules }) {
+// adresleri iletişim sayfasına çevrilir, Markdown işaretleri atılır, uzunluk sınırlanır. Metindeki [[kimlik]] işaretleri
+// düğmeye dönüşür: sondakiler metinden çıkar, cümle içinde kalan düğmenin adıyla yazılır. Yalnız `links` içindeki
+// kimlikler kabul edilir, adresi model yazmaz. Dönen: { reply, links, filtered } (filtered: 'empty' | 'leak' | null).
+export function filterReply(text, { lang, rules, links = {} }) {
   const raw = String(text ?? '').replace(CONTROL, '').trim();
-  if (!raw) return { reply: FALLBACK[lang], filtered: 'empty' };
-  if (quotesRules(raw, rules)) return { reply: FALLBACK[lang], filtered: 'leak' };
-  let reply = raw.replace(EMAIL, CONTACT_PATH[lang]).replace(/\*\*|__|`/g, '').replace(/^#+\s*/gm, '');
+  const fallback = (filtered) => ({ reply: FALLBACK[lang], links: [], filtered });
+  if (!raw) return fallback('empty');
+  if (quotesRules(raw, rules)) return fallback('leak');
+  const ids = [];
+  const known = (id) => Object.hasOwn(links, id);
+  const tagged = raw.replace(EMAIL, () => { ids.push(CONTACT.id); return CONTACT[lang]; });
+  // Cümle işaretle bitiyorsa ("ask us at [[iletisim]]") işaret düşünce yarım kalır; o zaman ilk işaret adıyla yazılır.
+  // Noktayla ya da liste satırıyla biten yanıt tamdır.
+  const body = tagged.replace(/(\s*\[\[[\w-]+\]\][\s,.]*)+$/, (tags, _, at) => /(^|[.!?…:)"”’]|(^|\n)- .*)$/.test(tagged.slice(0, at)) ? '' : ` ${/\[\[[\w-]+\]\]/.exec(tags)[0]}.`);
+  for (const [, id] of tagged.matchAll(/\[\[([\w-]+)\]\]/g)) ids.push(id);
+  let reply = body.replace(/\[\[([\w-]+)\]\]/g, (_, id) => known(id) ? links[id][lang][0].label : '')
+    .replace(/\*\*|__|`/g, '').replace(/^#+\s*/gm, '').trim().replace(/\s*:$/, '.'); // düğme çıkınca iki nokta boşa düşer
+  if (!reply) return fallback('empty');
   if (reply.length > MAX_REPLY_CHARS) {
     const cut = reply.slice(0, MAX_REPLY_CHARS - 1);
     const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('\n'));
     reply = `${(end > MAX_REPLY_CHARS / 2 ? cut.slice(0, end + 1) : cut).trimEnd()}…`;
   }
-  return { reply, filtered: null };
+  return { reply, links: [...new Set(ids)].filter(known).flatMap((id) => links[id][lang]).slice(0, MAX_LINKS), filtered: null };
 }

@@ -15,6 +15,7 @@ import { firestoreStore } from './src/store.js';
 const ANTHROPIC_API_KEY = defineSecret('ANTHROPIC_API_KEY');
 const AM0_BOT_HMAC = defineSecret('AM0_BOT_HMAC');
 const knowledge = readFileSync(new URL('./knowledge.txt', import.meta.url), 'utf8');
+const links = JSON.parse(readFileSync(new URL('./links.json', import.meta.url), 'utf8'));
 
 initializeApp();
 
@@ -48,6 +49,7 @@ function app() {
     callModel: modelCaller(ANTHROPIC_API_KEY.value().trim()),
     hmacKey: AM0_BOT_HMAC.value().trim(),
     knowledge,
+    links,
     emulator: process.env.FUNCTIONS_EMULATOR === 'true',
     log: (entry) => logger.info('bot', entry),
   });

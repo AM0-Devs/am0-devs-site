@@ -267,7 +267,7 @@ export function layout(language, page, assets) {
   const body = page.body(root);
   const reading = typeof page.reading === 'function' ? page.reading(root) : page.reading;
   // Sohbet botunun metinleri (brand/chat.js okur). Doğrulama düğmesi iletişim formununkiyle aynı, açıklaması sohbete özgü.
-  const chat = JSON.stringify({ lang: language, ...copy.chat, verify: { ...copy.contact.verify, ...copy.chat.verify, noscript: undefined } }).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+  const chat = JSON.stringify({ lang: language, newTab: copy.team.newTab, ...copy.chat, verify: { ...copy.contact.verify, ...copy.chat.verify, noscript: undefined } }).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
   const script = (name, test) => test ? `\n  <script defer src="${root}brand/${name}.js?v=${assets[name]}"></script>` : '';
 
   return `<!doctype html>

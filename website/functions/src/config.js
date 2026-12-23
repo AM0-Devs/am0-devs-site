@@ -55,7 +55,8 @@ export const VERIFY_LIMITS = {
 export const ORIGINS = ['https://am0-devs-site.web.app', 'https://am0-devs-site.firebaseapp.com'];
 export const EMULATOR_ORIGINS = ['http://localhost:5000', 'http://127.0.0.1:5000'];
 
-export const CONTACT_PATH = { tr: '/iletisim/', en: '/en/contact/', de: '/de/kontakt/' };
+export const CONTACT = { id: 'iletisim', tr: 'iletişim sayfası', en: 'contact page', de: 'Kontaktseite' }; // yanıttan çıkarılan e-posta adresinin yerine
+export const MAX_LINKS = 3; // yanıtın altındaki düğme sayısı
 // Süzgeç model yanıtını geri çevirdiğinde ya da model yanıt vermediğinde gösterilen sabit metin.
 export const FALLBACK = {
   tr: 'Bu konuda yardımcı olamıyorum. AM0 Devs, ürünlerimiz ya da bu site hakkında bir şey sorabilirsin.',
