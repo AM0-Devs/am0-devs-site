@@ -3,7 +3,7 @@
 import { initials, profiles } from '../team.mjs';
 import {
   apps, button, bySlug, casePath, email, engineStack, games, href, icon, isPublished, linkArrow, list, mark, phones, playUrl,
-  productIcon, statusTag, tiltDemo, tiltMini,
+  noticeLine, productIcon, statusTag, tiltDemo, tiltMini,
 } from '../ui.mjs';
 
 // Ürün metni ve eylemleri ayrı iki parça: dar ekranda görsel aralarına girer (başlık, görsel, eylem sırası).
@@ -12,7 +12,7 @@ const featureCopy = (project, copy, root, language, { withIcon = true } = {}) =>
           ${withIcon ? productIcon(project, root) : ''}
           <h2 id="${project.slug}">${project.name}</h2>
           <p class="feature-text">${project[language]}</p>
-          ${statusTag(project, copy)}
+          ${statusTag(project, copy)}${noticeLine(project, language)}
         </div>`;
 // Yayındaysa Google Play ana eylem, ürün detayı metin bağlantısı; değilse tek eylem: ürün detayı.
 const featureActions = (project, copy, root, language) => {
@@ -76,13 +76,12 @@ export function home(copy, root, language) {
     <section class="container more" aria-labelledby="more-title">
       <h2 id="more-title">${page.more}</h2>
       <div class="more-grid">${list([['projects', apps], ['games', games]], ([key, items]) => `
-        <a class="card card-link more-card more-${key} reveal" href="${href(root, copy[key].path)}">
-          <span class="more-icons">${list(items, (project) => productIcon(project, root, 48))}</span>
-          <strong>${copy[key].label}</strong>
-          <span class="more-names">${items.map((project) => project.name).join(', ')}</span>
-          <span class="more-count">${items.filter(isPublished).length ? copy.projects.case.statusPublished + ': ' + items.filter(isPublished).map((project) => project.name).join(', ') : copy.projects.case.statusDevelopment}</span>
-          ${icon('arrow')}
-        </a>`)}
+        <section class="card more-card more-${key} reveal" aria-labelledby="more-${key}">
+          <h3 id="more-${key}"><a href="${href(root, copy[key].path)}">${copy[key].label}${icon('arrow')}</a></h3>
+          <ul>${list(items, (project) => `
+            <li><a class="theme-${project.slug}" href="${href(root, casePath(language, project))}">${productIcon(project, root, 48)}<span><b>${project.name}</b> <small${isPublished(project) ? ' class="is-live"' : ''}>${isPublished(project) ? 'Google Play' : copy.projects.case.statusDevelopment}</small></span></a></li>`)}
+          </ul>
+        </section>`)}
       </div>
     </section>
 

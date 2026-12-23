@@ -1,20 +1,26 @@
 // Proje kataloğu. `slug` olan her proje için TR/EN/DE vaka sayfası oluşturulur.
 // Bilgiler proje depolarının README dosyalarından alınır; yeni özellik eklenince burada da güncelleyin.
 // `android` olan projeler "Yayında" bölümünde listelenir.
-// Yalnız oyuncuya/kullanıcıya dönük ürünler yazılır: iç araçlar ve gizli depolar burada yer almaz.
+// Yalnız oyuncuya/kullanıcıya dönük ürünler yazılır: iç araçlar yer almaz, gizli depolara bağlantı verilmez.
+// Yeni ürünler kendi dosyasında durur: products/index.mjs.
 // `concept: true` görselin oyun içi görüntü değil konsept çizim olduğunu belirtir.
 // Ürün detayındaki durum bölümü:
 // - `step`: geliştirme aşaması (site-content.mjs: projects.case.steps anahtarlarından biri). Yayında olanlar 'release'.
 // - `version`: güncel sürüm numarası; yoksa "sürüm yok" yazılır. Yüzde veya tarih uydurulmaz.
-// - `eta`: yayında olmayanlar için tahmini çıkış yılı.
+// - `eta`: yayında olmayanlar için tahmini çıkış yılı; karar verilmediyse yazılmaz, sitede "tarih açıklanmadı" görünür.
+// - `notice`: geçici durum duyurusu (tr/en/de); durum etiketinin altında, listede ve bot bilgisinde çıkar. İş bitince sil.
+// - `dark`: ürünün panelleri iki temada da koyu durur.
+// - `free`: Google Play'de ücretsiz indirilir (mağazadaki fiyat 0; 2026-12-23'te denetlendi). Bot bununla yanıtlar.
 // - `ads` / `purchases`: true (var), 'planned' (planlanıyor) veya yok. İkisi de false ise "reklam ve satın alma yok" yazılır.
 // - `policies`: reklam ve satın alma ayrıntılarını anlatan belgeler; [tür, { tr, en }]. Almanca sayfalar İngilizce metne bağlanır.
 // - `story` ve `layout` (project-stories.mjs'ten eklenir): ürün sayfasının tr/en/de anlatımı, bölüm sırası ve görselleri.
+import { products } from './products/index.mjs';
 import { layouts, stories } from './project-stories.mjs';
 
 const catalog = [
   {
     slug: 'tiltmatch',
+    dark: true,
     name: 'TiltMatch',
     type: 'apps',
     icon: 'tiltmatch.png',
@@ -22,6 +28,7 @@ const catalog = [
     documents: 'tiltmatch/',
     step: 'release',
     version: '1.2.0',
+    free: true,
     ads: true,
     purchases: true,
     policies: [
@@ -70,6 +77,11 @@ const catalog = [
   },
   {
     slug: 'okulnet',
+    notice: {
+      tr: 'OkulNet’e şu an giriş yapılamıyor; giriş sistemini yeniliyoruz.',
+      en: 'You can’t sign in to OkulNet right now; we’re rebuilding the sign-in system.',
+      de: 'Die Anmeldung bei OkulNet ist gerade nicht möglich; wir bauen sie neu.',
+    },
     name: 'OkulNet',
     type: 'apps',
     icon: 'okulnet.png',
@@ -77,6 +89,7 @@ const catalog = [
     documents: 'okulnet/privacy-policy.html',
     step: 'release',
     version: '2.0.0',
+    free: true,
     ads: false,
     purchases: false,
     policies: [['privacyDraft', { tr: 'okulnet/gizlilik.html', en: 'okulnet/privacy-notice-draft.html' }]],
@@ -124,53 +137,6 @@ const catalog = [
     },
   },
   {
-    slug: 'optik-net',
-    policies: [['privacy', { tr: 'optik-net/gizlilik.html', en: 'optik-net/privacy-policy.html' }]],
-    name: 'Optik Net',
-    hidden: true, // Açık sitede gösterilmez.
-    type: 'apps',
-    icon: 'optik-net.svg',
-    tech: ['Kotlin', 'Android'],
-    tr: 'TYT, AYT ve LGS optik formlarını Android’de oku, deneme sonuçlarını Excel veya PDF olarak indir.',
-    en: 'Scan TYT, AYT, and LGS answer sheets on Android and export practice exam results to Excel or PDF.',
-    de: 'Scanne TYT-, AYT- und LGS-Antwortbögen unter Android und exportiere die Ergebnisse als Excel-Datei oder PDF.',
-    case: {
-      tr: {
-        problem: 'Dershane ve okullarda deneme sınavı okumak için optik okuyucu cihaz gerekiyor ve sonuçlar elle aktarılıyor.',
-        solution: 'Optik formu telefon kamerasıyla okuyan, sonuçları cihazda saklayan bir Android uygulaması geliştiriyoruz.',
-        features: [
-          'TYT, AYT ve LGS denemeleri için kitapçık bazında cevap anahtarı; LGS’nin iki oturum kâğıdı öğrenci bazında birleşir',
-          'Okunamayan alanları elle düzeltme ve tekrar okutma uyarısı',
-          'Tarayıcının kaydettiği çok sayfalı PDF’i, görüntüleri veya tarama klasörünü toplu aktarma; sınıf listesi Excel veya CSV’den gelir',
-          'Nete göre sıralama, tahmini puan, soru ve sınıf/şube analizi',
-          'Öğrenci karnesi PDF’i; Excel ve yatay A4 PDF rapor kaydedilir veya paylaşılır, kimlik ve telefon alanı dışa aktarılmaz',
-        ],
-      },
-      en: {
-        problem: 'Schools and prep centers need an optical mark reader to grade practice exams, and results are copied over by hand.',
-        solution: 'We’re building an Android app that reads answer sheets with the phone camera and keeps results on the device.',
-        features: [
-          'Answer keys per booklet for TYT, AYT, and LGS practice exams; the two LGS session sheets are joined per student',
-          'Manual correction of unreadable fields and a warning on rescans',
-          'Batch import of a scanner’s multi-page PDF, images, or scan folder; class list from Excel or CSV',
-          'Ranking by net score, estimated scores, and question and class analysis',
-          'Student report card PDF; Excel and landscape A4 PDF reports you can save or share, without ID and phone fields',
-        ],
-      },
-      de: {
-        problem: 'Schulen und Nachhilfezentren brauchen für Probeprüfungen ein Belegleser-Gerät, und die Ergebnisse werden von Hand übertragen.',
-        solution: 'Wir entwickeln eine Android-App, die Antwortbögen mit der Smartphone-Kamera liest und die Ergebnisse auf dem Gerät speichert.',
-        features: [
-          'Lösungsschlüssel pro Testheft für TYT-, AYT- und LGS-Probeprüfungen; die zwei LGS-Sitzungsbögen werden pro Schüler zusammengeführt',
-          'Manuelle Korrektur unlesbarer Felder und Warnung bei erneutem Scannen',
-          'Sammelimport von mehrseitigen Scanner-PDFs, Bildern oder dem Scan-Ordner; Klassenliste aus Excel oder CSV',
-          'Rangliste nach Nettopunkten, geschätzte Punktzahl, Fragen- und Klassenanalyse',
-          'Schülerzeugnis als PDF; Berichte als Excel und A4-PDF im Querformat zum Speichern oder Teilen, ohne Ausweis- und Telefonfelder',
-        ],
-      },
-    },
-  },
-  {
     slug: 'resvasyon',
     name: 'ResVasyon',
     type: 'apps',
@@ -203,7 +169,7 @@ const catalog = [
         features: [
           'Browse businesses by category, sort by rating, and see menus, services, and reviews',
           'Automatic assignment of the smallest free table for your party',
-          'Open slots based on each service’s duration and the stylist’s hours',
+          'Open slots based on each service’s duration and the stylist’s existing bookings',
           'Bookings with QR cards, cancellation, and a demo mode that needs no account',
           'Turkish and English interface; light, dark, or system appearance',
         ],
@@ -214,7 +180,7 @@ const catalog = [
         features: [
           'Betriebe nach Kategorie durchsuchen, nach Bewertung sortieren, mit Speisekarten, Leistungen und Rezensionen',
           'Automatische Zuweisung des kleinsten freien Tisches für deine Gruppe',
-          'Freie Zeiten passend zur Dauer der Leistung und zu den Arbeitszeiten',
+          'Freie Zeiten passend zur Dauer der Leistung und zu den bestehenden Terminen',
           'Reservierungen mit QR-Karte, Stornierung und ein Demomodus ohne Konto',
           'Oberfläche auf Türkisch und Englisch; helle, dunkle oder System-Darstellung',
         ],
@@ -281,7 +247,7 @@ const catalog = [
     type: 'games',
     icon: 'blok-bulmaca.svg',
     step: 'development',
-    version: '1.12.0',
+    version: '1.14.0',
     eta: '2027',
     ads: true,
     purchases: 'planned',
@@ -299,7 +265,6 @@ const catalog = [
           'Oda koduyla arkadaşına karşı 1’e 1 VS',
           'Sonsuz ve Zamana Karşı’da 9 × 9 ve 10 × 10 tahta seçeneği',
           'Gece, Orman, Şafak ve Banyo temaları, tahta fotoğrafı, ses ve titreşim ayarları',
-          'Banyo Bulmaca: aynı oyunun yalnızca Banyo temalı, ayrı kurulan ve kaydı ayrı ikinci uygulaması',
         ],
       },
       en: {
@@ -310,7 +275,6 @@ const catalog = [
           '1v1 matches against a friend with a room code',
           'Optional 9 × 9 and 10 × 10 boards in Endless and Time Attack',
           'Night, Forest, Dawn, and Bathroom themes, a board photo, plus sound and vibration settings',
-          'Banyo Bulmaca: a second app of the same game, Bathroom theme only, installed separately with its own save',
         ],
       },
       de: {
@@ -321,18 +285,18 @@ const catalog = [
           '1-gegen-1-Partien mit Raumcode',
           'Wahlweise 9 × 9 und 10 × 10 Felder im Endlos- und Zeitmodus',
           'Themen Nacht, Wald, Morgengrauen und Badezimmer, ein Spielfeldfoto sowie Ton- und Vibrationseinstellungen',
-          'Banyo Bulmaca: eine zweite App desselben Spiels, nur mit dem Thema Badezimmer, separat installiert und mit eigenem Spielstand',
         ],
       },
     },
   },
   {
     slug: 'last-hope',
+    dark: true,
     name: 'Last Hope',
     type: 'games',
     concept: true,
     step: 'development',
-    version: '0.6.0-on9',
+    version: '0.6.0-on19',
     eta: '2027',
     ads: 'planned',
     purchases: 'planned',
@@ -346,7 +310,7 @@ const catalog = [
         problem: 'Salgın şehirleri birbirinden koparmış. Hayatta kalanların sığınağı, sokaklarda ilerleyen tank boyutunda zırhlı bir kara üssü.',
         solution: 'Üstten kameralı 3B hayatta kalma ve üs savunma oyunu. Savaş uçağıyla konvoya eşlik ediyor, sürüler yaklaşırken yolu açık tutuyorsun. Sefer Tokyo’da başlıyor; Viyana, Prag ve Rotterdam’dan geçip Boston’da bitiyor.',
         features: [
-          'İki silah arasında geçiş: ısınan seri top ve gecikmeli alan atışı',
+          'İki silah: ısınan seri top ve gecikmeli alan atışı',
           'Beş şehir, sekiz rota ve iki farklı son',
           'Dört düşman türü; Prag ve Boston’da iki evreli büyük mutantlar',
           'Görev içinde nadirlikli kartlar, hangarda kalıcı yükseltmeler',
@@ -357,7 +321,7 @@ const catalog = [
         problem: 'An outbreak has cut cities off from each other. The survivors’ shelter is a tank-sized armored base that moves through the streets.',
         solution: 'A top-down 3D survival and base defense game. You escort the convoy in a fighter jet and keep the road clear as the hordes close in. The campaign starts in Tokyo and runs through Vienna, Prague, and Rotterdam to Boston.',
         features: [
-          'Switch between two weapons: an autocannon that heats up and a delayed area strike',
+          'Two weapons: an autocannon that heats up and a delayed area strike',
           'Five cities, eight routes, and two endings',
           'Four enemy types, plus two-phase giant mutants in Prague and Boston',
           'Upgrade cards with rarities during a mission, permanent upgrades in the hangar',
@@ -368,7 +332,7 @@ const catalog = [
         problem: 'Eine Seuche hat die Städte voneinander abgeschnitten. Zuflucht bietet den Überlebenden eine gepanzerte Basis von der Größe eines Panzers, die durch die Straßen fährt.',
         solution: 'Ein 3D-Spiel aus der Vogelperspektive über Überleben und Basisverteidigung. Du begleitest den Konvoi im Kampfjet und hältst die Straße frei, während die Horden näher kommen. Die Kampagne beginnt in Tokio und führt über Wien, Prag und Rotterdam nach Boston.',
         features: [
-          'Wechsel zwischen zwei Waffen: eine Maschinenkanone, die heiß läuft, und ein verzögerter Flächenschlag',
+          'Zwei Waffen: eine Maschinenkanone, die heiß läuft, und ein verzögerter Flächenschlag',
           'Fünf Städte, acht Routen und zwei Enden',
           'Vier Gegnertypen, dazu zweiphasige Riesenmutanten in Prag und Boston',
           'Verbesserungskarten mit Seltenheitsstufen im Einsatz, dauerhafte Upgrades im Hangar',
@@ -397,7 +361,7 @@ const catalog = [
           'Sabit 60 Hz oyun döngüsü; klavye, fare, oyun kumandası ve çoklu dokunuş girdisi',
           'Farklı ekran oranlarına uyan mantıksal çözünürlük',
           '2D, 2.5D ve ışıklı 3D mesh çizimi; SDL_GPU arka ucu',
-          'Sahne, fizik, ses, arayüz, kayıt ve sahne editörü yazıldı; sırada oyun yardımcıları, 2D animasyon, tilemap ve parçacıklar var',
+          'Sahne, fizik, ses, arayüz, kayıt ve sahne editörü yazıldı; oyun yardımcıları, 2D animasyon, tilemap, parçacıklar ve 2D ışık da eklendi',
           'Hedef platformlar mobil ve PC',
         ],
       },
@@ -408,7 +372,7 @@ const catalog = [
           'A fixed 60 Hz game loop with keyboard, mouse, gamepad, and multi-touch input',
           'Logical resolution that fits different screen ratios',
           '2D, 2.5D, and lit 3D mesh rendering on an SDL_GPU backend',
-          'Scene, physics, audio, UI, saving, and a scene editor are written; gameplay helpers, 2D animation, tilemaps, and particles are next',
+          'Scene, physics, audio, UI, saving, and a scene editor are written, and so are gameplay helpers, 2D animation, tilemaps, particles, and 2D lights',
           'Targeting mobile and PC',
         ],
       },
@@ -419,7 +383,7 @@ const catalog = [
           'Feste Spielschleife mit 60 Hz; Eingabe per Tastatur, Maus, Gamepad und Multitouch',
           'Logische Auflösung für verschiedene Bildschirmformate',
           '2D, 2.5D und beleuchtete 3D-Meshes auf einem SDL_GPU-Backend',
-          'Szene, Physik, Audio, Oberfläche, Speichern und ein Szeneneditor sind geschrieben; als Nächstes Gameplay-Helfer, 2D-Animation, Tilemaps und Partikel',
+          'Szene, Physik, Audio, Oberfläche, Speichern und ein Szeneneditor sind geschrieben, dazu Gameplay-Helfer, 2D-Animation, Tilemaps, Partikel und 2D-Licht',
           'Zielplattformen: Mobilgeräte und PC',
         ],
       },
@@ -427,6 +391,7 @@ const catalog = [
   },
 ];
 
-export const projects = catalog
-  .filter((project) => !project.hidden)
-  .map((project) => ({ ...project, layout: layouts[project.slug], story: stories[project.slug] }));
+// Sıra: uygulamalar, oyunlar, en sonda motor. Kendi dosyasında duran ürünler kendi türünün sonuna girer.
+const own = products.map(({ project, layout, story }) => ({ ...project, layout, story }));
+const all = [...catalog.map((project) => ({ ...project, layout: layouts[project.slug], story: stories[project.slug] })), ...own];
+export const projects = ['apps', 'games', 'engine'].flatMap((type) => all.filter((project) => project.type === type));

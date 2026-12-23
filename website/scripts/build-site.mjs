@@ -12,6 +12,7 @@ import { home } from './pages/home.mjs';
 import { gamesList, notFound, projectsList } from './pages/lists.mjs';
 import { casePage } from './pages/product.mjs';
 import { team } from './pages/team.mjs';
+import { products } from './products/index.mjs';
 import { writeBotKnowledge } from './build-bot-knowledge.mjs';
 import { syncPolicyPages } from './policy-pages.mjs';
 
@@ -32,6 +33,7 @@ await writeBotKnowledge();
 const version = async (file) => createHash('sha256').update(await readFile(join(repoRoot, file))).digest('hex').slice(0, 10);
 const assets = { css: await version('brand.css') };
 for (const name of ['site', 'a11y', 'verify', 'contact', 'chat', 'motion', 'tilt', 'screens', 'sprout', 'product']) assets[name] = await version(`brand/${name}.js`);
+for (const { project: { slug } } of products) for (const type of ['css', 'js']) assets[`products/${slug}.${type}`] = await version(`brand/products/${slug}.${type}`);
 
 // Kendi sayfa başını kuran bölümler (pageHead eklenmez).
 const ownHead = new Set(['home', 'games', 'projects', 'team', 'contact', 'about']);

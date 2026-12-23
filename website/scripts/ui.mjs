@@ -36,6 +36,7 @@ export function testRequest(project, language, root) {
 export const playUrl = (project, language) =>
   `https://play.google.com/store/apps/details?id=${project.android}&amp;hl=${language}`;
 export const isPublished = (project) => Boolean(project.android);
+export const etaText = (project, copy) => project.eta ?? copy.projects.case.etaOpen;
 export const bySlug = (slug) => projects.find((project) => project.slug === slug);
 export const apps = projects.filter((project) => project.type === 'apps');
 export const published = apps.filter(isPublished);
@@ -118,13 +119,16 @@ export function productIcon(project, root, size = 56, eager = false) {
   return `<span class="app-icon app-icon-tile theme-${project.slug}" aria-hidden="true">${project.name.split(' ').map((word) => word[0]).join('')}</span>`;
 }
 
-// Durum etiketi: "Google Play’de yayında" ya da "Geliştiriliyor · Tahmini çıkış 2027".
+// Durum etiketi: "Google Play’de yayında" ya da "Geliştiriliyor · Tahmini çıkış 2027" (yıl yoksa "Çıkış tarihi açıklanmadı").
 export function statusTag(project, copy) {
   const page = copy.projects.case;
   const live = isPublished(project);
-  const text = live ? page.statusPublished : [page.statusDevelopment, project.eta && `${page.eta} ${project.eta}`].filter(Boolean).join(' · ');
+  const text = live ? page.statusPublished : [page.statusDevelopment, project.eta ? `${page.eta} ${project.eta}` : page.noEta].join(' · ');
   return `<p class="tag${live ? ' is-live' : ''}">${text}</p>`;
 }
+
+// Geçici durum duyurusu (projects.mjs: notice).
+export const noticeLine = (project, language) => project.notice ? `<p class="notice">${project.notice[language]}</p>` : '';
 
 // Uygulama ekranlarını (scripts/screens.mjs) telefon çerçevesinde gösterir. Etkileşim brand/screens.js'te.
 export function phones(slug, language, className = '', count = Infinity, start = 0) {
@@ -158,11 +162,11 @@ export const tiltMini = (copy) => `<div class="tilt-mini"><div class="tilt-mini-
 
 // AM0 Engine'in bölümleri, alttan üste. done: kodu yazılmış bölüm; diğerleri sırada.
 const engineLayers = [
-  ['core · platform', true],
-  ['render', true],
+  ['core · platform · render', true],
   ['scene · physics · audio', true],
   ['assets · ui · save · editor', true],
-  ['net · tools', false],
+  ['gameplay · 2D', true],
+  ['tools', false],
 ];
 export function engineStack(copy) {
   const t = copy.home.engine;
@@ -248,6 +252,11 @@ export function docFooter(language, root) {
 // Sayfa kabuğu. page: { section, paths, title, description, noindex, theme, absolute, reading, body(root) }.
 // reading verilirse sayfa politika okuma kabuğunu (docBar, docFooter) kullanır.
 // assets: build-site.mjs'in hesapladığı dosya sürümleri (önbellek kırıcı).
+// Kendi dosyasında duran ürünlerin stil ve betiği (products/index.mjs): yalnız görselini kullanan sayfada.
+const ownAssets = (body, root, assets) => [...new Set([...body.matchAll(/data-px="([a-z0-9-]+)"/g)].map(([, slug]) => slug))].map((slug) => `
+  <link rel="stylesheet" href="${root}brand/products/${slug}.css?v=${assets[`products/${slug}.css`]}">
+  <script defer src="${root}brand/products/${slug}.js?v=${assets[`products/${slug}.js`]}"></script>`).join('');
+
 export function layout(language, page, assets) {
   const copy = content[language];
   const path = page.paths[language];
@@ -267,7 +276,7 @@ export function layout(language, page, assets) {
   const body = page.body(root);
   const reading = typeof page.reading === 'function' ? page.reading(root) : page.reading;
   // Sohbet botunun metinleri (brand/chat.js okur). Doğrulama düğmesi iletişim formununkiyle aynı, açıklaması sohbete özgü.
-  const chat = JSON.stringify({ lang: language, ...copy.chat, verify: { ...copy.contact.verify, ...copy.chat.verify, noscript: undefined } }).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
+  const chat = JSON.stringify({ lang: language, newTab: copy.team.newTab, ...copy.chat, verify: { ...copy.contact.verify, ...copy.chat.verify, noscript: undefined } }).replaceAll('&', '&amp;').replaceAll('"', '&quot;');
   const script = (name, test) => test ? `\n  <script defer src="${root}brand/${name}.js?v=${assets[name]}"></script>` : '';
 
   return `<!doctype html>
@@ -294,7 +303,7 @@ export function layout(language, page, assets) {
   <link rel="icon" href="${root}brand/am0-mark.svg" type="image/svg+xml">
   <link rel="preload" href="${root}brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}brand.css?v=${assets.css}">
-  <script defer src="${root}brand/site.js?v=${assets.site}"></script>${script('a11y', true)}${script('verify', true)}${script('contact', page.section === 'contact')}${script('chat', true)}${script('motion', body.includes('data-depth'))}${script('tilt', body.includes('data-tilt'))}${script('screens', body.includes('class="phones'))}${script('sprout', body.includes('data-sprout'))}${script('product', /data-(bb|hope|engine)/.test(body))}
+  <script defer src="${root}brand/site.js?v=${assets.site}"></script>${script('a11y', true)}${script('verify', true)}${script('contact', page.section === 'contact')}${script('chat', true)}${script('motion', body.includes('data-depth'))}${script('tilt', body.includes('data-tilt'))}${script('screens', body.includes('class="phones'))}${script('sprout', body.includes('data-sprout'))}${ownAssets(body, root, assets)}${script('product', /data-(bb|hope|engine)/.test(body))}
   ${alternates}
 </head>
 <body class="page-${page.section}${page.theme ? ` theme-${page.theme}` : ''}" data-chat="${chat}">

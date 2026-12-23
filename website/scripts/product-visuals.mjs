@@ -5,7 +5,9 @@
 import { readFileSync } from 'node:fs';
 import { appCopy, productCopy } from './product-copy.mjs';
 import { appScreens } from './screens.mjs';
+import { productVisuals } from './products/visuals.mjs';
 import { engineStack, list, tiltDemo } from './ui.mjs';
+export { productVisuals };
 
 new Function(readFileSync(new URL('../brand/sprout.js', import.meta.url), 'utf8'))();
 const { plantSvg, stageOf, ACCENT, TYPES } = globalThis.SproutPlant;
@@ -296,8 +298,8 @@ function hopeStory(ctx) {
 // ---------- AM0 Engine ----------
 function engineModules(ctx) {
   const m = ctx.pc.engine.modules;
-  const done = ['core', 'platform', 'render', 'scene', 'physics', 'audio', 'assets', 'ui', 'save', 'editor'];
-  const next = ['gameplay', 'anim', 'tools'];
+  const done = ['core', 'platform', 'render', 'scene', 'physics', 'audio', 'assets', 'ui', 'save', 'editor', 'gameplay', 'anim'];
+  const next = ['tools'];
   // Kaydırma (--i) satır sayısından bağımsız 0..2 aralığında kalır; uzun listede kartlar kenardan taşmaz.
   return `<div class="em">
         <ol class="em-done">${done.map((name, index) => `<li style="--i:${Math.round((index * 2) / (done.length - 1))}"><b>${name}</b><span>${m[name]}</span></li>`).join('')}</ol>
@@ -366,6 +368,7 @@ export const visuals = {
 
 // Açılış görseli.
 export function heroVisual(project, ctx) {
+  if (productVisuals[project.slug]) return productVisuals[project.slug].hero(ctx);
   switch (project.layout.hero) {
     case 'tilt': return tiltDemo(ctx.copy);
     case 'phones': return phoneSet(project.slug, ctx.language, project.slug === 'okulnet' ? ['home', 'attendance'] : ['list', 'mine'], 'phones-pair');

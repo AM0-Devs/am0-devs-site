@@ -1,6 +1,6 @@
 /* Uygulamalar ve Oyunlar listeleri, 404 (scripts/pages/lists.mjs).
-   Sayfa başı (.ls-head): başlık, somut giriş, ürün dizini (.ls-index). Gruplar (.ls-group): iki ürünlük asimetrik satır
-   (.ls-row 7/5, .is-flip 5/7). Ürün (.ls-item): ürün renginde canlı görsel sahnesi (.ls-stage) + metin (.ls-body).
+   Sayfa başı (.ls-head): başlık, somut giriş, ürün dizini (.ls-index). Gruplar (.ls-group): ikişer ürünlük asimetrik
+   satırlar (.ls-row 7/5, .is-flip 5/7, tek kalan .is-single). Ürün (.ls-item): ürün renginde canlı görsel sahnesi (.ls-stage) + metin (.ls-body).
    Sahne yüksekliği tek değişkenden (--stage-h); içindeki görseller ona göre ölçeklenir. */
 
 /* ---------- Sayfa başı ---------- */
@@ -15,6 +15,14 @@
 .ls-index span { display: grid; line-height: 1.2; }
 .ls-index b { font-weight: 720; }
 .ls-index small { color: var(--muted); font-size: var(--step--1); font-weight: 600; }
+/* Telefonda dizin iki eşit sütun: uzun durum metni ("Tarih açıklanmadı") satırı tek başına kaplamaz, dar ekranda alta kırılır. */
+@media (max-width: 39.99rem) {
+  .ls-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .ls-index a { gap: .5rem; padding: .45rem .5rem .45rem .45rem; border-radius: var(--radius-l); }
+  .ls-index .app-icon { flex: none; width: 2.25rem; height: 2.25rem; }
+  .ls-index span { min-width: 0; }
+  .ls-index b { font-size: .95rem; }
+}
 @media (min-width: 56rem) {
   .ls-head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; }
   .ls-head h1 { grid-column: 1 / -1; }
@@ -106,3 +114,12 @@
 .nf-other p { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
 .nf-other span { color: var(--ink); font-weight: 650; }
 .nf-other a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); font-weight: 650; }
+
+/* ---------- Birden çok satır ve tek kalan ürün ---------- */
+.ls-row + .ls-row { margin-top: var(--space-8); }
+/* Tek sütunda satır arası, satır içindeki ürün arasıyla aynı. */
+@media (min-width: 40rem) and (max-width: 59.99rem) { .ls-row + .ls-row { margin-top: var(--space-7); } }
+@media (min-width: 60rem) {
+  .ls-row.is-single { grid-template-columns: minmax(0, 1fr); }
+  .ls-row.is-single .ls-item { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: center; gap: var(--space-6); }
+}

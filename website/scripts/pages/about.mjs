@@ -1,9 +1,9 @@
 // Hakkımızda: açılış (kim: başlık, giriş; sağda ürün ikonlarından kurulu, imlece göre kayan sahne), ne yapıyoruz
 // (uygulamalar rafı, Last Hope çizimli oyunlar paneli, AM0 Engine katmanları), kullandığımız diller, ekip (portre yelpazesi, rütbe sırasıyla) ve iletişim bandı. Görünüm: styles/about.css.
-// Yalnız doğrulanmış bilgi: kuruluş 2025, yedi kişi, yayındaki ürünler, tahmini çıkış 2027.
+// Yalnız doğrulanmış bilgi: kuruluş 2025, yedi kişi, yayındaki ürünler; tahmini yıl yalnız kaydında yazan üründe.
 import { initials, profiles } from '../team.mjs';
 import {
-  apps, button, bySlug, casePath, content, engineStack, games, href, icon, isPublished, linkArrow, list, mark, productIcon, tiltMini,
+  apps, button, bySlug, casePath, content, engineStack, etaText, games, href, icon, isPublished, linkArrow, list, mark, productIcon, tiltMini,
 } from '../ui.mjs';
 import { phoneSet } from '../product-visuals.mjs';
 
@@ -16,7 +16,7 @@ export function about(copy, root, language) {
   const engine = bySlug('am0-engine');
   const caseHref = href(root, casePath(language, engine));
   // Açılış sahnesi: ürün ikonları farklı derinliklerde (--d) ve boyutlarda; arkada soluk logo.
-  const orbit = ['tiltmatch', 'okulnet', 'last-hope', 'sprout', 'blok-bulmaca', 'resvasyon', 'am0-engine'].map(bySlug);
+  const orbit = ['tiltmatch', 'okulnet', 'last-hope', 'sprout', 'blok-bulmaca', 'resvasyon', 'am0-engine', 'katabasis', 'bug-survivor', 'solma', 'optik-net'].map(bySlug);
 
   return `<header class="container ab-hero">
       <div class="ab-hero-copy">
@@ -44,7 +44,7 @@ export function about(copy, root, language) {
             ${linkArrow(path('projects'), page.apps.link)}
           </div>
           <ul class="ab-shelf">${list(apps, (project) => `
-            <li class="theme-${project.slug}">${productIcon(project, root, 96)}<b>${project.name}</b><small${isPublished(project) ? ' class="is-live"' : ''}>${isPublished(project) ? 'Google Play' : project.eta}</small></li>`)}
+            <li class="theme-${project.slug}">${productIcon(project, root, 96)}<b>${project.name}</b> <small${isPublished(project) ? ' class="is-live"' : ''}>${isPublished(project) ? 'Google Play' : etaText(project, copy)}</small></li>`)}
           </ul>
         </article>
         <article class="ab-card ab-games theme-last-hope is-dark reveal" style="--delay:80ms" aria-labelledby="ab-games">

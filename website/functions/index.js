@@ -15,10 +15,12 @@ import { firestoreStore } from './src/store.js';
 const ANTHROPIC_API_KEY = defineSecret('ANTHROPIC_API_KEY');
 const AM0_BOT_HMAC = defineSecret('AM0_BOT_HMAC');
 const knowledge = readFileSync(new URL('./knowledge.txt', import.meta.url), 'utf8');
+const links = JSON.parse(readFileSync(new URL('./links.json', import.meta.url), 'utf8'));
 
 initializeApp();
 
-// Araç yok, düşünme kapalı (çıktı tavanı tam max_tokens olsun), sistem istemi önbellekli. Haiku 5.5 varsayılan dışı
+// Araç yok, sistem istemi önbellekli. Düşünme uyarlamalı ve düşük efforla: kör karşılaştırmada (2026-12-23, 128 yanıt)
+// ortalama puanı 3,60'tan 4,08'e çıkardı, kötü yanıtı 23'ten 5'e indirdi (ileti başına +0,00007 $); düşünme bloğu yanıta karışmaz, yalnız metin blokları okunur. Haiku 5.5 varsayılan dışı
 // temperature/top_p/top_k değerlerini reddeder; tutarlılık istemle ve düşük effort ile sağlanır.
 // Kendiliğinden yeniden deneme kapalı: zaman aşımına düşen ilk deneme ücretlenmiş olabilir ama usage'a yansımaz.
 function modelCaller(apiKey) {
@@ -27,7 +29,7 @@ function modelCaller(apiKey) {
     const response = await client.messages.create({
       model: MODEL,
       max_tokens: MAX_OUTPUT_TOKENS,
-      thinking: { type: 'disabled' },
+      thinking: { type: 'adaptive' },
       output_config: { effort: 'low' },
       system: [{ type: 'text', text: system, cache_control: { type: 'ephemeral' } }],
       messages,
@@ -48,6 +50,7 @@ function app() {
     callModel: modelCaller(ANTHROPIC_API_KEY.value().trim()),
     hmacKey: AM0_BOT_HMAC.value().trim(),
     knowledge,
+    links,
     emulator: process.env.FUNCTIONS_EMULATOR === 'true',
     log: (entry) => logger.info('bot', entry),
   });

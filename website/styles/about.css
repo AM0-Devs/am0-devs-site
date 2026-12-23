@@ -20,13 +20,17 @@
 .ab-tile { position: absolute; top: var(--t); left: var(--l); width: var(--w); translate: calc(var(--px) * var(--d) * var(--du)) calc(var(--py) * var(--d) * var(--du) * .8); rotate: var(--r); }
 .ab-tile .app-icon { display: grid; place-items: center; width: 100%; height: auto; aspect-ratio: 1; border-radius: 23%; box-shadow: var(--shadow-3), var(--edge); }
 .ab-tile .app-icon-tile .mark { width: 62%; fill: var(--red-ink); }
-.ab-tile-1 { --l: 2%; --t: 14%; --w: 30cqi; --d: 30; --r: -8deg; }
-.ab-tile-2 { --l: 60%; --t: 3%; --w: 28cqi; --d: 44; --r: 6deg; }
-.ab-tile-3 { --l: 63%; --t: 55%; --w: 31cqi; --d: 58; --r: 5deg; }
-.ab-tile-4 { --l: 9%; --t: 62%; --w: 22cqi; --d: 24; --r: 8deg; }
-.ab-tile-5 { --l: 39%; --t: 77%; --w: 17cqi; --d: 36; --r: -6deg; }
-.ab-tile-6 { --l: 38%; --t: 6%; --w: 16cqi; --d: 16; --r: -4deg; }
+.ab-tile-1 { --l: 2%; --t: 14%; --w: 26cqi; --d: 30; --r: -8deg; }
+.ab-tile-2 { --l: 62%; --t: 3%; --w: 25cqi; --d: 44; --r: 6deg; }
+.ab-tile-3 { --l: 71%; --t: 58%; --w: 26cqi; --d: 58; --r: 5deg; }
+.ab-tile-4 { --l: 8%; --t: 67%; --w: 20cqi; --d: 24; --r: 8deg; }
+.ab-tile-5 { --l: 40%; --t: 80%; --w: 16cqi; --d: 36; --r: -6deg; }
+.ab-tile-6 { --l: 36%; --t: 4%; --w: 17cqi; --d: 16; --r: -4deg; }
 .ab-tile-7 { --l: 38.5%; --t: 38.5%; --w: 23cqi; --d: 10; --r: 0deg; }
+.ab-tile-8 { --l: 77%; --t: 32%; --w: 19cqi; --d: 40; --r: -5deg; }
+.ab-tile-9 { --l: 29%; --t: 65%; --w: 13cqi; --d: 20; --r: 5deg; }
+.ab-tile-10 { --l: 3%; --t: 43%; --w: 17cqi; --d: 34; --r: 6deg; }
+.ab-tile-11 { --l: 56%; --t: 70%; --w: 14cqi; --d: 28; --r: 7deg; }
 @media (prefers-reduced-motion: no-preference) {
   .ab-tile { animation: ab-pop .9s var(--ease-out) both; animation-delay: calc(var(--d) * 9ms + .1s); }
   .ab-tile .app-icon { animation: ab-float 7s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -90ms); }
@@ -43,28 +47,32 @@
   .ab-engine { grid-column: 1 / -1; }
 }
 .ab-card { position: relative; isolation: isolate; display: grid; gap: var(--space-7); overflow: hidden; padding: clamp(1.5rem, 3.5vw, 3rem); border-radius: var(--radius-xl); }
-.ab-card-copy { display: grid; justify-items: start; gap: var(--space-3); max-width: 34rem; }
+.ab-card-copy { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-3); max-width: 34rem; }
 .ab-card h3 { font-size: var(--step-3); }
 .ab-card-copy > p:not(.ab-kicker) { color: var(--muted); font-size: var(--step-0); line-height: 1.6; }
 .ab-kicker { color: var(--accent); font-size: var(--step-0); font-weight: 720; font-stretch: 100%; line-height: 1.3; }
 
 .ab-apps { container-type: inline-size; align-content: space-between; background: var(--surface); box-shadow: var(--shadow-1), var(--edge); }
 .ab-shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-.ab-shelf li { display: grid; justify-items: center; align-content: start; gap: .35rem; padding: 1.1rem .5rem 1rem; border-radius: var(--radius-l); color: var(--p-ink); background: var(--p-bg); text-align: center; }
+.ab-shelf li { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; align-content: start; gap: .35rem; padding: 1.1rem .5rem 1rem; border-radius: var(--radius-l); color: var(--p-ink); background: var(--p-bg); text-align: center; }
 .ab-shelf .app-icon { width: clamp(3.25rem, 4.6vw, 4.75rem); height: auto; aspect-ratio: 1; margin-bottom: .35rem; }
 .ab-shelf b { font-weight: 720; line-height: 1.2; }
-.ab-shelf small { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--step--1); font-weight: 600; white-space: nowrap; opacity: .85; }
+.ab-shelf small { display: inline-flex; align-items: center; gap: .4rem; font-size: var(--step--1); font-weight: 600; line-height: 1.3; opacity: .85; }
+.ab-shelf small.is-live { white-space: nowrap; }
 .ab-shelf small.is-live::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ok); }
-/* Dört karo yalnız raf yeterince genişken; dar rafta 2 × 2 ("Google Play" bölünmesin). */
-@container (min-width: 36rem) { .ab-shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Altı karo geniş rafta 3 × 2, dar rafta 2 × 3 ("Google Play" bölünmesin). */
+@container (min-width: 36rem) { .ab-shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .ab-games { align-content: end; min-height: clamp(26rem, 38vw, 36rem); color: #f4ede2; background: #101a1d; }
 .ab-games-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: scale 1.4s var(--ease-out); }
 .ab-games::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, #0b1214 18%, #0b1214b3 50%, #0b121400 82%); }
+/* Telefonda metin kartın tamamını kaplar: karartma başlığın arkasına kadar çıkar. */
+@media (max-width: 39.99rem) { .ab-games::before { background: linear-gradient(to top, #0b1214 40%, #0b1214d9 72%, #0b121459); } }
 .ab-games .ab-card-copy > p:not(.ab-kicker) { color: #f4ede2d9; }
 .ab-games:hover .ab-games-art { scale: 1.04; }
-.ab-icons { display: flex; gap: .6rem; margin-bottom: var(--space-2); }
-.ab-icons .app-icon { width: 3.25rem; height: 3.25rem; }
+.ab-icons { display: flex; gap: .6rem; max-width: 100%; margin-bottom: var(--space-2); }
+/* Beş ikon 320 px'te de tek satıra sığar: yer darsa birlikte küçülür. */
+.ab-icons .app-icon { flex: 0 1 3.25rem; min-width: 0; height: auto; aspect-ratio: 1; }
 
 .ab-engine { color: var(--p-ink); background: radial-gradient(70% 90% at 85% 50%, var(--p-bg-2), transparent 70%), var(--p-bg); box-shadow: var(--edge); }
 .ab-engine-visual { display: grid; justify-items: center; }

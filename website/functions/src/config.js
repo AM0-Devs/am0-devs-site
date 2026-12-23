@@ -1,7 +1,7 @@
 // Sohbet botunun bütün sabitleri tek yerde. Kod herkese açık: güvenlik bu değerlerin gizliliğine dayanmaz.
 
 export const MODEL = 'claude-haiku-5-5';
-export const MAX_OUTPUT_TOKENS = 350;
+export const MAX_OUTPUT_TOKENS = 1200; // kısa düşünme dahil; yanıtın uzunluğunu kurallar belirler (ortalama ~220 token; bütün ürünleri sıralayan yanıt 900’e sığmadı)
 
 // Claude Haiku 5.5 fiyatı, 100.000 token'a kadar olan istemler için (istemimiz bunun çok altında).
 // Kaynak: https://platform.claude.com/docs/en/about-claude/pricing (2026-12-18'de okundu).
@@ -20,10 +20,11 @@ export const BUDGET = {
 
 // İstek sınırları.
 export const MAX_BODY_BYTES = 8 * 1024;
-export const MAX_USER_CHARS = 500;
+export const MAX_USER_WORDS = 25; // kısa soru yeter; brand/chat.js ile aynı olmalı (test denetler)
+export const MAX_USER_CHARS = 200;
 export const MAX_REPLY_CHARS = 1200;
 export const MAX_HISTORY_MESSAGES = 6;
-export const MAX_HISTORY_CHARS = 3000;
+export const MAX_HISTORY_CHARS = 2000;
 export const LANGUAGES = ['tr', 'en', 'de'];
 
 // Doğrulama ve oturum.
@@ -54,7 +55,10 @@ export const VERIFY_LIMITS = {
 export const ORIGINS = ['https://am0-devs-site.web.app', 'https://am0-devs-site.firebaseapp.com'];
 export const EMULATOR_ORIGINS = ['http://localhost:5000', 'http://127.0.0.1:5000'];
 
-export const CONTACT_PATH = { tr: '/iletisim/', en: '/en/contact/', de: '/de/kontakt/' };
+export const CONTACT = { id: 'iletisim', tr: 'iletişim sayfası', en: 'the contact page', de: 'die Kontaktseite' }; // yanıttan çıkarılan e-posta adresinin yerine
+// Yanıt ekibe yazmayı öneriyorsa iletişim düğmesi her zaman çıkar (model unutabiliyor).
+export const MENTIONS_CONTACT = /iletişim (?:sayfa|form|üzerinden)|(?:ekip|ekibimiz)\S* (?:\S+ ){0,3}(?:yanıtla|cevapla|sorabil|yazabil|ulaşabil)|contact (?:page|form)|team can (?:\S+ )?(?:answer|help|confirm|tell)|Kontakt(?:seite|formular)|Team kann (?:\S+ ){0,4}(?:antworten|beantworten|helfen|sagen)/i;
+export const MAX_BUTTON_IDS = 2; // yanıt başına düğme kimliği (bir kişinin iki düğmesi olabilir: GitHub ve LinkedIn)
 // Süzgeç model yanıtını geri çevirdiğinde ya da model yanıt vermediğinde gösterilen sabit metin.
 export const FALLBACK = {
   tr: 'Bu konuda yardımcı olamıyorum. AM0 Devs, ürünlerimiz ya da bu site hakkında bir şey sorabilirsin.',

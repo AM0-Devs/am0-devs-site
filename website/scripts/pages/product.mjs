@@ -2,10 +2,10 @@
 // Sayfa ürünün rengine bürünür (<body class="theme-…">). Bölüm sırası ve kalıbı scripts/project-stories.mjs (layout),
 // görseller scripts/product-visuals.mjs, görünüm styles/product.css + styles/visuals.css. Kalıp: website/DESIGN.md.
 import {
-  backLink, button, casePath, content, href, icon, isPublished, languages, linkArrow, list, playUrl,
+  backLink, button, casePath, content, etaText, href, icon, isPublished, languages, linkArrow, list, noticeLine, playUrl,
   policyLanguage, productIcon, projects, statusTag, testRequest,
 } from '../ui.mjs';
-import { contextFor, heroVisual, phoneSet, screenZoom, visuals } from '../product-visuals.mjs';
+import { contextFor, heroVisual, phoneSet, productVisuals, screenZoom, visuals } from '../product-visuals.mjs';
 
 const steps = ['idea', 'prototype', 'development', 'test', 'release'];
 
@@ -21,13 +21,19 @@ function hero(project, ctx) {
           ${backLink(href(root, listCopy.path), listCopy.label)}
           <div class="p-name" style="--len: ${Math.max(...project.name.split(/\s+/).map((w) => w.length))}">${productIcon(project, root, 72, true)}<h1 id="product-title">${project.name}</h1></div>
           <p class="p-lede">${project[language]}</p>
-          ${statusTag(project, copy)}
+          ${statusTag(project, copy)}${noticeLine(project, language)}
           <div class="actions">${actions}</div>
         </div>`;
   const kind = project.layout.hero;
   if (kind === 'scene') {
     return `<section class="p-hero p-hero-scene theme-${project.slug} is-dark" aria-labelledby="product-title">
       <figure class="p-hero-media"><img src="${root}brand/art/${project.slug}.svg" width="1600" height="1000" alt=""><figcaption>${copy.games.concept}</figcaption></figure>
+      <div class="container">${copyBlock}</div>
+    </section>`;
+  }
+  if (kind === 'full') { // kendi görseli bütün açılışı kaplar, metin üstünde durur
+    return `<section class="p-hero p-hero-scene p-hero-full theme-${project.slug} is-dark" aria-labelledby="product-title">
+      <div class="p-hero-media">${heroVisual(project, ctx)}</div>
       <div class="container">${copyBlock}</div>
     </section>`;
   }
@@ -62,6 +68,8 @@ function intro(ctx) {
 // Görsel adları: 'screen:<ekran>' tek telefon, 'screens:<a>,<b>' yan yana iki telefon, 'zoom:<ekran>' telefonsuz büyütülmüş ekran
 // parçası; diğerleri product-visuals.mjs: visuals.
 function visualFor(name, ctx) {
+  const own = productVisuals[ctx.project.slug]?.visuals[name];
+  if (own) return own(ctx);
   if (name.startsWith('screen:')) return phoneSet(ctx.project.slug, ctx.language, [name.slice(7)], 'phones-solo');
   if (name.startsWith('screens:')) return phoneSet(ctx.project.slug, ctx.language, name.slice(8).split(','), 'phones-duo');
   if (name.startsWith('zoom:')) return screenZoom(ctx.project.slug, ctx.language, name.slice(5));
@@ -91,7 +99,7 @@ function section({ id, visual, layout }, ctx) {
         <div class="p-visual">${visualFor(visual, ctx)}</div>`;
   if (layout === 'band') {
     return `<section class="${sectionClass} reveal" id="${id}" aria-labelledby="s-${id}">
-      <div class="container p-sec-grid${['last-hope', 'tiltmatch'].includes(ctx.project.slug) ? ` theme-${ctx.project.slug} is-dark` : ''}">${inner}</div>
+      <div class="container p-sec-grid${ctx.project.dark ? ` theme-${ctx.project.slug} is-dark` : ''}">${inner}</div>
     </section>`;
   }
   return `<section class="${sectionClass} container p-sec-grid reveal" id="${id}" aria-labelledby="s-${id}">
@@ -123,8 +131,8 @@ function status(project, ctx) {
   const documents = project.documents ? `<a class="link-arrow" href="${root}${project.documents}">${copy.projects.documents}${icon('arrow')}</a>` : '';
 
   const where = live
-    ? `<p class="p-big"><a href="${playUrl(project, language)}" rel="noopener">Google Play</a></p><p>${page.statusPublished}</p>`
-    : `<p class="p-big">${project.eta}</p><p>${page.notYet}.</p>`;
+    ? `<p class="p-big"><a href="${playUrl(project, language)}" rel="noopener">Google Play</a></p><p>${page.statusPublished}</p>${noticeLine(project, language)}`
+    : `<p class="p-big${project.eta ? '' : ' is-open'}">${etaText(project, copy)}</p><p>${page.notYet}.</p>`;
   const blocks = [
     [live ? page.where : page.eta, where],
     [page.test, test],
