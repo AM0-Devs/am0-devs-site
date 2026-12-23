@@ -26,6 +26,10 @@
     "resvasyon/kvkk-privacy-notice.html",
     "resvasyon/privacy-policy.html"
   ],
+  "solma": [
+    "solma/gizlilik.html",
+    "solma/privacy-policy.html"
+  ],
   "sprout": [
     "sprout/gizlilik.html",
     "sprout/kullanici-sozlesmesi.html",

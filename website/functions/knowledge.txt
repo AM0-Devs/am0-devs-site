@@ -81,6 +81,7 @@ Ana ekranında yaşayan piksel bir çiçek. Gerçek hava durumuna bakıp her gü
 - Arkadaşlarla: 6 karakterlik kodla en fazla 10 kişi aynı çiçeğe bakar. Normal günde bir kişi yeter, ikincisi boğar; çok sıcakta tam iki kişi gerekir. Kimin suladığını uygulama söylemez. Ortak çiçek internet ister, Firebase’de durur.
 - Görünüm: 6 çiçek, 6 saksı, 4 kap, 8 arka plan, 7 çerçeve.
 - Hesap gerekmez. Bildirim yok. Yalnız Türkçe. Android 8.0 ve üstü.
+Belgeler: Gizlilik politikası [[solma-privacy]]
 ## Block Splash (oyun) [[block-splash]]
 Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 1.14.0. Google AdMob reklamları gösterir. Uygulama içi satın alma olacak. Fiyat: açıklanmadı. Teknoloji: Godot 4, GDScript, Android.
 8 × 8 tahtaya blok yerleştirdiğin bulmaca oyunu. Tepside üç parça gelir; dolan satır ve sütunlar temizlenir. Aynı hamlede birkaç çizgi ya da art arda hamlelerde çizgi temizlersen kombo büyür. Sonsuz’da hiçbir parça sığmazsa oyun biter; Zamana Karşı ve iki kişilik maçta tahta yenilenir, puanın kalır.

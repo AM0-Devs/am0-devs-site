@@ -2,9 +2,5 @@
   "block-splash": {
     "digest": "8229360f057bdab1bda61299aa888da6e457ca4976303a38a13463e4b0afd78b",
     "pullRequest": 24
-  },
-  "optik": {
-    "digest": "b490b5b87d49d8787c73a96edc85b0ac3f311dcff784f89290ba929d98c6876b",
-    "pullRequest": 1
   }
 }

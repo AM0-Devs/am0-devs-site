@@ -40,6 +40,9 @@ export const documents = [
   { slug: 'optik-net', docs: [
     { kind: 'privacy', links: pair('optik-net/gizlilik.html', 'optik-net/privacy-policy.html') },
   ] },
+  { slug: 'solma', docs: [
+    { kind: 'privacy', links: pair('solma/gizlilik.html', 'solma/privacy-policy.html') },
+  ] },
   { slug: 'blok-bulmaca', docs: [
     { kind: 'privacy', links: pair('block-splash/gizlilik.html', 'block-splash/privacy-policy.html') },
   ] },
