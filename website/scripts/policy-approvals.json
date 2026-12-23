@@ -2,5 +2,13 @@
   "block-splash": {
     "digest": "8229360f057bdab1bda61299aa888da6e457ca4976303a38a13463e4b0afd78b",
     "pullRequest": 24
+  },
+  "optik": {
+    "digest": "a986931b6e14fba6ce9ad07dab99ce78b984e4173b2b5e2ee632b3fda67cc7e6",
+    "pullRequest": 28
+  },
+  "solma": {
+    "digest": "99ab6b0201cb2ab276c5801b998e23f1cd026331d6f860e2ac0474556c5badd4",
+    "pullRequest": 28
   }
 }
