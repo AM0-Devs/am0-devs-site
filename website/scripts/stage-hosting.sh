@@ -12,7 +12,7 @@ cp brand.css style.css app-ads.txt "$output/"
 
 # brand/: yalnız bilinen varlık türleri (betik, görsel, yazı tipi ve lisansı). Yedek, taslak ya da gizli dosya
 # klasörde unutulsa da yayına gitmez.
-find brand -type f ! -name '.*' \( -name '*.js' -o -name '*.svg' -o -name '*.png' -o -name '*.jpg' -o -name '*.webp' -o -name '*.woff2' -o -path 'brand/fonts/OFL-*.txt' \) | while IFS= read -r file; do
+find brand -type f ! -name '.*' \( -name '*.js' -o -name '*.css' -o -name '*.svg' -o -name '*.png' -o -name '*.jpg' -o -name '*.webp' -o -name '*.woff2' -o -path 'brand/*/OFL-*.txt' \) | while IFS= read -r file; do
   mkdir -p "$output/$(dirname "$file")"
   cp "$file" "$output/$file"
 done

@@ -13,7 +13,7 @@ import { documents } from './site-content.mjs';
 import { casePath, content, github, isPublished, languages, linkedin, policies, policyLanguage, policyLanguages, policyPath, projects, repoRoot, sections } from './ui.mjs';
 import { profiles } from './team.mjs';
 
-const MAX_CHARS = 14000; // her karakter her iletide ücretlenir; aşılırsa kaynak metinler kısaltılmalı
+const MAX_CHARS = 22000; // her karakter her iletide ücretlenir; aşılırsa kaynak metinler kısaltılmalı
 const entities = { '&amp;': '&', '&nbsp;': ' ', '&shy;': '', '&lt;': '<', '&gt;': '>', '&quot;': '"' };
 const plain = (text) => String(text).replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, (entity) => entities[entity] ?? ' ').replace(/\s+/g, ' ').trim();
 const site = (path) => path ? `/${path}/` : '/';
@@ -29,7 +29,7 @@ function button(id, pick) {
   return `[[${id}]]`;
 }
 const pageIds = { home: 'ana-sayfa', games: 'oyunlar', projects: 'uygulamalar', about: 'hakkimizda', team: 'ekip', documents: 'politikalar', contact: 'iletisim' };
-const productId = (project) => project.name.toLowerCase().replace(/\s+/g, '-');
+const productId = (project) => project.name.toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, '-');
 
 function money(project) {
   if (project.ads === 'planned' && project.purchases === 'planned') return t.bothPlanned;
@@ -49,8 +49,9 @@ function product(project) {
   if (!facts[project.slug]) throw new Error(`bot-facts.mjs: ${project.slug} için bilgi yok.`);
   const lines = [
     `## ${project.name} (${types[project.type]}) ${button(productId(project), (language) => ({ label: project.name, href: site(casePath(language, project)) }))}`,
-    `${published ? `${t.statusPublished}, test başvurusu açık.` : `Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. ${t.eta}: ${project.eta}.`}${stage} ${project.version ? `${t.version}: ${project.version}` : t.noVersion}. ${money(project)} ${project.free ? 'İndirmesi ücretsiz.' : 'Fiyat: açıklanmadı.'} ${t.tech}: ${project.tech.join(', ')}.`,
-    facts[project.slug].text,
+    `${published ? `${t.statusPublished}, test başvurusu açık.` : `Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. ${project.eta ? `${t.eta}: ${project.eta}` : `${t.noEta}, yılı da belli değil`}.`}${stage} ${project.version ? `${t.version}: ${project.version}` : t.noVersion}. ${money(project)} ${project.free ? 'İndirmesi ücretsiz.' : 'Fiyat: açıklanmadı.'} ${t.tech}: ${project.tech.join(', ')}.`,
+    ...(project.notice ? [`Geçici durum: ${project.notice.tr} (EN: ${project.notice.en} DE: ${project.notice.de}) Bitiş tarihi açıklanmadı. Uygulamayı kullanmak, indirmek ya da giriş yapmak isteyene bunu tek cümleyle söyle, sorusunu da yanıtla.`] : []),
+    facts[project.slug].text.trim(),
   ];
   if (docs.length) {
     lines.push(`Belgeler: ${docs.map((doc) => `${copy.documents.kinds[doc.kind]}${doc.draft ? ' (taslak)' : ''} ${button(`${productId(project)}-${doc.kind.toLowerCase()}`, (language) => ({
@@ -95,12 +96,12 @@ export function botKnowledge() {
     '',
     '# Ürünler',
     `Test başvurusu: iletişim sayfasındaki formdan "${copy.contact.form.topics.test}" konusu seçilir. ${t.testNote}`,
-    'Uygulama ve oyunlar şu an yalnız Android içindir; iPhone, iPad, bilgisayar ya da web sürümü duyurulmadı.',
+    'Uygulamalar, Block Splash ve Last Hope yalnız Android içindir; iPhone, iPad, bilgisayar ya da web sürümü duyurulmadı. Öteki oyunların platformu biliniyorsa kendi maddesinde yazar.',
     ...Object.entries({ apps: 'uygulamalar', games: 'oyunlar', engine: 'oyun motoru' }).map(([type, label]) => {
       const names = (published) => listed.filter((project) => project.type === type && isPublished(project) === published).map(({ name }) => name).join(', ') || 'yok';
       return `Çıkmış ${label}: ${names(true)}. Henüz çıkmamış: ${names(false)}.`;
     }),
-    'Bilgi yok, ekip yanıtlar: dışarıya iş yapma ve ücreti, staj ve iş başvurusu, iş birliği, bağış, hediyelik ürün, ön sipariş, kullanıcı ve okul sayısı, OkulNet’in okula maliyeti, OkulNet’te not ve karne, ResVasyon’da kapora ve gelmeyenden ücret alınıp alınmadığı, bir hatanın bilinip bilinmediği, güvenlik açığı bildirene ödül verilip verilmediği.',
+    'Bilgi yok, ekip yanıtlar: dışarıya iş yapma ve ücreti, staj ve iş başvurusu, iş birliği, bağış, hediyelik ürün, ön sipariş, kullanıcı ve okul sayısı, OkulNet’in okula maliyeti, OkulNet’te not ve karne, hangi üyenin hangi ürüne çalıştığı, ResVasyon’da kapora ve gelmeyenden ücret alınıp alınmadığı, bir hatanın bilinip bilinmediği, güvenlik açığı bildirene ödül verilip verilmediği.',
     'TiltMatch ve OkulNet oyun değil, uygulamadır.',
     ...listed.map(product),
     '',

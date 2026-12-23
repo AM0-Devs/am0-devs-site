@@ -134,18 +134,23 @@
 .more { --card-pad: clamp(1.5rem, 3vw, 2.75rem); padding-top: var(--space-9); }
 .more h2 { margin-bottom: var(--space-6); font-size: var(--step-3); }
 .more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.5rem); }
-.more-card { display: grid; align-content: start; gap: var(--space-3); padding: var(--card-pad); }
-.more-card > * + * { margin-top: 0; }
+.more-card { padding: var(--card-pad); container-type: inline-size; }
 .more-games { background: var(--surface-2); }
-.more-icons { display: flex; margin-bottom: var(--space-3); }
-.more-icons .app-icon { width: 3.25rem; height: 3.25rem; margin-inline-end: -.7rem; border: 3px solid var(--surface); box-shadow: var(--shadow-1); }
-.more-games .more-icons .app-icon { border-color: var(--surface-2); }
-.more-card strong { font-size: var(--step-3); font-stretch: var(--display-stretch); font-weight: 760; letter-spacing: -.02em; line-height: 1.1; }
-.more-names { font-size: var(--step-1); }
-.more-count { color: var(--muted); font-size: var(--step--1); }
-.more-card > .i-arrow { position: absolute; top: var(--card-pad); right: var(--card-pad); width: 1.75rem; height: 1.75rem; color: var(--accent); transition: translate var(--dur-2) var(--ease-out); }
-.more-card:hover > .i-arrow { translate: .35rem 0; }
-.more-card:hover strong { color: var(--accent); }
+.more-card h3 { margin-bottom: var(--space-5); font-size: var(--step-3); font-stretch: var(--display-stretch); font-weight: 760; letter-spacing: -.02em; line-height: 1.1; }
+.more-card h3 a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; color: inherit; text-decoration: none; }
+.more-card h3 .i-arrow { width: 1.75rem; height: 1.75rem; color: var(--accent); transition: translate var(--dur-2) var(--ease-out); }
+.more-card h3 a:hover { color: var(--accent); }
+.more-card h3 a:hover .i-arrow { translate: .35rem 0; }
+.more-card ul { display: grid; gap: .35rem .75rem; margin: 0 -.65rem; padding: 0; list-style: none; }
+.more-card li a { display: flex; align-items: center; gap: .9rem; min-height: 4.25rem; padding: .5rem .65rem; border-radius: var(--radius-l); color: inherit; text-decoration: none; transition: background var(--dur-2) var(--ease-out); }
+.more-card li a:hover { color: var(--p-ink); background: var(--p-bg); }
+.more-card li .app-icon { flex: none; width: 3.25rem; height: 3.25rem; }
+.more-card li span:last-child { display: grid; min-width: 0; line-height: 1.3; }
+.more-card li b { font-size: var(--step-1); font-weight: 700; }
+.more-card li small { color: var(--muted); font-size: var(--step--1); }
+.more-card li a:hover small { color: inherit; }
+.more-card li small.is-live::before { content: ''; display: inline-block; width: .5rem; height: .5rem; margin-inline-end: .4rem; border-radius: 50%; background: var(--ok); }
+@container (min-width: 30rem) { .more-card ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 /* Kapanış: kutusuz ekip satırı (büyük yüzler + metin), altında tek satırlık iletişim bandı. */
 .closing { display: grid; gap: var(--space-7); padding-top: var(--space-9); }

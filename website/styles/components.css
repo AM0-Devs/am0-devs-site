@@ -26,6 +26,7 @@
 .tag { display: inline-flex; align-items: center; gap: .55rem; padding: .4rem .85rem; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--surface) 80%, transparent); box-shadow: var(--edge); font-size: var(--step--1); font-weight: 650; line-height: 1.3; }
 .tag::before { content: ''; flex: none; width: .55rem; height: .55rem; border: 2px solid currentColor; border-radius: 50%; opacity: .7; }
 .tag.is-live::before { border-color: var(--ok); background: var(--ok); opacity: 1; box-shadow: 0 0 0 .25rem color-mix(in oklab, var(--ok) 22%, transparent); }
+.notice { max-width: 34rem; padding: .65rem .9rem; border-radius: var(--radius-s, .5rem); color: var(--ink); background: color-mix(in oklab, var(--surface) 80%, transparent); box-shadow: var(--edge); font-size: var(--step--1); font-weight: 600; line-height: 1.45; }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; }
 .chip { padding: .3rem .75rem; border-radius: var(--radius-pill); background: var(--surface-2); font-size: var(--step--1); font-weight: 600; }
 

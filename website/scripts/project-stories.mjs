@@ -104,7 +104,7 @@ export const stories = {
         presets: {
           kicker: 'Hazır ayarlar',
           title: 'Turnuva süreleri tek dokunuşta.',
-          text: 'Hızlı, Normal ve Uzun tavla ayarları ile USBGF turnuva süreleri hazır gelir. Satrançta Fischer artışı, Bronstein, ABD gecikmesi ya da ikisini birleştiren Hibrit mod seçilir; FIDE’nin 90′ + 30″ gibi çok aşamalı süreleri de kurulur.',
+          text: 'Hızlı, Normal ve Uzun tavla ayarları ile USBGF turnuva süreleri hazır gelir. Satrançta Fischer artışı, Bronstein, ABD gecikmesi ya da ikisini birleştiren Hibrit mod seçilir; FIDE’nin 90′ + 30″ gibi çok aşamalı süreleri de kurulur. Oyuncuların seviyesi farklıysa her birine ayrı başlangıç süresi verilir.',
         },
         table: {
           kicker: 'Masa modu',
@@ -116,7 +116,7 @@ export const stories = {
           title: 'Masada işine yarayan küçük şeyler.',
           items: [
             ['Sesli geri sayım', 'Ayarlardan açılır. Süre azalınca saat sesli sayar, ekrana bakman gerekmez. Alarm Kapalı, Normal ya da Güçlü seçilir.'],
-            ['Maç geçmişi', 'Maçlar telefonda kalır, oyuncu başına kazanma oranı görünür.'],
+            ['Maç geçmişi', 'Maçlar telefonda kalır, oyuncu başına kazanma oranı görünür. Uygulama kapanırsa yarım kalan maç duraklatılmış olarak geri gelir; duraklatınca süreler 30 saniyelik adımlarla düzeltilir.'],
             ['11 dil', 'Sağdan sola yazılan Arapça ve Farsça dahil.'],
           ],
         },
@@ -146,7 +146,7 @@ export const stories = {
         presets: {
           kicker: 'Presets',
           title: 'Tournament timers in one tap.',
-          text: 'Fast, Normal, and Long backgammon presets and USBGF tournament timers come built in. For chess, pick Fischer increment, Bronstein, US delay, or Hybrid mode, which combines delay and increment, and set up multi-stage controls like FIDE’s 90′ + 30″.',
+          text: 'Fast, Normal, and Long backgammon presets and USBGF tournament timers come built in. For chess, pick Fischer increment, Bronstein, US delay, or Hybrid mode, which combines delay and increment, and set up multi-stage controls like FIDE’s 90′ + 30″. If skill levels differ, give each player a different starting time.',
         },
         table: {
           kicker: 'Table mode',
@@ -158,7 +158,7 @@ export const stories = {
           title: 'Small things that help at the table.',
           items: [
             ['Spoken countdown', 'Turn it on in settings. When time runs low, the clock counts out loud, so you don’t have to look. The alarm can be Off, Normal, or Strong.'],
-            ['Match history', 'Matches stay on the phone, with a win rate for each player.'],
+            ['Match history', 'Matches stay on the phone, with a win rate for each player. If the app closes, an unfinished match comes back paused; while paused, you can correct each clock in 30-second steps.'],
             ['11 languages', 'Including right-to-left Arabic and Persian.'],
           ],
         },
@@ -188,7 +188,7 @@ export const stories = {
         presets: {
           kicker: 'Voreinstellungen',
           title: 'Turnierzeiten mit einem Tipp.',
-          text: 'Die Backgammon-Vorgaben Schnell, Normal und Lang sowie USBGF-Turnierzeiten sind eingebaut. Für Schach wählst du Fischer-Inkrement, Bronstein-, US-Verzögerung oder den Hybrid-Modus, der Verzögerung und Inkrement verbindet, und richtest mehrstufige Bedenkzeiten wie FIDE 90′ + 30″ ein.',
+          text: 'Die Backgammon-Vorgaben Schnell, Normal und Lang sowie USBGF-Turnierzeiten sind eingebaut. Für Schach wählst du Fischer-Inkrement, Bronstein-, US-Verzögerung oder den Hybrid-Modus, der Verzögerung und Inkrement verbindet, und richtest mehrstufige Bedenkzeiten wie FIDE 90′ + 30″ ein. Bei unterschiedlicher Spielstärke startet ihr mit unterschiedlich viel Bedenkzeit.',
         },
         table: {
           kicker: 'Tischmodus',
@@ -200,7 +200,7 @@ export const stories = {
           title: 'Kleinigkeiten, die am Tisch helfen.',
           items: [
             ['Gesprochener Countdown', 'In den Einstellungen einschaltbar. Wird die Zeit knapp, zählt die Uhr laut mit. Du musst nicht hinsehen. Der Alarm ist Aus, Normal oder Stark.'],
-            ['Spielverlauf', 'Partien bleiben auf dem Smartphone, mit Siegquote pro Person.'],
+            ['Spielverlauf', 'Partien bleiben auf dem Smartphone, mit Siegquote pro Person. Schließt sich die App, kommt eine angefangene Partie pausiert zurück; in der Pause korrigierst du die Zeiten in 30-Sekunden-Schritten.'],
             ['11 Sprachen', 'Darunter Arabisch und Persisch von rechts nach links.'],
           ],
         },
@@ -358,7 +358,7 @@ export const stories = {
       whoTitle: 'Kimin için',
       who: [
         ['Müşteriler', 'Mekânı bulur, uygun saati seçer, rezervasyon kartını telefonunda taşır.'],
-        ['İşletmeler', 'Başvurusu onaylanınca listede görünür. Masalarını, hizmetlerini ve ustalarının saatlerini tanımlar, gelen rezervasyonları tamamlandı ya da iptal olarak işaretler.'],
+        ['İşletmeler', 'Başvurusu onaylanınca listede görünür. Masalarını, hizmetlerini, ustalarını ve çalışma saatlerini tanımlar; gelen rezervasyonu koduyla bulur, tamamlandı ya da iptal olarak işaretler.'],
       ],
       sections: {
         explore: {
@@ -370,13 +370,13 @@ export const stories = {
         table: {
           kicker: 'Masa rezervasyonu',
           title: 'Kişi sayısını seç, masayı uygulama bulsun.',
-          text: 'Tarih ve saat seçilir, dolu saatler kapalı görünür. Uygulama kişi sayısına uyan en küçük boş masayı kendisi atar.',
+          text: 'Tarih ve saat seçilir, dolu saatler kapalı görünür. Uygulama kişi sayısına uyan en küçük boş masayı kendisi atar. Masa 90 dakikalığına senindir.',
           hint: 'Bir gün ve saat seç, sonra onayla.',
         },
         service: {
           kicker: 'Usta randevusu',
           title: 'Boş saatler, hizmetin süresine göre çıkar.',
-          text: 'Önce hizmet, sonra usta seçilir. Uygulama ustanın çalışma saatlerine ve hizmetin süresine bakar; yalnız o süreye sığan saatleri açık bırakır.',
+          text: 'Önce hizmet, sonra usta seçilir. Uygulama işletmenin çalışma saatlerine, ustanın dolu randevularına ve hizmetin süresine bakar; yalnız o süreye sığan saatleri açık bırakır.',
           hint: 'Hizmeti değiştir, açık saatler değişsin.',
         },
         mine: {
@@ -392,7 +392,7 @@ export const stories = {
       whoTitle: 'Who it’s for',
       who: [
         ['Customers', 'Find a place, pick a time that works, and carry the booking card on their phone.'],
-        ['Businesses', 'Are approved before they appear. They set up their tables, services, and staff hours, and mark incoming bookings as completed or cancelled.'],
+        ['Businesses', 'Are approved before they appear. They set up their tables, services, staff, and opening hours, look up a booking by its code, and mark it as completed or cancelled.'],
       ],
       sections: {
         explore: {
@@ -404,13 +404,13 @@ export const stories = {
         table: {
           kicker: 'Table reservations',
           title: 'Pick your party size and let the app find the table.',
-          text: 'Choose a date and time; booked times are greyed out. The app assigns the smallest free table that fits your party.',
+          text: 'Choose a date and time; booked times are greyed out. The app assigns the smallest free table that fits your party and holds it for 90 minutes.',
           hint: 'Pick a day and time, then confirm.',
         },
         service: {
           kicker: 'Salon appointments',
           title: 'Open times follow how long the service takes.',
-          text: 'Pick a service first, then a specialist. The app checks the specialist’s hours and the length of the service, and only offers times that fit.',
+          text: 'Pick a service first, then a specialist. The app checks the business’s opening hours, the specialist’s existing bookings, and the length of the service, and only offers times that fit.',
           hint: 'Change the service and watch the open times change.',
         },
         mine: {
@@ -426,7 +426,7 @@ export const stories = {
       whoTitle: 'Für wen',
       who: [
         ['Gäste und Kunden', 'Finden einen Ort, wählen eine passende Zeit und haben die Buchungskarte auf dem Smartphone.'],
-        ['Betriebe', 'Werden vor der Anzeige geprüft und freigegeben. Sie legen Tische, Leistungen und Arbeitszeiten fest und markieren eingehende Buchungen als erledigt oder storniert.'],
+        ['Betriebe', 'Werden vor der Anzeige geprüft und freigegeben. Sie legen Tische, Leistungen, Mitarbeitende und Öffnungszeiten fest, finden eine Buchung über ihren Code und markieren sie als erledigt oder storniert.'],
       ],
       sections: {
         explore: {
@@ -438,13 +438,13 @@ export const stories = {
         table: {
           kicker: 'Tischreservierung',
           title: 'Personenzahl wählen, den Tisch sucht die App.',
-          text: 'Datum und Uhrzeit wählen; belegte Zeiten sind ausgegraut. Die App weist den kleinsten freien Tisch zu, der für die Gruppe passt.',
+          text: 'Datum und Uhrzeit wählen; belegte Zeiten sind ausgegraut. Die App weist den kleinsten freien Tisch zu, der für die Gruppe passt, und hält ihn 90 Minuten frei.',
           hint: 'Wähle Tag und Uhrzeit, dann bestätigen.',
         },
         service: {
           kicker: 'Termine im Salon',
           title: 'Freie Zeiten richten sich nach der Dauer der Leistung.',
-          text: 'Zuerst die Leistung, dann die Person wählen. Die App prüft deren Arbeitszeiten und die Dauer der Leistung und bietet nur Zeiten an, die passen.',
+          text: 'Zuerst die Leistung, dann die Person wählen. Die App prüft die Öffnungszeiten, die belegten Termine dieser Person und die Dauer der Leistung und bietet nur Zeiten an, die passen.',
           hint: 'Ändere die Leistung, die freien Zeiten ändern sich mit.',
         },
         mine: {
@@ -482,7 +482,7 @@ export const stories = {
         wilt: {
           kicker: 'Unutursan',
           title: 'Üç gün üst üste kaçırılırsa bitki solar.',
-          text: 'Bir dönemlik kaçırma hoş görülür, sonra puan düşmeye başlar. Günlük alışkanlıkta üç gün, haftalıkta iki hafta kaçırılınca gövde sarkar, yapraklar düşer, renk solar. Yeniden sulanınca bitki toparlanır. Tatile çıkarken alışkanlık duraklatılır, seri bozulmaz.',
+          text: 'Bir dönemlik kaçırma hoş görülür, sonra puan düşmeye başlar. Günlük alışkanlıkta üç gün, haftalıkta iki hafta kaçırılınca gövde sarkar, yapraklar düşer, renk solar. Yeniden sulanınca bitki toparlanır. Tatile çıkarken alışkanlık duraklatılır; seri bozulmaz, hatırlatmalar da susar.',
           facts: [['1 dönem', 'hoş görülen kaçırma'], ['5 → 15', 'kaçırılan her dönemde artan puan kaybı']],
           hint: 'Solan bitkiyi sula.',
         },
@@ -527,7 +527,7 @@ export const stories = {
         wilt: {
           kicker: 'If you forget',
           title: 'Miss three days in a row and the plant wilts.',
-          text: 'One missed period is forgiven; after that, the score starts to drop. After three missed days, or two missed weeks for a weekly habit, the stem droops, leaves fall, and the color fades. Water it again and the plant recovers. Going on holiday? Pause the habit and your streak stays intact.',
+          text: 'One missed period is forgiven; after that, the score starts to drop. After three missed days, or two missed weeks for a weekly habit, the stem droops, leaves fall, and the color fades. Water it again and the plant recovers. Going on holiday? Pause the habit: your streak stays intact and reminders go quiet.',
           facts: [['1 period', 'missed without penalty'], ['5 → 15', 'points lost per missed period, rising']],
           hint: 'Water the wilting plant.',
         },
@@ -572,7 +572,7 @@ export const stories = {
         wilt: {
           kicker: 'Wenn du sie vergisst',
           title: 'Drei verpasste Tage in Folge, und die Pflanze welkt.',
-          text: 'Eine verpasste Periode wird verziehen, danach sinken die Punkte. Nach drei verpassten Tagen, bei Wochenzielen nach zwei Wochen, hängt der Stiel, Blätter fallen und die Farbe verblasst. Gießt du wieder, erholt sie sich. Im Urlaub pausierst du die Gewohnheit, die Serie bleibt erhalten.',
+          text: 'Eine verpasste Periode wird verziehen, danach sinken die Punkte. Nach drei verpassten Tagen, bei Wochenzielen nach zwei Wochen, hängt der Stiel, Blätter fallen und die Farbe verblasst. Gießt du wieder, erholt sie sich. Im Urlaub pausierst du die Gewohnheit; die Serie bleibt erhalten, und die Erinnerungen pausieren mit.',
           facts: [['1 Periode', 'verpasst ohne Abzug'], ['5 → 15', 'Punktabzug pro verpasster Periode, steigend']],
           hint: 'Gieße die welkende Pflanze.',
         },
@@ -608,13 +608,13 @@ export const stories = {
         loop: {
           kicker: 'Oynanış',
           title: 'Üç parça, bir tahta, temiz çizgiler.',
-          text: 'Tepside üç parça gelir. Parçayı sürüklerken silüeti, bırakınca nereye oturacağını gösterir. Dolan satır ve sütunlar temizlenir; aynı hamlede birden fazlası kombo yapar. Hiçbir parça sığmazsa oyun biter.',
+          text: 'Tepside üç parça gelir. Parçayı sürüklerken silüeti, bırakınca nereye oturacağını gösterir. Dolan satır ve sütunlar temizlenir; aynı hamlede birkaç çizgi temizlersen ya da art arda hamlelerde çizgi temizlersen kombo büyür. Sonsuz modda hiçbir parça sığmazsa oyun biter; Zamana Karşı ve VS’de tahta yenilenir, puanın kalır.',
           hint: 'Macera 3. bölüm, hedef 3 çizgi. Bir parça seç, sonra tahtada bir kareye dokun. Klavyede 1–3, ok tuşları ve Enter.',
         },
         modes: {
           kicker: 'Modlar',
           title: 'Aynı tahta, dört farklı oyun.',
-          text: 'Sonsuz modda rekorunu geliştirirsin. Macerada 24 bölüm var; her bölümde verilen çizgi hedefini tek tepsiyle tamamlarsın, ilk denemede geçersen üç, en çok üç denemede geçersen iki yıldız alırsın. Günlük bulmaca takvimden seçilir, geçmiş günler de açılır. Zamana karşı modda hazır sürelerden birini ya da kendi süreni seçersin. Sonsuz ve Zamana Karşı, ayarlardan 9 × 9 ya da 10 × 10 tahtayla da oynanır.',
+          text: 'Sonsuz modda rekorunu geliştirirsin; oyun bitince istersen bir reklam izleyip bir kez devam edersin. Macerada 24 bölüm var; her bölümde verilen çizgi hedefini tek tepsiyle tamamlarsın, ilk denemede geçersen üç, en çok üç denemede geçersen iki yıldız alırsın. Günlük bulmaca takvimden seçilir, geçmiş günler de açılır; art arda çözdükçe serin büyür. Zamana karşı modda hazır sürelerden birini ya da kendi süreni seçersin. Sonsuz ve Zamana Karşı, ayarlardan 9 × 9 ya da 10 × 10 tahtayla da oynanır.',
           hint: 'Bir moda dokun.',
         },
         versus: {
@@ -641,13 +641,13 @@ export const stories = {
         loop: {
           kicker: 'How it plays',
           title: 'Three pieces, one board, clean lines.',
-          text: 'Each tray brings three pieces. While you drag one, a silhouette shows where it will land. Full rows and columns clear, and clearing more than one in a move makes a combo. When no piece fits, the game is over.',
+          text: 'Each tray brings three pieces. While you drag one, a silhouette shows where it will land. Full rows and columns clear, and clearing several in one move, or clearing move after move, builds a combo. In Endless, the game is over when no piece fits; in Time Attack and 1v1 the board refreshes and you keep your score.',
           hint: 'Adventure level 3, goal: 3 lines. Pick a piece, then tap a square on the board. On a keyboard: 1–3, arrow keys, and Enter.',
         },
         modes: {
           kicker: 'Modes',
           title: 'One board, four different games.',
-          text: 'In Endless, you chase your high score. Adventure has 24 levels; each gives you a line goal to reach with a single tray, and you earn three stars for passing on the first try, two for passing within three tries. The daily puzzle is picked from a calendar, where past days stay open. In Time Attack, choose a preset time or set your own. Endless and Time Attack can also be played on a 9 × 9 or 10 × 10 board, chosen in settings.',
+          text: 'In Endless, you chase your high score; when the game ends, you can watch an ad to continue once. Adventure has 24 levels; each gives you a line goal to reach with a single tray, and you earn three stars for passing on the first try, two for passing within three tries. The daily puzzle is picked from a calendar, where past days stay open, and solving day after day grows your streak. In Time Attack, choose a preset time or set your own. Endless and Time Attack can also be played on a 9 × 9 or 10 × 10 board, chosen in settings.',
           hint: 'Tap a mode.',
         },
         versus: {
@@ -674,13 +674,13 @@ export const stories = {
         loop: {
           kicker: 'So wird gespielt',
           title: 'Drei Teile, ein Feld, saubere Linien.',
-          text: 'Jede Ablage bringt drei Teile. Beim Ziehen zeigt eine Silhouette, wo das Teil landet. Volle Reihen und Spalten verschwinden; mehrere in einem Zug ergeben eine Kombo. Passt kein Teil mehr, ist das Spiel vorbei.',
+          text: 'Jede Ablage bringt drei Teile. Beim Ziehen zeigt eine Silhouette, wo das Teil landet. Volle Reihen und Spalten verschwinden; räumst du mehrere in einem Zug oder Zug um Zug weitere ab, wächst die Kombo. Im Endlosmodus ist das Spiel vorbei, wenn kein Teil mehr passt; im Zeitmodus und 1 gegen 1 wird das Feld erneuert, und du behältst deine Punkte.',
           hint: 'Abenteuer-Level 3, Ziel: 3 Linien. Wähle ein Teil und tippe dann auf ein Feld. Mit Tastatur: 1–3, Pfeiltasten und Enter.',
         },
         modes: {
           kicker: 'Modi',
           title: 'Ein Feld, vier verschiedene Spiele.',
-          text: 'Im Endlosmodus jagst du deinen Rekord. Das Abenteuer hat 24 Level; jedes hat ein Linienziel, das du mit einer einzigen Ablage erreichst, und wer es im ersten Versuch schafft, bekommt drei Sterne, in höchstens drei Versuchen zwei. Das tägliche Rätsel wählst du im Kalender, vergangene Tage bleiben offen. Im Zeitmodus nimmst du eine Vorgabe oder stellst deine eigene Zeit ein. Endlos- und Zeitmodus lassen sich in den Einstellungen auch auf 9 × 9 oder 10 × 10 Felder umstellen.',
+          text: 'Im Endlosmodus jagst du deinen Rekord; am Ende kannst du eine Werbung ansehen und einmal weiterspielen. Das Abenteuer hat 24 Level; jedes hat ein Linienziel, das du mit einer einzigen Ablage erreichst, und wer es im ersten Versuch schafft, bekommt drei Sterne, in höchstens drei Versuchen zwei. Das tägliche Rätsel wählst du im Kalender, vergangene Tage bleiben offen; wer Tag für Tag löst, verlängert seine Serie. Im Zeitmodus nimmst du eine Vorgabe oder stellst deine eigene Zeit ein. Endlos- und Zeitmodus lassen sich in den Einstellungen auch auf 9 × 9 oder 10 × 10 Felder umstellen.',
           hint: 'Tippe auf einen Modus.',
         },
         versus: {
@@ -716,19 +716,19 @@ export const stories = {
         weapons: {
           kicker: 'İki silah',
           title: 'Seri top ve gecikmeli alan atışı, tek nişangâh.',
-          text: 'Ekranın ortasındaki sabit nişangâh iki silahın ortak hedefi; silah düğmesine dokunarak ikisi arasında geçilir. Mühimmat sınırsız. Seri top yaklaşık 20 atışta ısınır ve iki saniye kadar kilitlenir; ara verince soğur. Alan atışında üç hak var, sonuncusu daha güçlü; ardından sekiz saniyede dolar. Otomatik taret konvoyu destekler.',
+          text: 'Ekranın ortasındaki sabit nişangâh iki silahın ortak hedefi. Her silahın kendi düğmesi var: dokununca ateş eder, basılı tutunca ateşi sürdürür. Toplam mühimmat sınırı yok. Seri top yaklaşık 20 atışta ısınır ve iki saniye kadar kilitlenir; ara verince soğur. Alan atışında üç hak var, sonuncusu daha güçlü; ardından sekiz saniyede dolar. Otomatik taret konvoyu destekler.',
           hint: 'Sahneyi sürükle ya da ok tuşlarıyla bak; yaratığa dokun ya da silah düğmesine bas.',
         },
         upgrades: {
           kicker: 'Gelişim',
           title: 'Görevde kart seç, hangarda kalıcı güçlen.',
-          text: 'Seviye atlayınca üç kart kendiliğinden açılır ve biri seçilir. Her kart Sıradan, Nadir ya da Destansı çıkar; gücü ve süresi buna bağlıdır. Görev boyunca iki yenileme hakkı var. Altı kartın dördü yeniden seçilebilir, ikisi görevde bir kez alınır. Kartlar sorti bitince sıfırlanır. Zafer ya da en az beş yaratığın düşürüldüğü bir yenilgi hangara bir parça kazandırır; parçalar taretin dört kalıcı yükseltmesine harcanır.',
+          text: 'Seviye atlayınca üç kart kendiliğinden açılır ve biri seçilir. Her kart Sıradan, Nadir ya da Destansı çıkar; gücü ve süresi buna bağlıdır. Görev boyunca iki yenileme hakkı var. Altı kartın dördü yeniden seçilebilir, ikisi görevde bir kez alınır. Kartlar sorti bitince sıfırlanır. Zafer ya da en az beş yaratığın düşürüldüğü bir yenilgi hangara bir parça kazandırır; parçalar taretin dört kalıcı yükseltmesine harcanır. Yenilince aynı rotayı hemen, aynı ilk kart seçenekleriyle yeniden denersin; oyunu kapatırsan son dalganın başından devam edersin.',
           hint: 'Bir kart seç ya da yenile.',
         },
         story: {
           kicker: 'Hikâye',
           title: 'Japonya, Avrupa, Amerika.',
-          text: 'Subayın eşi, salgınla bağlantılı virüsü keşfeden araştırmacı. Kesik bir telsiz kaydı izini Tokyo’dan Avrupa’ya, oradan Boston’a götürür. Viyana, Prag ve Rotterdam’da her şehrin kendi görevi var; Prag ve Boston’da yolu iki evreli büyük bir mutant keser. Kayıp frekans rotasında Mio ve iki yakını Liman’daki bir çadırda yardım bekler; kurtarma süreli. Görevden önce Hikâye, Standart ya da Kâbus seçilir; düşman hızı, dayanıklılığı ve konvoyun aldığı hasar buna göre değişir. Boston’da iki telsiz kanalından birini seçersin; seçimin iki sondan birini açar. Konuşmalar Türkçe seslendirilir ve altyazıyla gösterilir.',
+          text: 'Subayın eşi, salgınla bağlantılı virüsü keşfeden araştırmacı. Kesik bir telsiz kaydı izini Tokyo’dan Avrupa’ya, oradan Boston’a götürür. Viyana, Prag ve Rotterdam’da her şehrin kendi görevi var; Prag ve Boston’da yolu iki evreli büyük bir mutant keser. Kayıp frekans rotasında Mio ve iki yakını Liman’daki bir çadırda yardım bekler; kurtarma süreli. Görevden önce Hikâye, Standart ya da Kâbus seçilir; düşman hızı, dayanıklılığı ve konvoyun aldığı hasar buna göre değişir. Boston’da iki telsiz kanalından birini seçersin; seçimin iki sondan birini açar. Konuşmalar Türkçe seslendirilir ve altyazıyla gösterilir; açılan telsiz kayıtlarını arşivden yeniden dinlersin.',
         },
       },
     },
@@ -750,19 +750,19 @@ export const stories = {
         weapons: {
           kicker: 'Two weapons',
           title: 'An autocannon and a delayed area strike, one crosshair.',
-          text: 'The fixed crosshair in the middle of the screen aims both weapons; tap a weapon button to switch between them. Ammunition is unlimited. The autocannon overheats after about 20 shots and locks for around two seconds; it cools when you ease off. The area strike has three shells, the last one stronger, and then takes eight seconds to reload. An automatic turret backs up the convoy.',
+          text: 'The fixed crosshair in the middle of the screen aims both weapons. Each has its own button: tap to fire, hold to keep firing. There is no overall ammunition limit. The autocannon overheats after about 20 shots and locks for around two seconds; it cools when you ease off. The area strike has three shells, the last one stronger, and then takes eight seconds to reload. An automatic turret backs up the convoy.',
           hint: 'Drag the scene or use the arrow keys to look; tap a creature or press a weapon.',
         },
         upgrades: {
           kicker: 'Progression',
           title: 'Pick cards on the mission, grow stronger in the hangar.',
-          text: 'Each level-up turns over three cards to choose from. Each card comes up Common, Rare, or Epic, which sets its strength and duration. You get two rerolls per mission. Four of the six cards can be picked again; the other two can be taken once per mission. Cards reset when the sortie ends. A win, or a loss with at least five creatures down, earns a part for the hangar, where parts buy four permanent turret upgrades.',
+          text: 'Each level-up turns over three cards to choose from. Each card comes up Common, Rare, or Epic, which sets its strength and duration. You get two rerolls per mission. Four of the six cards can be picked again; the other two can be taken once per mission. Cards reset when the sortie ends. A win, or a loss with at least five creatures down, earns a part for the hangar, where parts buy four permanent turret upgrades. After a loss, you can retry the route at once with the same first card choices, and if you close the game, you continue from the start of the last wave.',
           hint: 'Pick a card or reroll.',
         },
         story: {
           kicker: 'Story',
           title: 'Japan, Europe, America.',
-          text: 'The officer’s wife is the researcher who discovered the virus behind the outbreak. A broken radio recording leads her trail from Tokyo to Europe and on to Boston. Vienna, Prague, and Rotterdam each have a mission of their own, and in Prague and Boston a two-phase giant mutant blocks the road. On the Lost frequency route, Mio and two of her family wait for help in a tent at the Harbor, and the rescue is timed. Before a mission you pick Story, Standard, or Nightmare, which changes enemy speed, toughness, and the damage the convoy takes. In Boston you choose one of two radio channels, and your choice opens one of two endings. Dialogue is voiced in Turkish and shown as subtitles.',
+          text: 'The officer’s wife is the researcher who discovered the virus behind the outbreak. A broken radio recording leads her trail from Tokyo to Europe and on to Boston. Vienna, Prague, and Rotterdam each have a mission of their own, and in Prague and Boston a two-phase giant mutant blocks the road. On the Lost frequency route, Mio and two of her family wait for help in a tent at the Harbor, and the rescue is timed. Before a mission you pick Story, Standard, or Nightmare, which changes enemy speed, toughness, and the damage the convoy takes. In Boston you choose one of two radio channels, and your choice opens one of two endings. Dialogue is voiced in Turkish and shown as subtitles, and unlocked radio recordings can be replayed from an archive.',
         },
       },
     },
@@ -784,19 +784,19 @@ export const stories = {
         weapons: {
           kicker: 'Zwei Waffen',
           title: 'Maschinenkanone und verzögerter Flächenschlag, ein Fadenkreuz.',
-          text: 'Das feste Fadenkreuz in der Bildmitte ist das gemeinsame Ziel beider Waffen; per Tipp auf eine Waffentaste wechselst du zwischen ihnen. Die Munition ist unbegrenzt. Die Kanone überhitzt nach etwa 20 Schuss und sperrt rund zwei Sekunden; in Feuerpausen kühlt sie ab. Der Flächenschlag hat drei Schuss, der letzte ist stärker, danach lädt er acht Sekunden nach. Ein automatisches Geschütz unterstützt den Konvoi.',
+          text: 'Das feste Fadenkreuz in der Bildmitte ist das gemeinsame Ziel beider Waffen. Jede hat eine eigene Taste: Tippen feuert, Halten feuert weiter. Insgesamt ist die Munition nicht begrenzt. Die Kanone überhitzt nach etwa 20 Schuss und sperrt rund zwei Sekunden; in Feuerpausen kühlt sie ab. Der Flächenschlag hat drei Schuss, der letzte ist stärker, danach lädt er acht Sekunden nach. Ein automatisches Geschütz unterstützt den Konvoi.',
           hint: 'Ziehe die Szene oder nutze die Pfeiltasten; tippe auf eine Kreatur oder drücke eine Waffe.',
         },
         upgrades: {
           kicker: 'Fortschritt',
           title: 'Im Einsatz Karten wählen, im Hangar dauerhaft stärker werden.',
-          text: 'Bei jedem Levelaufstieg decken sich drei Karten von selbst auf. Jede ist Gewöhnlich, Selten oder Episch, das bestimmt Stärke und Dauer. Eine davon wählst du, pro Einsatz darf zweimal neu gezogen werden. Vier der sechs Karten lassen sich mehrfach wählen, zwei nur einmal pro Einsatz. Die Karten verfallen nach dem Einsatz. Ein Sieg oder eine Niederlage mit mindestens fünf erledigten Kreaturen bringt ein Teil für den Hangar; dort kaufen Teile vier dauerhafte Geschütz-Upgrades.',
+          text: 'Bei jedem Levelaufstieg decken sich drei Karten von selbst auf. Jede ist Gewöhnlich, Selten oder Episch, das bestimmt Stärke und Dauer. Eine davon wählst du, pro Einsatz darf zweimal neu gezogen werden. Vier der sechs Karten lassen sich mehrfach wählen, zwei nur einmal pro Einsatz. Die Karten verfallen nach dem Einsatz. Ein Sieg oder eine Niederlage mit mindestens fünf erledigten Kreaturen bringt ein Teil für den Hangar; dort kaufen Teile vier dauerhafte Geschütz-Upgrades. Nach einer Niederlage versuchst du die Route sofort erneut und bekommst zuerst dieselben Karten zur Auswahl; schließt du das Spiel, geht es am Anfang der letzten Welle weiter.',
           hint: 'Wähle eine Karte oder ziehe neu.',
         },
         story: {
           kicker: 'Geschichte',
           title: 'Japan, Europa, Amerika.',
-          text: 'Die Frau des Offiziers ist die Forscherin, die das Virus hinter der Seuche entdeckt hat. Eine abgebrochene Funkaufnahme führt ihre Spur von Tokio nach Europa und weiter nach Boston. Wien, Prag und Rotterdam haben jeweils einen eigenen Auftrag; in Prag und Boston versperrt ein zweiphasiger Riesenmutant den Weg. Auf der Route Verlorene Frequenz warten Mio und zwei Angehörige in einem Zelt am Hafen auf Hilfe; die Rettung läuft gegen die Zeit. Vor dem Einsatz wählst du Geschichte, Standard oder Albtraum; das ändert Tempo und Zähigkeit der Gegner und den Schaden, den der Konvoi nimmt. In Boston wählst du einen von zwei Funkkanälen, und deine Wahl öffnet eines von zwei Enden. Die Dialoge sind auf Türkisch vertont und werden als Untertitel gezeigt.',
+          text: 'Die Frau des Offiziers ist die Forscherin, die das Virus hinter der Seuche entdeckt hat. Eine abgebrochene Funkaufnahme führt ihre Spur von Tokio nach Europa und weiter nach Boston. Wien, Prag und Rotterdam haben jeweils einen eigenen Auftrag; in Prag und Boston versperrt ein zweiphasiger Riesenmutant den Weg. Auf der Route Verlorene Frequenz warten Mio und zwei Angehörige in einem Zelt am Hafen auf Hilfe; die Rettung läuft gegen die Zeit. Vor dem Einsatz wählst du Geschichte, Standard oder Albtraum; das ändert Tempo und Zähigkeit der Gegner und den Schaden, den der Konvoi nimmt. In Boston wählst du einen von zwei Funkkanälen, und deine Wahl öffnet eines von zwei Enden. Die Dialoge sind auf Türkisch vertont und werden als Untertitel gezeigt; freigeschaltete Funkaufnahmen kannst du im Archiv noch einmal anhören.',
         },
       },
     },
@@ -809,18 +809,18 @@ export const stories = {
       who: [
         ['Neden', 'Yalnız ihtiyacımız olanı taşıyan, her satırını bildiğimiz bir motor.'],
         ['Hedef', 'Mobil ve PC’de 2D, 2.5D ve 3D oyunlar.'],
-        ['Bugün', 'Temel katmanlar ve sahne editörü yazıldı; Windows’ta deneniyor.'],
+        ['Bugün', 'Temel katmanlar, sahne editörü ve 2D oyun araçları yazıldı; Windows’ta deneniyor.'],
       ],
       sections: {
         modules: {
           kicker: 'Bölümler',
           title: 'Temel katmanların hepsi yazıldı.',
-          text: 'Motor alttan üste katmanlar hâlinde kuruluyor. Sahne, fizik, ses, varlıklar, arayüz ve kayıt yazıldı; çizim katmanı artık ışıklı 3D mesh de çiziyor. Sahne editöründe hiyerarşi, özellikler paneli, 2D ve 3D sahne görünümü var. Sırada oyun yardımcıları, 2D animasyon, tilemap ve parçacıklar var; çevrimiçi çok oyunculu plan dışında.',
+          text: 'Motor alttan üste katmanlar hâlinde kuruluyor. Sahne, fizik, ses, varlıklar, arayüz ve kayıt yazıldı; çizim katmanı artık ışıklı 3D mesh de çiziyor. Sahne editöründe hiyerarşi, özellikler paneli, 2D ve 3D sahne görünümü var. Oyun yardımcıları, 2D animasyon, tilemap, parçacıklar, 2D kamera ve 2D ışık da eklendi. 3D iskelet animasyonu ve 3D fizik henüz yok; çevrimiçi çok oyunculu plan dışında.',
         },
         loop: {
           kicker: 'Oyun döngüsü',
           title: 'Oyun mantığı saniyede tam 60 adım atar.',
-          text: 'Ekran saniyede kaç kare çizerse çizsin, oyun mantığı sabit 1/60 saniyelik adımlarla ilerler. Aynı girdi her cihazda aynı sonucu verir. Oyun mantığı çizimden ayrı olduğu için testler oyunu ekran açmadan adım adım oynatır.',
+          text: 'Ekran saniyede kaç kare çizerse çizsin, oyun mantığı sabit 1/60 saniyelik adımlarla ilerler. Aynı girdi aynı sonucu verir. Oyun mantığı çizimden ayrı olduğu için testler oyunu ekran açmadan adım adım oynatır.',
           hint: 'Ekran hızını değiştir.',
         },
         resolution: {
@@ -843,18 +843,18 @@ export const stories = {
       who: [
         ['Why', 'An engine that carries only what we need, and that we know line by line.'],
         ['Goal', '2D, 2.5D, and 3D games for mobile and PC.'],
-        ['Today', 'The core layers and a scene editor are written; it’s being tested on Windows.'],
+        ['Today', 'The core layers, a scene editor, and the 2D game tools are written; it’s being tested on Windows.'],
       ],
       sections: {
         modules: {
           kicker: 'Modules',
           title: 'All the core layers are written.',
-          text: 'The engine is built bottom-up in layers. Scene, physics, audio, assets, UI, and saving are written; the render layer now draws lit 3D meshes too. The scene editor has a hierarchy, a properties panel, and 2D and 3D scene views. Next come gameplay helpers, 2D animation, tilemaps, and particles; online multiplayer is out of scope.',
+          text: 'The engine is built bottom-up in layers. Scene, physics, audio, assets, UI, and saving are written; the render layer now draws lit 3D meshes too. The scene editor has a hierarchy, a properties panel, and 2D and 3D scene views. Gameplay helpers, 2D animation, tilemaps, particles, a 2D camera, and 2D lights are in as well. 3D skeletal animation and 3D physics aren’t there yet; online multiplayer is out of scope.',
         },
         loop: {
           kicker: 'Game loop',
           title: 'Game logic takes exactly 60 steps a second.',
-          text: 'However many frames the screen draws, the game logic advances in fixed 1/60-second steps. The same input gives the same result on every device. Because logic is separate from rendering, tests play the game step by step without opening a window.',
+          text: 'However many frames the screen draws, the game logic advances in fixed 1/60-second steps. The same input gives the same result. Because logic is separate from rendering, tests play the game step by step without opening a window.',
           hint: 'Change the screen rate.',
         },
         resolution: {
@@ -877,18 +877,18 @@ export const stories = {
       who: [
         ['Warum', 'Eine Engine, die nur enthält, was wir brauchen, und die wir Zeile für Zeile kennen.'],
         ['Ziel', '2D-, 2.5D- und 3D-Spiele für Mobilgeräte und PC.'],
-        ['Heute', 'Die Grundschichten und ein Szeneneditor sind geschrieben; getestet wird unter Windows.'],
+        ['Heute', 'Die Grundschichten, ein Szeneneditor und die 2D-Spielwerkzeuge sind geschrieben; getestet wird unter Windows.'],
       ],
       sections: {
         modules: {
           kicker: 'Module',
           title: 'Alle Grundschichten sind geschrieben.',
-          text: 'Die Engine entsteht Schicht für Schicht von unten nach oben. Szene, Physik, Audio, Assets, Oberfläche und Speichern sind geschrieben; die Render-Schicht zeichnet jetzt auch beleuchtete 3D-Meshes. Der Szeneneditor hat eine Hierarchie, ein Eigenschaftenfenster und 2D- und 3D-Szenenansichten. Als Nächstes kommen Gameplay-Helfer, 2D-Animation, Tilemaps und Partikel; Online-Mehrspieler ist nicht geplant.',
+          text: 'Die Engine entsteht Schicht für Schicht von unten nach oben. Szene, Physik, Audio, Assets, Oberfläche und Speichern sind geschrieben; die Render-Schicht zeichnet jetzt auch beleuchtete 3D-Meshes. Der Szeneneditor hat eine Hierarchie, ein Eigenschaftenfenster und 2D- und 3D-Szenenansichten. Auch Gameplay-Helfer, 2D-Animation, Tilemaps, Partikel, eine 2D-Kamera und 2D-Licht sind dabei. 3D-Skelettanimation und 3D-Physik fehlen noch; Online-Mehrspieler ist nicht geplant.',
         },
         loop: {
           kicker: 'Spielschleife',
           title: 'Die Spiellogik macht genau 60 Schritte pro Sekunde.',
-          text: 'Egal, wie viele Bilder der Bildschirm zeichnet: Die Logik läuft in festen Schritten von 1/60 Sekunde. Gleiche Eingabe ergibt auf jedem Gerät dasselbe Ergebnis. Weil Logik und Darstellung getrennt sind, spielen Tests das Spiel Schritt für Schritt ohne Fenster durch.',
+          text: 'Egal, wie viele Bilder der Bildschirm zeichnet: Die Logik läuft in festen Schritten von 1/60 Sekunde. Gleiche Eingabe ergibt dasselbe Ergebnis. Weil Logik und Darstellung getrennt sind, spielen Tests das Spiel Schritt für Schritt ohne Fenster durch.',
           hint: 'Ändere die Bildrate.',
         },
         resolution: {

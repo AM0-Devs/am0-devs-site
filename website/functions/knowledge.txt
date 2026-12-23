@@ -8,11 +8,11 @@ Ana sayfa [[ana-sayfa]], Oyunlar [[oyunlar]], Uygulamalar [[uygulamalar]], Hakk�
 
 # Ürünler
 Test başvurusu: iletişim sayfasındaki formdan "Test katılımı" konusu seçilir. Talebini inceleriz. Kabul edilirse Google Play hesabın test kullanıcısı olarak eklenir.
-Uygulama ve oyunlar şu an yalnız Android içindir; iPhone, iPad, bilgisayar ya da web sürümü duyurulmadı.
-Çıkmış uygulamalar: TiltMatch, OkulNet. Henüz çıkmamış: ResVasyon, Sprout.
-Çıkmış oyunlar: yok. Henüz çıkmamış: Block Splash, Last Hope.
+Uygulamalar, Block Splash ve Last Hope yalnız Android içindir; iPhone, iPad, bilgisayar ya da web sürümü duyurulmadı. Öteki oyunların platformu biliniyorsa kendi maddesinde yazar.
+Çıkmış uygulamalar: TiltMatch, OkulNet. Henüz çıkmamış: ResVasyon, Sprout, Optik Net, Solma.
+Çıkmış oyunlar: yok. Henüz çıkmamış: Block Splash, Last Hope, Katabasis, Bug Survivor.
 Çıkmış oyun motoru: yok. Henüz çıkmamış: AM0 Engine.
-Bilgi yok, ekip yanıtlar: dışarıya iş yapma ve ücreti, staj ve iş başvurusu, iş birliği, bağış, hediyelik ürün, ön sipariş, kullanıcı ve okul sayısı, OkulNet’in okula maliyeti, OkulNet’te not ve karne, ResVasyon’da kapora ve gelmeyenden ücret alınıp alınmadığı, bir hatanın bilinip bilinmediği, güvenlik açığı bildirene ödül verilip verilmediği.
+Bilgi yok, ekip yanıtlar: dışarıya iş yapma ve ücreti, staj ve iş başvurusu, iş birliği, bağış, hediyelik ürün, ön sipariş, kullanıcı ve okul sayısı, OkulNet’in okula maliyeti, OkulNet’te not ve karne, hangi üyenin hangi ürüne çalıştığı, ResVasyon’da kapora ve gelmeyenden ücret alınıp alınmadığı, bir hatanın bilinip bilinmediği, güvenlik açığı bildirene ödül verilip verilmediği.
 TiltMatch ve OkulNet oyun değil, uygulamadır.
 ## TiltMatch (uygulama) [[tiltmatch]]
 Google Play’de yayında, test başvurusu açık. Sürüm: 1.2.0. Google AdMob reklamları gösterir. Tek seferlik uygulama içi satın alımlar var. İndirmesi ücretsiz. Teknoloji: Flutter, Dart, Android.
@@ -21,13 +21,15 @@ Tavla, satranç ve masa oyunları için oyun saati. Oyun masada gerçek taşlarl
 - Tavla: Hızlı, Normal ve Uzun ayarlar, USBGF turnuva süreleri, maç skoru, katlama küpü, Crawford kuralı ve atılan zarı geleneksel adıyla seslendiren dijital zar. Her hamlede önce gecikme süresi işler.
 - Satranç: Fischer artışı, Bronstein, ABD gecikmesi ya da Hibrit seçersin. FIDE’nin 90′ + 30″ gibi çok aşamalı süreleri de kurulur.
 - Okey ve domino: 2–4 oyuncu, her birinin süresi ve puanı ayrı; burada eğim çalışmaz, sıra dokununca geçer. Skora dokunup serbest puan yazarsın, kaçıncı elde olduğunuz görünür.
+- Oyunculara farklı başlangıç süresi verebilirsin. Uygulama kapanırsa maç duraklatılmış olarak geri gelir; duraklatınca süreleri 30 saniyelik adımlarla düzeltirsin.
 - Sesli geri sayım ayarlardan açılır; alarm Kapalı, Normal ya da Güçlü olur. Maç geçmişi ve kazanma oranları telefonda kalır. 11 dil var, Arapça ve Farsça dahil.
 - Ücretsiz planda reklamlı satranç saati var. Tek seferlik Premium tavla dahil bütün oyunları açar ve reklamları kaldırır; fiyatını uygulamada görürsün. Turnuva planında organizatör cihaz paketi alır, oyuncular kodla katılır.
-- Premium aldığı hâlde reklam gören ya da iade isteyen, iletişim sayfasından Destek konusuyla yazar; koşullar Satın alma ve iade belgesindedir.
+- Premium aldığı hâlde reklam gören, iletişim sayfasından Destek konusuyla yazar. İade önce Google Play’den istenir; Satın alma ve iade belgesi yalnız Turnuva paketlerini anlatır.
 - Hesap gerekmez. Android 7.0 ve üstü.
 Belgeler: Gizlilik politikası [[tiltmatch-privacy]], Gizlilik bildirimi (taslak) [[tiltmatch-privacynotice]], Satın alma ve iade (taslak) [[tiltmatch-purchaserefund]], Hesap ve veri silme (taslak) [[tiltmatch-deletion]]
 ## OkulNet (uygulama) [[okulnet]]
 Google Play’de yayında, test başvurusu açık. Sürüm: 2.0.0. Reklam ve uygulama içi satın alma yok. İndirmesi ücretsiz. Teknoloji: Flutter, Dart, Firebase, Android.
+Geçici durum: OkulNet’e şu an giriş yapılamıyor; giriş sistemini yeniliyoruz. (EN: You can’t sign in to OkulNet right now; we’re rebuilding the sign-in system. DE: Die Anmeldung bei OkulNet ist gerade nicht möglich; wir bauen sie neu.) Bitiş tarihi açıklanmadı. Uygulamayı kullanmak, indirmek ya da giriş yapmak isteyene bunu tek cümleyle söyle, sorusunu da yanıtla.
 Okulun duyuruları, ders programı, yoklaması ve veli randevuları tek uygulamada; herkes rolüne göre ekran görür.
 - Hesap: Okulun OkulNet kullanıyorsa sana verilen kodla ya da QR kartla hesabını kendin açar, kullanıcı adını ve şifreni kendin belirlersin. Kod 3 gün geçerlidir; süresi dolarsa ya da şifreni unutursan okul yönetiminden yeni kod istersin. Dışarıdan kayıt yok. Veli, kodunu okuldan, çocuğundan ya da çocuğun öteki velisinden alır ve bütün çocuklarını tek hesaba ekler.
 - Duyurular: Öğretmen ya da yönetici yazar; herkese, öğrencilere ya da velilere; tüm okula, bir sınıf düzeyine ya da bir şubeye gönderir. Resim, dosya ve anket eklenir, önemlisi en üste sabitlenir. 30 gün sonra silinir; yalnız yazan kişinin saklamayı seçtikleri kalır.
@@ -40,8 +42,8 @@ Belgeler: Gizlilik politikası [[okulnet-privacy]], Gizlilik bildirimi (taslak) 
 ## ResVasyon (uygulama) [[resvasyon]]
 Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 1.0.0. Reklam eklenmesi planlanıyor. Fiyat: açıklanmadı. Teknoloji: Flutter, Dart, Firebase.
 Restoranda masa, berberde ve güzellik salonunda randevu ayırtma uygulaması. İşletmeler başvurur, onaylanınca listede görünür.
-- Restoran: Tarih, saat ve kişi sayısını seçersin; uygulama kişi sayısına uyan en küçük boş masayı atar, masayı sen seçemezsin.
-- Berber ve salon: Önce hizmeti, sonra ustayı seçersin; yalnız hizmetin süresine uyan saatler açık kalır.
+- Restoran: Tarih, saat ve kişi sayısını seçersin; uygulama kişi sayısına uyan en küçük boş masayı 90 dakikalığına atar, masayı sen seçemezsin.
+- Berber ve salon: Önce hizmeti, sonra ustayı seçersin; işletmenin çalışma saatlerine, ustanın dolu randevularına ve hizmetin süresine uyan saatler açık kalır.
 - Mekânların menüsü ya da hizmetleri, puanı ve yorumları görünür; yorumu yalnız o mekânda randevusu tamamlanmış müşteri yazar. Puana göre sıralama ve favoriler var.
 - Yaklaşan rezervasyonu iptal edebilirsin. Randevuya yaklaşık iki saat kala hatırlatma gelir. İşletmede QR kartını gösterirsin.
 - Gerçek rezervasyon için hesap ve internet gerekir. Hesapsız deneme modu yalnız örnek işletmelerle çalışır, gerçek yer ayırtmaz.
@@ -52,37 +54,80 @@ Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 
 Alışkanlık takip uygulaması: her alışkanlığın bir saksı bitkisi. Tamamladıkça büyür, kaçırırsan solar, yeniden tamamlayınca toparlanır.
 - Bitkiler: gül, ayçiçeği, elma ağacı, kaktüs. Puan 0’dan 100’e çıkarken bitki beş evreden geçer.
 - Puan: Günlük tamamlama 4, haftalık tamamlama 15 puan. Seri sürdükçe büyüme her dönem %10 hızlanır, en fazla iki katına çıkar.
-- Kaçırma: Bir gün ya da hafta kaçırırsan seri sıfırlanır ama puan düşmez; üst üste ikincide puan da düşer. Günlük alışkanlığı üst üste üç gün, haftalığı iki hafta kaçırırsan bitki solar. Tatilde alışkanlığı duraklatırsın, seri bozulmaz.
+- Kaçırma: Bir gün ya da hafta kaçırırsan seri sıfırlanır ama puan düşmez; üst üste ikincide puan da düşer. Günlük alışkanlığı üst üste üç gün, haftalığı iki hafta kaçırırsan bitki solar. Tatilde alışkanlığı duraklatırsın; seri bozulmaz, hatırlatma da gelmez.
 - Geçmiş takviminden eski bir günü sonradan düzeltebilirsin; puan ve seri yeniden hesaplanır.
 - İstatistik: son 7 ve 30 gün, haftalık oran, en uzun seri, toplam sulama. Her alışkanlığa ayrı saatte hatırlatma.
 - İnternetsiz çalışır. Hesap, sunucu ve bulut eşitlemesi yok; kayıtlar telefonda durur. Telefon değiştirirsen bahçeni yedek dosyasıyla yeni telefona taşırsın. Bahçeni sıfırlarsan bunu geri alabilirsin. Bizde veri olmadığı için veri silme belgesi de yok.
 - Türkçe ve İngilizce.
 Belgeler: Gizlilik politikası [[sprout-privacy]], Kullanım koşulları [[sprout-terms]]
+## Optik Net (uygulama) [[optik-net]]
+Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Çıkış tarihi açıklanmadı, yılı da belli değil. Sürüm: 0.33. Reklam ve uygulama içi satın alma yok. Fiyat: açıklanmadı. Teknoloji: Kotlin, Android, Kotlin Multiplatform, ML Kit.
+TYT, AYT ve LGS deneme kâğıtlarını okuyup net hesaplayan, her öğrenciye karne hazırlayan öğretmen uygulaması. Arayüzü Türkçe, Android 9 ve üstü.
+- Net: TYT ve AYT’de 4, LGS’de 3 yanlış bir doğruyu götürür. Çift işaret yanlış sayılır, iptal edilen soru sayılmaz.
+- Okutma: Önce A, B, C ya da D kitapçığının cevap anahtarını fotoğraftan, PDF’ten ya da elle eklersin. Sonra kâğıdı kamerayla taratır ya da fotoğrafını seçersin. Uygulama okuyamadığı soruyu tahmin etmez, sana sorar; doğruluk oranı açıklanmadı.
+- Toplu aktarma: Çok sayfalı PDF, görüntüler, tarama klasörü ya da optik okuyucunun TXT, DAT, CSV dosyası; sorunsuz okunan A ve B kitapçıkları kaydedilir, kalan tarama sayfalarını sen kontrol edersin.
+- LGS’nin sözel ve sayısal kâğıtları öğrenci numarasıyla birleşir. Excel ya da CSV sınıf listesi yüklersen kâğıtta eksik kalan ad, sınıf ve şube numaradan tamamlanır.
+- Sonuçlar: Sıralama, soru ve şube analizi, öğrenci gelişimi, 100–500 arası tahmini puan. Puan resmî sonuç değildir.
+- Raporlar: Her öğrenciye tek sayfa A4 karne (PDF); sonuç listesi Excel ve PDF.
+- Hesap gerekmez, öğrenci kayıtları telefonda durur. Uygulamayı silersen kayıtlar da silinir; uygulama içinde yedek alma yok.
+Belgeler: Gizlilik politikası [[optik-net-privacy]]
+## Solma (uygulama) [[solma]]
+Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Çıkış tarihi açıklanmadı, yılı da belli değil. Sürüm: 0.3.0. Reklam ve uygulama içi satın alma yok. Fiyat: açıklanmadı. Teknoloji: Kotlin, Android, App Widgets, Firebase.
+Ana ekranında yaşayan piksel bir çiçek. Gerçek hava durumuna bakıp her gün sulamaya ya da bırakmaya karar verirsin; akşam çiçek büyür ya da ölür. Android widget’ı ve uygulaması var.
+- Kural: Hava güneşli, bulutlu, karlı ya da çok sıcaksa sula, yoksa çiçek kurur. Yağmur ya da fırtına varsa sulama, yoksa boğulur. Günde en fazla bir kez sularsın, geri alamazsın.
+- Hava, çiçeğin şehrinin gerçek tahmininden gelir; alınamazsa gün normal sayılır. Konum izni istenmez.
+- Sonuç şehrin saatiyle 21.00’de belli olur: büyürse seri uzar, ölürse seri biter, rekor kalır. Seri başlamadan yapılan ilk hata affedilir.
+- Sulama: Widget’taki kabı çiçeğin üstüne sürükleyip 1,2 saniye tutarsın ya da uygulamada Sula’ya basarsın.
+- Arkadaşlarla: 6 karakterlik kodla en fazla 10 kişi aynı çiçeğe bakar. Normal günde bir kişi yeter, ikincisi boğar; çok sıcakta tam iki kişi gerekir. Kimin suladığını uygulama söylemez. Ortak çiçek internet ister, Firebase’de durur.
+- Görünüm: 6 çiçek, 6 saksı, 4 kap, 8 arka plan, 7 çerçeve.
+- Hesap gerekmez. Bildirim yok. Yalnız Türkçe. Android 8.0 ve üstü.
 ## Block Splash (oyun) [[block-splash]]
 Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 1.14.0. Google AdMob reklamları gösterir. Uygulama içi satın alma planlanıyor. Fiyat: açıklanmadı. Teknoloji: Godot 4, GDScript, Android.
-8 × 8 tahtaya blok yerleştirdiğin bulmaca oyunu. Tepside üç parça gelir; dolan satır ve sütunlar temizlenir, aynı hamlede birden fazlası kombo yapar. Hiçbir parça sığmazsa oyun biter.
+8 × 8 tahtaya blok yerleştirdiğin bulmaca oyunu. Tepside üç parça gelir; dolan satır ve sütunlar temizlenir. Aynı hamlede birkaç çizgi ya da art arda hamlelerde çizgi temizlersen kombo büyür. Sonsuz’da hiçbir parça sığmazsa oyun biter; Zamana Karşı ve iki kişilik maçta tahta yenilenir, puanın kalır.
 - Modlar: Sonsuz (rekor; yarım kalan oyununa devam edersin), Macera (24 bölüm; çizgi hedefini tek tepsiyle tamamlarsın), Günlük bulmaca (takvimden, geçmiş günler de açık), Zamana Karşı (hazır süre ya da kendi süren) ve iki kişilik maç. Sonsuz ve Zamana Karşı 9 × 9 ya da 10 × 10 tahtayla da oynanır.
 - Macera yıldızları: Bölümü ilk denemede geçersen üç, ikinci ya da üçüncü denemede iki, daha sonra bir yıldız alırsın.
 - İki kişilik maç: Biri oda kurup süreyi seçer, öteki oda kodunu yazar. İki telefon aynı Wi-Fi ya da hotspot’ta olmalı; uzaktaki biriyle internet üzerinden maç yok.
-- Hesap gerekmez, bütün modlar internetsiz oynanır. Reklam oyun sırasında değil, oyun bitince çıkar.
-- Temalar: Gece, Orman, Şafak, Banyo. Kendi fotoğrafını seçersen tahtanın dolu karelerinde görünür. Renk körlüğü desenleri, ses ve titreşim ayarları var. Dil: Türkçe.
+- Hesap gerekmez, bütün modlar internetsiz oynanır. Reklam oyun sırasında değil, Sonsuz ve Zamana Karşı’da bitirdiğin iki oyunda bir çıkar; Macera, Günlük bulmaca ve iki kişilik maçta reklam yok. Biten Sonsuz oyununa istersen reklam izleyip bir kez devam edersin.
+- Temalar: Gece, Orman, Şafak, Banyo. Kendi fotoğrafını seçersen tahtanın dolu karelerinde görünür, arka plan olmaz. Renk körlüğü desenleri, ses ve titreşim ayarları var. Dil: Türkçe.
 Belgeler: Gizlilik politikası [[block-splash-privacy]]
 ## Last Hope (oyun) [[last-hope]]
 Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 0.6.0-on19. Reklam ve uygulama içi satın alma planlanıyor. Fiyat: açıklanmadı. Teknoloji: Unreal Engine 5, C++, Android.
 Salgın sonrası bir dünyada, hayatta kalanları taşıyan zırhlı konvoyu savaş uçağıyla havadan korursun.
-- Silahlar: İki silah arasında düğmeyle geçersin, mühimmat sınırsız. Seri top yaklaşık 20 atışta ısınıp iki saniye kadar kilitlenir, ara verince soğur. Alan atışında üç hak var, sekiz saniyede dolar. Otomatik taret konvoyu destekler.
+- Silahlar: Silah değiştirme düğmesi yok; iki silahın da kendi düğmesi var. Kullanmak istediğinin düğmesine dokununca ateş eder, basılı tutunca sürdürür. Toplam mühimmat sınırı yok. Seri top yaklaşık 20 atışta ısınıp iki saniye kadar kilitlenir, ara verince soğur. Alan atışında üç hak var; bitince sekiz saniyede yeniden dolar. Otomatik taret konvoyu destekler.
 - Düşmanlar: yürüyenler, hızlı mutantlar, zincirleme patlayan Şişkin, zırhlı Kabuklu; Prag ve Boston’da iki evreli büyük bir mutant. İlk rota Tokyo’da üç dalga gelir (15, 25 ve 35 yaratık).
 - Kartlar: Seviye atlayınca üç karttan birini seçersin (Sıradan, Nadir, Destansı). Görev boyunca iki yenileme hakkın var. Görev bitince kartlar sıfırlanır.
+- Yenilince aynı rotayı hemen, aynı ilk kart seçenekleriyle yeniden denersin. Oyunu kapatırsan son dalganın başından devam edersin.
 - Kalıcı güçlenme: Kazanınca bir parça alırsın; kaybetsen de en az beş yaratık düşürdüysen yine alırsın. Parçalarla taretin dört kalıcı yükseltmesini alırsın.
 - Zorluk: Hikâye, Standart, Kâbus; düşman hızını, dayanıklılığını ve konvoyun aldığı hasarı değiştirir.
 - Hikâye: Virüsü keşfeden araştırmacı eşinin izini Tokyo’dan Viyana, Prag ve Rotterdam’a, oradan Boston’a sürersin. Tokyo’daki Kayıp frekans rotasında Mio ve iki yakınını süre bitmeden kurtarırsın.
 - İki farklı son var; hangisinin geleceğini Boston’da seçtiğin telsiz kanalı belirler.
 - Dil: Konuşmalar ve altyazı yalnız Türkçe, İngilizcesi yok.
 Belgeler: Gizlilik politikası (taslak) [[last-hope-privacy]]
+## Katabasis (oyun) [[katabasis]]
+Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Çıkış tarihi açıklanmadı, yılı da belli değil. Sürüm: 1.0. Reklam ve uygulama içi satın alma yok. Fiyat: açıklanmadı. Teknoloji: JavaScript, WebGL2, Web Audio, Electron.
+Yunan mitolojisinin yeraltında geçen bir hayatta kalma oyunu. Silahların kendiliğinden saldırır; sen yürür, atılır, kart seçer ve tanrını çağırırsın.
+- Koşu: 3, 6, 9 ve 12. dakikalarda boss gelir, sonuncusu hep Ölüm’dür (Thanatos). Onu yenince kazanırsın, istersen sonsuz modda sürdürürsün. Yedi boss, 13 düşman türü ve dört bölge var.
+- Kahramanlar: Aster, Ione, Damon ve Nyssa. Her birinin kendi silahı, özelliği, atılması ve tanrı çağrısı var.
+- Seviye: Taş toplayıp seviye atlayınca üç karttan birini seçersin. En çok 6 silah ve 6 hediye taşırsın.
+- Evrim: Silahı 8. seviyeye çıkarır, eşi olan hediyeyi taşır ve sandık açarsan silah evrimleşir. 16 evrim ve altı ikili evrim var.
+- Hikâye ve güçler: 11 sahne koşudan koşuya açılır. Koşularda toplanan obolle sekiz kalıcı güç alınır; 1.0’da sınırsız obol açık gelir, Ayarlar’dan kapanır.
+- Cihaz: Tarayıcıda, Linux masaüstünde ve Android 8 ya da üstü telefonlarda çalışır; klavye, oyun kolu ve dokunmatik desteklenir. iOS, Windows ve macOS sürümü yok. Herkese açık oynama ya da indirme bağlantısı henüz yok.
+- Arayüz ve altyazı yalnız Türkçe. Hesap istemez, ilerlemen cihazda durur.
+## Bug Survivor (oyun) [[bug-survivor]]
+Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Çıkış tarihi açıklanmadı, yılı da belli değil. Sürüm: 0.4. Reklam ve uygulama içi satın alma yok. Fiyat: açıklanmadı. Teknoloji: Godot 4.8, GDScript, Windows, Android.
+Bilgisayar masaüstünde geçen, üstten görünen hayatta kalma oyunu. Küçük bir yapay zekâ botuyla üstüne gelen yazılım böceklerine karşı 10 dakika dayanırsın. Botu sen yürütürsün, araçları kendiliğinden ateş eder. Ezdiğin böceklerden düşen fix’leri toplayıp seviye atlarsın.
+- Tur: 10 dakika. 3:00, 6:00 ve 9:00’da boss, süre dolunca final boss’u gelir; onu yenince kazanırsın. Hackathon haritasında tur 5 dakika, boss’lar 1:30, 3:00 ve 4:30’da gelir.
+- Haritalar (EN maps, DE Karten): Main Branch, Legacy Codebase, Production Server, Hackathon; ilki açık, ötekiler görevle açılır. Her birinin giderek zorlaşan beş sürümü var.
+- Yükseltme: Seviye atlayınca üç seçenekten birini alırsın. 14 araç, 8 pasif, 12 eşya. Başta 4 araç yuvan var, eğitimle artar. 5. seviyedeki araç evrimleşir; doğru iki araç REFACTOR ile birleşir (7 tarif).
+- Böcekler: 10 tür; bölünen Copy-Paste, şişen Memory Leak, çift gelen Race Condition, ışınlanan Heisenbug gibi.
+- Modeller: Base (dengeli), Mini (hızlı, kırılgan), Large (dayanıklı), Coder (Regex ile başlar).
+- Kalıcı ilerleme: Kaybetsen de DATA kazanır, eğitime harcarsın. 19 görev yeni araç, model, harita ve benzeri şeyler açar.
+- Günlük meydan okuma ve sonsuz mod var. Liderlik tablosu, çok oyunculu mod ve bulut kaydı yok; kayıt cihazında durur.
+- Windows ve Android için geliştiriliyor, iPhone sürümü duyurulmadı. Hesap ve internet gerekmez. Klavye, gamepad, dokunmatik. Diller: Türkçe, İngilizce, Almanca, İspanyolca.
 ## AM0 Engine (oyun motoru) [[am0-engine]]
 Henüz çıkmadı, geliştiriliyor; test başvurusu kapalı. Tahmini çıkış: 2027. Sürüm: 0.1.0. Reklam ve uygulama içi satın alma yok. Fiyat: açıklanmadı. Teknoloji: C++20, SDL3, Android, PC.
 Gelecek 2D, 2.5D ve 3D oyunlarımız için C++20 ve SDL3 ile sıfırdan yazdığımız oyun motoru; hedef mobil ve PC.
-- Yazılanlar: sahne, fizik, ses, varlıklar, arayüz, kayıt, ışıklı 3D çizim ve sahne editörü. Sırada: oyun yardımcıları, 2D animasyon, tilemap, parçacıklar. Çevrimiçi çok oyunculu planlanmıyor.
+- Yazılanlar: sahne, fizik, ses, varlıklar, arayüz, kayıt, ışıklı 3D çizim, sahne editörü, oyun yardımcıları, 2D animasyon, tilemap, parçacıklar, 2D kamera ve 2D ışık. 3D iskelet animasyonu ve 3D fizik henüz yok. Çevrimiçi çok oyunculu planlanmıyor.
 - Oyun mantığı sabit 1/60 saniyelik adımlarla ilerler; aynı girdi aynı sonucu verir. Görüntü her ekrana ölçeklenir.
 - Örnek oyunlar motoru sınamak içindir, indirilemez: Yıldız Avı (3 can; yıldız 1 puan getirir, meteor bir can götürür), Kutu Kulesi (vinçten sandık bırakıp kule kurma) ve Küp Koşusu (üç şeritli 3D koşu).
 Belgeler: Gizlilik bildirimi (taslak) [[am0-engine-privacynotice]]

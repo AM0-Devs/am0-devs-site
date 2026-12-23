@@ -20,7 +20,7 @@
   <meta property="og:image" content="https://am0-devs-site.web.app/brand/og.png">
   <link rel="icon" href="../../../brand/am0-mark.svg" type="image/svg+xml">
   <link rel="preload" href="../../../brand/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../../brand.css?v=24f69493db">
+  <link rel="stylesheet" href="../../../brand.css?v=2398739886">
   <script defer src="../../../brand/site.js?v=1f8554e330"></script>
   <script defer src="../../../brand/a11y.js?v=44104dcc1b"></script>
   <script defer src="../../../brand/verify.js?v=5294f3df5d"></script>
@@ -76,7 +76,7 @@
           <div class="actions"><a class="link-arrow" href="#status">Stand der Entwicklung<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
         </div>
         <div class="p-hero-media"><div class="engine-stack" data-depth>
-        <div class="engine-scene"><ol class="engine-layers" aria-label="Module der AM0 Engine"><li class="engine-layer is-done" style="--i:0">core · platform<span class="sr-only"> (Geschrieben)</span></li><li class="engine-layer is-done" style="--i:1">render<span class="sr-only"> (Geschrieben)</span></li><li class="engine-layer is-done" style="--i:2">scene · physics · audio<span class="sr-only"> (Geschrieben)</span></li><li class="engine-layer is-done" style="--i:3">assets · ui · save · editor<span class="sr-only"> (Geschrieben)</span></li><li class="engine-layer is-next" style="--i:4">net · tools<span class="sr-only"> (Als Nächstes)</span></li></ol></div>
+        <div class="engine-scene"><ol class="engine-layers" aria-label="Module der AM0 Engine"><li class="engine-layer is-done" style="--i:0">core · platform · render<span class="sr-only"> (Geschrieben)</span></li><li class="engine-layer is-done" style="--i:1">scene · physics · audio<span class="sr-only"> (Geschrieben)</span></li><li class="engine-layer is-done" style="--i:2">assets · ui · save · editor<span class="sr-only"> (Geschrieben)</span></li><li class="engine-layer is-done" style="--i:3">gameplay · 2D<span class="sr-only"> (Geschrieben)</span></li><li class="engine-layer is-next" style="--i:4">tools<span class="sr-only"> (Als Nächstes)</span></li></ol></div>
         <p class="engine-legend" aria-hidden="true"><span class="is-done">Geschrieben</span><span class="is-next">Als Nächstes</span></p>
       </div></div>
       </div>
@@ -88,18 +88,18 @@
       </div>
       <div class="p-who">
         <h3 class="p-kicker">Auf einen Blick</h3>
-        <ul><li style="--i:0"><b>Warum</b><span>Eine Engine, die nur enthält, was wir brauchen, und die wir Zeile für Zeile kennen.</span></li><li style="--i:1"><b>Ziel</b><span>2D-, 2.5D- und 3D-Spiele für Mobilgeräte und PC.</span></li><li style="--i:2"><b>Heute</b><span>Die Grundschichten und ein Szeneneditor sind geschrieben; getestet wird unter Windows.</span></li></ul>
+        <ul><li style="--i:0"><b>Warum</b><span>Eine Engine, die nur enthält, was wir brauchen, und die wir Zeile für Zeile kennen.</span></li><li style="--i:1"><b>Ziel</b><span>2D-, 2.5D- und 3D-Spiele für Mobilgeräte und PC.</span></li><li style="--i:2"><b>Heute</b><span>Die Grundschichten, ein Szeneneditor und die 2D-Spielwerkzeuge sind geschrieben; getestet wird unter Windows.</span></li></ul>
       </div>
     </section>
     <section class="p-sec p-split container p-sec-grid reveal" id="modules" aria-labelledby="s-modules">
-      <div class="p-copy"><p class="p-kicker">Module</p><h2 id="s-modules">Alle Grundschichten sind geschrieben.</h2><p class="p-text">Die Engine entsteht Schicht für Schicht von unten nach oben. Szene, Physik, Audio, Assets, Oberfläche und Speichern sind geschrieben; die Render-Schicht zeichnet jetzt auch beleuchtete 3D-Meshes. Der Szeneneditor hat eine Hierarchie, ein Eigenschaftenfenster und 2D- und 3D-Szenenansichten. Als Nächstes kommen Gameplay-Helfer, 2D-Animation, Tilemaps und Partikel; Online-Mehrspieler ist nicht geplant.</p></div>
+      <div class="p-copy"><p class="p-kicker">Module</p><h2 id="s-modules">Alle Grundschichten sind geschrieben.</h2><p class="p-text">Die Engine entsteht Schicht für Schicht von unten nach oben. Szene, Physik, Audio, Assets, Oberfläche und Speichern sind geschrieben; die Render-Schicht zeichnet jetzt auch beleuchtete 3D-Meshes. Der Szeneneditor hat eine Hierarchie, ein Eigenschaftenfenster und 2D- und 3D-Szenenansichten. Auch Gameplay-Helfer, 2D-Animation, Tilemaps, Partikel, eine 2D-Kamera und 2D-Licht sind dabei. 3D-Skelettanimation und 3D-Physik fehlen noch; Online-Mehrspieler ist nicht geplant.</p></div>
         <div class="p-visual"><div class="em">
-        <ol class="em-done"><li style="--i:0"><b>core</b><span>Logging, Vektoren, Rechtecke, Farben, Zufallszahlen mit Seed</span></li><li style="--i:0"><b>platform</b><span>Fenster, feste 60-Hz-Schleife; Tastatur, Maus, Gamepad und Multitouch</span></li><li style="--i:0"><b>render</b><span>Logische Auflösung; 2D, 2.5D und beleuchtete 3D-Meshes; SDL_GPU-Backend</span></li><li style="--i:1"><b>scene</b><span>ECS und Szenendateien</span></li><li style="--i:1"><b>physics</b><span>Box2D</span></li><li style="--i:1"><b>audio</b><span>Soundmixer mit miniaudio</span></li><li style="--i:1"><b>assets</b><span>PNG, OBJ und Atlanten laden</span></li><li style="--i:2"><b>ui</b><span>Oberfläche</span></li><li style="--i:2"><b>save</b><span>Speichern</span></li><li style="--i:2"><b>editor</b><span>Szeneneditor</span></li></ol>
+        <ol class="em-done"><li style="--i:0"><b>core</b><span>Logging, Vektoren, Rechtecke, Farben, Zufallszahlen mit Seed</span></li><li style="--i:0"><b>platform</b><span>Fenster, feste 60-Hz-Schleife; Tastatur, Maus, Gamepad und Multitouch</span></li><li style="--i:0"><b>render</b><span>Logische Auflösung; 2D, 2.5D und beleuchtete 3D-Meshes; SDL_GPU-Backend</span></li><li style="--i:1"><b>scene</b><span>ECS und Szenendateien</span></li><li style="--i:1"><b>physics</b><span>Box2D</span></li><li style="--i:1"><b>audio</b><span>Soundmixer mit miniaudio</span></li><li style="--i:1"><b>assets</b><span>PNG, OBJ und Atlanten laden; Werkzeug zum Packen von Atlanten</span></li><li style="--i:1"><b>ui</b><span>Oberfläche</span></li><li style="--i:1"><b>save</b><span>Speichern</span></li><li style="--i:2"><b>editor</b><span>Szeneneditor</span></li><li style="--i:2"><b>gameplay</b><span>Timer, Tweens und Eingabeaktionen</span></li><li style="--i:2"><b>anim</b><span>2D-Animation, Tilemaps, Partikel, Kamera und Licht</span></li></ol>
         <p class="em-label"><i class="is-done"></i>Geschrieben<i></i>Als Nächstes</p>
-        <ul class="em-next"><li><b>gameplay</b><span>Timer, Tweens und Eingabeaktionen</span></li><li><b>anim</b><span>2D-Animation, Tilemaps und Partikel</span></li><li><b>tools</b><span>Werkzeuge für Atlas, glTF-Import und Pakete</span></li></ul>
+        <ul class="em-next"><li><b>tools</b><span>glTF-Import</span></li></ul>
       </div></div>
     </section><section class="p-sec p-flip container p-sec-grid reveal" id="loop" aria-labelledby="s-loop">
-      <div class="p-copy"><p class="p-kicker">Spielschleife</p><h2 id="s-loop">Die Spiellogik macht genau 60 Schritte pro Sekunde.</h2><p class="p-text">Egal, wie viele Bilder der Bildschirm zeichnet: Die Logik läuft in festen Schritten von 1/60 Sekunde. Gleiche Eingabe ergibt auf jedem Gerät dasselbe Ergebnis. Weil Logik und Darstellung getrennt sind, spielen Tests das Spiel Schritt für Schritt ohne Fenster durch.</p><p class="p-hint"><svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Ändere die Bildrate.</span></p></div>
+      <div class="p-copy"><p class="p-kicker">Spielschleife</p><h2 id="s-loop">Die Spiellogik macht genau 60 Schritte pro Sekunde.</h2><p class="p-text">Egal, wie viele Bilder der Bildschirm zeichnet: Die Logik läuft in festen Schritten von 1/60 Sekunde. Gleiche Eingabe ergibt dasselbe Ergebnis. Weil Logik und Darstellung getrennt sind, spielen Tests das Spiel Schritt für Schritt ohne Fenster durch.</p><p class="p-hint"><svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Ändere die Bildrate.</span></p></div>
         <div class="p-visual"><div class="el" data-engine-loop data-rate="144">
         <div class="el-rates" role="group" aria-label="Bildrate"><button type="button" data-rate="30" aria-pressed="false">30 Hz</button><button type="button" data-rate="60" aria-pressed="false">60 Hz</button><button type="button" data-rate="144" aria-pressed="true">144 Hz</button></div>
         <div class="el-track">
@@ -163,11 +163,11 @@
         </div>
         <nav class="footer-col" aria-label="Apps">
           <h2><a href="../../../de/projekte/">Apps<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
-          <a href="../../../de/projekte/tiltmatch/">TiltMatch</a><a href="../../../de/projekte/okulnet/">OkulNet</a><a href="../../../de/projekte/resvasyon/">ResVasyon</a><a href="../../../de/projekte/sprout/">Sprout</a>
+          <a href="../../../de/projekte/tiltmatch/">TiltMatch</a><a href="../../../de/projekte/okulnet/">OkulNet</a><a href="../../../de/projekte/resvasyon/">ResVasyon</a><a href="../../../de/projekte/sprout/">Sprout</a><a href="../../../de/projekte/optik-net/">Optik Net</a><a href="../../../de/projekte/solma/">Solma</a>
         </nav>
         <nav class="footer-col" aria-label="Spiele">
           <h2><a href="../../../de/spiele/">Spiele<svg class="i i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></h2>
-          <a href="../../../de/projekte/blok-bulmaca/">Block Splash</a><a href="../../../de/projekte/last-hope/">Last Hope</a><a href="../../../de/projekte/am0-engine/">AM0 Engine</a>
+          <a href="../../../de/projekte/blok-bulmaca/">Block Splash</a><a href="../../../de/projekte/last-hope/">Last Hope</a><a href="../../../de/projekte/katabasis/">Katabasis</a><a href="../../../de/projekte/bug-survivor/">Bug Survivor</a><a href="../../../de/projekte/am0-engine/">AM0 Engine</a>
         </nav>
         <nav class="footer-col" aria-label="Links in der Fußzeile">
           <h2>Seiten</h2>

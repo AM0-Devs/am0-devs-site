@@ -168,7 +168,6 @@
 @media (min-width: 30rem) {
   .dl-app-head { grid-template-columns: auto minmax(0, 1fr) auto; }
   .dl-app-links { grid-column: 3; flex-direction: column; align-items: flex-end; gap: 0; margin: -.4rem 0; }
-  .dl-app-links a { min-height: 2.5rem; }
 }
 
 .dl-docs { display: grid; gap: .4rem; align-content: start; }

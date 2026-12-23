@@ -459,6 +459,66 @@
    }
   ]
  },
+ "optik-net": {
+  "tr": [
+   {
+    "label": "Optik Net",
+    "href": "/projeler/optik-net/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Optik Net",
+    "href": "/en/projects/optik-net/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Optik Net",
+    "href": "/de/projekte/optik-net/"
+   }
+  ]
+ },
+ "optik-net-privacy": {
+  "tr": [
+   {
+    "label": "Optik Net: Gizlilik politikası",
+    "href": "/optik-net/gizlilik.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "Optik Net: Privacy policy",
+    "href": "/optik-net/privacy-policy.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "Optik Net: Datenschutzerklärung",
+    "href": "/optik-net/privacy-policy.html"
+   }
+  ]
+ },
+ "solma": {
+  "tr": [
+   {
+    "label": "Solma",
+    "href": "/projeler/solma/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Solma",
+    "href": "/en/projects/solma/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Solma",
+    "href": "/de/projekte/solma/"
+   }
+  ]
+ },
  "block-splash": {
   "tr": [
    {
@@ -536,6 +596,46 @@
    {
     "label": "Last Hope: Datenschutzerklärung",
     "href": "/last-hope/privacy-policy.html"
+   }
+  ]
+ },
+ "katabasis": {
+  "tr": [
+   {
+    "label": "Katabasis",
+    "href": "/projeler/katabasis/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Katabasis",
+    "href": "/en/projects/katabasis/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Katabasis",
+    "href": "/de/projekte/katabasis/"
+   }
+  ]
+ },
+ "bug-survivor": {
+  "tr": [
+   {
+    "label": "Bug Survivor",
+    "href": "/projeler/bug-survivor/"
+   }
+  ],
+  "en": [
+   {
+    "label": "Bug Survivor",
+    "href": "/en/projects/bug-survivor/"
+   }
+  ],
+  "de": [
+   {
+    "label": "Bug Survivor",
+    "href": "/de/projekte/bug-survivor/"
    }
   ]
  },

@@ -213,3 +213,5 @@ ul.p-trio p { color: var(--muted); }
 .p-next-link .app-icon { width: clamp(3rem, 6vw, 4.5rem); height: clamp(3rem, 6vw, 4.5rem); }
 .lang-tag { font-size: .78em; font-weight: 650; }
 @media (max-width: 30rem) { .p-next-link .app-icon { display: none; } }
+/* Çıkış yılı yoksa rakam yerine kısa cümle durur. */
+.p-big.is-open { font-size: var(--step-2); line-height: 1.2; }
