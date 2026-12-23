@@ -1,8 +1,10 @@
 /* Bu dosya üretilir: styles/{tokens,base,layout,components,docs}.css → scripts/build-site.mjs. Uygulama klasörlerindeki politika sayfaları içindir. */
 /* ---- styles/tokens.css ---- */
 /* Tasarım tokenları. Tüm renkler burada; bileşen dosyalarında sabit renk yazılmaz.
-   Tema: her renk light-dark(açık, koyu) ile bir kez tanımlanır. Varsayılan sistem ayarıdır;
-   html[data-theme] elle seçimi taşır (brand/site.js, <head> içindeki satır içi betik). */
+   Üç tema: AM0 (varsayılan, <html>'de data-theme yok: marka kırmızısına boyalı koyu), Beyaz (data-theme="light") ve
+   Karanlık (data-theme="dark"). Beyaz ve Karanlık light-dark(açık, koyu) ile tanımlanır; AM0 koyu değerleri kullanır ve
+   aşağıdaki blokta yüzeyleri ezer. Seçim: brand/site.js. <head> betiği yalnız light/dark'ı yazdığı için AM0'da
+   parlama olmaz ve onaylı politika sayfalarının baytları değişmez. */
 @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('brand/fonts/archivo-latin-ext-wdth-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('brand/fonts/archivo-latin-wdth-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
@@ -13,23 +15,23 @@
   --red: #c4281e;
   --red-ink: light-dark(#a8221a, #ff8a7c);
 
-  /* Yüzeyler ve metin: açıkta sıcak kağıt, koyuda sıcak kömür; yüzeyler katman katman yükselir */
-  --bg: light-dark(#f6f2ec, #1a1614);
-  --surface: light-dark(#fffcf8, #231e1b);
-  --surface-2: light-dark(#eee8df, #2c2622);
-  --surface-3: light-dark(#e2d9cd, #383029);
-  --ink: light-dark(#1c1411, #f4ece4);
-  --muted: light-dark(#5a4e46, #bcafa4);
-  --line: light-dark(#e0d6ca, #3a322c);
+  /* Yüzeyler ve metin: beyazda saf beyaz, karanlıkta nötr siyah */
+  --bg: light-dark(#ffffff, #0e0e10);
+  --surface: light-dark(#f7f7f8, #17171a);
+  --surface-2: light-dark(#efeff1, #202024);
+  --surface-3: light-dark(#e2e2e6, #2c2c32);
+  --ink: light-dark(#131316, #f3f3f5);
+  --muted: light-dark(#56565e, #aeaeb8);
+  --line: light-dark(#e3e3e7, #2a2a30);
   /* Form alanı, düğme ve ilerleme izi kenarı: zemine karşı en az 3:1 */
-  --line-strong: light-dark(#9a897b, #7a6b5f);
+  --line-strong: light-dark(#878791, #72727e);
 
   /* Vurgu: sayfada marka kırmızısı, ürün sayfasında ürün rengi (aşağıdaki .theme-* blokları) */
   --accent: var(--red-ink);
   --accent-fill: light-dark(#c4281e, #e24b3d);
   --on-accent: light-dark(#ffffff, #1a0907);
-  --tint: light-dark(#f8e6de, #33201b);
-  --tint-2: light-dark(#f1d2c6, #45261f);
+  --tint: light-dark(#fdeeeb, #291715);
+  --tint-2: light-dark(#f9d8d2, #3d1f1b);
   --focus: light-dark(#a8221a, #ffa094);
   --ok: light-dark(#13683a, #62d892);
   /* Taslak durumu (politika sayfaları) */
@@ -37,11 +39,11 @@
   --warn-bg: light-dark(#f8e8cc, #33261a);
   --device: #0b0b0d;
 
-  /* Derinlik: gölgeler sıcak kahve (açık) / sıcak siyah (koyu) tonlu */
-  --shadow-1: 0 1px 2px light-dark(#3b22141c, #0a060573), 0 2px 8px light-dark(#3b221410, #0a06054d);
-  --shadow-2: 0 2px 4px light-dark(#3b221414, #0a060566), 0 14px 32px -10px light-dark(#3b22142e, #0a0605a6);
-  --shadow-3: 0 4px 10px light-dark(#3b221417, #0a060573), 0 36px 70px -24px light-dark(#3b221447, #0a0605bf);
-  --edge: inset 0 0 0 1px light-dark(#3b22140f, #fff3e614);
+  /* Derinlik: az ve yumuşak; yüzeyi asıl ayıran ton farkı ve ince kenardır */
+  --shadow-1: 0 1px 2px light-dark(#0f0f140d, #00000059);
+  --shadow-2: 0 2px 4px light-dark(#0f0f140d, #00000059), 0 12px 28px -10px light-dark(#0f0f1424, #00000099);
+  --shadow-3: 0 4px 10px light-dark(#0f0f140f, #00000066), 0 32px 60px -24px light-dark(#0f0f143d, #000000b3);
+  --edge: inset 0 0 0 1px light-dark(#0f0f1412, #ffffff14);
 
   /* Yazı. Kök boyut 1330 px üstünde büyür (2560'ta ~20 px); tüm rem ölçüleri onunla büyür. */
   --font: Archivo, system-ui, sans-serif;
@@ -49,10 +51,10 @@
   --step-0: clamp(1rem, .96rem + .18vw, 1.12rem);
   --step-1: clamp(1.14rem, 1.04rem + .38vw, 1.4rem);
   --step-2: clamp(1.36rem, 1.16rem + .8vw, 1.95rem);
-  --step-3: clamp(1.72rem, 1.3rem + 1.6vw, 2.9rem);
-  --step-4: clamp(2.2rem, 1.5rem + 2.9vw, 4.4rem);
-  --step-5: clamp(2.6rem, 1.5rem + 4.6vw, 6.4rem);
-  --display-stretch: 116%;
+  --step-3: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem);
+  --step-4: clamp(2rem, 1.5rem + 2.2vw, 3.5rem);
+  --step-5: clamp(2.5rem, 1.5rem + 3.9vw, 5.25rem);
+  --display-stretch: 106%;
 
   /* Boşluk: 1-6 sabit, 7-10 ekranla büyür */
   --space-1: .25rem;
@@ -66,7 +68,7 @@
   --space-9: clamp(4rem, 9vw, 8rem);
   --space-10: clamp(5rem, 12vw, 11rem);
   --gutter: clamp(1rem, 4.2vw, 4rem);
-  --container: 100rem;
+  --container: 88rem;
   --measure: 38rem;
   --header-h: 4.25rem;
   /* Ekran yüksekliğinin %1'i. Yüksekliğe duyarlı ölçüler 100svh yerine bunu kullanır; tam sayfa ekran görüntüsü aracı gerçek ekran yüksekliğine sabitleyebilir.
@@ -76,9 +78,9 @@
 
   /* Köşe */
   --radius-s: .625rem;
-  --radius-m: 1.125rem;
-  --radius-l: 1.75rem;
-  --radius-xl: clamp(1.5rem, 2.6vw, 2.75rem);
+  --radius-m: .875rem;
+  --radius-l: 1.25rem;
+  --radius-xl: clamp(1.25rem, 1.8vw, 1.75rem);
   --radius-pill: 999px;
 
   /* Hareket */
@@ -89,6 +91,23 @@
   --dur-3: .7s;
 }
 :root[data-theme="light"] { color-scheme: light; }
+/* AM0: ekibin özgün teması. */
+:root:not([data-theme]) {
+  color-scheme: dark;
+  --bg: #260d09;
+  --surface: #35150f;
+  --surface-2: #431c15;
+  --surface-3: #5a281e;
+  --ink: #fdf0e9;
+  --muted: #dcb9ad;
+  --line: #55251b;
+  --line-strong: #a8715f;
+  --tint: #5c180d;
+  --tint-2: #7d2012;
+  --shadow-2: 0 2px 4px #0a03024d, 0 14px 32px -10px #0a030299;
+  --shadow-3: 0 4px 10px #0a030266, 0 36px 70px -24px #0a0302bf;
+  --edge: inset 0 0 0 1px #ffd9cc17;
+}
 :root[data-theme="dark"] { color-scheme: dark; }
 
 /* Ürün renkleri. --p: vurgu ve düğme, --p-bg: ürün paneli zemini, --p-ink: panel metni, --p-on: --p üstündeki metin.
@@ -104,6 +123,7 @@
 .theme-katabasis { --p: light-dark(#a3142a, #ff7a80); --p-bg: light-dark(#f6e8e6, #0c0711); --p-bg-2: light-dark(#ecd2d0, #21101f); --p-ink: light-dark(#22101a, #f6e9d4); --p-on: light-dark(#ffffff, #1c0710); }
 .theme-bug-survivor { --p: light-dark(#17692f, #7ee787); --p-bg: light-dark(#e8f2ea, #0d1117); --p-bg-2: light-dark(#d2e6d7, #1b222c); --p-ink: light-dark(#0f2316, #e6edf3); --p-on: light-dark(#ffffff, #0b1a10); }
 .theme-am0-engine { --p: var(--red-ink); --p-bg: light-dark(#f6e8e0, #221815); --p-bg-2: light-dark(#eed8cd, #30201b); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
+:root:not([data-theme]) .theme-am0-engine { --p-bg: #35150f; --p-bg-2: #5a281e; }
 /* Ekip rütbe renkleri (ekip kartları). 1 Lider: marka kırmızısı, 2 Yardımcı lider: bronz,
    3 Kıdemli geliştirici: çelik mavisi, 4 Geliştirici: nötr gri. --p metin/vurgu (iki temada AA), --p-mark logo filigranı
    ve rütbe noktası. */
@@ -124,7 +144,7 @@ main { flex: 1; overflow-x: clip; } /* son güvence: taşan süs viewport'u kayd
 main:focus { outline: none; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { overflow-wrap: break-word; font-weight: 760; font-stretch: var(--display-stretch); line-height: 1.06; letter-spacing: -.022em; text-wrap: balance; }
+h1, h2, h3 { overflow-wrap: break-word; font-weight: 700; font-stretch: var(--display-stretch); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
 h3 { line-height: 1.2; letter-spacing: -.012em; }
 p, li, dd { text-wrap: pretty; }
 img, svg, video { display: block; max-width: 100%; height: auto; }
@@ -180,12 +200,12 @@ a { color: inherit; text-decoration-thickness: .075em; text-underline-offset: .2
 .nav { margin-inline: auto; }
 .nav ul { display: flex; gap: .15rem; }
 .nav a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: clamp(.6rem, 1vw, .95rem); border-radius: var(--radius-pill); color: var(--muted); font-size: .95rem; font-weight: 600; text-decoration: none; transition: color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
-.nav a:hover { color: var(--ink); background: var(--surface-2); }
-.nav a[aria-current] { color: var(--ink); background: var(--surface-2); box-shadow: inset 0 -2px var(--accent); }
+.nav a:hover { color: var(--ink); }
+.nav a[aria-current] { color: var(--ink); background: linear-gradient(var(--accent), var(--accent)) 50% calc(100% - .45rem) / 1.25rem 2px no-repeat; }
 .header-tools { display: flex; align-items: center; gap: .4rem; }
 
 /* Yuvarlak araç düğmesi (tema, menü) ve dil seçici */
-.icon-btn, .lang-menu summary { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--ink); background: var(--surface); cursor: pointer; transition: border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
+.icon-btn, .lang-menu summary { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; min-width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); border-radius: .75rem; color: var(--ink); background: transparent; cursor: pointer; transition: border-color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
 .icon-btn:hover, .lang-menu summary:hover, details[open] > summary { border-color: var(--line-strong); background: var(--surface-2); }
 .icon-btn svg, .lang-menu summary svg { width: 1.2rem; height: 1.2rem; }
 details > summary { list-style: none; }
@@ -199,7 +219,27 @@ details > summary::-webkit-details-marker { display: none; }
 .popover a:hover { background: var(--surface-2); }
 .popover a[aria-current] { color: var(--accent); font-weight: 720; }
 .popover a[aria-current]::after { content: ''; width: .45rem; height: .45rem; border-radius: 50%; background: currentColor; }
-.theme-toggle[data-current="light"] .i-sun, .theme-toggle[data-current="dark"] .i-moon, .theme-toggle:not([data-current]) .i-sun { display: none; }
+/* Tema seçici: düğmeyi ve menüyü brand/site.js kurar (HTML'de yalnız düğme durur). Örnek renkler temaların kendisidir. */
+.theme-menu { position: relative; }
+/* Politika sayfaları brand/site.js'i sürümsüz ister; tarayıcı 24 saat eski betiği kullanabilir, o zaman güneş/ay simgesi kalır. */
+.theme-menu .theme-toggle > svg,
+.theme-toggle[data-current="light"] .i-sun,
+.theme-toggle[data-current="dark"] .i-moon,
+.theme-toggle:not([data-current]) .i-sun { display: none; }
+.theme-dot { --a: #260d09; --b: #e24b3d; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: 0 0 0 1px var(--line-strong); }
+.theme-dot.is-light { --a: #ffffff; --b: #d9d9de; }
+.theme-dot.is-dark { --a: #0e0e10; --b: #3a3a42; }
+.theme-menu .popover { min-width: 11rem; }
+.theme-menu .popover button { display: flex; align-items: center; gap: .75rem; width: 100%; min-height: 2.75rem; padding: 0 .85rem; border: 0; border-radius: var(--radius-s); background: none; font-weight: 560; text-align: start; cursor: pointer; }
+.theme-menu .popover button:hover { background: var(--surface-2); }
+.theme-menu .popover button[aria-checked="true"] { font-weight: 720; }
+.theme-menu .popover button[aria-checked="true"]::after { content: ''; width: .45rem; height: .45rem; margin-inline-start: auto; border-radius: 50%; background: var(--accent); }
+@media (forced-colors: active) {
+  .theme-dot { border: 1px solid CanvasText; forced-color-adjust: none; }
+  .theme-menu .popover button[aria-checked="true"]::after { background: CanvasText; forced-color-adjust: none; }
+  .popover { border: 1px solid CanvasText; }
+  .nav a[aria-current] { text-decoration: underline; }
+}
 
 /* Mobil menü: 62rem altında; sayfanın üstünde açılan kart */
 .menu-toggle { display: none; }
@@ -235,8 +275,7 @@ details > summary::-webkit-details-marker { display: none; }
 .page-head .lead { margin-top: var(--space-5); }
 
 /* Alt bölüm */
-.site-footer { position: relative; isolation: isolate; color-scheme: dark; overflow: hidden; margin-top: var(--space-9); padding-block: var(--space-8) var(--space-4); color: var(--ink); background: light-dark(#1c1411, #100d0b); }
-.footer-mark { position: absolute; z-index: -1; top: 12%; left: -7rem; width: clamp(24rem, 46vw, 48rem); fill: var(--red); opacity: .15; }
+.site-footer { margin-top: var(--space-9); padding-block: var(--space-8) var(--space-4); border-top: 1px solid var(--line); color: var(--ink); background: var(--surface); }
 .footer-top { display: grid; grid-template-columns: minmax(0, 1.7fr) repeat(3, minmax(0, .85fr)) minmax(0, 1.25fr); gap: var(--space-6); padding-bottom: var(--space-7); }
 .footer-brand { display: grid; align-content: start; justify-items: start; gap: var(--space-4); }
 .footer-brand .brand { font-size: 1.25rem; }
@@ -298,7 +337,7 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 
 /* Düğmeler. Varyant: .btn-primary (sayfada tek ana eylem), .btn-secondary. Renk --accent-fill/--on-accent'ten gelir. */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .6rem 1.35rem; border: 1px solid transparent; border-radius: var(--radius-pill); font-size: .98rem; font-weight: 680; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: translate var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .6rem 1.35rem; border: 1px solid transparent; border-radius: .75rem; font-size: .98rem; font-weight: 680; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: translate var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease); }
 .btn svg { flex: none; width: 1.1em; height: 1.1em; transition: translate var(--dur-2) var(--ease-out); }
 .btn:hover { translate: 0 -2px; }
 .btn:hover .i-arrow { translate: .2em 0; }
@@ -318,7 +357,7 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 .back-link:hover { background: var(--surface-2); }
 
 /* Durum etiketi: "Google Play'de yayında" ya da "Geliştiriliyor · Tahmini çıkış 2027". Anlamı metin taşır. */
-.tag { display: inline-flex; align-items: center; gap: .55rem; padding: .4rem .85rem; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--surface) 80%, transparent); box-shadow: var(--edge); font-size: var(--step--1); font-weight: 650; line-height: 1.3; }
+.tag { display: inline-flex; align-items: center; gap: .55rem; color: var(--muted); font-size: var(--step--1); font-weight: 600; line-height: 1.3; }
 .tag::before { content: ''; flex: none; width: .55rem; height: .55rem; border: 2px solid currentColor; border-radius: 50%; opacity: .7; }
 .tag.is-live::before { border-color: var(--ok); background: var(--ok); opacity: 1; box-shadow: 0 0 0 .25rem color-mix(in oklab, var(--ok) 22%, transparent); }
 .notice { max-width: 34rem; padding: .65rem .9rem; border-radius: var(--radius-s, .5rem); color: var(--ink); background: color-mix(in oklab, var(--surface) 80%, transparent); box-shadow: var(--edge); font-size: var(--step--1); font-weight: 600; line-height: 1.45; }
@@ -354,16 +393,13 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 /* Telefon çerçevesinde canlı uygulama ekranları (ui.mjs: phones, scripts/screens.mjs, brand/screens.js).
    Genişlik --phone-w ile; ekran yüksekliğine göre de sınırlanır ki 1280x720'de ilk ekrana sığsın. */
 .phones { --px: 0; --py: 0; --phone-w: min(15.5rem, calc(((100 * var(--svh)) - var(--header-h) - 9rem) * 9 / 19.5)); display: flex; justify-content: center; align-items: flex-start; gap: clamp(.75rem, 1.6vw, 1.5rem); width: 100%; perspective: 1600px; }
-.phone { position: relative; flex: 0 1 var(--phone-w); min-width: 0; margin: 0; transform: translateY(var(--lift, 0)) rotate(var(--turn, 0deg)) rotateY(calc(var(--px) * 9deg)) rotateX(calc(var(--py) * -6deg)) scale(var(--grow, 1)); transition: transform .5s var(--ease); }
-.phone:hover, .phone:focus-within, .phone.front { z-index: 2; --lift: -1rem; --turn: 0deg; --grow: 1.03; }
+.phone { position: relative; flex: 0 1 var(--phone-w); min-width: 0; margin: 0; transform: translateY(var(--lift, 0)) rotateY(calc(var(--px) * 9deg)) rotateX(calc(var(--py) * -6deg)) scale(var(--grow, 1)); transition: transform .5s var(--ease); }
+.phone:hover, .phone:focus-within, .phone.front { z-index: 2; --lift: -.5rem; }
 .phone-frame { container-type: inline-size; aspect-ratio: 9 / 19.5; overflow: hidden; border: .45rem solid var(--device); border-radius: 2.2rem; background: var(--device); box-shadow: 0 0 0 1px light-dark(transparent, #ffffff1f), var(--shadow-3); }
 .phone figcaption { margin-top: var(--space-4); font-size: var(--step--1); font-weight: 650; text-align: center; text-wrap: balance; }
-.phones-fan .phone:nth-child(1) { --turn: -3deg; margin-top: 3.5rem; }
-.phones-fan .phone:nth-child(3) { --turn: 3deg; margin-top: 3.5rem; }
-.phones-fan .phone:only-child { --turn: 0deg; margin-top: 0; }
 @media (max-width: 47.99rem) {
   .phones-fan { justify-self: stretch; width: auto; justify-content: flex-start; overflow-x: auto; padding: 1rem var(--gutter) 1.5rem; margin-inline: calc(var(--gutter) * -1); scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin; }
-  .phones-fan .phone:nth-child(n) { flex: 0 0 min(14rem, 64vw); margin-top: 0; --turn: 0deg; scroll-snap-align: start; }
+  .phones-fan .phone:nth-child(n) { flex: 0 0 min(14rem, 64vw); scroll-snap-align: start; }
 }
 
 /* TiltMatch eğme demosu (ui.mjs: tiltDemo, brand/tilt.js). Yatay telefon karşıdan, dik görünür; eğim sağa-sola
@@ -586,7 +622,6 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 .dl-app-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-2) var(--space-4); margin-bottom: .35rem; padding: clamp(1rem, 2vw, 1.4rem); border-radius: calc(var(--radius-xl) - .4rem); color: var(--p-ink); background: var(--p-bg); }
 .dl-app-head .app-icon { width: 3.5rem; height: 3.5rem; }
 .dl-app-head h3 { margin-bottom: .4rem; font-size: var(--step-2); }
-.dl-app-head .tag { padding-block: .3rem; background: color-mix(in oklab, var(--surface) 70%, transparent); }
 .dl-app-links { display: flex; flex-wrap: wrap; grid-column: 1 / -1; gap: 0 var(--space-5); margin-bottom: -.5rem; }
 .dl-app-links a { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; color: var(--p); font-size: .93rem; font-weight: 680; text-decoration: none; }
 .dl-app-links a:hover { text-decoration: underline; }

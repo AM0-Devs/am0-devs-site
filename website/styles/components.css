@@ -3,7 +3,7 @@
 
 /* Düğmeler. Varyant: .btn-primary (sayfada tek ana eylem), .btn-secondary. Renk --accent-fill/--on-accent'ten gelir. */
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .6rem 1.35rem; border: 1px solid transparent; border-radius: var(--radius-pill); font-size: .98rem; font-weight: 680; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: translate var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3rem; padding: .6rem 1.35rem; border: 1px solid transparent; border-radius: .75rem; font-size: .98rem; font-weight: 680; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: translate var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), background-color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease); }
 .btn svg { flex: none; width: 1.1em; height: 1.1em; transition: translate var(--dur-2) var(--ease-out); }
 .btn:hover { translate: 0 -2px; }
 .btn:hover .i-arrow { translate: .2em 0; }
@@ -23,7 +23,7 @@
 .back-link:hover { background: var(--surface-2); }
 
 /* Durum etiketi: "Google Play'de yayında" ya da "Geliştiriliyor · Tahmini çıkış 2027". Anlamı metin taşır. */
-.tag { display: inline-flex; align-items: center; gap: .55rem; padding: .4rem .85rem; border-radius: var(--radius-pill); background: color-mix(in oklab, var(--surface) 80%, transparent); box-shadow: var(--edge); font-size: var(--step--1); font-weight: 650; line-height: 1.3; }
+.tag { display: inline-flex; align-items: center; gap: .55rem; color: var(--muted); font-size: var(--step--1); font-weight: 600; line-height: 1.3; }
 .tag::before { content: ''; flex: none; width: .55rem; height: .55rem; border: 2px solid currentColor; border-radius: 50%; opacity: .7; }
 .tag.is-live::before { border-color: var(--ok); background: var(--ok); opacity: 1; box-shadow: 0 0 0 .25rem color-mix(in oklab, var(--ok) 22%, transparent); }
 .notice { max-width: 34rem; padding: .65rem .9rem; border-radius: var(--radius-s, .5rem); color: var(--ink); background: color-mix(in oklab, var(--surface) 80%, transparent); box-shadow: var(--edge); font-size: var(--step--1); font-weight: 600; line-height: 1.45; }
@@ -59,16 +59,13 @@
 /* Telefon çerçevesinde canlı uygulama ekranları (ui.mjs: phones, scripts/screens.mjs, brand/screens.js).
    Genişlik --phone-w ile; ekran yüksekliğine göre de sınırlanır ki 1280x720'de ilk ekrana sığsın. */
 .phones { --px: 0; --py: 0; --phone-w: min(15.5rem, calc(((100 * var(--svh)) - var(--header-h) - 9rem) * 9 / 19.5)); display: flex; justify-content: center; align-items: flex-start; gap: clamp(.75rem, 1.6vw, 1.5rem); width: 100%; perspective: 1600px; }
-.phone { position: relative; flex: 0 1 var(--phone-w); min-width: 0; margin: 0; transform: translateY(var(--lift, 0)) rotate(var(--turn, 0deg)) rotateY(calc(var(--px) * 9deg)) rotateX(calc(var(--py) * -6deg)) scale(var(--grow, 1)); transition: transform .5s var(--ease); }
-.phone:hover, .phone:focus-within, .phone.front { z-index: 2; --lift: -1rem; --turn: 0deg; --grow: 1.03; }
+.phone { position: relative; flex: 0 1 var(--phone-w); min-width: 0; margin: 0; transform: translateY(var(--lift, 0)) rotateY(calc(var(--px) * 9deg)) rotateX(calc(var(--py) * -6deg)) scale(var(--grow, 1)); transition: transform .5s var(--ease); }
+.phone:hover, .phone:focus-within, .phone.front { z-index: 2; --lift: -.5rem; }
 .phone-frame { container-type: inline-size; aspect-ratio: 9 / 19.5; overflow: hidden; border: .45rem solid var(--device); border-radius: 2.2rem; background: var(--device); box-shadow: 0 0 0 1px light-dark(transparent, #ffffff1f), var(--shadow-3); }
 .phone figcaption { margin-top: var(--space-4); font-size: var(--step--1); font-weight: 650; text-align: center; text-wrap: balance; }
-.phones-fan .phone:nth-child(1) { --turn: -3deg; margin-top: 3.5rem; }
-.phones-fan .phone:nth-child(3) { --turn: 3deg; margin-top: 3.5rem; }
-.phones-fan .phone:only-child { --turn: 0deg; margin-top: 0; }
 @media (max-width: 47.99rem) {
   .phones-fan { justify-self: stretch; width: auto; justify-content: flex-start; overflow-x: auto; padding: 1rem var(--gutter) 1.5rem; margin-inline: calc(var(--gutter) * -1); scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: thin; }
-  .phones-fan .phone:nth-child(n) { flex: 0 0 min(14rem, 64vw); margin-top: 0; --turn: 0deg; scroll-snap-align: start; }
+  .phones-fan .phone:nth-child(n) { flex: 0 0 min(14rem, 64vw); scroll-snap-align: start; }
 }
 
 /* TiltMatch eğme demosu (ui.mjs: tiltDemo, brand/tilt.js). Yatay telefon karşıdan, dik görünür; eğim sağa-sola

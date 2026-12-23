@@ -201,7 +201,7 @@ export const policies = [
     key: 'cookies',
     slug: { tr: 'cerezler', en: 'cookies', de: 'cookies' },
     draft: true,
-    updated: '2026-12-22',
+    updated: '2026-12-23',
     tr: {
       title: 'Çerez beyanı',
       description: 'AM0 Devs web sitesinde çerez ve benzeri teknolojilerin kullanımı.',
@@ -212,7 +212,7 @@ export const policies = [
           'Reklam veya analiz çerezi, piksel ve izleme betiği kullanmayız.',
         ]],
         ['Tarayıcında saklanan diğer kayıtlar', [
-          '<code>am0-theme</code>: tema düğmesine basarsan açık ya da koyu seçimin. Sen silene kadar kalır.',
+          '<code>am0-theme</code>: tema menüsünden seçtiğin tema (AM0, Beyaz ya da Karanlık). Sen silene kadar kalır.',
           '<code>am0-a11y</code>: erişilebilirlik menüsündeki seçimlerin. Sen silene kadar kalır.',
           '<code>am0-verified</code>: bu sekmede doğrulamayı geçtiğin bilgisi. Sekme kapanınca silinir.',
           '<code>am0-session</code>: güvenlik çerezinin bitiş zamanı. Sekme kapanınca silinir.',
@@ -238,7 +238,7 @@ export const policies = [
           'We don’t use advertising or analytics cookies, tracking pixels, or tracking scripts.',
         ]],
         ['Other data kept in your browser', [
-          '<code>am0-theme</code>: your light or dark choice, if you press the theme button. Kept until you delete it.',
+          '<code>am0-theme</code>: the theme you pick in the theme menu (AM0, Light or Dark). Kept until you delete it.',
           '<code>am0-a11y</code>: your choices in the accessibility menu. Kept until you delete them.',
           '<code>am0-verified</code>: that you passed the check in this tab. Deleted when the tab closes.',
           '<code>am0-session</code>: when the security cookie expires. Deleted when the tab closes.',
@@ -264,7 +264,7 @@ export const policies = [
           'Werbe- und Analyse-Cookies, Zählpixel und Tracking-Skripte nutzen wir nicht.',
         ]],
         ['Weitere Einträge in deinem Browser', [
-          '<code>am0-theme</code>: helles oder dunkles Design, wenn du es umschaltest. Bleibt, bis du es löschst.',
+          '<code>am0-theme</code>: das Design, das du im Design-Menü auswählst (AM0, Hell oder Dunkel). Bleibt, bis du es löschst.',
           '<code>am0-a11y</code>: deine Auswahl im Barrierefreiheit-Menü. Bleibt, bis du sie löschst.',
           '<code>am0-verified</code>: dass du die Bestätigung in diesem Tab abgeschlossen hast. Wird beim Schließen des Tabs gelöscht.',
           '<code>am0-session</code>: wann das Sicherheits-Cookie abläuft. Wird beim Schließen des Tabs gelöscht.',

@@ -6,7 +6,7 @@ main { flex: 1; overflow-x: clip; } /* son güvence: taşan süs viewport'u kayd
 main:focus { outline: none; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1, h2, h3 { overflow-wrap: break-word; font-weight: 760; font-stretch: var(--display-stretch); line-height: 1.06; letter-spacing: -.022em; text-wrap: balance; }
+h1, h2, h3 { overflow-wrap: break-word; font-weight: 700; font-stretch: var(--display-stretch); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
 h3 { line-height: 1.2; letter-spacing: -.012em; }
 p, li, dd { text-wrap: pretty; }
 img, svg, video { display: block; max-width: 100%; height: auto; }

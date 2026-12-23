@@ -1,110 +1,87 @@
-/* Ekip sayfası (scripts/pages/team.mjs, önek crew-).
-   Başlık + giriş, rütbe sırasıyla kartlar (.crew > .crew-item.tier-N > .crew-card.theme-rank-N), ekip içi kurallar
-   (.crew-rules), iletişim bandı (.crew-next; Hakkımızda da kullanır).
-   Düzen: 12 sütun; lider ve yardımcı lider tam satır (lider daha büyük), kıdemliler ikişer, 4. sıra üçer (≥ 44rem;
-   80rem altında üçlü sıranın kartları dikey: fotoğraf üstte); dar ekranda tek sütun, sıra korunur. Her kartın arkasında
-   rütbe renginde AM0 logosu (.crew-mark, --p-mark), kartın içinde kırpılır (overflow: hidden). Fotoğraflar karışık (gerçek
-   fotoğraf ve çizimler); hepsi aynı çerçevede (.crew-photo): 4:5, yuvarlak köşe, iç kenar, alttan gölge, doygunluk .9.
-   Kaynaklar 224 px; çerçeve en çok 14rem (kök yazıyla büyür: px sınırı zoom-out'ta ve geniş ekranda kartın geri kalanı
-   büyürken fotoğrafı küçük bırakıyordu). Fotoğrafı olmayanda aynı çerçevede rütbe renginde baş harfler (.is-empty). */
+/* Ekip sayfası (scripts/pages/team.mjs, önek crew-) ve yan yana yüzler (.faces; ana sayfa ve Hakkımızda da kullanır).
+   Lider tam satır ve yatay; öteki altı kişi üç sütunda eş kart (fotoğraf üstte). Fotoğraflar karışık (gerçek fotoğraf ve
+   çizimler), hepsi aynı çerçevede (.face); fotoğrafı olmayanda baş harfler. */
+
+/* ---------- Yüz çerçevesi ---------- */
+.face { container-type: inline-size; position: relative; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius-l); background: var(--surface-3); }
+.face::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--edge); pointer-events: none; }
+.face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.face span { display: grid; place-items: center; height: 100%; color: var(--accent); background: var(--tint); font-size: 30cqi; font-weight: 700; font-stretch: var(--display-stretch); letter-spacing: -.03em; }
+.faces { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(.75rem, 1.4vw, 1.25rem); }
+.faces li { display: grid; align-content: start; min-width: 0; }
+.faces b { margin-top: .8rem; font-weight: 680; line-height: 1.25; }
+.faces small { margin-top: .2rem; color: var(--muted); font-size: var(--step--1); line-height: 1.35; }
+@media (max-width: 63.99rem) { .faces { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: var(--space-5); } }
+/* Telefon: yana kayan tek sıra; yarım görünen yüz devamı olduğunu gösterir. */
+@media (max-width: 35.99rem) {
+  .faces { display: flex; margin-inline: calc(var(--gutter) * -1); padding: 0 var(--gutter) .75rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); scrollbar-width: thin; }
+  .faces li { flex: 0 0 8.75rem; scroll-snap-align: start; }
+}
 
 /* ---------- Başlık ---------- */
-.crew-head { display: grid; gap: var(--space-5) var(--space-8); padding-block: var(--space-8) var(--space-7); }
-.crew-head h1 { max-width: 12em; font-size: min(var(--step-5), 10.5vw); }
-.crew-intro { max-width: 30rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
-@media (min-width: 60rem) {
-  .crew-head { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; }
-  .crew-intro { padding-bottom: .4em; }
-}
-
-/* ---------- Fotoğraf çerçevesi (hepsinde aynı) ---------- */
-.crew-photo { position: relative; isolation: isolate; width: 100%; max-inline-size: 14rem; aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--crew-r, var(--radius-l)); background: var(--surface-3); }
-.crew-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; filter: saturate(.9); transition: scale .8s var(--ease-out), filter var(--dur-2) var(--ease); }
-/* cqi, öğenin kendisine değil üstündeki kapsayıcıya bakar: ölçü çerçevede, yazı içteki span'de. */
-.crew-photo.is-empty { container-type: inline-size; display: grid; place-items: center; color: var(--p); background: var(--p-bg-2); }
-.crew-photo.is-empty span { font-size: 34cqi; font-weight: 760; font-stretch: var(--display-stretch); letter-spacing: -.03em; line-height: 1; }
-.crew-photo::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(to top, #00000033, transparent 40%); box-shadow: inset 0 0 0 1px light-dark(#17110f17, #ffffff1c); pointer-events: none; }
-
-/* ---------- GitHub / LinkedIn düğmeleri (ikon + yazı; metin sütunu 16rem'den darsa yalnız ikon) ---------- */
-.social { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 2.75rem; min-height: 2.75rem; padding: .5rem; border-radius: var(--radius-pill); color: var(--ink); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); font-weight: 680; line-height: 1.2; text-decoration: none; transition: background-color var(--dur-1) var(--ease), box-shadow var(--dur-2) var(--ease), color var(--dur-1) var(--ease); }
-.social svg { flex: none; width: 1.2rem; height: 1.2rem; }
-.social span { display: none; }
-@container crew-copy (min-width: 16rem) {
-  .social { padding-inline: .95rem 1.15rem; }
-  .social span { display: inline; }
-}
-.social:hover { color: var(--accent); box-shadow: var(--shadow-2), var(--edge); }
+.crew-head { display: grid; gap: var(--space-4); padding-block: var(--space-8) var(--space-7); }
+.crew-head h1 { font-size: min(var(--step-5), 10.5vw); }
+.crew-intro { max-width: 34rem; color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
 
 /* ---------- Kartlar ---------- */
-.crew { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(.75rem, 1.8vw, 1.75rem); }
-.crew-item { grid-column: span 12; min-width: 0; }
+.crew { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 1.6vw, 1.5rem); }
+.crew-item { min-width: 0; }
+.crew-card { display: grid; grid-template-rows: auto 1fr; height: 100%; overflow: hidden; border-radius: var(--radius-l); background: var(--surface); box-shadow: var(--edge); }
+.crew-card .face { aspect-ratio: 5 / 4; border-radius: 0; }
+.crew-card .face::after { display: none; }
+.crew-card .face img { transition: scale .8s var(--ease-out); }
+.crew-card:hover .face img { scale: 1.03; }
+.crew-copy { display: grid; align-content: start; gap: var(--space-4); min-width: 0; padding: clamp(1.1rem, 1.6vw, 1.5rem); }
+.crew-top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-3); }
+.crew-card h2 { font-size: var(--step-1); line-height: 1.2; letter-spacing: -.015em; }
+.crew-role { margin-top: .25rem; color: var(--muted); font-size: var(--step--1); font-weight: 560; line-height: 1.4; }
+.crew-note { color: var(--ink); font-size: var(--step--1); line-height: 1.45; }
+.crew-mail { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: calc(var(--space-3) * -1); color: var(--accent); font-size: var(--step--1); font-weight: 640; overflow-wrap: anywhere; }
+.crew-links { display: flex; flex: none; gap: .35rem; margin: -.35rem -.35rem 0 0; }
+.social { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .75rem; color: var(--muted); text-decoration: none; transition: color var(--dur-1) var(--ease), background-color var(--dur-1) var(--ease); }
+.social:hover { color: var(--ink); background: var(--surface-3); }
+.social svg { width: 1.25rem; height: 1.25rem; }
+/* Lider: tam satır, yatay. */
+.tier-1 { grid-column: 1 / -1; }
 @media (min-width: 44rem) {
-  .crew-item.tier-3 { grid-column: span 6; }
-  .crew-item.tier-4 { grid-column: span 4; }
+  .tier-1 .crew-card { grid-template: auto / minmax(0, 20rem) minmax(0, 1fr); }
+  .tier-1 .face { aspect-ratio: 1; }
+  .tier-1 .crew-copy { align-content: center; gap: var(--space-5); padding: clamp(1.5rem, 4vw, 4rem); }
+  .tier-1 .crew-top { align-items: center; }
+  .tier-1 .crew-links { margin-top: 0; }
+  .tier-1 h2 { font-size: var(--step-4); letter-spacing: -.03em; }
+  .tier-1 .crew-role { margin-top: .6rem; font-size: var(--step-1); }
+}
+@media (max-width: 63.99rem) { .crew { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Telefon: yatay kart, yedi kişi kısa bir listeye sığar. */
+@media (max-width: 43.99rem) {
+  .crew { grid-template-columns: minmax(0, 1fr); }
+  .crew-item:not(.tier-1) .crew-card { grid-template: auto / 7rem minmax(0, 1fr); }
+  .crew-item:not(.tier-1) .face { aspect-ratio: auto; height: 100%; min-height: 8.5rem; }
+  .crew-copy { gap: var(--space-2); }
+  .crew-item:not(.tier-1) .crew-top { flex-wrap: wrap; }
+  .crew-item:not(.tier-1) .crew-links { margin-left: -.75rem; }
 }
 
-.crew-card { --pad: clamp(.55rem, 1vw, 1rem); --crew-card-r: var(--radius-l); --crew-r: max(.75rem, calc(var(--crew-card-r) - var(--pad))); --photo: clamp(6rem, 11vw, 9.5rem); position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, min(var(--photo), 14rem)) minmax(0, 1fr); align-items: center; gap: var(--space-4) clamp(1rem, 2.4vw, 2rem); height: 100%; padding: var(--pad); overflow: hidden; border-radius: var(--crew-card-r); background: var(--surface); box-shadow: var(--shadow-1), var(--edge); }
-.crew-mark { position: absolute; z-index: -1; right: -9%; bottom: -26%; width: min(44%, 19rem); fill: var(--p-mark); opacity: var(--mark-a, .13); pointer-events: none; transition: translate .8s var(--ease-out), rotate .8s var(--ease-out); }
-.crew-copy { container: crew-copy / inline-size; display: grid; justify-items: start; gap: .35rem; min-width: 0; padding-block: var(--space-2); }
-.crew-card h2 { font-size: var(--step-2); line-height: 1.1; overflow-wrap: break-word; hyphens: manual; }
-.crew-role { display: inline-flex; align-items: center; gap: .5rem; color: var(--accent); font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; hyphens: auto; }
-.crew-role::before { content: ''; flex: none; width: .6rem; height: .6rem; border-radius: 50%; background: var(--p-mark); box-shadow: 0 0 0 .22rem color-mix(in oklab, var(--p-mark) 22%, transparent); }
-.crew-note { max-width: 22rem; color: var(--muted); font-size: var(--step--1); line-height: 1.4; }
-.crew-mail { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink); font-size: var(--step--1); font-weight: 650; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: .22em; transition: color var(--dur-1) var(--ease), text-decoration-color var(--dur-1) var(--ease); }
-.crew-mail:hover { color: var(--accent); text-decoration-color: currentColor; }
-.crew-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: var(--space-3); }
-.crew-card:hover .crew-photo img { scale: 1.05; filter: saturate(1); }
-@media (prefers-reduced-motion: no-preference) {
-  .crew-card:hover .crew-mark { translate: -3% -3%; rotate: -4deg; }
-}
+/* ---------- Ortak projeler ---------- */
+.crew-work { display: grid; gap: var(--space-6) var(--space-8); padding-top: var(--space-9); }
+.crew-work h2 { font-size: var(--step-4); }
+.crew-work p { margin-top: var(--space-3); color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
+.crew-work ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr)); gap: var(--space-3) var(--space-5); }
+.crew-work a { display: flex; align-items: center; gap: .85rem; min-height: 3.5rem; font-weight: 640; text-decoration: none; }
+.crew-work a:hover { text-decoration: underline; }
+.crew-work .app-icon { flex: none; width: 2.75rem; height: 2.75rem; box-shadow: var(--edge); }
+@media (min-width: 60rem) { .crew-work { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; } }
+@media (max-width: 29.99rem) { .crew-work ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-/* Lider: renkli zemin, büyük ad, büyük logo. Fotoğraf ve metin aynı dikey merkezde: metin fotoğraftan uzun da kısa da olsa hizalı. */
-.tier-1 .crew-card { --pad: clamp(.6rem, 1vw, 1rem); --crew-card-r: var(--radius-xl); --photo: clamp(13rem, 24vw, 14rem); --mark-a: .1; column-gap: clamp(1.5rem, 5vw, 6rem); background: radial-gradient(90% 120% at 100% 0%, var(--tint-2), transparent 60%), var(--tint); box-shadow: var(--edge); }
-.tier-1 .crew-mark { top: -12%; right: -6%; bottom: auto; width: min(62%, 46rem); }
-.tier-1 .crew-copy { gap: var(--space-3); padding: var(--space-4) var(--space-5) var(--space-4) 0; }
-.tier-1 h2 { font-size: min(var(--step-5), 11vw); }
-.tier-1 .crew-role { font-size: var(--step-2); }
-.tier-1 .crew-role::before { width: .75rem; height: .75rem; }
-/* Yardımcı lider: aynı dil, bir kademe küçük. */
-.tier-2 .crew-card { --crew-card-r: var(--radius-xl); --photo: clamp(8rem, 15vw, 12.5rem); --mark-a: .14; column-gap: clamp(1.25rem, 4vw, 4rem); background: radial-gradient(80% 120% at 100% 100%, var(--tint-2), transparent 60%), var(--tint); box-shadow: var(--edge); }
-.tier-2 .crew-mark { right: -4%; bottom: -22%; width: min(44%, 30rem); }
-.tier-2 h2 { font-size: min(var(--step-4), 9vw); }
-.tier-2 .crew-role { font-size: var(--step-1); }
-.tier-2 .crew-copy { gap: var(--space-2); }
-.tier-3 .crew-card { --mark-a: .13; }
-.tier-4 .crew-card { --photo: clamp(5.5rem, 9.5vw, 8rem); --mark-a: .14; }
-.tier-4 h2 { font-size: var(--step-1); }
-/* Üçlü sıra dar sütunda: fotoğraf üstte, metin altta. */
-@media (min-width: 44rem) and (max-width: 79.99rem) {
-  .tier-4 .crew-card { grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .tier-4 .crew-photo { width: min(100%, 11rem); }
-  .tier-4 .crew-copy { padding: 0 var(--space-2) var(--space-2); }
-}
-@media (max-width: 37.99rem) {
-  .tier-1 .crew-card { grid-template-columns: minmax(0, 1fr); align-items: start; }
-  .tier-1 .crew-copy { padding: var(--space-2) var(--space-3) var(--space-4); }
-  .tier-1 .crew-mark { top: auto; bottom: -8%; right: -16%; width: 90%; }
-  .tier-2 .crew-card { --photo: 7.5rem; }
-  .tier-2 h2 { font-size: var(--step-3); }
-  .crew-card { --photo: 6.5rem; }
-  .tier-4 .crew-card { --photo: 6rem; }
-}
-@media (max-width: 22rem) {
-  .crew-card { column-gap: .85rem; }
-  .tier-2 h2 { font-size: var(--step-2); }
-  .crew-actions { gap: .35rem; }
-}
-
-/* ---------- Ekip içi kurallar: solda başlık, sağda çizgilerle ayrılan büyük numaralı satırlar ---------- */
+/* ---------- Ekip içi kurallar ---------- */
 .crew-rules { display: grid; gap: var(--space-6) var(--space-8); padding-top: var(--space-9); }
 .crew-rules h2 { font-size: var(--step-4); }
-.crew-rules li { display: grid; grid-template-columns: clamp(2.75rem, 7vw, 6rem) minmax(0, 1fr); align-items: baseline; column-gap: var(--space-4); padding-block: clamp(1rem, 2vw, 1.6rem); border-top: 1px solid var(--line); }
-.crew-rules li:last-child { border-bottom: 1px solid var(--line); }
-.crew-rule-no { color: var(--accent); font-size: var(--step-4); font-weight: 760; font-stretch: var(--display-stretch); font-variant-numeric: tabular-nums; letter-spacing: -.03em; line-height: 1; }
-.crew-rules p { max-width: 34rem; font-size: var(--step-2); font-weight: 650; line-height: 1.25; text-wrap: balance; }
-@media (min-width: 60rem) {
-  .crew-rules { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; }
-}
+.crew-rules ol { display: grid; gap: var(--space-3); }
+.crew-rules li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); align-items: center; gap: var(--space-4); padding: 1rem 1.25rem; border-radius: var(--radius-m); background: var(--surface); box-shadow: var(--edge); }
+.crew-rule-no { color: var(--accent); font-size: var(--step-2); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; text-align: center; }
+.crew-rules p { font-size: var(--step-1); font-weight: 600; line-height: 1.35; }
+@media (min-width: 60rem) { .crew-rules { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; } }
 
 /* ---------- İletişim bandı ---------- */
 .crew-next { padding-top: var(--space-9); }
