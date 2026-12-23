@@ -172,8 +172,8 @@ export const content = {
       github: 'GitHub profili',
       linkedin: 'LinkedIn profili',
       newTab: 'yeni sekmede açılır',
-      projectsTitle: 'Hepsinde hepimizin emeği var',
-      projectsText: 'Fikrinden koduna her projede birlikte çalışıyoruz.',
+      projectsTitle: 'Projelerimiz',
+      projectsText: 'AM0 ekibi tarafından yapılmıştır.',
       rulesTitle: 'Ekip içi kurallar',
       rules: [
         'Türkçe müzik yasak.',
@@ -390,8 +390,8 @@ export const content = {
       github: 'GitHub profile',
       linkedin: 'LinkedIn profile',
       newTab: 'opens in a new tab',
-      projectsTitle: 'We make all of it together',
-      projectsText: 'Every project is shared work, from the idea to the code.',
+      projectsTitle: 'Our projects',
+      projectsText: 'Made by the AM0 team.',
       rulesTitle: 'House rules',
       rules: [
         'Turkish music is banned.',
@@ -607,8 +607,8 @@ export const content = {
       github: 'GitHub-Profil',
       linkedin: 'LinkedIn-Profil',
       newTab: 'öffnet in neuem Tab',
-      projectsTitle: 'Alles entsteht gemeinsam',
-      projectsText: 'An jedem Projekt arbeiten wir zusammen, von der Idee bis zum Code.',
+      projectsTitle: 'Unsere Projekte',
+      projectsText: 'Entwickelt vom AM0-Team.',
       rulesTitle: 'Hausregeln',
       rules: [
         'Türkische Musik ist verboten.',
