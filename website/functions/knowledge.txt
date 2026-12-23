@@ -134,7 +134,7 @@ Belgeler: Gizlilik bildirimi (taslak) [[am0-engine-privacynotice]]
 
 # Ekip
 Kişinin işareti onun herkese açık profil düğmelerini (GitHub, LinkedIn) gösterir.
-Her projede yedi kişinin de emeği var. “Bunu kim yaptı?” sorusuna birlikte yaptığımızı söyle; hiçbir projeyi bir kişiye bağlama.
+Bütün projeleri AM0 ekibi yapar. “Bunu kim yaptı?” sorusuna AM0 ekibi de; hiçbir projeyi bir kişiye bağlama.
 - Ahmet Asan: Kurucu ve Lider [[ahmet-asan]]
 - Mehmet Akif Uğur: Yardımcı Lider [[mehmet-akif-ugur]]
 - Ömer Faruk Kaya: Kıdemli Geliştirici [[omer-faruk-kaya]]

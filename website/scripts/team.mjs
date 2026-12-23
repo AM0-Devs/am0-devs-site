@@ -2,7 +2,7 @@
 // rank: 1 Lider, 2 Yardımcı lider, 3 Kıdemli geliştirici, 4 Geliştirici. Rütbe rengi styles/tokens.css: .theme-rank-N.
 // Unvanlar ranks'ten gelir; kurucu ve `title` verilen kişi ayrıca belirtilir. `note`: unvanın altındaki kısa açıklama.
 // `handle` (GitHub), `linkedin`, `email` ve `photo` isteğe bağlı: olmayanın düğmesi çıkmaz, fotoğraf yerine baş harfler gelir.
-// Kişiye proje yazılmaz: her projede bütün ekibin emeği var; ekip sayfası projeleri ortak gösterir.
+// Kişiye proje yazılmaz: projeler AM0 ekibinindir, ekip sayfasında tek bölümde durur.
 // `focus`: fotoğrafın kırpmada odakta kalacak noktası (object-position); verilmezse 50% 35%.
 import { email } from './site-content.mjs';
 

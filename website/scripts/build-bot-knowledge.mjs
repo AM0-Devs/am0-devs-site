@@ -107,7 +107,7 @@ export function botKnowledge() {
     '',
     '# Ekip',
     'Kişinin işareti onun herkese açık profil düğmelerini (GitHub, LinkedIn) gösterir.',
-    'Her projede yedi kişinin de emeği var. “Bunu kim yaptı?” sorusuna birlikte yaptığımızı söyle; hiçbir projeyi bir kişiye bağlama.',
+    'Bütün projeleri AM0 ekibi yapar. “Bunu kim yaptı?” sorusuna AM0 ekibi de; hiçbir projeyi bir kişiye bağlama.',
     ...profiles.map(person),
     `Unvanlar (EN / DE): ${[...new Map(profiles.map((profile) => [profile.tr, `${profile.tr} = ${profile.en} / ${profile.de}`])).values()].join('; ')}.`,
     `${copy.team.rulesTitle}: ${copy.team.rules.map((rule, index) => `${index + 1}) ${plain(rule)}`).join(' ')}`,
