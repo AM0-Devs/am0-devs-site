@@ -27,7 +27,7 @@ AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin mo
 - Proje kataloğu ve vaka metinleri `website/scripts/projects.mjs`, ekip `team.mjs`, şirket politikaları `policies.mjs` (TR/EN; gizlilik ve çerez DE de var, öteki DE sayfaları EN'e bağlanır), kurum künyesi `site-content.mjs > company` (boş alan gösterilmez).
 - Şirket politikaları `draft: true` iken noindex + "Taslak" rozetiyle çıkar; ekip onayından sonra false yap.
 - Asıl canlı adres https://am0-devs-site.web.app/ (Firebase); canonical burayı gösterir. GitHub Pages kopyaları ayrı yayımlanır, biri güncellenince diğeri kendiliğinden güncellenmez.
-- AM0 özel bir ekip: sitede staj/başvuru yok. Yapımdaki hangi ürünün siteye gireceğine Ahmet karar verir (2026-12-23); iç araçlar yer almaz, gizli depolara bağlantı verilmez.
+- AM0 özel bir ekip: sitede staj/başvuru yok. Yapımdaki hangi ürünün siteye gireceğine Ahmet karar verir (2026-12-23); iç araçlar yer almaz, gizli depolara bağlantı verilmez. Banyo Bulmaca sitede ve botta anılmaz. Çıkmamış üründe `ads`/`purchases: 'planned'` = "olacak".
 - Yeni ürün kendi dosyasında durur: sözleşme `website/scripts/products/index.mjs`; stil, betik ve görselleri `brand/products/<slug>` ve yalnız o ürünün görseli olan sayfada yüklenir. `eta` yoksa "tarih açıklanmadı" çıkar.
 - TiltMatch tek uygulama: belgesi `website/tiltmatch/`. Eski premium/tournament politika dosyaları mağaza bağlantıları için durur, siteden bağlanmaz.
 - Yayından önce `node scripts/check-links.mjs --external`; oyun çizimleri `scripts/build-art.mjs`.

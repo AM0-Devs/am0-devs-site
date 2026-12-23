@@ -11,7 +11,7 @@
 // - `notice`: geçici durum duyurusu (tr/en/de); durum etiketinin altında, listede ve bot bilgisinde çıkar. İş bitince sil.
 // - `dark`: ürünün panelleri iki temada da koyu durur.
 // - `free`: Google Play'de ücretsiz indirilir (mağazadaki fiyat 0; 2026-12-23'te denetlendi). Bot bununla yanıtlar.
-// - `ads` / `purchases`: true (var), 'planned' (planlanıyor) veya yok. İkisi de false ise "reklam ve satın alma yok" yazılır.
+// - `ads` / `purchases`: true (var), 'planned' (çıkınca olacak) veya yok. İkisi de false ise "reklam ve satın alma yok" yazılır.
 // - `policies`: reklam ve satın alma ayrıntılarını anlatan belgeler; [tür, { tr, en }]. Almanca sayfalar İngilizce metne bağlanır.
 // - `story` ve `layout` (project-stories.mjs'ten eklenir): ürün sayfasının tr/en/de anlatımı, bölüm sırası ve görselleri.
 import { products } from './products/index.mjs';

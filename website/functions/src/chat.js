@@ -97,11 +97,14 @@ function takeTags(text, links, lang) {
   return { text: lines.join('\n'), ids };
 }
 
+const SELF_CORRECTION = /\n+(?:(?:Düzeltme|Correction|Korrektur)\s*:|Wait, I\b|Moment, ich\b)[^]*?(?=\n\[\[|$)/u;
+
 // Model yanıtını istemciye gitmeden önce süzer: boşsa ya da kuralları alıntılıyorsa sabit metin döner; e-posta
 // adresleri iletişim sayfasına çevrilir, Markdown işaretleri atılır, uzunluk sınırlanır, [[kimlik]] işaretleri düğme
 // olur (adresi model yazmaz). Dönen: { reply, links, filtered } (filtered: 'empty' | 'leak' | null).
 export function filterReply(text, { lang, rules, links = {}, truncated = false }) {
   let raw = String(text ?? '').replace(CONTROL, '').trim();
+  raw = raw.replace(SELF_CORRECTION, '').trimEnd() || raw; // model kendi üslubunu düzeltmeye kalkarsa o bölüm ziyaretçiye gitmez
   if (truncated) raw = raw.replace(/[^.!?…\n]*$/, '').trimEnd(); // çıktı tavanında kesilen yanıt son tam cümlede biter
   const fallback = (filtered) => ({ reply: FALLBACK[lang], links: [], filtered });
   if (!raw) return fallback('empty');

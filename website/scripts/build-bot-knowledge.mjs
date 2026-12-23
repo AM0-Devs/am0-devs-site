@@ -120,7 +120,7 @@ export function botKnowledge() {
     })}`),
     '',
     '# İletişim ve destek',
-    `Konular: ${Object.values(copy.contact.form.topics).join(', ')}. ${plain(copy.contact.form.note)} Oradan gönderilmeyen mesaj bize ulaşmaz; yanıt gelmediyse önce gönderilmiş postalarına bak. E-posta adresi iletişim sayfasında, doğrulamadan sonra görünür.`,
+    `Konular: ${Object.values(copy.contact.form.topics).join(', ')}. ${plain(copy.contact.form.note)} Oradan gönderilmeyen mesaj bize ulaşmaz; yanıt gelmediyse önce gönderilmiş postalarına bak. E-posta adresi iletişim sayfasında, doğrulamadan sonra görünür. Form çalışmazsa o adrese ya da LinkedIn grubundan yazılır.`,
     `${copy.contact.elsewhere}: GitHub ${button('github', () => ({ label: 'GitHub', href: github }))}, LinkedIn grubu ${button('linkedin', () => ({ label: 'LinkedIn', href: linkedin }))}`,
   ].join('\n');
 
