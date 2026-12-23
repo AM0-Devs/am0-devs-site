@@ -2,32 +2,85 @@
 // Tema seçimi localStorage'da 'am0-theme' olarak durur; <head> içindeki satır içi betik onu ilk boyamadan önce uygular.
 (() => {
   const root = document.documentElement;
-  const system = matchMedia('(prefers-color-scheme: dark)');
 
-  // Tema: düğme o anki temanın tersine geçer. Seçim yapılmadıysa sistem ayarı izlenir.
+  // Tema: AM0 (varsayılan, data-theme yok), Beyaz, Karanlık. HTML'de yalnız düğme vardır; menüyü bu betik kurar, böylece
+  // tema eklenince onaylı politika sayfalarının baytları değişmez.
+  const themeWords = {
+    tr: ['Tema', 'AM0', 'Beyaz', 'Karanlık'],
+    en: ['Theme', 'AM0', 'Light', 'Dark'],
+    de: ['Design', 'AM0', 'Hell', 'Dunkel'],
+  }[root.lang.slice(0, 2)] ?? ['Theme', 'AM0', 'Light', 'Dark'];
+  const themes = ['am0', 'light', 'dark'];
   const toggle = document.querySelector('.theme-toggle');
-  const current = () => root.dataset.theme || (system.matches ? 'dark' : 'light');
-  // Tarayıcı çubuğunun rengi (theme-color) elle seçilen temayı izler; seçim yoksa <head>'deki media değerleri geçerli.
+  const current = () => root.dataset.theme || 'am0';
+  // Tarayıcı çubuğunun rengi (theme-color) seçilen temanın zeminini izler.
   const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
-  for (const meta of metas) meta.dataset.base = meta.content;
+  const options = [];
+  let shut = () => {};
   const paint = () => {
-    const chosen = root.dataset.theme;
-    const pick = metas.find((meta) => meta.media.includes(chosen));
-    for (const meta of metas) meta.content = pick ? pick.dataset.base : meta.dataset.base;
+    const color = getComputedStyle(document.body).backgroundColor;
+    for (const meta of metas) meta.content = color;
     if (!toggle) return;
-    const theme = current();
-    toggle.dataset.current = theme;
-    toggle.setAttribute('aria-label', theme === 'dark' ? toggle.dataset.toLight : toggle.dataset.toDark);
+    const index = themes.indexOf(current());
+    toggle.setAttribute('aria-label', `${themeWords[0]}: ${themeWords[index + 1]}`);
+    toggle.querySelector('.theme-dot').className = `theme-dot is-${themes[index]}`;
+    options.forEach((option, i) => option.setAttribute('aria-checked', String(i === index)));
   };
   if (toggle) {
+    const wrap = document.createElement('div');
+    wrap.className = 'theme-menu';
+    toggle.replaceWith(wrap);
+    const dot = document.createElement('span');
+    dot.className = 'theme-dot';
+    toggle.append(dot);
+    const menu = document.createElement('div');
+    menu.className = 'popover';
+    menu.id = 'theme-menu';
+    menu.setAttribute('role', 'menu');
+    menu.setAttribute('aria-label', themeWords[0]);
+    menu.hidden = true;
+    for (const [index, theme] of themes.entries()) {
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.tabIndex = -1;
+      option.setAttribute('role', 'menuitemradio');
+      const sample = document.createElement('span');
+      sample.className = `theme-dot is-${theme}`;
+      option.append(sample, themeWords[index + 1]);
+      option.addEventListener('click', () => {
+        if (theme === 'am0') delete root.dataset.theme; else root.dataset.theme = theme;
+        try { localStorage.setItem('am0-theme', theme); } catch { /* gizli pencere: seçim yalnız bu sayfada kalır */ }
+        paint();
+        shut(true);
+      });
+      options.push(option);
+      menu.append(option);
+    }
+    const open = () => {
+      menu.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      options[themes.indexOf(current())].focus();
+    };
+    shut = (focus) => {
+      if (menu.hidden) return;
+      menu.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+      if (focus) toggle.focus();
+    };
+    toggle.setAttribute('aria-haspopup', 'menu');
+    toggle.setAttribute('aria-controls', menu.id);
+    toggle.setAttribute('aria-expanded', 'false');
     toggle.hidden = false;
-    toggle.addEventListener('click', () => {
-      const next = current() === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('am0-theme', next); } catch { /* gizli pencere: seçim yalnız bu sayfada kalır */ }
-      paint();
+    toggle.addEventListener('click', () => (menu.hidden ? open() : shut()));
+    menu.addEventListener('keydown', (event) => {
+      const at = options.indexOf(document.activeElement);
+      const to = { ArrowDown: at + 1, ArrowUp: at - 1, Home: 0, End: options.length - 1 }[event.key];
+      if (to !== undefined) { event.preventDefault(); options[(to + options.length) % options.length].focus(); }
+      if (event.key === 'Escape') { event.stopPropagation(); shut(true); }
+      if (event.key === 'Tab') shut();
     });
-    system.addEventListener('change', paint);
+    document.addEventListener('pointerdown', (event) => { if (!wrap.contains(event.target)) shut(); });
+    wrap.append(toggle, menu);
   }
   paint();
 
