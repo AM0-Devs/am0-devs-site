@@ -7,6 +7,7 @@
 // - `step`: geliştirme aşaması (site-content.mjs: projects.case.steps anahtarlarından biri). Yayında olanlar 'release'.
 // - `version`: güncel sürüm numarası; yoksa "sürüm yok" yazılır. Yüzde veya tarih uydurulmaz.
 // - `eta`: yayında olmayanlar için tahmini çıkış yılı.
+// - `free`: Google Play'de ücretsiz indirilir (mağazadaki fiyat 0; 2026-12-23'te denetlendi). Bot bununla yanıtlar.
 // - `ads` / `purchases`: true (var), 'planned' (planlanıyor) veya yok. İkisi de false ise "reklam ve satın alma yok" yazılır.
 // - `policies`: reklam ve satın alma ayrıntılarını anlatan belgeler; [tür, { tr, en }]. Almanca sayfalar İngilizce metne bağlanır.
 // - `story` ve `layout` (project-stories.mjs'ten eklenir): ürün sayfasının tr/en/de anlatımı, bölüm sırası ve görselleri.
@@ -22,6 +23,7 @@ const catalog = [
     documents: 'tiltmatch/',
     step: 'release',
     version: '1.2.0',
+    free: true,
     ads: true,
     purchases: true,
     policies: [
@@ -77,6 +79,7 @@ const catalog = [
     documents: 'okulnet/privacy-policy.html',
     step: 'release',
     version: '2.0.0',
+    free: true,
     ads: false,
     purchases: false,
     policies: [['privacyDraft', { tr: 'okulnet/gizlilik.html', en: 'okulnet/privacy-notice-draft.html' }]],
@@ -281,7 +284,7 @@ const catalog = [
     type: 'games',
     icon: 'blok-bulmaca.svg',
     step: 'development',
-    version: '1.12.0',
+    version: '1.14.0',
     eta: '2027',
     ads: true,
     purchases: 'planned',
@@ -299,7 +302,6 @@ const catalog = [
           'Oda koduyla arkadaşına karşı 1’e 1 VS',
           'Sonsuz ve Zamana Karşı’da 9 × 9 ve 10 × 10 tahta seçeneği',
           'Gece, Orman, Şafak ve Banyo temaları, tahta fotoğrafı, ses ve titreşim ayarları',
-          'Banyo Bulmaca: aynı oyunun yalnızca Banyo temalı, ayrı kurulan ve kaydı ayrı ikinci uygulaması',
         ],
       },
       en: {
@@ -310,7 +312,6 @@ const catalog = [
           '1v1 matches against a friend with a room code',
           'Optional 9 × 9 and 10 × 10 boards in Endless and Time Attack',
           'Night, Forest, Dawn, and Bathroom themes, a board photo, plus sound and vibration settings',
-          'Banyo Bulmaca: a second app of the same game, Bathroom theme only, installed separately with its own save',
         ],
       },
       de: {
@@ -321,7 +322,6 @@ const catalog = [
           '1-gegen-1-Partien mit Raumcode',
           'Wahlweise 9 × 9 und 10 × 10 Felder im Endlos- und Zeitmodus',
           'Themen Nacht, Wald, Morgengrauen und Badezimmer, ein Spielfeldfoto sowie Ton- und Vibrationseinstellungen',
-          'Banyo Bulmaca: eine zweite App desselben Spiels, nur mit dem Thema Badezimmer, separat installiert und mit eigenem Spielstand',
         ],
       },
     },
@@ -332,7 +332,7 @@ const catalog = [
     type: 'games',
     concept: true,
     step: 'development',
-    version: '0.6.0-on9',
+    version: '0.6.0-on19',
     eta: '2027',
     ads: 'planned',
     purchases: 'planned',

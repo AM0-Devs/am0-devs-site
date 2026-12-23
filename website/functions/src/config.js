@@ -1,7 +1,7 @@
 // Sohbet botunun bütün sabitleri tek yerde. Kod herkese açık: güvenlik bu değerlerin gizliliğine dayanmaz.
 
 export const MODEL = 'claude-haiku-5-5';
-export const MAX_OUTPUT_TOKENS = 350;
+export const MAX_OUTPUT_TOKENS = 900; // kısa düşünme dahil; yanıtın uzunluğunu kurallar belirler (ortalama ~170 token)
 
 // Claude Haiku 5.5 fiyatı, 100.000 token'a kadar olan istemler için (istemimiz bunun çok altında).
 // Kaynak: https://platform.claude.com/docs/en/about-claude/pricing (2026-12-18'de okundu).
@@ -55,8 +55,10 @@ export const VERIFY_LIMITS = {
 export const ORIGINS = ['https://am0-devs-site.web.app', 'https://am0-devs-site.firebaseapp.com'];
 export const EMULATOR_ORIGINS = ['http://localhost:5000', 'http://127.0.0.1:5000'];
 
-export const CONTACT = { id: 'iletisim', tr: 'iletişim sayfası', en: 'contact page', de: 'Kontaktseite' }; // yanıttan çıkarılan e-posta adresinin yerine
-export const MAX_LINKS = 3; // yanıtın altındaki düğme sayısı
+export const CONTACT = { id: 'iletisim', tr: 'iletişim sayfası', en: 'the contact page', de: 'die Kontaktseite' }; // yanıttan çıkarılan e-posta adresinin yerine
+// Yanıt ekibe yazmayı öneriyorsa iletişim düğmesi her zaman çıkar (model unutabiliyor).
+export const MENTIONS_CONTACT = /iletişim (?:sayfa|form|üzerinden)|(?:ekip|ekibimiz)\S* (?:\S+ ){0,3}(?:yanıtla|cevapla|sorabil|yazabil|ulaşabil)|contact (?:page|form)|team can (?:\S+ )?(?:answer|help|confirm|tell)|Kontakt(?:seite|formular)|Team kann (?:\S+ ){0,4}(?:antworten|beantworten|helfen|sagen)/i;
+export const MAX_BUTTON_IDS = 2; // yanıt başına düğme kimliği (bir kişinin iki düğmesi olabilir: GitHub ve LinkedIn)
 // Süzgeç model yanıtını geri çevirdiğinde ya da model yanıt vermediğinde gösterilen sabit metin.
 export const FALLBACK = {
   tr: 'Bu konuda yardımcı olamıyorum. AM0 Devs, ürünlerimiz ya da bu site hakkında bir şey sorabilirsin.',

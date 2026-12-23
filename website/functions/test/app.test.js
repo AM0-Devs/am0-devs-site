@@ -129,7 +129,7 @@ test('sohbet: yanıt döner; modele sabit sistem istemi, temiz geçmiş ve dil n
   assert.ok(calls[0].system.startsWith(RULES) && calls[0].system.includes('BİLGİ: TiltMatch'));
   assert.deepEqual(calls[0].messages[0], { role: 'user', content: 'TiltMatch nedir?' });
   assert.equal(calls[0].messages[1].role, 'system');
-  assert.match(calls[0].messages[1].content, /German/);
+  assert.match(calls[0].messages[1].content, /Deutsch/);
   assert.equal(store.docs.get('bot/usage-2026-12').spentNano, 900 * 100 + 6000 * 10 + 80 * 500);
   assert.equal(MODEL, 'claude-haiku-5-5');
 });

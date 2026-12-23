@@ -625,7 +625,7 @@ export const stories = {
         themes: {
           kicker: 'Temalar',
           title: 'Gece, Orman, Şafak, Banyo.',
-          text: 'Dört tema, ses ve titreşim ayarları. Banyo teması fayans zemin, porselen çerçeve ve kendi blok çizimleriyle gelir. Ayarlardan cihazındaki bir fotoğrafı seçersen tahtanın dolu karelerinde görünür; değiştirebilir ya da kaldırabilirsin. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Gece, Orman ya da Şafak’ı seçersen yukarıdaki tahtaya da geçer. Banyo teması ayrıca Banyo Bulmaca adıyla ayrı bir uygulama olarak da gelir; kaydı Block Splash’ten ayrıdır.',
+          text: 'Dört tema, ses ve titreşim ayarları. Banyo teması fayans zemin, porselen çerçeve ve kendi blok çizimleriyle gelir. Ayarlardan cihazındaki bir fotoğrafı seçersen tahtanın dolu karelerinde görünür; değiştirebilir ya da kaldırabilirsin. Renk körlüğü desenleri açılınca her blok rengi ayrı bir işaret taşır. Gece, Orman ya da Şafak’ı seçersen yukarıdaki tahtaya da geçer.',
         },
       },
     },
@@ -658,7 +658,7 @@ export const stories = {
         themes: {
           kicker: 'Themes',
           title: 'Night, Forest, Dawn, Bathroom.',
-          text: 'Four themes, plus sound and vibration settings. The Bathroom theme brings a tiled background, a porcelain frame, and its own block art. Pick a photo from your device in settings and it shows in the filled squares of the board; you can change or remove it. With color-blind patterns on, each block color carries its own mark. Night, Forest, or Dawn also applies to the board above. The Bathroom theme also comes as a separate app, Banyo Bulmaca, with its own save.',
+          text: 'Four themes, plus sound and vibration settings. The Bathroom theme brings a tiled background, a porcelain frame, and its own block art. Pick a photo from your device in settings and it shows in the filled squares of the board; you can change or remove it. With color-blind patterns on, each block color carries its own mark. Night, Forest, or Dawn also applies to the board above.',
         },
       },
     },
@@ -691,7 +691,7 @@ export const stories = {
         themes: {
           kicker: 'Themen',
           title: 'Nacht, Wald, Morgengrauen, Badezimmer.',
-          text: 'Vier Themen sowie Ton- und Vibrationseinstellungen. Das Thema Badezimmer bringt Fliesenhintergrund, Porzellanrahmen und eigene Blockgrafiken. Wählst du in den Einstellungen ein Foto vom Gerät, erscheint es in den belegten Feldern; du kannst es ändern oder entfernen. Mit den Mustern für Farbenblinde trägt jede Blockfarbe ein eigenes Zeichen. Nacht, Wald oder Morgengrauen gelten auch für das Spielfeld oben. Das Thema Badezimmer gibt es auch als eigene App, Banyo Bulmaca, mit eigenem Spielstand.',
+          text: 'Vier Themen sowie Ton- und Vibrationseinstellungen. Das Thema Badezimmer bringt Fliesenhintergrund, Porzellanrahmen und eigene Blockgrafiken. Wählst du in den Einstellungen ein Foto vom Gerät, erscheint es in den belegten Feldern; du kannst es ändern oder entfernen. Mit den Mustern für Farbenblinde trägt jede Blockfarbe ein eigenes Zeichen. Nacht, Wald oder Morgengrauen gelten auch für das Spielfeld oben.',
         },
       },
     },

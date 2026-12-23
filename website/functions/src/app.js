@@ -3,7 +3,7 @@
 //   POST /api/verify/start   → { challenge }
 //   POST /api/verify/finish  { challenge, mode, heldMs } → oturum çerezi + { expires }
 //   POST /api/chat           { messages, lang } → { reply, links: [{ label, href }] }
-import { filterReply, parseChat } from './chat.js';
+import { detectLanguage, filterReply, parseChat } from './chat.js';
 import { CHALLENGE_MAX_MS, CHALLENGE_MIN_MS, CHAT_LIMITS, FALLBACK, VERIFY_LIMITS } from './config.js';
 import { clientIps, readCookie, rejectRequest, sessionCookie } from './guard.js';
 import { admit, costOf, settle, useNonce, worstCaseCost } from './limits.js';
@@ -71,6 +71,9 @@ export function createApp({ store, callModel, hmacKey, knowledge, links = {}, em
     if (!sessionId) return fail(401, 'unauthorized');
     const input = parseChat(request.body);
     if (!input) return fail(400, 'bad_request');
+    // Kısa bir devam iletisinin ("link?") dili anlaşılmaz; önceki iletilerinki geçerlidir.
+    const asked = input.messages.filter(({ role }) => role === 'user').map(({ content }) => content);
+    input.lang = asked.reduce((lang, text) => detectLanguage(text, lang), input.lang);
 
     const gated = await gate('chat', CHAT_LIMITS, { session: sessionId, ...ipScopes(request), global: '' }, reserveNano);
     if (gated.response) return gated.response;
@@ -91,7 +94,7 @@ export function createApp({ store, callModel, hmacKey, knowledge, links = {}, em
     const settled = await settle(store, gated.usage, reserveNano, costNano).then(() => true, () => false);
     const filtered = result.stopReason === 'refusal'
       ? { reply: FALLBACK[input.lang], links: [], filtered: 'refusal' }
-      : filterReply(result.text, { lang: input.lang, rules: RULES, links });
+      : filterReply(result.text, { lang: input.lang, rules: RULES, links, truncated: result.stopReason === 'max_tokens' });
     log({ event: 'chat', decision: 'ok', ...shape, stop: result.stopReason, filtered: filtered.filtered, costNano, settled, usage: result.usage });
     return reply(200, { reply: filtered.reply, links: filtered.links });
   }
