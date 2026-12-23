@@ -20,10 +20,11 @@ export const BUDGET = {
 
 // İstek sınırları.
 export const MAX_BODY_BYTES = 8 * 1024;
-export const MAX_USER_CHARS = 500;
+export const MAX_USER_WORDS = 25; // kısa soru yeter; brand/chat.js ile aynı olmalı (test denetler)
+export const MAX_USER_CHARS = 200;
 export const MAX_REPLY_CHARS = 1200;
 export const MAX_HISTORY_MESSAGES = 6;
-export const MAX_HISTORY_CHARS = 3000;
+export const MAX_HISTORY_CHARS = 2000;
 export const LANGUAGES = ['tr', 'en', 'de'];
 
 // Doğrulama ve oturum.

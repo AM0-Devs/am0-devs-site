@@ -10,9 +10,10 @@
   const verify = window.AM0Verify;
   if (!verify?.api || !document.body.dataset.chat) return;
   const t = JSON.parse(document.body.dataset.chat);
-  const MAX_CHARS = 500;
+  const MAX_WORDS = 25;
+  const MAX_CHARS = 200;
   const MAX_MESSAGES = 6;
-  const MAX_HISTORY_CHARS = 3000;
+  const MAX_HISTORY_CHARS = 2000;
   const MAX_SHOWN = 40; // Ekranda tutulan en çok ileti; eskiler silinir, panel şişmez.
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = matchMedia('(max-width: 34rem)');
@@ -80,6 +81,9 @@
   panel.dataset.mood = 'idle';
   document.body.append(opener, panel);
 
+  const wordCount = (text) => text.trim().split(/\s+/).filter(Boolean).length;
+  const tooLong = () => wordCount(input.value) > MAX_WORDS;
+
   const history = []; // { role, content }
   let busy = false;
   let moodTimer = 0;
@@ -144,8 +148,11 @@
     const full = input.scrollHeight + input.offsetHeight - input.clientHeight;
     input.style.height = `${Math.min(full, 132)}px`;
     input.style.overflowY = full > 132 ? 'auto' : 'hidden';
-    count.textContent = `${input.value.length} / ${MAX_CHARS}`;
-    count.hidden = input.value.length < MAX_CHARS - 150;
+    const used = wordCount(input.value);
+    count.textContent = t.words.replace('{n}', used).replace('{max}', MAX_WORDS);
+    count.hidden = used < MAX_WORDS - 7 && input.value.length < MAX_CHARS;
+    count.classList.toggle('is-over', tooLong());
+    send.disabled = busy || tooLong();
   }
 
   function unlock({ fresh } = {}) {
@@ -238,7 +245,7 @@
       }
     }
     busy = false;
-    send.disabled = false;
+    send.disabled = tooLong();
     if (!form.hidden) input.focus({ preventScroll: true });
   }
 
@@ -258,6 +265,6 @@
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const text = input.value.trim().slice(0, MAX_CHARS);
-    if (text && !busy) ask(text);
+    if (text && !busy && !tooLong()) ask(text);
   });
 })();

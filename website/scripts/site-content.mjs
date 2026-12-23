@@ -74,7 +74,7 @@ export const content = {
       suggest: ['TiltMatch nedir?', 'Sprout’ta neler var?', 'Ekipte kimler var?'],
       intro: 'Yalnız AM0 Devs ve ürünleri hakkında yanıtlar. Yapay zekâ yanıtıdır, hata yapabilir.',
       privacy: 'İletiler yanıt üretmek için Anthropic’e gönderilir; kişisel bilgi yazma.',
-      log: 'Sohbet', you: 'Sen', bot: 'Zero', label: 'Sorun', placeholder: 'Örneğin: TiltMatch nedir?', send: 'Gönder', thinking: 'Yanıt yazılıyor…',
+      log: 'Sohbet', you: 'Sen', bot: 'Zero', label: 'Sorun', placeholder: 'Örneğin: TiltMatch nedir?', send: 'Gönder', words: '{n} / {max} kelime', thinking: 'Yanıt yazılıyor…',
       errors: {
         rate: 'Çok hızlı gittin. Biraz sonra yeniden dene.',
         closed_day: 'Zero bugünlük kapandı. Yarın yeniden dene ya da iletişim sayfasından yaz.',
@@ -292,7 +292,7 @@ export const content = {
       suggest: ['What is TiltMatch?', 'What can Sprout do?', 'Who is on the team?'],
       intro: 'Answers only about AM0 Devs and its products. This is an AI reply and can be wrong.',
       privacy: 'Messages are sent to Anthropic to generate replies. Don’t include personal information.',
-      log: 'Conversation', you: 'You', bot: 'Zero', label: 'Your question', placeholder: 'For example: What is TiltMatch?', send: 'Send', thinking: 'Writing a reply…',
+      log: 'Conversation', you: 'You', bot: 'Zero', label: 'Your question', placeholder: 'For example: What is TiltMatch?', send: 'Send', words: '{n} / {max} words', thinking: 'Writing a reply…',
       errors: {
         rate: 'That was too fast. Try again in a little while.',
         closed_day: 'Zero is closed for today. Try again tomorrow or write to us from the contact page.',
@@ -509,7 +509,7 @@ export const content = {
       suggest: ['Was ist TiltMatch?', 'Was kann Sprout?', 'Wer ist im Team?'],
       intro: 'Antwortet nur zu AM0 Devs und unseren Produkten. Die Antworten stammen von einer KI und können Fehler enthalten.',
       privacy: 'Nachrichten werden zur Beantwortung an Anthropic gesendet. Gib keine persönlichen Daten ein.',
-      log: 'Unterhaltung', you: 'Du', bot: 'Zero', label: 'Deine Frage', placeholder: 'Zum Beispiel: Was ist TiltMatch?', send: 'Senden', thinking: 'Antwort wird geschrieben…',
+      log: 'Unterhaltung', you: 'Du', bot: 'Zero', label: 'Deine Frage', placeholder: 'Zum Beispiel: Was ist TiltMatch?', send: 'Senden', words: '{n} / {max} Wörter', thinking: 'Antwort wird geschrieben…',
       errors: {
         rate: 'Das war zu schnell. Versuch es gleich noch einmal.',
         closed_day: 'Zero ist für heute geschlossen. Versuch es morgen wieder oder schreib uns über die Kontaktseite.',

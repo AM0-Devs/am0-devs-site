@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { filterReply, parseChat } from '../src/chat.js';
-import { FALLBACK, MAX_REPLY_CHARS, MAX_USER_CHARS } from '../src/config.js';
+import { FALLBACK, MAX_HISTORY_CHARS, MAX_REPLY_CHARS, MAX_USER_CHARS, MAX_USER_WORDS } from '../src/config.js';
 import { RULES } from '../src/prompt.js';
 
 const user = (content) => ({ role: 'user', content });
@@ -38,9 +39,23 @@ test('parseChat: son 6 ileti alınır, baştaki asistan iletisi düşer', () => 
   assert.deepEqual(messages.map((message) => message.content), ['s4', 'y4', 's5', 'y5', 'son']);
 });
 
-test('parseChat: toplam 3000 karakteri aşınca en eski çiftler düşer, son ileti kalır', () => {
-  const { messages } = parseChat({ messages: [user('a'.repeat(500)), bot('b'.repeat(1200)), user('c'.repeat(500)), bot('d'.repeat(1200)), user('son')] });
+test('parseChat: toplam 2000 karakteri aşınca en eski çiftler düşer, son ileti kalır', () => {
+  const { messages } = parseChat({ messages: [user('a'.repeat(200)), bot('b'.repeat(1200)), user('c'.repeat(200)), bot('d'.repeat(1200)), user('son')] });
   assert.deepEqual(messages.map((message) => message.content.slice(0, 3)), ['ccc', 'ddd', 'son']);
+});
+
+test('parseChat: kullanıcı iletisi en çok 25 kelime; bot yanıtına kelime sınırı uygulanmaz', () => {
+  const say = (count) => Array(count).fill('söz').join(' \n ');
+  assert.equal(MAX_USER_WORDS, 25);
+  assert.ok(parseChat({ messages: [user(say(25))] }));
+  assert.equal(parseChat({ messages: [user(say(26))] }), null);
+  assert.equal(parseChat({ messages: [user(say(26)), bot('a'), user('b')] }), null);
+  assert.ok(parseChat({ messages: [user('a'), bot(say(60)), user('b')] }));
+});
+
+test('sohbet kutusunun sınırları sunucununkiyle aynı', () => {
+  const widget = readFileSync(new URL('../../brand/chat.js', import.meta.url), 'utf8');
+  for (const [name, value] of Object.entries({ MAX_WORDS: MAX_USER_WORDS, MAX_CHARS: MAX_USER_CHARS, MAX_HISTORY_CHARS })) assert.ok(widget.includes(`const ${name} = ${value};`), name);
 });
 
 test('parseChat: denetim karakterleri atılır', () => {

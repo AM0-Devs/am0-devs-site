@@ -2424,6 +2424,7 @@ ul.p-trio p { color: var(--muted); }
 .chat-send:disabled { opacity: .5; cursor: default; }
 .chat-count { grid-column: 1 / -1; justify-self: end; color: var(--muted); font-size: var(--step--1); font-variant-numeric: tabular-nums; }
 .chat-count[hidden] { display: none; }
+.chat-count.is-over { color: var(--red-ink); font-weight: 600; }
 .chat-privacy { color: var(--muted); font-size: .75rem; line-height: 1.4; }
 
 @media (max-width: 34rem) {

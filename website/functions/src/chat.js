@@ -1,7 +1,8 @@
 // Sohbet isteğinin doğrulanması ve model yanıtının süzülmesi. Saf işlevler.
-import { CONTACT_PATH, FALLBACK, LANGUAGES, MAX_HISTORY_CHARS, MAX_HISTORY_MESSAGES, MAX_REPLY_CHARS, MAX_USER_CHARS } from './config.js';
+import { CONTACT_PATH, FALLBACK, LANGUAGES, MAX_HISTORY_CHARS, MAX_HISTORY_MESSAGES, MAX_REPLY_CHARS, MAX_USER_CHARS, MAX_USER_WORDS } from './config.js';
 
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g;
+const words = (text) => text.split(/\s+/).length;
 const EMAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
 
 // Gövdeden { lang, messages } çıkarır; biçim bozuksa null. İstemci yalnız ileti metni ve dil gönderebilir: model,
@@ -16,6 +17,7 @@ export function parseChat(body) {
     if (!item || (item.role !== 'user' && item.role !== 'assistant') || typeof item.content !== 'string') return null;
     const content = item.content.replace(CONTROL, '').trim();
     if (!content || content.length > (item.role === 'user' ? MAX_USER_CHARS : MAX_REPLY_CHARS)) return null;
+    if (item.role === 'user' && words(content) > MAX_USER_WORDS) return null;
     messages.push({ role: item.role, content });
   }
   if (messages[0].role === 'assistant') messages = messages.slice(1);
