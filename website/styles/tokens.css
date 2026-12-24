@@ -1,8 +1,6 @@
 /* Tasarım tokenları. Tüm renkler burada; bileşen dosyalarında sabit renk yazılmaz.
-   Üç tema: AM0 (varsayılan, <html>'de data-theme yok: marka kırmızısına boyalı koyu), Beyaz (data-theme="light") ve
-   Karanlık (data-theme="dark"). Beyaz ve Karanlık light-dark(açık, koyu) ile tanımlanır; AM0 koyu değerleri kullanır ve
-   aşağıdaki blokta yüzeyleri ezer. Seçim: brand/site.js. <head> betiği yalnız light/dark'ı yazdığı için AM0'da
-   parlama olmaz ve onaylı politika sayfalarının baytları değişmez. */
+   İki tema: Beyaz (data-theme="light") ve Karanlık (data-theme="dark"); renkler light-dark(açık, koyu) ile tanımlanır.
+   Seçim yapılmadıysa <html>'de data-theme yoktur ve cihaz ayarı geçerlidir. Seçim: brand/site.js. */
 @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('brand/fonts/archivo-latin-ext-wdth-normal.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: Archivo; font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; src: url('brand/fonts/archivo-latin-wdth-normal.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
@@ -89,23 +87,6 @@
   --dur-3: .7s;
 }
 :root[data-theme="light"] { color-scheme: light; }
-/* AM0: ekibin özgün teması. */
-:root:not([data-theme]) {
-  color-scheme: dark;
-  --bg: #260d09;
-  --surface: #35150f;
-  --surface-2: #431c15;
-  --surface-3: #5a281e;
-  --ink: #fdf0e9;
-  --muted: #dcb9ad;
-  --line: #55251b;
-  --line-strong: #a8715f;
-  --tint: #5c180d;
-  --tint-2: #7d2012;
-  --shadow-2: 0 2px 4px #0a03024d, 0 14px 32px -10px #0a030299;
-  --shadow-3: 0 4px 10px #0a030266, 0 36px 70px -24px #0a0302bf;
-  --edge: inset 0 0 0 1px #ffd9cc17;
-}
 :root[data-theme="dark"] { color-scheme: dark; }
 
 /* Ürün renkleri. --p: vurgu ve düğme, --p-bg: ürün paneli zemini, --p-ink: panel metni, --p-on: --p üstündeki metin.
@@ -121,7 +102,6 @@
 .theme-katabasis { --p: light-dark(#a3142a, #ff7a80); --p-bg: light-dark(#f6e8e6, #0c0711); --p-bg-2: light-dark(#ecd2d0, #21101f); --p-ink: light-dark(#22101a, #f6e9d4); --p-on: light-dark(#ffffff, #1c0710); }
 .theme-bug-survivor { --p: light-dark(#17692f, #7ee787); --p-bg: light-dark(#e8f2ea, #0d1117); --p-bg-2: light-dark(#d2e6d7, #1b222c); --p-ink: light-dark(#0f2316, #e6edf3); --p-on: light-dark(#ffffff, #0b1a10); }
 .theme-am0-engine { --p: var(--red-ink); --p-bg: light-dark(#f6e8e0, #221815); --p-bg-2: light-dark(#eed8cd, #30201b); --p-ink: light-dark(#1f1210, #fbeeeb); --p-on: light-dark(#ffffff, #1a0907); }
-:root:not([data-theme]) .theme-am0-engine { --p-bg: #35150f; --p-bg-2: #5a281e; }
 /* Ekip rütbe renkleri (ekip kartları). 1 Lider: marka kırmızısı, 2 Yardımcı lider: bronz,
    3 Kıdemli geliştirici: çelik mavisi, 4 Geliştirici: nötr gri. --p metin/vurgu (iki temada AA), --p-mark logo filigranı
    ve rütbe noktası. */

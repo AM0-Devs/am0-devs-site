@@ -50,7 +50,7 @@ details > summary::-webkit-details-marker { display: none; }
 .theme-toggle[data-current="light"] .i-sun,
 .theme-toggle[data-current="dark"] .i-moon,
 .theme-toggle:not([data-current]) .i-sun { display: none; }
-.theme-dot { --a: #260d09; --b: #e24b3d; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: 0 0 0 1px var(--line-strong); }
+.theme-dot { flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); box-shadow: 0 0 0 1px var(--line-strong); }
 .theme-dot.is-light { --a: #ffffff; --b: #d9d9de; }
 .theme-dot.is-dark { --a: #0e0e10; --b: #3a3a42; }
 .theme-menu .popover { min-width: 11rem; }

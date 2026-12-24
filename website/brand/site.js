@@ -3,16 +3,17 @@
 (() => {
   const root = document.documentElement;
 
-  // Tema: AM0 (varsayılan, data-theme yok), Beyaz, Karanlık. HTML'de yalnız düğme vardır; menüyü bu betik kurar, böylece
-  // tema eklenince onaylı politika sayfalarının baytları değişmez.
+  // Tema: Beyaz, Karanlık. Seçim yapılmadıysa data-theme yoktur ve cihaz ayarı geçerlidir. HTML'de yalnız düğme vardır;
+  // menüyü bu betik kurar, böylece tema değişince onaylı politika sayfalarının baytları değişmez.
   const themeWords = {
-    tr: ['Tema', 'AM0', 'Beyaz', 'Karanlık'],
-    en: ['Theme', 'AM0', 'Light', 'Dark'],
-    de: ['Design', 'AM0', 'Hell', 'Dunkel'],
-  }[root.lang.slice(0, 2)] ?? ['Theme', 'AM0', 'Light', 'Dark'];
-  const themes = ['am0', 'light', 'dark'];
+    tr: ['Tema', 'Beyaz', 'Karanlık'],
+    en: ['Theme', 'Light', 'Dark'],
+    de: ['Design', 'Hell', 'Dunkel'],
+  }[root.lang.slice(0, 2)] ?? ['Theme', 'Light', 'Dark'];
+  const themes = ['light', 'dark'];
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
   const toggle = document.querySelector('.theme-toggle');
-  const current = () => root.dataset.theme || 'am0';
+  const current = () => root.dataset.theme || (systemDark.matches ? 'dark' : 'light');
   // Tarayıcı çubuğunun rengi (theme-color) seçilen temanın zeminini izler.
   const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
   const options = [];
@@ -48,7 +49,7 @@
       sample.className = `theme-dot is-${theme}`;
       option.append(sample, themeWords[index + 1]);
       option.addEventListener('click', () => {
-        if (theme === 'am0') delete root.dataset.theme; else root.dataset.theme = theme;
+        root.dataset.theme = theme;
         try { localStorage.setItem('am0-theme', theme); } catch { /* gizli pencere: seçim yalnız bu sayfada kalır */ }
         paint();
         shut(true);
@@ -83,6 +84,7 @@
     wrap.append(toggle, menu);
   }
   paint();
+  systemDark.addEventListener('change', paint);
 
   // Açılır menüler (dil, mobil menü): Esc, dışarı tıklama veya bağlantı seçimi kapatır; Esc odağı düğmeye döndürür.
   const menus = [...document.querySelectorAll('.lang-menu, .menu-toggle')];

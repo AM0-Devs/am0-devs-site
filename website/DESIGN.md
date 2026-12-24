@@ -1,6 +1,6 @@
 # Tasarım sistemi
 
-Yön: sakin, düzenli ve profesyonel. Büyük ama dar aralıklı tipografi, ortak hizalar, dik ürün görselleri, ince kenar ve az gölge. Marka kırmızısı (#c4281e) vurgu rengidir; yalnız AM0 temasında zemin de kırmızıya boyalı koyudur.
+Yön: sakin, düzenli ve profesyonel. Büyük ama dar aralıklı tipografi, ortak hizalar, dik ürün görselleri, ince kenar ve az gölge. Marka kırmızısı (#c4281e) vurgu rengidir.
 
 ## Derleme
 - `node scripts/build-site.mjs` hem `styles/*.css` dosyalarını sırayla `brand.css`'e birleştirir hem HTML'i üretir. `brand.css` ve HTML elle düzenlenmez.
@@ -9,7 +9,7 @@ Yön: sakin, düzenli ve profesyonel. Büyük ama dar aralıklı tipografi, orta
 
 ## Tokenlar (styles/tokens.css, tek kaynak)
 - Renk: `--bg --surface --surface-2 --surface-3 --ink --muted --line --line-strong --accent --accent-fill --on-accent --tint --tint-2 --focus --ok --red --device`. Hepsi `light-dark(açık, koyu)`; bileşende sabit renk yazma.
-- Tema: üç seçenek. **AM0** (varsayılan; `<html>`de `data-theme` yok, tokens.css `:root:not([data-theme])`), **Beyaz** (`light`), **Karanlık** (`dark`). Menüyü brand/site.js düğmenin yerine kurar (`.theme-menu`), seçim localStorage `am0-theme`. HTML'e tema markup'ı ekleme ve `<head>` betiğini değiştirme: onaylı politika sayfalarının baytları ve CSP karması bozulur. Yeni `@media (prefers-color-scheme)` bloğu açma.
+- Tema: iki seçenek. **Beyaz** (`light`), **Karanlık** (`dark`). Seçim yapılmadıysa `<html>`de `data-theme` yoktur ve cihaz ayarı geçerlidir. Menüyü brand/site.js düğmenin yerine kurar (`.theme-menu`), seçim localStorage `am0-theme`. HTML'e tema markup'ı ekleme ve `<head>` betiğini değiştirme: onaylı politika sayfalarının baytları ve CSP karması bozulur. Yeni `@media (prefers-color-scheme)` bloğu açma.
 - Ürün rengi: `.theme-<slug>` → `--p --p-bg --p-bg-2 --p-ink --p-on`; aynı sınıf `--accent`'i ürün rengine çevirir. Ürün sayfasında sınıf `<body>`'de. `.is-dark` bir paneli hep koyu çözer; kaydında `dark: true` olan ürünlerin sahnesi, bandı ve açılışı böyledir.
 - Rütbe rengi: `.theme-rank-1..4` tokenları duruyor ama ekip kartları artık kullanmıyor.
 - Yazı: Archivo (değişken genişlik). `--step--1 … --step-5`; başlıklar `--display-stretch` (116%). Kök boyut 1330 px üstünde büyür (2560'ta ~20 px), rem ölçüleri onunla büyür.

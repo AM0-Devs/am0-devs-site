@@ -282,7 +282,8 @@ export function layout(language, page, assets) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#260d09">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
   <meta name="darkreader-lock">
   ${themeScript}
   <meta name="description" content="${page.description}">${page.noindex ? `
