@@ -7,7 +7,10 @@
 // Ürün detayındaki durum bölümü:
 // - `step`: geliştirme aşaması (site-content.mjs: projects.case.steps anahtarlarından biri). Yayında olanlar 'release'.
 // - `version`: güncel sürüm numarası; yoksa "sürüm yok" yazılır. Yüzde veya tarih uydurulmaz.
-// - `eta`: yayında olmayanlar için tahmini çıkış yılı; karar verilmediyse yazılmaz, sitede "tarih açıklanmadı" görünür.
+// - `eta`: yayında olmayanlar için tahmini çıkış çeyreği, 'YYYY-Ç' (ör. '2027-1'); yazımı ui.mjs: quarter. Karar verilmediyse
+//   yazılmaz, sitede "tarih açıklanmadı" görünür. Çeyrekleri Ahmet belirledi (2026-12-24); çeyrek geçerse güncelle.
+// - `stores`: `eta` hangi mağazalar için; yoksa mağaza adı yazılmaz.
+// - `iosEta`: Google Play'de yayında olan ürünün App Store için tahmini çeyreği.
 // - `notice`: geçici durum duyurusu (tr/en/de); durum etiketinin altında, listede ve bot bilgisinde çıkar. İş bitince sil.
 // - `dark`: ürünün panelleri iki temada da koyu durur.
 // - `free`: Google Play'de ücretsiz indirilir (mağazadaki fiyat 0; 2026-12-23'te denetlendi). Bot bununla yanıtlar.
@@ -25,6 +28,7 @@ const catalog = [
     type: 'apps',
     icon: 'tiltmatch.png',
     android: 'com.am0.tiltmatch.premium',
+    iosEta: '2027-2',
     documents: 'tiltmatch/',
     step: 'release',
     version: '1.2.0',
@@ -86,6 +90,7 @@ const catalog = [
     type: 'apps',
     icon: 'okulnet.png',
     android: 'com.am0.okulnet',
+    iosEta: '2027-1',
     documents: 'okulnet/privacy-policy.html',
     step: 'release',
     version: '2.0.0',
@@ -144,7 +149,8 @@ const catalog = [
     documents: 'resvasyon/',
     step: 'development',
     version: '1.0.0',
-    eta: '2027',
+    eta: '2027-2',
+    stores: ['Google Play'],
     ads: 'planned',
     policies: [['privacyDraft', { tr: 'resvasyon/gizlilik.html', en: 'resvasyon/privacy-policy.html' }]],
     tech: ['Flutter', 'Dart', 'Firebase'],
@@ -195,7 +201,8 @@ const catalog = [
     documents: 'sprout/',
     step: 'development',
     version: '1.0.2',
-    eta: '2027',
+    eta: '2027-1',
+    stores: ['App Store', 'Google Play'],
     ads: true,
     policies: [['privacy', { tr: 'sprout/gizlilik.html', en: 'sprout/privacy-policy.html' }]],
     tech: ['Flutter', 'Dart', 'SQLite'],
@@ -248,7 +255,8 @@ const catalog = [
     icon: 'blok-bulmaca.svg',
     step: 'development',
     version: '1.14.0',
-    eta: '2027',
+    eta: '2027-1',
+    stores: ['App Store', 'Google Play'],
     ads: true,
     purchases: 'planned',
     policies: [['privacy', { tr: 'block-splash/gizlilik.html', en: 'block-splash/privacy-policy.html' }]],
@@ -297,7 +305,8 @@ const catalog = [
     concept: true,
     step: 'development',
     version: '0.6.0-on19',
-    eta: '2027',
+    eta: '2027-4',
+    stores: ['Google Play'],
     ads: 'planned',
     purchases: 'planned',
     policies: [['privacyDraft', { tr: 'last-hope/gizlilik.html', en: 'last-hope/privacy-policy.html' }]],
@@ -348,7 +357,7 @@ const catalog = [
     step: 'development',
     // Motor üç örnek oyunla deneniyor: Yıldız Avı, Kutu Kulesi, Küp Koşusu.
     version: '0.1.0',
-    eta: '2027',
+    eta: '2027-4',
     tech: ['C++20', 'SDL3', 'Android', 'PC'],
     tr: 'Gelecek 2D, 2.5D ve 3D oyunlarımız için sıfırdan yazdığımız oyun motoru.',
     en: 'The game engine we’re writing from scratch for our upcoming 2D, 2.5D, and 3D games.',

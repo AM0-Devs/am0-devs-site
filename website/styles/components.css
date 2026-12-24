@@ -124,3 +124,12 @@
   .reveal-on .engine-stack.reveal:not(.is-in) .engine-layer { transform: translateZ(calc(var(--i) * 6rem + 6rem)); opacity: 0; }
   .engine-stack .engine-layer { transition: transform .9s var(--ease-out) calc(var(--i) * 80ms), opacity .6s var(--ease) calc(var(--i) * 80ms); }
 }
+
+/* Telefon: yan yana sığmayan düğmeler farklı genişlikte alt alta dizilmez, satırı eşit doldurur. */
+@media (max-width: 29.99rem) {
+  .actions { align-self: stretch; justify-self: stretch; }
+  :is(.closing-contact, .crew-next-box) > .actions { flex: 1 1 100%; }
+  .actions > .btn { flex: 1 1 auto; }
+  .actions > .link-arrow { flex: 1 1 auto; justify-content: center; }
+  .actions > .link-arrow:only-child { justify-content: flex-start; }
+}

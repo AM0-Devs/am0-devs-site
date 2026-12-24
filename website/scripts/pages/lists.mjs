@@ -7,10 +7,10 @@ import {
   apps, bySlug, button, casePath, engineStack, etaText, games as catalog, noticeLine, href, isPublished, list, mark, playUrl, productIcon, tiltDemo,
 } from '../ui.mjs';
 
-// Kısa durum: "Yayında · Google Play" ya da "Geliştiriliyor · 2027" (yıl yoksa "Tarih açıklanmadı").
+// Kısa durum: "Yayında · Google Play" ya da "Geliştiriliyor · Tahmini 2027 1. çeyrek" (çeyrek yoksa "Tarih açıklanmadı").
 const status = (project, copy) => isPublished(project)
   ? `<p class="tag is-live">${copy.projects.published} · Google Play</p>`
-  : `<p class="tag">${copy.projects.development} · ${etaText(project, copy)}</p>`;
+  : `<p class="tag">${copy.projects.development} · ${project.eta ? `${copy.projects.case.eta} ` : ''}${etaText(project, copy)}</p>`;
 
 // Ürün sahnesi: canlı görsel. Telefonlar sahnenin altından yükselir (alt kısımları kesilir).
 function stage(project, copy, root, language) {

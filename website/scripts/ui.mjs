@@ -36,7 +36,12 @@ export function testRequest(project, language, root) {
 export const playUrl = (project, language) =>
   `https://play.google.com/store/apps/details?id=${project.android}&amp;hl=${language}`;
 export const isPublished = (project) => Boolean(project.android);
-export const etaText = (project, copy) => project.eta ?? copy.projects.case.etaOpen;
+// Tahmini çıkış çeyreği: '2027-1' → "2027 1. çeyrek" / "Q1 2027" / "1. Quartal 2027". Satır ortasında bölünmez.
+export const quarter = (eta, copy) => {
+  const [year, number] = eta.split('-');
+  return copy.projects.case.quarter.replace('{y}', year).replace('{q}', number).replaceAll(' ', '\u00a0');
+};
+export const etaText = (project, copy) => project.eta ? quarter(project.eta, copy) : copy.projects.case.etaOpen;
 export const bySlug = (slug) => projects.find((project) => project.slug === slug);
 export const apps = projects.filter((project) => project.type === 'apps');
 export const published = apps.filter(isPublished);
@@ -119,11 +124,11 @@ export function productIcon(project, root, size = 56, eager = false) {
   return `<span class="app-icon app-icon-tile theme-${project.slug}" aria-hidden="true">${project.name.split(' ').map((word) => word[0]).join('')}</span>`;
 }
 
-// Durum etiketi: "Google Play’de yayında" ya da "Geliştiriliyor · Tahmini çıkış 2027" (yıl yoksa "Çıkış tarihi açıklanmadı").
+// Durum etiketi: "Google Play’de yayında" ya da "Geliştiriliyor · Tahmini çıkış 2027 1. çeyrek" (çeyrek yoksa "Çıkış tarihi açıklanmadı").
 export function statusTag(project, copy) {
   const page = copy.projects.case;
   const live = isPublished(project);
-  const text = live ? page.statusPublished : [page.statusDevelopment, project.eta ? `${page.eta} ${project.eta}` : page.noEta].join(' · ');
+  const text = live ? page.statusPublished : [page.statusDevelopment, project.eta ? `${page.eta} ${etaText(project, copy)}` : page.noEta].join(' · ');
   return `<p class="tag${live ? ' is-live' : ''}">${text}</p>`;
 }
 

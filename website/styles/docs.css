@@ -24,7 +24,7 @@
   @keyframes doc-progress { from { scale: 0 1; } to { scale: 1 1; } }
 }
 @media (max-width: 55.99rem) { .doc-crumb { display: none; } }
-@media (max-width: 25.99rem) {
+@media (max-width: 34.99rem) {
   .doc-bar .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .doc-back { padding-inline: .65rem .85rem; }
 }
@@ -200,3 +200,18 @@
 .doc-folder .doc-head .tag { margin-top: var(--space-1); }
 .doc-folder-list { padding: clamp(.5rem, 1.4vw, .85rem); }
 .doc-folder-links { margin-top: var(--space-5); }
+
+/* Telefon: politika listesinde belge adı solda, dil düğmeleri aynı satırda sağda; kart sayısı aynı, sayfa kısa. */
+@media (max-width: 39.99rem) {
+  .page-documents .page-head { padding-block: var(--space-6) var(--space-7); }
+  .page-documents .page-head .lead { margin-top: var(--space-3); }
+  .dl-jump { margin-top: calc(var(--space-7) * -1); margin-bottom: var(--space-6); }
+  .dl-app-head { padding: .85rem; }
+  .dl-app-head .app-icon { width: 3rem; height: 3rem; }
+  .dl-app-head h3 { margin-bottom: .15rem; }
+  .dl-doc { flex-wrap: nowrap; gap: .5rem; padding: .45rem .45rem .45rem .85rem; }
+  .dl-doc-title { flex: 1 1 0; min-width: 0; font-size: .95rem; }
+  .dl-langs { flex: none; justify-content: flex-end; max-width: 60%; }
+  .dl-card { gap: var(--space-2); padding: 1rem 1.15rem; }
+  .doc-foot-link { min-height: 4rem; padding: .85rem 1.15rem; }
+}

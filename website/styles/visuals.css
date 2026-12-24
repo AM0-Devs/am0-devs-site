@@ -545,3 +545,10 @@
   .sp-stage-row li { grid-column: span 2; }
   .sp-stage-row li:nth-child(4) { grid-column: 2 / span 2; }
 }
+
+/* Telefon: tek telefonlu bölümlerde telefon ekrandan uzun olmaz (kısa telefonlarda da bir bakışta görünür). */
+@media (max-width: 39.99rem) {
+  .phones-solo { --phone-w: min(15.5rem, 68vw, calc(78 * var(--svh) * 9 / 19.5)); }
+  .phones-solo figcaption { margin-top: var(--space-3); }
+}
+@media (max-width: 22.49rem) { .sp-stage-row b { font-size: .72rem; letter-spacing: -.02em; } }

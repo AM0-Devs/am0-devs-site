@@ -88,6 +88,10 @@
   --dur-2: .32s;
   --dur-3: .7s;
 }
+/* Telefon: bölüm araları daralır, sayfa kısalır; masaüstü ölçüleri değişmez. */
+@media (max-width: 39.99rem) {
+  :root { --space-7: 1.75rem; --space-8: 2.5rem; --space-9: 3.5rem; --space-10: 4rem; --header-h: 3.75rem; }
+}
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
@@ -311,6 +315,22 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 .a11y-guide-layer::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--y) + .9rem); height: .6rem; border-block: 2px solid #111; background: #ffe94d; box-shadow: 0 0 0 1px #fff; }
 .a11y-mask-layer { background: linear-gradient(#000b calc(var(--y) - 4.5rem), transparent calc(var(--y) - 4.5rem), transparent calc(var(--y) + 4.5rem), #000b calc(var(--y) + 4.5rem)); }
 
+/* Telefon: üst çubuk düğmeleri çerçevesiz, logo ile aralarında boşluk kalır (dokunma alanı 44 px olarak durur). */
+@media (max-width: 39.99rem) {
+  .header-tools { gap: 0; margin-inline-end: -.6rem; }
+  .header-tools :is(.icon-btn, .lang-menu summary) { border-color: transparent; }
+  .header-tools .lang-menu summary { gap: .15rem; padding-inline: .5rem .35rem; }
+  .header-tools .lang-menu .i-globe { display: none; }
+  .footer-top { gap: var(--space-5) var(--space-4); }
+  .footer-brand { gap: var(--space-2); }
+  .footer-col .lang-tag { flex: none; }
+}
+/* 320 px: "Datenschutzerklärung" sütununa sığsın. */
+@media (max-width: 22.49rem) {
+  .footer-top { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .footer-col a { font-size: .9rem; }
+}
+
 /* ---- styles/components.css ---- */
 /* Ortak bileşenler: düğme, bağlantı, durum etiketi, kart, panel, bölüm başlığı, telefon ve cihaz çerçevesi,
    TiltMatch eğme demosu, AM0 Engine katman yığını. Markup yardımcıları: scripts/ui.mjs. */
@@ -437,6 +457,15 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 @media (prefers-reduced-motion: no-preference) {
   .reveal-on .engine-stack.reveal:not(.is-in) .engine-layer { transform: translateZ(calc(var(--i) * 6rem + 6rem)); opacity: 0; }
   .engine-stack .engine-layer { transition: transform .9s var(--ease-out) calc(var(--i) * 80ms), opacity .6s var(--ease) calc(var(--i) * 80ms); }
+}
+
+/* Telefon: yan yana sığmayan düğmeler farklı genişlikte alt alta dizilmez, satırı eşit doldurur. */
+@media (max-width: 29.99rem) {
+  .actions { align-self: stretch; justify-self: stretch; }
+  :is(.closing-contact, .crew-next-box) > .actions { flex: 1 1 100%; }
+  .actions > .btn { flex: 1 1 auto; }
+  .actions > .link-arrow { flex: 1 1 auto; justify-content: center; }
+  .actions > .link-arrow:only-child { justify-content: flex-start; }
 }
 
 /* ---- styles/screens.css ---- */
@@ -805,6 +834,23 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
   .more-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* Telefon: ürün listesi sıkı satırlar; bant ve panellerde iç boşluk az. */
+@media (max-width: 39.99rem) {
+  .hero { padding-block: var(--space-5) var(--space-7); gap: var(--space-6); }
+  .hero-copy { gap: var(--space-4); }
+  .feature { --pad: 1.25rem; gap: var(--space-5); }
+  .feature-copy { gap: var(--space-3); }
+  .band { margin-block: var(--space-7); padding-block: var(--space-7); }
+  .features { gap: var(--space-7); }
+  .more { --card-pad: 1.25rem; padding-top: var(--space-8); }
+  .more h2, .more-card h3 { margin-bottom: var(--space-4); }
+  .more-card ul { gap: 0; }
+  .more-card li a { min-height: 3.5rem; padding-block: .3rem; }
+  .more-card li .app-icon { width: 2.6rem; height: 2.6rem; }
+  .more-card li b { font-size: var(--step-0); }
+  .f-okulnet .phones-fan { padding-block: .25rem 1rem; }
+}
+
 /* ---- styles/product.css ---- */
 /* Ürün detay sayfası (scripts/pages/product.mjs). <body class="theme-…"> ile sayfanın vurgusu ürün rengine döner.
    Sıra: açılış (.p-hero), ne işe yarar (.p-intro), bölümler (.p-sec: split, flip, band, wide, trio), durum (.p-status),
@@ -1024,6 +1070,42 @@ ul.p-trio p { color: var(--muted); }
 @media (max-width: 30rem) { .p-next-link .app-icon { display: none; } }
 /* Çıkış yılı yoksa rakam yerine kısa cümle durur. */
 .p-big.is-open { font-size: var(--step-2); line-height: 1.2; }
+
+/* Telefon: açılışta iki küçük, okunmayan telefon yerine tek büyük telefon; öteki ekran aşağıdaki bölümlerde zaten var.
+   Yan yana iki telefonlu bölüm (duo) yana kayan şerittir: ekranlar okunur boyda, ikincinin kenarı görünür. */
+@media (max-width: 39.99rem) {
+  .p-hero-grid { padding-block: var(--space-4) var(--space-6); gap: var(--space-5); }
+  .p-hero-copy { gap: var(--space-3); }
+  .p-hero-copy .back-link { margin-bottom: 0; }
+  .p-hero-copy .actions { margin-top: var(--space-1); }
+  .p-hero-media .phones-pair { --phone-w: min(16rem, 68vw); }
+  .phones-pair .phone:nth-child(2) { display: none; }
+  .p-hero-scene { min-height: clamp(27rem, (76 * var(--svh)), 40rem); --pad: 1.25rem; }
+  .p-text { font-size: var(--step-0); line-height: 1.6; }
+  .p-statement { font-size: var(--step-2); line-height: 1.2; }
+  .p-copy h2 { font-size: clamp(1.6rem, 7.4vw, 2.1rem); }
+  .p-intro, .p-who, .p-who ul { gap: var(--space-4); }
+  .p-intro { row-gap: var(--space-6); }
+  .p-band { padding-block: var(--space-7); margin-block: var(--space-6); }
+  .p-sec-grid, .p-wide, .p-duo { gap: var(--space-5); }
+  .p-split .p-visual { padding: 1.25rem; }
+  .p-duo .p-visual { place-items: start; }
+  .p-duo { --duo-w: min(15rem, 62vw); }
+  .phones-duo { justify-content: flex-start; overflow-x: auto; overscroll-behavior-x: contain; height: 100%; padding-inline: 1.25rem; scroll-snap-type: x proximity; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+  .phones-duo .phone { flex: 0 0 var(--phone-w); scroll-snap-align: start; }
+  .phones-duo .phone:nth-child(2) { margin-top: 0; }
+  /* Kısa sayılar yan yana iki sütun. */
+  .p-facts-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); width: 100%; }
+  .p-facts-row dt { font-size: clamp(1.5rem, 7vw, 2rem); overflow-wrap: anywhere; }
+  .p-facts-row dd { max-width: none; margin-top: var(--space-1); }
+  ul.p-trio { gap: var(--space-6); }
+  .p-status-panel { padding: 1.25rem; gap: var(--space-6); }
+  .p-status-head h2 { font-size: var(--step-3); }
+  .p-status-grid { gap: var(--space-5); }
+  .p-status-block { gap: var(--space-2); }
+  .p-steps { gap: var(--space-3); }
+  .p-steps li::before { bottom: calc(var(--space-3) * -1 - var(--dot) / 2); }
+}
 
 /* ---- styles/visuals.css ---- */
 /* Ürün sayfası görselleri (scripts/product-visuals.mjs; etkileşim brand/product.js, brand/tilt.js, brand/sprout.js).
@@ -1574,6 +1656,13 @@ ul.p-trio p { color: var(--muted); }
   .sp-stage-row li:nth-child(4) { grid-column: 2 / span 2; }
 }
 
+/* Telefon: tek telefonlu bölümlerde telefon ekrandan uzun olmaz (kısa telefonlarda da bir bakışta görünür). */
+@media (max-width: 39.99rem) {
+  .phones-solo { --phone-w: min(15.5rem, 68vw, calc(78 * var(--svh) * 9 / 19.5)); }
+  .phones-solo figcaption { margin-top: var(--space-3); }
+}
+@media (max-width: 22.49rem) { .sp-stage-row b { font-size: .72rem; letter-spacing: -.02em; } }
+
 /* ---- styles/lists.css ---- */
 /* Uygulamalar ve Oyunlar listeleri, 404 (scripts/pages/lists.mjs).
    Sayfa başı (.ls-head): başlık, somut giriş, ürün dizini (.ls-index). Gruplar (.ls-group): ikişer ürünlük asimetrik
@@ -1700,6 +1789,17 @@ ul.p-trio p { color: var(--muted); }
   .ls-row.is-single .ls-item { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: center; gap: var(--space-6); }
 }
 
+/* Telefon: sahne alçalır, ürünler arası ayrım metin içi boşluktan belirgin kalır. */
+@media (max-width: 39.99rem) {
+  .ls-head { padding-block: var(--space-5) var(--space-2); gap: var(--space-4); }
+  .ls-group { --stage-h: clamp(15.5rem, 78vw, 20rem); }
+  .ls-group-title { margin-bottom: var(--space-4); }
+  .ls-item { gap: var(--space-4); }
+  .ls-body { gap: .65rem; }
+  .ls-text { font-size: var(--step-0); }
+  .ls-name .app-icon { width: 2.75rem; height: 2.75rem; }
+}
+
 /* ---- styles/team.css ---- */
 /* Ekip sayfası (scripts/pages/team.mjs, önek crew-) ve yan yana yüzler (.faces; ana sayfa ve Hakkımızda da kullanır).
    Lider tam satır ve yatay; öteki altı kişi üç sütunda eş kart (fotoğraf üstte). Fotoğraflar karışık (gerçek fotoğraf ve
@@ -1792,17 +1892,31 @@ ul.p-trio p { color: var(--muted); }
 .crew-next h2 { font-size: var(--step-3); }
 .crew-next p { margin-top: var(--space-2); color: var(--muted); }
 
+/* Telefon: liderin fotoğrafı ekranı doldurmaz, kartlar alçalır. */
+@media (max-width: 39.99rem) {
+  .crew-head { padding-block: var(--space-6) var(--space-5); gap: var(--space-3); }
+  .crew { gap: .75rem; }
+  .tier-1 .crew-card .face { aspect-ratio: 16 / 10; }
+  .crew-item:not(.tier-1) .face { min-height: 7.5rem; }
+  .crew-work a { gap: .65rem; }
+  .crew-work ul { gap: var(--space-1) var(--space-3); }
+  .crew-rules, .crew-work { gap: var(--space-5); }
+  .crew-rules li { grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--space-3); padding: .85rem 1rem; }
+  .crew-rules p { font-size: var(--step-0); }
+}
+
 /* ---- styles/verify.css ---- */
 /* "Basılı tut" doğrulaması (brand/verify.js: AM0Verify.mount). Kapsayıcıdan bağımsızdır; kartı kapsayıcı verir
    (iletişimde .ct-gate). Dolum: verify.js kökteki --vf'yi (0..1) yazar; .vf-fill düğmenin tamamını kaplar ve soldan
    sağa clip-path ile açılır, içindeki ikinci etiket dolan kısımda yazıyı --on-accent renginde gösterir.
+   touch-action: none: parmak basılıyken birkaç piksel kayınca tarayıcı bunu kaydırma sayıp basışı iptal etmesin.
    Durumlar: .is-holding (basılı), .is-tap (basılı tutma yerine 3 kez basma), .is-done (doğrulandı). */
 
-.vf { --vf: 0; display: grid; justify-items: start; gap: var(--space-3); }
+.vf { --vf: 0; user-select: none; -webkit-user-select: none; display: grid; justify-items: start; gap: var(--space-3); }
 .vf-title { font-size: var(--step-2); font-weight: 740; font-stretch: 104%; letter-spacing: -.015em; line-height: 1.15; text-wrap: balance; }
 .vf-text { max-width: 30rem; margin-bottom: var(--space-3); color: var(--muted); line-height: 1.5; }
 
-.vf-hold { position: relative; display: grid; width: 100%; max-width: 26rem; min-height: 3.75rem; padding: 0; overflow: hidden; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink); background: var(--bg); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; transition: border-color var(--dur-1) var(--ease), scale var(--dur-2) var(--ease-out); }
+.vf-hold { position: relative; display: grid; width: 100%; max-width: 26rem; min-height: 3.75rem; padding: 0; overflow: hidden; border: 1.5px solid var(--line-strong); border-radius: var(--radius-pill); color: var(--ink); background: var(--bg); font: inherit; font-weight: 700; line-height: 1.2; cursor: pointer; touch-action: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; transition: border-color var(--dur-1) var(--ease), scale var(--dur-2) var(--ease-out); }
 .vf-hold:hover { border-color: color-mix(in oklab, var(--line-strong) 40%, var(--ink)); }
 .vf-hold:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .vf-label { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .6rem 1.5rem; text-align: center; }
@@ -1943,6 +2057,16 @@ ul.p-trio p { color: var(--muted); }
   .ct-channels { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Telefon: başlık ile doğrulama kartı ilk ekranda birlikte görünür. */
+@media (max-width: 39.99rem) {
+  .ct { gap: var(--space-5); padding-top: var(--space-6); }
+  .ct-head { gap: var(--space-3); }
+  .ct-form, .ct-gate { padding: 1.25rem; gap: var(--space-5); }
+  .ct-gate .vf-text { margin-bottom: 0; }
+  .ct-gate .vf-status:empty { min-height: 0; }
+  .ct-send .btn { flex: 1 1 100%; }
+}
+
 /* ---- styles/about.css ---- */
 /* Hakkımızda (scripts/pages/about.mjs): açılış .ab-hero + simge halkası .ab-orbit, ne yapıyoruz .ab-bento, diller ve
    araçlar .ab-languages, ekip .ab-team (yüzler team.css: .faces), iletişim bandı (team.css: .crew-next). */
@@ -2034,6 +2158,27 @@ ul.p-trio p { color: var(--muted); }
 .ab-team h2 { font-size: var(--step-4); }
 .ab-team-copy p { margin-top: var(--space-3); color: var(--muted); font-size: var(--step-1); line-height: 1.5; }
 
+/* Telefon: dil kartı yatay ve sıkı (logo solda; ad, araç ve metin yanında), altı kart iki ekrana sığar. */
+@media (max-width: 39.99rem) {
+  .ab-hero { padding-block: var(--space-6) var(--space-3); gap: var(--space-6); }
+  .ab-intro { margin-block: var(--space-4) var(--space-5); }
+  .ab-orbit { width: min(100%, 20rem); }
+  .ab-title { margin-bottom: var(--space-5); }
+  .ab-card { padding: 1.25rem; gap: var(--space-5); }
+  .ab-games { min-height: 22rem; }
+  .ab-shelf { gap: .6rem; }
+  .ab-shelf li { gap: .2rem; padding: .8rem .35rem .7rem; }
+  .ab-shelf .app-icon { width: 2.75rem; }
+  .ab-grid { gap: .75rem; }
+  .ab-grid > li { grid-template: auto auto auto / 2.5rem minmax(0, 1fr); column-gap: 1rem; padding: 1rem; }
+  .ab-lang-top { display: contents; }
+  .ab-lang-top img { grid-area: 1 / 1 / 3 / 2; align-self: start; width: 2.5rem; height: 2.5rem; }
+  .ab-lang-top span { grid-area: 1 / 2; justify-self: end; align-self: center; }
+  .ab-grid h3 { grid-area: 1 / 2; align-self: center; margin: 0; max-width: 60%; font-size: var(--step-1); }
+  .ab-grid p { grid-area: 2 / 2; margin-top: .15rem; font-size: .95rem; }
+  .ab-used { grid-area: 3 / 1 / 4 / 3; margin-top: .75rem; padding-top: .35rem; }
+}
+
 /* ---- styles/docs.css ---- */
 /* Politikalar: belgeler listesi (pages/docs.mjs documentsList), bütün politika sayfalarının okuma kabuğu
    (ui.mjs docBar/docFooter, pages/docs.mjs docArticle) ve uygulama klasörlerindeki elle yazılmış sayfalar
@@ -2061,7 +2206,7 @@ ul.p-trio p { color: var(--muted); }
   @keyframes doc-progress { from { scale: 0 1; } to { scale: 1 1; } }
 }
 @media (max-width: 55.99rem) { .doc-crumb { display: none; } }
-@media (max-width: 25.99rem) {
+@media (max-width: 34.99rem) {
   .doc-bar .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .doc-back { padding-inline: .65rem .85rem; }
 }
@@ -2238,6 +2383,21 @@ ul.p-trio p { color: var(--muted); }
 .doc-folder-list { padding: clamp(.5rem, 1.4vw, .85rem); }
 .doc-folder-links { margin-top: var(--space-5); }
 
+/* Telefon: politika listesinde belge adı solda, dil düğmeleri aynı satırda sağda; kart sayısı aynı, sayfa kısa. */
+@media (max-width: 39.99rem) {
+  .page-documents .page-head { padding-block: var(--space-6) var(--space-7); }
+  .page-documents .page-head .lead { margin-top: var(--space-3); }
+  .dl-jump { margin-top: calc(var(--space-7) * -1); margin-bottom: var(--space-6); }
+  .dl-app-head { padding: .85rem; }
+  .dl-app-head .app-icon { width: 3rem; height: 3rem; }
+  .dl-app-head h3 { margin-bottom: .15rem; }
+  .dl-doc { flex-wrap: nowrap; gap: .5rem; padding: .45rem .45rem .45rem .85rem; }
+  .dl-doc-title { flex: 1 1 0; min-width: 0; font-size: .95rem; }
+  .dl-langs { flex: none; justify-content: flex-end; max-width: 60%; }
+  .dl-card { gap: var(--space-2); padding: 1rem 1.15rem; }
+  .doc-foot-link { min-height: 4rem; padding: .85rem 1.15rem; }
+}
+
 /* ---- styles/chat.css ---- */
 /* Site asistanı (brand/chat.js). Sağ altta maskot yüzlü açma düğmesi ve onun üstünde açılan, modal olmayan panel;
    34rem altında tam genişlik alt sayfa. Öğeleri chat.js ekler: JS yoksa ya da arka uç yoksa sayfada hiçbiri bulunmaz.
@@ -2377,3 +2537,13 @@ ul.p-trio p { color: var(--muted); }
 @keyframes chat-think { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(6deg); } }
 @keyframes chat-dot { 0%, 100% { opacity: .35; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-.2rem); } }
 @media print { .chat-open, .chat-panel { display: none; } }
+
+/* Kısa telefon: karşılama metni ve doğrulama birlikte sığsın. */
+@media (max-width: 34rem) and (max-height: 42rem) {
+  .chat-head { padding-block: var(--space-2); }
+  .chat-head .chat-face { width: 2.4rem; height: 2.4rem; }
+  .chat-head .chat-face svg { width: 2.1rem; height: 2.1rem; }
+  .chat-log { padding-block: var(--space-2); }
+  .chat-gate .vf { gap: var(--space-2); }
+  .chat-gate .vf-hold { min-height: 3.25rem; }
+}

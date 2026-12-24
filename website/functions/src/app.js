@@ -1,8 +1,11 @@
 // Uç noktalar. Bağımlılıklar dışarıdan verilir (depo, model çağrısı, saat, log); index.js gerçeklerini, testler
 // sahtelerini bağlar. handle(istek) → { status, headers, body }. İstemciye yalnız sabit hata kodları döner.
 //   POST /api/verify/start   → { challenge }
-//   POST /api/verify/finish  { challenge, mode, heldMs } → oturum çerezi + { expires }
-//   POST /api/chat           { messages, lang } → { reply, links: [{ label, href }] }
+//   POST /api/verify/finish  { challenge, mode, heldMs } → oturum çerezi + { expires, session }
+//   POST /api/chat           { messages, lang, session } → { reply, links: [{ label, href }], cookie }
+// Oturum belirteci hem çerezde hem gövdede gelir: çerezi saklamayan ya da geri yollamayan tarayıcılarda (2026-12-24'te bir
+// Android ziyaretçisi üç kez doğrulanıp her sorusunda 401 aldı) sohbet gövdedekiyle çalışır. Belirteç kimlik taşımaz, yalnız
+// hız sınırının sayıldığı anonim oturumdur; köken denetimi ikisinde de geçerlidir.
 import { detectLanguage, filterReply, parseChat } from './chat.js';
 import { CHALLENGE_MAX_MS, CHALLENGE_MIN_MS, CHAT_LIMITS, FALLBACK, VERIFY_LIMITS } from './config.js';
 import { clientIps, readCookie, rejectRequest, sessionCookie } from './guard.js';
@@ -63,12 +66,17 @@ export function createApp({ store, callModel, hmacKey, knowledge, links = {}, em
 
     const session = issueSession(hmacKey, now());
     log({ event: 'verify', decision: 'ok', mode });
-    return reply(200, { expires: session.expires }, { 'Set-Cookie': sessionCookie(session.token) });
+    return reply(200, { expires: session.expires, session: session.token }, { 'Set-Cookie': sessionCookie(session.token) });
   }
 
   async function chat(request) {
-    const sessionId = readSession(hmacKey, readCookie(request.headers), now());
-    if (!sessionId) return fail(401, 'unauthorized');
+    const cookie = readCookie(request.headers);
+    const cookieSession = readSession(hmacKey, cookie, now());
+    const sessionId = cookieSession ?? readSession(hmacKey, request.body?.session, now());
+    if (!sessionId) {
+      log({ event: 'chat', decision: 'unauthorized', cookie: Boolean(cookie), body: Boolean(request.body?.session) });
+      return fail(401, 'unauthorized');
+    }
     const input = parseChat(request.body);
     if (!input) return fail(400, 'bad_request');
     // Kısa bir devam iletisinin ("link?") dili anlaşılmaz; önceki iletilerinki geçerlidir.
@@ -96,7 +104,7 @@ export function createApp({ store, callModel, hmacKey, knowledge, links = {}, em
       ? { reply: FALLBACK[input.lang], links: [], filtered: 'refusal' }
       : filterReply(result.text, { lang: input.lang, rules: RULES, links, truncated: result.stopReason === 'max_tokens' });
     log({ event: 'chat', decision: 'ok', ...shape, stop: result.stopReason, filtered: filtered.filtered, costNano, settled, usage: result.usage });
-    return reply(200, { reply: filtered.reply, links: filtered.links });
+    return reply(200, { reply: filtered.reply, links: filtered.links, cookie: Boolean(cookieSession) });
   }
 
   const routes = { '/api/verify/start': start, '/api/verify/finish': finish, '/api/chat': chat };

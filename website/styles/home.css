@@ -122,3 +122,20 @@
 @media (max-width: 47.99rem) {
   .more-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Telefon: ürün listesi sıkı satırlar; bant ve panellerde iç boşluk az. */
+@media (max-width: 39.99rem) {
+  .hero { padding-block: var(--space-5) var(--space-7); gap: var(--space-6); }
+  .hero-copy { gap: var(--space-4); }
+  .feature { --pad: 1.25rem; gap: var(--space-5); }
+  .feature-copy { gap: var(--space-3); }
+  .band { margin-block: var(--space-7); padding-block: var(--space-7); }
+  .features { gap: var(--space-7); }
+  .more { --card-pad: 1.25rem; padding-top: var(--space-8); }
+  .more h2, .more-card h3 { margin-bottom: var(--space-4); }
+  .more-card ul { gap: 0; }
+  .more-card li a { min-height: 3.5rem; padding-block: .3rem; }
+  .more-card li .app-icon { width: 2.6rem; height: 2.6rem; }
+  .more-card li b { font-size: var(--step-0); }
+  .f-okulnet .phones-fan { padding-block: .25rem 1rem; }
+}

@@ -2,7 +2,7 @@
 // Sayfa ürünün rengine bürünür (<body class="theme-…">). Bölüm sırası ve kalıbı scripts/project-stories.mjs (layout),
 // görseller scripts/product-visuals.mjs, görünüm styles/product.css + styles/visuals.css. Kalıp: website/DESIGN.md.
 import {
-  backLink, button, casePath, content, etaText, href, icon, isPublished, languages, linkArrow, list, noticeLine, playUrl,
+  backLink, button, casePath, content, etaText, href, icon, isPublished, languages, linkArrow, list, noticeLine, playUrl, quarter,
   policyLanguage, productIcon, projects, statusTag, testRequest,
 } from '../ui.mjs';
 import { contextFor, heroVisual, phoneSet, productVisuals, screenZoom, visuals } from '../product-visuals.mjs';
@@ -131,8 +131,8 @@ function status(project, ctx) {
   const documents = project.documents ? `<a class="link-arrow" href="${root}${project.documents}">${copy.projects.documents}${icon('arrow')}</a>` : '';
 
   const where = live
-    ? `<p class="p-big"><a href="${playUrl(project, language)}" rel="noopener">Google Play</a></p><p>${page.statusPublished}</p>${noticeLine(project, language)}`
-    : `<p class="p-big${project.eta ? '' : ' is-open'}">${etaText(project, copy)}</p><p>${page.notYet}.</p>`;
+    ? `<p class="p-big"><a href="${playUrl(project, language)}" rel="noopener">Google Play</a></p><p>${page.statusPublished}</p>${project.iosEta ? `<p>${page.iosEta.replace('{eta}', quarter(project.iosEta, copy))}</p>` : ''}${noticeLine(project, language)}`
+    : `<p class="p-big${project.eta ? '' : ' is-open'}">${etaText(project, copy)}</p>${project.eta && project.stores ? `<p>${project.stores.join(' · ')}</p>` : ''}<p>${page.notYet}.</p>`;
   const blocks = [
     [live ? page.where : page.eta, where],
     [page.test, test],

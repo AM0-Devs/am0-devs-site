@@ -154,3 +154,19 @@ html.a11y-motion *, html.a11y-motion *::before, html.a11y-motion *::after { anim
 .a11y-guide-layer, .a11y-mask-layer { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
 .a11y-guide-layer::before { content: ''; position: absolute; inset-inline: 0; top: calc(var(--y) + .9rem); height: .6rem; border-block: 2px solid #111; background: #ffe94d; box-shadow: 0 0 0 1px #fff; }
 .a11y-mask-layer { background: linear-gradient(#000b calc(var(--y) - 4.5rem), transparent calc(var(--y) - 4.5rem), transparent calc(var(--y) + 4.5rem), #000b calc(var(--y) + 4.5rem)); }
+
+/* Telefon: üst çubuk düğmeleri çerçevesiz, logo ile aralarında boşluk kalır (dokunma alanı 44 px olarak durur). */
+@media (max-width: 39.99rem) {
+  .header-tools { gap: 0; margin-inline-end: -.6rem; }
+  .header-tools :is(.icon-btn, .lang-menu summary) { border-color: transparent; }
+  .header-tools .lang-menu summary { gap: .15rem; padding-inline: .5rem .35rem; }
+  .header-tools .lang-menu .i-globe { display: none; }
+  .footer-top { gap: var(--space-5) var(--space-4); }
+  .footer-brand { gap: var(--space-2); }
+  .footer-col .lang-tag { flex: none; }
+}
+/* 320 px: "Datenschutzerklärung" sütununa sığsın. */
+@media (max-width: 22.49rem) {
+  .footer-top { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .footer-col a { font-size: .9rem; }
+}

@@ -122,3 +122,14 @@
   .ls-row.is-single { grid-template-columns: minmax(0, 1fr); }
   .ls-row.is-single .ls-item { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: center; gap: var(--space-6); }
 }
+
+/* Telefon: sahne alçalır, ürünler arası ayrım metin içi boşluktan belirgin kalır. */
+@media (max-width: 39.99rem) {
+  .ls-head { padding-block: var(--space-5) var(--space-2); gap: var(--space-4); }
+  .ls-group { --stage-h: clamp(15.5rem, 78vw, 20rem); }
+  .ls-group-title { margin-bottom: var(--space-4); }
+  .ls-item { gap: var(--space-4); }
+  .ls-body { gap: .65rem; }
+  .ls-text { font-size: var(--step-0); }
+  .ls-name .app-icon { width: 2.75rem; height: 2.75rem; }
+}

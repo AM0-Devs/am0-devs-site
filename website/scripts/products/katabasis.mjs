@@ -9,6 +9,8 @@ export default {
     icon: 'products/katabasis/icon.webp',
     step: 'development',
     version: '1.0',
+    eta: '2027-3',
+    stores: ['Google Play'],
     ads: false,
     purchases: 'planned',
     tech: ['JavaScript', 'WebGL2', 'Web Audio', 'Electron'],

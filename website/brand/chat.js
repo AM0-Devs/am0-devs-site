@@ -1,7 +1,7 @@
 // Site asistanı (sohbet botu). Bağımlılık: brand/verify.js (AM0Verify). Görünüm: styles/chat.css, metinler <body data-chat>
 // (scripts/ui.mjs; kaynak site-content.mjs > chat). Arka uç: functions/ (POST /api/chat). Yalnız arka ucun bulunduğu
 // alan adlarında çalışır (AM0Verify.api); GitHub Pages kopyalarında ve JS yokken sayfaya hiçbir şey eklenmez.
-// Yazmadan önce "basılı tut" doğrulaması gerekir; sunucu oturum çerezi olmadan yanıt vermez (401 gelirse yeniden
+// Yazmadan önce "basılı tut" doğrulaması gerekir; sunucu oturum (çerez ya da gövdedeki belirteç) olmadan yanıt vermez (401 gelirse yeniden
 // doğrulama). Bütün sınırlar sunucudadır; buradaki sayaç ve kısaltma yalnız kolaylıktır. Konuşma yalnız bu sayfanın
 // belleğinde durur. Model çıktısı sayfaya textContent ile yazılır.
 // Yüz: AM0 maskotu (kedi kulaklı kapüşon, kulaklık). data-mood: idle | think | happy | sad. Hareketler yalnız
@@ -222,13 +222,14 @@
 
     let error = 'other';
     try {
-      const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: payload(), lang: t.lang }) });
+      const response = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: payload(), lang: t.lang, session: verify.token() || undefined }) });
       const data = await response.json().catch(() => ({}));
       if (response.ok && typeof data.reply === 'string') error = null;
       else if (response.status === 401) error = 'session';
       else if (response.status === 429) error = 'rate';
       else if (t.errors[data.error]) error = data.error;
       if (!error) {
+        if (data.cookie === false) verify.forget();
         history.push({ role: 'assistant', content: data.reply });
         waiting.remove();
         show('bot', data.reply, data.links);

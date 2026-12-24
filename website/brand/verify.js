@@ -6,8 +6,11 @@
 //                                           çağrılır. text verilmezse kapsayıcının data-verify özniteliğinden (JSON) okunur.
 //   AM0Verify.api                           bu alan adında arka uç (/api) var mı
 //   AM0Verify.session() / endSession()      sunucu oturumu açık mı (sessionStorage: 'am0-session', son kullanma anı) / kapat
+//   AM0Verify.token()                       oturum belirteci; yalnız bu sayfanın belleğinde durur, sohbet isteğin gövdesinde
+//                                           yollar (çerezi geri yollamayan tarayıcılar için). Sayfa değişince çerez yeterlidir.
+//   AM0Verify.forget()                      oturumu öteki sayfalar için unut: çerez çalışmıyor, orada yeniden doğrulanmalı
 //   document üzerinde 'am0:verified' olayı  doğrulama tamamlanınca bir kez; 'am0:session' sunucu oturumu açılınca.
-// Sunucu denetimi (functions/src/app.js): basış başlarken /api/verify/start imzalı bir challenge verir, düğme dolunca
+// Sunucu denetimi (functions/src/app.js): basış başlarken (sohbette panel açılınca) /api/verify/start imzalı bir challenge verir, düğme dolunca
 // /api/verify/finish bunu HttpOnly oturum çerezine çevirir; sunucu aradaki süreyi kendi saatiyle ölçer. Arka uç yalnız
 // Firebase alan adlarında vardır. İki kip:
 //   server: false (iletişim formu)  form sunucu beklemeden açılır; oturum arka planda açılmaya çalışılır.
@@ -44,14 +47,19 @@
   const require = () => passed() ? Promise.resolve()
     : new Promise((resolve) => document.addEventListener('am0:verified', () => resolve(), { once: true }));
 
+  let token = '';
   let sessionEnd = 0; // sessionStorage kapalıysa
   const session = () => {
     try { sessionEnd = Number(sessionStorage.getItem(SESSION)) || sessionEnd; } catch { /* bellekteki değer kullanılır */ }
     return sessionEnd > Date.now() + 5000;
   };
+  const forget = () => {
+    try { sessionStorage.removeItem(SESSION); } catch { /* yalnız bellekte duruyordu */ }
+  };
   const endSession = () => {
     sessionEnd = 0;
-    try { sessionStorage.removeItem(SESSION); } catch { /* bellekteki değer silindi */ }
+    token = '';
+    forget();
   };
   const post = (path, body) => fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
   // Challenge basış başlarken istenir; yanıtın geldiği an saklanır (sunucunun saati bundan önce başlamıştır).
@@ -62,7 +70,9 @@
       .then((response) => response.ok ? response.json() : null)
       .then((data) => data && { token: data.challenge, at: performance.now() })
       .catch(() => null);
-    challenge = { asked: performance.now(), request };
+    const asked = { asked: performance.now(), request };
+    challenge = asked;
+    request.then((issued) => { if (!issued && challenge === asked) challenge = null; }); // alınamadıysa sonraki basış yeniden ister
   };
   // Challenge'ı oturuma çevirir; olmazsa false. Sunucunun süresi dolmadan gönderilmez.
   async function openSession(mode, heldMs) {
@@ -76,7 +86,7 @@
       if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
       const response = await post('/api/verify/finish', { challenge: issued.token, mode, heldMs });
       if (!response.ok) return false;
-      sessionEnd = (await response.json()).expires;
+      ({ expires: sessionEnd, session: token = '' } = await response.json());
       try { sessionStorage.setItem(SESSION, String(sessionEnd)); } catch { /* yalnız bu sayfa için geçerli kalır */ }
       document.dispatchEvent(new CustomEvent('am0:session'));
       return true;
@@ -87,6 +97,7 @@
 
   function mount(container, { onPass, text = JSON.parse(container.dataset.verify), server = false, notice = '' } = {}) {
     if (server ? session() : passed()) { onPass?.({ fresh: false }); return; }
+    if (server) prepare(); // uyuyan işlev uyanırken ziyaretçi düğmeyi okur; ilk doğrulama birkaç saniye kısalır
     // Sayfadaki başka bir düğmeyle doğrulanırsa (iletişim formu ile sohbet aynı sayfada) bu da açılır.
     const link = new AbortController();
     document.addEventListener(server ? 'am0:session' : 'am0:verified', () => onPass?.({ fresh: true }), { once: true, signal: link.signal });
@@ -250,5 +261,5 @@
     });
   }
 
-  window.AM0Verify = { api: API, passed, require, session, endSession, mount };
+  window.AM0Verify = { api: API, passed, require, session, token: () => token, forget, endSession, mount };
 })();

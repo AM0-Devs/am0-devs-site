@@ -8,6 +8,8 @@ export default {
     icon: 'products/solma/icon.png',
     step: 'development',
     version: '0.3.0',
+    eta: '2027-2',
+    stores: ['Google Play'],
     ads: false,
     purchases: false,
     policies: [['privacy', { tr: 'solma/gizlilik.html', en: 'solma/privacy-policy.html' }]],

@@ -88,3 +88,16 @@
 .crew-next-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-5) var(--space-7); padding: clamp(1.5rem, 4vw, 3.5rem); border-radius: var(--radius-xl); background: var(--surface-2); }
 .crew-next h2 { font-size: var(--step-3); }
 .crew-next p { margin-top: var(--space-2); color: var(--muted); }
+
+/* Telefon: liderin fotoğrafı ekranı doldurmaz, kartlar alçalır. */
+@media (max-width: 39.99rem) {
+  .crew-head { padding-block: var(--space-6) var(--space-5); gap: var(--space-3); }
+  .crew { gap: .75rem; }
+  .tier-1 .crew-card .face { aspect-ratio: 16 / 10; }
+  .crew-item:not(.tier-1) .face { min-height: 7.5rem; }
+  .crew-work a { gap: .65rem; }
+  .crew-work ul { gap: var(--space-1) var(--space-3); }
+  .crew-rules, .crew-work { gap: var(--space-5); }
+  .crew-rules li { grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--space-3); padding: .85rem 1rem; }
+  .crew-rules p { font-size: var(--step-0); }
+}

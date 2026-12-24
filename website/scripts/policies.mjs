@@ -3,7 +3,7 @@
 // `draft: true` olan sayfalar "Taslak" rozetiyle ve noindex ile yayımlanır. Ekip incelemesinden sonra
 // `draft` değerini false yapın ve `updated` tarihini değiştirin.
 // Metinler hukuki danışmanlık yerine geçmez; tüzel kişilik ve adres bilgisi site-content.mjs > company içindedir.
-import { email } from './site-content.mjs';
+import { policyEmail as email } from './site-content.mjs';
 
 const mail = `<a href="mailto:${email}">${email}</a>`;
 

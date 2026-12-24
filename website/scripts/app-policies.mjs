@@ -5,7 +5,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { docArticle, draftTag, formatDate } from './pages/docs.mjs';
-import { email } from './site-content.mjs';
+import { policyEmail as email } from './site-content.mjs';
 import { bySlug, content, docBar, docFooter, docHead, languageNames, productIcon } from './ui.mjs';
 
 const root = new URL('../', import.meta.url);

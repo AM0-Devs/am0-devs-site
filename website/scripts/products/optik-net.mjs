@@ -8,6 +8,8 @@ export default {
     icon: 'products/optik-net/icon.svg',
     step: 'development',
     version: '0.33',
+    eta: '2027-2',
+    stores: ['Google Play'],
     ads: false,
     purchases: false,
     policies: [['privacy', { tr: 'optik-net/gizlilik.html', en: 'optik-net/privacy-policy.html' }]],

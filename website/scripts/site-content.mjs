@@ -1,6 +1,9 @@
 export const github = 'https://github.com/AM0-Devs';
 export const linkedin = 'https://www.linkedin.com/groups/19180009/';
-export const email = 'am0.d3vs.info@gmail.com';
+export const email = 'info@am0devs.com';
+// Politika metinlerindeki adres. Sitenin genel adresinden ayrıdır: metinler onaydan geçtiği için yalnız politika PR'ıyla değişir
+// (scripts/POLICY-APPROVAL.md).
+export const policyEmail = 'am0.d3vs.info@gmail.com';
 
 
 // Belgeler sayfasındaki uygulama kartları. Taslak metinler scripts/app-policies.mjs ile üretilir.
@@ -154,7 +157,7 @@ export const content = {
       case: { problem: 'İhtiyaç', solution: 'Çözüm', world: 'Dünya', game: 'Oyun', features: 'Öne çıkanlar', tech: 'Teknoloji', status: 'Durum', back: 'Uygulamalar', statusPublished: 'Google Play’de yayında', statusDevelopment: 'Geliştiriliyor',
         steps: { label: 'Geliştirme aşamaları', idea: 'Fikir', prototype: 'Prototip', development: 'Geliştirme', test: 'Kapalı test', release: 'Yayın' },
         version: 'Sürüm', noVersion: 'Henüz sürüm numarası yok, erken geliştirme',
-        where: 'Nerede', notYet: 'Henüz yayında değil', eta: 'Tahmini çıkış', noEta: 'Çıkış tarihi açıklanmadı', etaOpen: 'Tarih açıklanmadı',
+        where: 'Nerede', notYet: 'Henüz yayında değil', eta: 'Tahmini çıkış', quarter: '{y} {q}. çeyrek', iosEta: 'App Store için tahmini çıkış: {eta}', noEta: 'Çıkış tarihi açıklanmadı', etaOpen: 'Tarih açıklanmadı',
         test: 'Test', testAction: 'Test katılımı iste',
         testNote: 'Talebini inceleriz. Kabul edilirse Google Play hesabın test kullanıcısı olarak eklenir.',
         testClosed: 'Test sürümü henüz açık değil.',
@@ -372,7 +375,7 @@ export const content = {
       case: { problem: 'The need', solution: 'Our solution', world: 'The world', game: 'The game', features: 'Highlights', tech: 'Technology', status: 'Status', back: 'Apps', statusPublished: 'Live on Google Play', statusDevelopment: 'In development',
         steps: { label: 'Development stages', idea: 'Idea', prototype: 'Prototype', development: 'Development', test: 'Closed testing', release: 'Release' },
         version: 'Version', noVersion: 'No version number yet, early development',
-        where: 'Available on', notYet: 'Not released yet', eta: 'Expected release', noEta: 'Release date not announced', etaOpen: 'Date not announced',
+        where: 'Available on', notYet: 'Not released yet', eta: 'Expected release', quarter: 'Q{q} {y}', iosEta: 'Expected on the App Store: {eta}', noEta: 'Release date not announced', etaOpen: 'Date not announced',
         test: 'Testing', testAction: 'Request to join testing',
         testNote: 'We review each request. If we accept it, we add your Google Play account as a tester.',
         testClosed: 'Testing isn’t open yet.',
@@ -589,7 +592,7 @@ export const content = {
       case: { problem: 'Der Bedarf', solution: 'Unsere Lösung', world: 'Die Welt', game: 'Das Spiel', features: 'Highlights', tech: 'Technologie', status: 'Status', back: 'Apps', statusPublished: 'Bei Google Play erhältlich', statusDevelopment: 'In Entwicklung',
         steps: { label: 'Entwicklungsphasen', idea: 'Idee', prototype: 'Prototyp', development: 'Entwicklung', test: 'Geschlossener Test', release: 'Veröffentlichung' },
         version: 'Version', noVersion: 'Noch keine Versionsnummer, frühe Entwicklung',
-        where: 'Erhältlich bei', notYet: 'Noch nicht veröffentlicht', eta: 'Voraussichtlicher Start', noEta: 'Termin noch nicht bekannt', etaOpen: 'Termin offen',
+        where: 'Erhältlich bei', notYet: 'Noch nicht veröffentlicht', eta: 'Voraussichtlicher Start', quarter: '{q}. Quartal {y}', iosEta: 'Voraussichtlich im App Store: {eta}', noEta: 'Termin noch nicht bekannt', etaOpen: 'Termin offen',
         test: 'Testen', testAction: 'Testzugang anfragen',
         testNote: 'Wir prüfen jede Anfrage. Wenn wir zusagen, fügen wir dein Google-Play-Konto als Tester hinzu.',
         testClosed: 'Die Testphase ist noch nicht offen.',

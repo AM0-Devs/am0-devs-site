@@ -8,6 +8,8 @@ export default {
     icon: 'products/bug-survivor/icon.svg',
     step: 'development',
     version: '0.4',
+    eta: '2027-3',
+    stores: ['Google Play'],
     ads: false,
     purchases: false,
     tech: ['Godot 4.8', 'GDScript', 'Windows', 'Android'],
