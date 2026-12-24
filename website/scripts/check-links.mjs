@@ -3,7 +3,7 @@ import { readdir, readFile, stat } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../.firebase-public/', import.meta.url);
-const site = 'https://am0-devs-site.web.app/';
+const site = 'https://am0devs.com/';
 const files = (await readdir(fileURLToPath(root), { recursive: true })).filter((file) => file.endsWith('.html'));
 const broken = [];
 const external = new Map();

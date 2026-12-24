@@ -10,7 +10,7 @@ import { projects } from './projects.mjs';
 import { appScreens } from './screens.mjs';
 export { hasScreens } from './screens.mjs';
 
-export const siteUrl = 'https://am0-devs-site.web.app/';
+export const siteUrl = 'https://am0devs.com/';
 export const contributingUrl = 'https://github.com/AM0-Devs/.github/blob/main/CONTRIBUTING.md';
 export const repoRoot = fileURLToPath(new URL('../', import.meta.url));
 export const sections = ['home', 'games', 'projects', 'about', 'team', 'documents', 'contact'];

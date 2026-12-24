@@ -2,7 +2,7 @@
 
 Site kaynakları [AM0 Devs Site monoreposunda](https://github.com/AM0-Devs/am0-devs-site/tree/main/website) düzenlenir. Bu GitHub deposu mevcut web adresini ve uygulama politikalarını yayımlar.
 
-[AM0 Devs](https://am0-devs-site.web.app/) Türkçe, İngilizce ve Almanca statik sayfalardan oluşur. Türkçe ana sayfa kökte, İngilizce ana sayfa `en/`, Almanca ana sayfa `de/` dizinindedir. Her sayfanın dil menüsü karşılık gelen sayfayı açar.
+[AM0 Devs](https://am0devs.com/) Türkçe, İngilizce ve Almanca statik sayfalardan oluşur. Türkçe ana sayfa kökte, İngilizce ana sayfa `en/`, Almanca ana sayfa `de/` dizinindedir. Her sayfanın dil menüsü karşılık gelen sayfayı açar.
 
 ## GitHub depoları
 
@@ -33,7 +33,7 @@ Ekran görüntüsü olmayan oyunların çizimleri `node scripts/build-art.mjs` i
 
 ## Firebase Hosting
 
-Canlı adres [am0-devs-site.web.app](https://am0-devs-site.web.app/).
+Canlı adres [am0devs.com](https://am0devs.com/).
 
 Firebase CLI ile oturum açtıktan sonra yayınlanacak projeyi açıkça belirtin.
 

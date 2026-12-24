@@ -10,11 +10,11 @@ sh scripts/publish-pages.sh
 
 Mağaza bağlantıları geçiş aşamasındayken eski adresler ayrı yayınlarla açık kalır. Yeni politika incelemeleri için [monorepo onay akışını](website/scripts/POLICY-APPROVAL.md) kullanın.
 
-[AM0 Devs web sitesinin](https://am0-devs-site.web.app/) kaynakları bu monorepodadır. Üç kaynak deponun Git geçmişi korunarak içeri alındı.
+[AM0 Devs web sitesinin](https://am0devs.com/) kaynakları bu monorepodadır. Üç kaynak deponun Git geçmişi korunarak içeri alındı.
 
 | Klasör | İçerik | Yayın hedefi |
 | --- | --- | --- |
-| `website/` | Site, Türkçe/İngilizce/Almanca sayfalar, uygulama belgeleri, politika ön kontrolü ve Firebase Hosting yapılandırması | Firebase Hosting: [am0-devs-site.web.app](https://am0-devs-site.web.app/) |
+| `website/` | Site, Türkçe/İngilizce/Almanca sayfalar, uygulama belgeleri, politika ön kontrolü ve Firebase Hosting yapılandırması | Firebase Hosting: [am0devs.com](https://am0devs.com/) |
 | `pages-entry/` | Ana adresin siteye yönlendirmesi ve kök `app-ads.txt` | [am0-devs.github.io](https://github.com/AM0-Devs/am0-devs.github.io) |
 | `github-org/` | GitHub organizasyon profili ve katkı kuralları | [.github](https://github.com/AM0-Devs/.github) |
 

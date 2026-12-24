@@ -6,7 +6,7 @@ AM0 Claude oturumu bu özeti otomatik okur. Kalıcı bilgi değişince aynı iş
 AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin monoreposu. Monorepo yayını `gh-pages` dalından sunulur.
 
 ## Klasörler ve yayın hedefleri
-- `website/` → Firebase Hosting (am0-devs-site.web.app): site (TR/EN/DE), uygulama belgeleri, politikalar, Firebase Hosting.
+- `website/` → Firebase Hosting (am0devs.com; eski adres am0-devs-site.web.app da açılır): site (TR/EN/DE), uygulama belgeleri, politikalar, Firebase Hosting.
 - `pages-entry/` → am0-devs.github.io: ana adres yönlendirmesi ve kök `app-ads.txt`.
 - `github-org/` → .github: organizasyon profili ve katkı kuralları.
 - `obsidian/` yalnız bu depodadır; hiçbir hedefe yayımlanmaz.
@@ -26,7 +26,7 @@ AM0 Devs web sitesi, uygulama politikaları ve GitHub organizasyon profilinin mo
 - Politika değişiklikleri PR ile ve `website/scripts/POLICY-APPROVAL.md` akışıyla.
 - Proje kataloğu ve vaka metinleri `website/scripts/projects.mjs`, ekip `team.mjs`, şirket politikaları `policies.mjs` (TR/EN; gizlilik ve çerez DE de var, öteki DE sayfaları EN'e bağlanır), kurum künyesi `site-content.mjs > company` (boş alan gösterilmez).
 - Şirket politikaları `draft: true` iken noindex + "Taslak" rozetiyle çıkar; ekip onayından sonra false yap.
-- Asıl canlı adres https://am0-devs-site.web.app/ (Firebase); canonical burayı gösterir. GitHub Pages kopyaları ayrı yayımlanır, biri güncellenince diğeri kendiliğinden güncellenmez.
+- Asıl canlı adres https://am0devs.com/ (Firebase); canonical burayı gösterir. GitHub Pages kopyaları ayrı yayımlanır, biri güncellenince diğeri kendiliğinden güncellenmez.
 - Site teması üç seçenek: AM0 (varsayılan, `data-theme` yok), Beyaz, Karanlık; menüyü `brand/site.js` kurar ki onaylı politika sayfalarının baytları değişmesin.
 - AM0 özel bir ekip: sitede staj/başvuru yok. Yapımdaki hangi ürünün siteye gireceğine Ahmet karar verir (2026-12-23); iç araçlar yer almaz, gizli depolara bağlantı verilmez. Banyo Bulmaca sitede ve botta anılmaz. Çıkmamış üründe `ads`/`purchases: 'planned'` = "olacak".
 - Yeni ürün kendi dosyasında durur: sözleşme `website/scripts/products/index.mjs`; stil, betik ve görselleri `brand/products/<slug>` ve yalnız o ürünün görseli olan sayfada yüklenir. `eta` yoksa "tarih açıklanmadı" çıkar.
