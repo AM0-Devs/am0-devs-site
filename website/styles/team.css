@@ -101,3 +101,4 @@
   .crew-rules li { grid-template-columns: 1.5rem minmax(0, 1fr); gap: var(--space-3); padding: .85rem 1rem; }
   .crew-rules p { font-size: var(--step-0); }
 }
+@media (max-width: 22.49rem) { .crew-work a { gap: .5rem; font-size: .95rem; } .crew-work .app-icon { width: 2.4rem; height: 2.4rem; } }
