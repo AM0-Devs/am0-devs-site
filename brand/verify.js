@@ -25,7 +25,7 @@
   const TAP_MAX = 4000; // bu kadar ara verilirse sayaç sıfırlanır
   const CONFIRM = 700; // "Doğrulandı" durumunun ekranda kalma süresi
   const SESSION = 'am0-session';
-  const API = ['am0-devs-site.web.app', 'am0-devs-site.firebaseapp.com', 'localhost', '127.0.0.1'].includes(location.hostname);
+  const API = ['am0devs.com', 'am0-devs-site.web.app', 'am0-devs-site.firebaseapp.com', 'localhost', '127.0.0.1'].includes(location.hostname);
   const SERVER_MIN = 2900; // sunucu challenge'ı 2,8 sn dolmadan kabul etmez
   const CHALLENGE_LIFE = 90000; // sunucuda 2 dk geçerli; eskiyse yenisi istenir
   const CHECK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';

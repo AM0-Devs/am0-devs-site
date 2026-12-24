@@ -228,13 +228,15 @@ if (typeof document === 'undefined') return;
 const root = document.documentElement;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const still = () => reduced.matches || root.classList.contains('a11y-motion');
-const isDark = () => root.dataset.theme !== 'light';
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () => (root.dataset.theme ? root.dataset.theme === 'dark' : systemDark.matches);
 const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 const all = (selector, from = document) => [...from.querySelectorAll(selector)];
 const press = (buttons, chosen) => buttons.forEach((button) => button.setAttribute('aria-pressed', button === chosen));
 const refreshers = [];
 const refresh = () => refreshers.forEach((run) => run());
 reduced.addEventListener('change', refresh);
+systemDark.addEventListener('change', refresh);
 document.addEventListener('visibilitychange', refresh);
 new MutationObserver(refresh).observe(root, { attributes: true, attributeFilter: ['class', 'data-theme'] });
 
