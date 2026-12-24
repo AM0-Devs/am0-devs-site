@@ -52,7 +52,7 @@ export const VERIFY_LIMITS = {
 };
 
 // Kendi kökenlerimiz. Yerel emülatör kökenleri yalnız emülatörde kabul edilir.
-export const ORIGINS = ['https://am0-devs-site.web.app', 'https://am0-devs-site.firebaseapp.com'];
+export const ORIGINS = ['https://am0devs.com', 'https://am0-devs-site.web.app', 'https://am0-devs-site.firebaseapp.com'];
 export const EMULATOR_ORIGINS = ['http://localhost:5000', 'http://127.0.0.1:5000'];
 
 export const CONTACT = { id: 'iletisim', tr: 'iletişim sayfası', en: 'the contact page', de: 'die Kontaktseite' }; // yanıttan çıkarılan e-posta adresinin yerine

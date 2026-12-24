@@ -12,6 +12,7 @@ const rejected = (change, options) => {
 
 test('kendi kökeninden gelen JSON POST geçer', () => {
   assert.equal(rejectRequest(post('/api/chat')), null);
+  assert.equal(rejected((r) => { r.headers.origin = 'https://am0devs.com'; }), null);
   assert.equal(rejected((r) => { r.headers.origin = 'https://am0-devs-site.firebaseapp.com'; }), null);
   assert.equal(rejected((r) => { delete r.headers['sec-fetch-site']; }), null);
   assert.equal(rejected((r) => { r.headers['content-type'] = 'application/json; charset=utf-8'; }), null);
@@ -22,6 +23,8 @@ test('yöntem, köken, içerik türü ve boyut denetimi', () => {
   assert.equal(rejected((r) => { delete r.headers.origin; }).status, 403);
   assert.equal(rejected((r) => { r.headers.origin = 'https://evil.example'; }).status, 403);
   assert.equal(rejected((r) => { r.headers.origin = 'https://am0-devs-site.web.app.evil.example'; }).status, 403);
+  assert.equal(rejected((r) => { r.headers.origin = 'https://am0devs.com.evil.example'; }).status, 403);
+  assert.equal(rejected((r) => { r.headers.origin = 'http://am0devs.com'; }).status, 403);
   assert.equal(rejected((r) => { r.headers.origin = 'null'; }).status, 403);
   assert.equal(rejected((r) => { r.headers['sec-fetch-site'] = 'cross-site'; }).status, 403);
   assert.equal(rejected((r) => { r.headers['sec-fetch-site'] = 'same-site'; }).status, 403);
