@@ -44,6 +44,12 @@ const folders = {
     { kind: 'privacy', file: { tr: 'gizlilik.html', en: 'privacy-policy.html' } },
     { kind: 'terms', file: { tr: 'kullanici-sozlesmesi.html', en: 'terms-of-use.html' } },
   ] },
+  'optik-net': { app: 'Optik Net', slug: 'optik-net', docs: [
+    { kind: 'privacy', generated: true, file: { tr: 'gizlilik.html', en: 'privacy-policy.html' } },
+  ] },
+  solma: { app: 'Solma', slug: 'solma', docs: [
+    { kind: 'privacy', generated: true, file: { tr: 'gizlilik.html', en: 'privacy-policy.html' } },
+  ] },
   'block-splash': { app: 'Block Splash', slug: 'blok-bulmaca', docs: [
     { kind: 'privacy', file: { tr: 'gizlilik.html', en: 'privacy-policy.html' } },
   ] },

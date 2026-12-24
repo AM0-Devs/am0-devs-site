@@ -16,6 +16,12 @@ const link = {
   firebase: 'https://firebase.google.com/support/privacy',
   partners: { tr: 'https://policies.google.com/technologies/partner-sites?hl=tr', en: 'https://policies.google.com/technologies/partner-sites' },
   adsSettings: 'https://adssettings.google.com/',
+  mlkit: 'https://developers.google.com/ml-kit/android-data-disclosure',
+  mlkitTerms: 'https://developers.google.com/ml-kit/terms',
+  firebaseData: 'https://firebase.google.com/docs/android/play-data-disclosure',
+  metTerms: 'https://api.met.no/doc/TermsOfService',
+  met: 'https://www.met.no/en/About-us/privacy',
+  backup: 'https://support.google.com/android/answer/2819582',
   playRefund: { tr: 'https://support.google.com/googleplay/answer/2479637?hl=tr', en: 'https://support.google.com/googleplay/answer/2479637' },
   playTerms: { tr: 'https://play.google.com/about/play-terms/?hl=tr', en: 'https://play.google.com/about/play-terms/' },
 };
@@ -262,6 +268,177 @@ const apps = [
     }],
   },
   {
+    dir: 'optik-net', app: 'Optik Net',
+    docs: [{
+      draft: false, updated: '2026-12-23',
+      file: { tr: 'gizlilik.html', en: 'privacy-policy.html' },
+      title: { tr: 'Optik Net gizlilik politikası', en: 'Optik Net privacy policy' },
+      intro: {
+        tr: 'Optik Net, AM0 Devs’in geliştirdiği bir Android deneme sınavı okuyucusudur (<code>tr.optiknet.app</code>). Hesap istemez; reklam ve uygulama içi satın alma içermez. Öğrenci kayıtları telefonda durur, AM0 Devs’e gönderilmez. Bu metin 0.33 sürümünü anlatır; sınıf listesi, tarayıcıdan aktarma, öğrenci karnesi ve uygulama içinden paylaşma 0.31 ve öncesinde yoktur.',
+        en: 'Optik Net is an Android practice exam reader developed by AM0 Devs (<code>tr.optiknet.app</code>). It needs no account and has no ads or in-app purchases. Student records stay on the phone and aren’t sent to AM0 Devs. This policy describes version 0.33; class lists, scanner import, student report cards, and in-app sharing don’t exist in 0.31 and earlier.',
+      },
+      sections: (lang) => [
+        ...pick(lang, {
+          tr: ['kamera-ve-dosyalar', 'Kamera ve açtığın dosyalar', [
+            '<strong>Optik tara</strong> ve yeniden çekme düğmeleri Google Play Hizmetleri’nin belge tarayıcısını açar. Kamerayı bu tarayıcı kullanır, Optik Net yalnız onayladığın görüntüyü alır. Uygulamanın Android’e bildirdiği izinler arasında kamera da vardır; bu sürüm o izni senden istemez.',
+            'Dosyaları Android’in dosya seçicisiyle sen açarsın: fotoğraf, PDF, cevap anahtarı, optik okuyucunun TXT, DAT ya da CSV dosyası ve Excel ya da CSV sınıf listesi. <strong>Tarama klasörünü seç</strong> dersen uygulama o klasördeki bütün PDF ve görüntüleri okur, alt klasörlere girmez. Başka dosyalarına erişmez.',
+          ]],
+          en: ['camera-and-files', 'Camera and the files you open', [
+            'The scan (<strong>Optik tara</strong>) and retake buttons open the document scanner in Google Play services. That scanner uses the camera, and Optik Net receives only the image you confirm. Camera is among the permissions the app declares to Android, but this version doesn’t ask you for it.',
+            'You open files with the Android file picker: photos, PDFs, answer keys, TXT, DAT, or CSV files from an optical reader, and class lists in Excel or CSV. If you choose a scan folder (<strong>Tarama klasörünü seç</strong>), the app reads every PDF and image directly in that folder, but not in its subfolders. It doesn’t access your other files.',
+          ]],
+        }, {
+          tr: ['ogrenci-bilgileri', 'Hangi öğrenci bilgileri işlenir', [
+            'Formdan, okuyucu dosyasından, sınıf listesinden ya da senin yazdıklarından şu bilgiler gelebilir: ad soyad, öğrenci numarası, sınıf, şube, okul ya da kurum kodu, alan, grup, sınav numarası, oturum, telefon, kitapçık ve cevaplar. El yazısıyla yazılmış ad da okunabilir. Bazı formlarda T.C. kimlik numarası ya da telefon için ortak bir alan vardır. Bu alan doluysa değeri kayıtta saklanır, ancak uygulamada ayrıca gösterilmez. Alan yalnız kaydetmeden önce açabildiğin siyah-beyaz tarama görüntüsünde görünür.',
+            'Sınıf listesinden yalnız numara, ad, sınıf, şube ve telefon alınır. Kâğıttaki ya da okuyucu dosyasındaki numara listeyle eşleşirse eksik ad, sınıf, şube ve telefon öğrencinin sınav kaydına eklenir.',
+            'TYT ve AYT kâğıdında din kültürü muafiyeti işareti varsa uygulama bunu okuyabilir ve onayladığın kayıtta hangi felsefe sorularının sayılacağını belirlemek için saklar. Muafiyet, Excel dosyasındaki ve karnedeki ders adından anlaşılabilir. Bu bilgi öğrencinin dini inancına işaret edebilir; paylaşmadan önce buna dikkat et.',
+            'Bilgiler kâğıdı doğru öğrenciyle eşleştirmek, net ve tahmini puan hesaplamak, sıralama ve gelişim göstermek için kullanılır. Hesaplama telefonda yapılır.',
+          ]],
+          en: ['student-information', 'Which student information is processed', [
+            'The following can come from the form, a reader file, a class list, or what you type: name, student number, class, section, school or institution code, track, group, exam number, session, phone number, booklet, and answers. A handwritten name can be read too. Some forms have one shared field for a Turkish national ID number or a phone number. If it is filled in, its value is stored in the record, but the app doesn’t show it separately. The field is visible only in the black-and-white scan you can open before saving.',
+            'From a class list, the app takes only the number, name, class, section, and phone number. When the number on a sheet or in a reader file matches the list, any missing name, class, section, and phone number are added to that student’s exam record.',
+            'If a TYT or AYT sheet has a mark for exemption from the religious culture course, the app can read it and stores it in the record you confirm, to decide which philosophy questions count. The exemption can be inferred from the course name in the Excel file and on the report card. It may point to a student’s religious belief, so take care before you share these files.',
+            'This information is used to match a sheet to the right student, calculate net and estimated scores, and show rankings and progress. The calculations run on the phone.',
+          ]],
+        }, {
+          tr: ['google', 'Google bileşenleri ve internet', [
+            `Optik Net’in kendi kodu internete bağlanmaz ve AM0 Devs’in bu uygulama için bir sunucusu yoktur. İnternet izni, uygulamadaki Google ML Kit bileşenlerinden gelir. Yazı tanıma ve belge tarama telefonda çalışır; Google, işlenen görüntülerin, yazıların ve sonuçların sunucularına gönderilmediğini belirtir (<a href="${link.mlkitTerms}">ML Kit koşulları</a>). Google Play Hizmetleri tarayıcının parçalarını indirebilir.`,
+            `ML Kit hata bulmak, hizmeti iyileştirmek ve kötüye kullanımı saptamak için Google’a kullanım ve performans ölçümleri gönderir. Bunlar arasında telefonun markası, modeli ve Android sürümü, uygulamanın adı ve sürümü, kurulum ve cihaz tanımlayıcıları, işlem türü ve süresi, işlenen verinin boyutu, ayarlar ve hata kodları bulunur. Bu veriler HTTPS ile şifrelenerek iletilir ve AM0 Devs’e gelmez. <a href="${link.mlkit}">Google’ın ML Kit veri açıklaması</a>`,
+          ]],
+          en: ['google', 'Google components and the internet', [
+            `Optik Net’s own code doesn’t connect to the internet, and AM0 Devs runs no server for this app. The internet permission comes from the Google ML Kit components in the app. Text recognition and document scanning run on the phone; Google states that the images, text, and results they process aren’t sent to its servers (<a href="${link.mlkitTerms}">ML Kit terms</a>). Google Play services may download parts of the scanner.`,
+            `ML Kit sends usage and performance metrics to Google to find errors, improve the service, and detect misuse. These include the phone’s make, model, and Android version, the app’s name and version, installation and device identifiers, the type and duration of each operation, the size of the data processed, settings, and error codes. This data is encrypted in transit over HTTPS and doesn’t reach AM0 Devs. <a href="${link.mlkit}">Google’s ML Kit data disclosure</a>`,
+          ]],
+        }, {
+          tr: ['saklama-ve-silme', 'Saklama ve silme', [
+            'Denemeler, cevap anahtarları, sonuçlar ve sınıf listesi uygulamanın telefondaki özel alanında durur. Uygulamada parola kilidi yoktur; telefonunu ekran kilidiyle koru. Android’in bulut yedeği bu uygulama için kapalıdır. Yine de Android 12 ve sonrasında bazı telefonlar, yeni telefona doğrudan veri aktarırken bu kayıtları da kopyalayabilir. Kayıtlar kendiliğinden silinmez, sen silene kadar kalır.',
+            '<strong>Denemeyi sil</strong> o denemeyi, cevap anahtarlarını ve bütün sonuçlarını kaldırır. Tek bir öğrencinin sonucu ayrı silinemez. Sınıf listesini <strong>Listeyi gör</strong> ve <strong>Listeyi sil</strong> ile kaldırırsın; listeden sınav kayıtlarına eklenmiş bilgiler kalır.',
+            'Tarama görüntüsü sonuçla birlikte kaydedilmez. Yine de tarayıcının bıraktığı görüntüler, PDF’ten çıkarılan sayfalar ve son paylaştığın rapor, uygulamanın telefondaki geçici alanında kalabilir. Denemeyi silmek bunları kaldırmaz. Android ayarlarında uygulamanın önbelleğini temizlersen geçici dosyalar, verilerini temizler ya da uygulamayı kaldırırsan bütün yerel kayıtlar silinir.',
+          ]],
+          en: ['retention-and-deletion', 'Retention and deletion', [
+            'Exams, answer keys, results, and the class list stay in the app’s private storage on the phone. The app has no password lock, so protect your phone with a screen lock. Android cloud backup is turned off for this app. On Android 12 and later, however, some phones may still copy these records when you transfer data directly to a new phone. Records aren’t deleted automatically; they remain until you delete them.',
+            'Deleting an exam (<strong>Denemeyi sil</strong>) removes that exam, its answer keys, and all its results. One student’s result can’t be deleted separately. You remove the class list with <strong>Listeyi gör</strong> and then <strong>Listeyi sil</strong>; information already added to exam records from the list remains.',
+            'The scan image isn’t saved with the result. However, images left by the scanner, pages extracted from PDFs, and the last report you shared can remain in the app’s temporary storage on the phone. Deleting an exam doesn’t remove them. Clearing the app’s cache in Android settings deletes the temporary files; clearing its data or uninstalling the app deletes all local records.',
+          ]],
+        }, {
+          tr: ['raporlar', 'Raporlar ve paylaşma', [
+            'Raporu kaydedersen dosya seçtiğin konuma yazılır. Paylaşırsan dosyayı Android’in paylaşım ekranında seçtiğin uygulama alır. Bulut konumu ya da başka bir uygulama seçtiğinde dosya o hizmetin kurallarına tabi olur. Kaydettiğin ve gönderdiğin dosyaları ayrıca silmen gerekir.',
+            'Excel dosyasında ad, öğrenci numarası, sınıf, şube, kitapçık ve sonuçlar bulunur. Varsa telefon, okul kodu, alan, grup, sınav numarası ve oturum da eklenir. PDF sonuç listesinde ve öğrenci karnesinde telefon yoktur. Karne, öğrencinin bütün cevaplarını gösterir. Tek karne paylaşırsan öğrencinin adı ya da numarası dosya adında ve ileti metninde de geçer.',
+            'Formdaki ortak T.C. kimlik/telefon alanı bu raporların hiçbirine yazılmaz. Öğrenci numarası olarak T.C. kimlik numarası kaydedilirse o numara raporlarda görünür. Sınıf listesinde ya da okuyucu dosyasında T.C. kimlik numarası sütunu varsa uygulama onu öğrenci numarası olarak alabilir. Dosyayı yüklemeden önce bu sütunu sil ve okul numarasını kullan. Kaydettiğin siyah-beyaz tarama, kâğıtta görünen her şeyi içerir.',
+          ]],
+          en: ['reports', 'Reports and sharing', [
+            'If you save a report, the file is written to the location you choose. If you share it, the app you pick on the Android share screen receives it. When you choose a cloud location or another app, that service’s rules apply to the file. You need to delete saved and sent files separately.',
+            'The Excel file contains names, student numbers, classes, sections, booklets, and results. Phone number, school code, track, group, exam number, and session are added if available. The PDF results list and the student report card contain no phone number. The report card shows all of the student’s answers. If you share a single report card, the student’s name or number also appears in the file name and message text.',
+            'The shared national ID/phone field on the form isn’t written to any of these reports. If a national ID number is saved as the student number, it appears in reports. If a class list or reader file has a national ID column, the app may take it as the student number. Remove that column before you load the file, and use school numbers instead. A black-and-white scan you save contains everything visible on the sheet.',
+          ]],
+        }, {
+          tr: ['kurum', 'Okul ve kurumların sorumluluğu', [
+            'Öğrenci kayıtlarını hangi amaçla ve ne kadar süre tutacağına uygulamayı kullanan okul, kurum ya da öğretmen karar verir. Öğrencileri ve velileri bilgilendirmek ve hukuki dayanağı belirlemek de ona aittir. Kayıtlara biz erişemediğimiz için bilgi alma, düzeltme ve silme istekleri o okula ya da kuruma yapılır.',
+            `Uygulamanın gizliliğiyle ilgili soruların için ${mail} adresine yaz. E-posta adresini ve mesajını sana yanıt vermek için kullanır, yazışmanın ve varsa hukuki yükümlülüğün gerektirdiği süre boyunca saklarız. Bu yazışmaların veri sorumlusu AM0 Devs’tir; e-postalar Google’ın Gmail hizmetinde durur. KVKK’nın 11. maddesi ya da GDPR kapsamında bilgi almak, düzeltme veya silme istemek için aynı adrese yazabilirsin. E-postana öğrenci kâğıdı ya da kimlik numarası ekleme.`,
+            'Bu metni değiştirdiğimizde üstteki tarihi güncelleriz.',
+          ]],
+          en: ['institution', 'Responsibility of schools and institutions', [
+            'The school, institution, or teacher using the app decides why and for how long student records are kept. They are also responsible for informing students and parents and for determining the legal basis. Because we can’t access the records, requests for access, correction, or deletion go to that school or institution.',
+            `For questions about the app’s privacy, email ${mail}. We use your email address and message to reply to you and keep them for as long as the correspondence or any legal obligation requires. AM0 Devs is the data controller for this correspondence, and the emails are held in Google’s Gmail service. To ask for access, correction, or deletion under Article 11 of KVKK or the GDPR, write to the same address. Don’t attach student sheets or ID numbers to your email.`,
+            'When we change this policy, we update the date at the top.',
+          ]],
+        }),
+      ],
+    }],
+  },
+  {
+    dir: 'solma', app: 'Solma',
+    docs: [{
+      draft: false, updated: '2026-12-23',
+      file: { tr: 'gizlilik.html', en: 'privacy-policy.html' },
+      title: { tr: 'Solma gizlilik politikası', en: 'Solma privacy policy' },
+      intro: {
+        tr: 'Solma, AM0 Devs’in geliştirdiği bir Android çiçek widget’ıdır (<code>dev.egehan.solma</code>). Tek başına oynarken çiçeğin telefonunda durur. Arkadaşlarınla ortak çiçek açarsan ya da bir gruba katılırsan yazdığın ad ve çiçeğin bilgileri Google Firebase’de saklanır. Bu metin henüz yayımlanmamış 0.3.0 sürümünü anlatır.',
+        en: 'Solma is an Android flower widget developed by AM0 Devs (<code>dev.egehan.solma</code>). When you play alone, your flower stays on your phone. If you start a shared flower with friends or join a group, the name you type and the flower’s details are stored on Google Firebase. This policy describes version 0.3.0, which hasn’t been released yet.',
+      },
+      sections: (lang) => [
+        ...pick(lang, {
+          tr: ['telefonda', 'Telefonunda duranlar', [
+            'Çiçeğin adı ve türü, seçtiğin şehir ve koordinatları, serin, rekorun, son sonuç, günün havası, sulama durumu ve görünüm seçimlerin uygulamanın telefondaki özel alanında durur. Bir gruptaysan davet kodu ve üyelerin adları da buradadır. Solma konumunu okumaz; şehri uygulamanın içindeki listeden sen seçersin.',
+            `Android yedeklemesi açıksa bu bilgiler senin Google hesabındaki yedeğe girebilir ve yeni telefonuna aktarılabilir. Yedek bize gelmez. Yedeklemeyi Android ayarlarından kapatabilirsin. <a href="${link.backup}">Android yedekleme ayarları</a>`,
+          ]],
+          en: ['on-your-phone', 'What stays on your phone', [
+            'Your flower’s name and type, the city you chose and its coordinates, your streak, record, last result, the day’s weather, watering status, and appearance choices stay in the app’s private storage on the phone. If you’re in a group, the invite code and members’ names are there too. Solma doesn’t read your location; you choose the city from a list inside the app.',
+            `If Android backup is on, this information can be included in the backup in your own Google account and moved to a new phone. The backup doesn’t reach us. You can turn backup off in Android settings. <a href="${link.backup}">Android backup settings</a>`,
+          ]],
+        }, {
+          tr: ['hava', 'Hava tahmini', [
+            `Çiçek ekiliyken telefonun hava tahminini doğrudan Norveç Meteoroloji Enstitüsü’nden (MET Norway) alır. Ortak çiçekte havayı ilk öğrenen telefon MET Norway’e sorar, ötekiler Firestore’dan okur. İstekte şehrin yaklaşık 1 km’ye yuvarlanmış koordinatı ile uygulamanın adı ve sürümü gider; bağlantı nedeniyle IP adresin de görünür. Adın, davet kodun ya da bir kullanıcı kimliği gönderilmez. MET Norway, IP adresini ve istenen koordinatı Oslo’daki kayıtlarında tuttuğunu, giriş istemeyen hava hizmetlerinde IP adreslerini en çok 90 gün sakladığını belirtir. <a href="${link.metTerms}">MET Norway hava hizmeti koşulları</a>, <a href="${link.met}">MET Norway gizlilik bilgileri</a>`,
+            'Widget ana ekrandaysa bu istek uygulama kapalıyken de yapılır; bir gruptaysan telefonun arka planda Firebase’e de bağlanır. Widget’ı kaldırırsan arka planda hiçbir şey çalışmaz.',
+          ]],
+          en: ['weather', 'Weather forecast', [
+            `While a flower is planted, your phone gets the forecast directly from the Norwegian Meteorological Institute (MET Norway). For a shared flower, the first phone to need the forecast asks MET Norway and the others read it from Firestore. The request contains the city’s coordinates, rounded to about 1 km, and the app’s name and version; your IP address is visible because of the connection. Your name, invite code, or a user ID isn’t sent. MET Norway states that it keeps the IP address and requested coordinates in its logs in Oslo, and that it stores IP addresses for up to 90 days for weather services that need no login. <a href="${link.metTerms}">MET Norway weather API terms</a>, <a href="${link.met}">MET Norway privacy information</a>`,
+            'If the widget is on your home screen, this request is also made while the app is closed; if you’re in a group, your phone also connects to Firebase in the background. If you remove the widget, nothing runs in the background.',
+          ]],
+        }, {
+          tr: ['ortak-cicek', 'Arkadaşlarla ortak çiçek', [
+            'Firebase, tek başına oynarken çalışmaz. <strong>Arkadaş ekle</strong> deyip <strong>Davet et</strong> ile onayladığında ya da <strong>Kodla katıl</strong> penceresinde <strong>Katıl</strong> (çiçeğin varsa <strong>Sök ve katıl</strong>) dediğinde başlar. Gruptayken uygulama açıldığında ve widget yenilendiğinde yeniden bağlanır. E-posta, telefon numarası ya da parola istenmez; Firebase senin için rastgele kimlikli anonim bir hesap açar. Yanlış bir kod denersen de bu hesap açılmış olabilir.',
+            'Google Cloud Firestore’da şunlar saklanır: yazdığın ad, gruba katılma zamanın, sulama zamanların, anonim kimliğin, grubun sahibinin kim olduğu (anonim kimlikle), üye sayısı, her gün kaç kişinin suladığı, davet kodu, çiçeğin adı ve türü, şehri, koordinatları ve saat dilimi, günlük hava, seri, rekor ve son sonuç. Kendi çiçeğini ortak yaparsan o günkü sulaman, serin ve rekorun da gönderilir. Gerçek adını yazman gerekmez, takma ad kullanabilirsin.',
+            'Bu bilgiler ortak çiçeği bütün üyelerin telefonunda aynı tutmak için gereklidir. Ortak çiçek açmaz ve davet kodu denemezsen hiçbiri Firebase’e gönderilmez.',
+          ]],
+          en: ['shared-flower', 'Shared flower with friends', [
+            'Firebase doesn’t run when you play alone. It starts when you tap <strong>Arkadaş ekle</strong> (add a friend) and confirm with <strong>Davet et</strong> (invite), or when you tap <strong>Katıl</strong> (join), or <strong>Sök ve katıl</strong> (dig up and join) if you have a flower, in the <strong>Kodla katıl</strong> (join with a code) window. While you’re in a group, it connects again when the app opens and when the widget refreshes. No email, phone number, or password is requested; Firebase creates an anonymous account with a random ID for you. This account may also be created if you try a wrong code.',
+            'Google Cloud Firestore stores the name you type, when you joined the group, when you watered, your anonymous ID, who owns the group (as an anonymous ID), the number of members, how many people watered each day, the invite code, the flower’s name and type, its city, coordinates, and time zone, the daily weather, the streak, the record, and the last result. If you turn your own flower into a shared one, that day’s watering, your streak, and your record are sent too. You don’t have to type your real name; you can use a nickname.',
+            'This information is needed to keep the shared flower the same on every member’s phone. If you don’t start a shared flower or try an invite code, none of it is sent to Firebase.',
+          ]],
+        }, {
+          tr: ['kim-gorur', 'Kim neyi görür', [
+            'Grup üyeleri birbirinin adını ve ortak çiçeği görür; birbirinin anonim kimliğini ve katılma zamanını da teknik olarak okuyabilir. Kimin suladığını uygulama göstermez ve öteki üyeler bu kaydı okuyamaz; yine de iki kişilik bir grupta sonuçtan anlaşılabilir. Davet kodunu bilen biri, grup dolu değilse onay beklemeden katılabilir. Katılmasa da çiçeğin adını, türünü, şehrini ve koordinatlarını, serisini, rekorunu ve sonucunu, üye sayısını ve grup sahibinin anonim kimliğini okuyabilir. Kod değiştirilemez ve üye çıkarılamaz; kodu yalnız tanıdıklarınla paylaş.',
+            'Firebase projesini yöneten ekip üyeleri, destek ve silme istekleri için kayıtlara teknik olarak erişebilir; buna sulama kayıtları da dahildir.',
+          ]],
+          en: ['who-sees-what', 'Who sees what', [
+            'Group members see each other’s names and the shared flower; they can also technically read each other’s anonymous IDs and join times. The app doesn’t show who watered, and other members can’t read that record; in a group of two, though, it can be worked out from the result. Anyone who knows the invite code can join without approval if the group isn’t full. Even without joining, they can read the flower’s name, type, city and coordinates, streak, record, and result, the number of members, and the group owner’s anonymous ID. The code can’t be changed and members can’t be removed, so share the code only with people you know.',
+            'Team members who manage the Firebase project can technically access the records, including watering records, to handle support and deletion requests.',
+          ]],
+        }, {
+          tr: ['google-firebase', 'Google Firebase ve yurt dışı', [
+            `Ortak çiçeğin altyapısını Google sağlar ve kayıtlar Google’ın yurt dışındaki sunucularında işlenir. Google, Firebase Authentication’ın yalnız ABD’de çalıştığını ve giriş sırasındaki IP adreslerini birkaç hafta tuttuğunu belirtir. Firebase ayrıca telefonun modelini, Android sürümünü ve uygulama tanımlayıcısını alır. Veriler aktarılırken HTTPS ile korunur, sunucuda da şifreli saklanır. <a href="${link.firebase}">Firebase gizlilik bilgileri</a>, <a href="${link.firebaseData}">Firebase’in Android’de topladığı veriler</a>`,
+            'Ortak çiçek ve hava bilgisi, istediğin özelliği sunmak için işlenir (KVKK m. 5/2-c, GDPR m. 6/1-b). Google’ın güvenlik amaçlı IP kayıtları, kötüye kullanımı önlemeye yönelik meşru menfaate dayanır (KVKK m. 5/2-f, GDPR m. 6/1-f).',
+          ]],
+          en: ['google-firebase', 'Google Firebase and processing abroad', [
+            `Google provides the infrastructure for the shared flower, and records are processed on Google servers outside Türkiye. Google states that Firebase Authentication runs only in the United States and keeps IP addresses from sign-in for a few weeks. Firebase also receives the phone’s model, Android version, and an app identifier. Data is protected with HTTPS in transit and is encrypted on the server. <a href="${link.firebase}">Privacy and Security in Firebase</a>, <a href="${link.firebaseData}">Data Firebase collects on Android</a>`,
+            'Shared flower and weather data is processed to provide the feature you ask for (KVKK Art. 5/2-c, GDPR Art. 6(1)(b)). Google’s security logs of IP addresses rely on the legitimate interest in preventing abuse (KVKK Art. 5/2-f, GDPR Art. 6(1)(f)).',
+          ]],
+        }, {
+          tr: ['saklama-ve-silme', 'Saklama ve silme', [
+            '<strong>Gruptan ayrıl</strong> deyip <strong>Ayrıl</strong> ile onayladığında adın ve katılma zamanın Firestore’dan; davet kodu, üye adları ve çiçeğin adı telefonundan silinir. Bunun için internet gerekir. Son çiçeğin türü, şehri ve koordinatları ile Firebase’in anonim oturumu, uygulamayı kaldırana ya da verilerini temizleyene kadar telefonunda kalır. Sunucuda ortak çiçeğin kaydı, anonim kimliğine bağlı sulama zamanların ve anonim hesabın kalır. Bunlar için kendiliğinden silinme süresi yoktur; isteğin üzerine sileriz.',
+            'Gruptan ayrılmadan uygulamayı kaldırır ya da verilerini temizlersen yalnız telefondaki kayıtlar silinir, adın grupta kalır. Yeni telefona geçince de grup üyeliğin taşınmaz ve eski adın grupta kalır. Bu yüzden uygulamayı kaldırmadan ya da telefon değiştirmeden önce gruptan ayrıl.',
+            `Sunucudaki kayıtlarının silinmesini istiyorsan gruptan ayrılmadan önce ${mail} adresine davet kodunu ve grupta kullandığın adı yaz. Ayrılınca adın silinir; kalan sulama kayıtlarının ve anonim hesabın sana ait olduğunu belirleyemeyebiliriz. Ayrıldıysan kodla birlikte gruba katıldığın ve ayrıldığın yaklaşık tarihleri yaz. Ayrılınca kod telefonundan da silinir, onu önceden not et. İsteğini en geç 30 gün içinde sonuçlandırırız. Google, silinen Authentication hesaplarını yedeklerinden en geç 180 günde kaldırdığını belirtir.`,
+          ]],
+          en: ['retention-and-deletion', 'Retention and deletion', [
+            'When you tap <strong>Gruptan ayrıl</strong> (leave group) and confirm with <strong>Ayrıl</strong> (leave), your name and join time are deleted from Firestore, and the invite code, members’ names, and flower’s name are deleted from your phone. This needs an internet connection. The last flower’s type, city, and coordinates, and Firebase’s anonymous sign-in, stay on your phone until you uninstall the app or clear its data. On the server, the shared flower’s record, your watering times linked to your anonymous ID, and your anonymous account remain. They have no automatic deletion period; we delete them on request.',
+            'If you uninstall the app or clear its data without leaving the group, only the records on the phone are deleted and your name stays in the group. Your group membership doesn’t move to a new phone either, and your old name stays in the group. Leave the group before you uninstall the app or change phones.',
+            `To have your records on the server deleted, email ${mail} with the invite code and the name you use in the group before you leave it. Leaving deletes your name, and we may then be unable to tell which watering records and anonymous account are yours. If you have already left, send the code and the approximate dates you joined and left. The code is also removed from your phone when you leave, so note it down beforehand. We complete your request within 30 days. Google states that deleted Authentication accounts are removed from its backups within 180 days.`,
+          ]],
+        }, {
+          tr: ['paylasma', 'Paylaşma', [
+            'Çiçeğini paylaşırsan telefonunda bir resim hazırlanır: çiçek, adı ve kaç gündür yaşadığı. Şehir, davet kodu ve üye adları resimde yoktur. Son resim, yenisini paylaşana ya da uygulamanın önbelleğini temizleyene kadar uygulamanın önbelleğinde kalabilir. Davet kodunu paylaşırsan yalnız kod gönderilir. İkisi de Android’in paylaşım ekranında seçtiğin uygulamaya gider.',
+            'Solma’da reklam, uygulama içi satın alma, kullanım analizi ve hata raporu aracı yoktur. Uygulama bildirim göndermez.',
+          ]],
+          en: ['sharing', 'Sharing', [
+            'If you share your flower, a picture is prepared on your phone with the flower, its name, and how many days it has lived. The city, invite code, and members’ names aren’t in the picture. The last picture can stay in the app’s cache until you share a new one or clear the app’s cache. If you share the invite code, only the code is sent. Both go to the app you pick on the Android share screen.',
+            'Solma has no ads, in-app purchases, usage analytics, or crash reporting tool. The app doesn’t send notifications.',
+          ]],
+        }),
+        ...pick(lang, {
+          tr: ['iletisim', 'Haklar ve iletişim', [
+            `Bu metinde anlatılan kişisel verilerin sorumlusu (veri sorumlusu) AM0 Devs’tir. Hakkında tuttuğumuz bilgileri öğrenmek, düzeltilmesini veya silinmesini istemek için ${mail} adresine yaz. Türkiye’de 6698 sayılı KVKK’nın 11. maddesi, Avrupa Birliği’nde GDPR kapsamındaki haklarını kullanabilirsin. Yanıtımızdan memnun kalmazsan Türkiye’de Kişisel Verileri Koruma Kurulu’na, Avrupa Birliği’nde ülkendeki veri koruma kurumuna şikâyette bulunabilirsin.`,
+            'Bu metni değiştirdiğimizde üstteki tarihi güncelleriz.',
+          ]],
+          en: ['contact', 'Your rights and contact', [
+            `AM0 Devs is the data controller for the personal data described here. To find out what we hold about you, or to ask for it to be corrected or deleted, email ${mail}. You can exercise your rights under Article 11 of Türkiye’s KVKK (Law No. 6698) or, in the European Union, the GDPR. If you aren’t satisfied with our answer, you can complain to the Personal Data Protection Board in Türkiye or, in the European Union, to your country’s data protection authority.`,
+            'When we change this policy, we update the date at the top.',
+          ]],
+        }),
+      ],
+    }],
+  },
+  {
     dir: 'blok-bulmaca', app: 'Blok Bulmaca',
     docs: [{
       file: { tr: 'gizlilik.html', en: 'privacy-policy.html' },
@@ -347,7 +524,8 @@ function page(dir, app, doc, docs, lang) {
   const site = content[lang].documents;
   const root = '../';
   const draft = doc.draft !== false;
-  const date = formatDate(lang, updated);
+  const changed = doc.updated ?? updated;
+  const date = formatDate(lang, changed);
   const reading = {
     crumb: { app, title: doc.title[lang], draft },
     menu: [
@@ -361,7 +539,7 @@ function page(dir, app, doc, docs, lang) {
     language: lang,
     kicker: `${productIcon(bySlug(dir), root, 32)}<span>${app}</span>`,
     title: doc.title[lang],
-    meta: `${text.updated}: <time datetime="${updated}">${date}</time>${draft ? ` ${draftTag(lang)}` : ''}`,
+    meta: `${text.updated}: <time datetime="${changed}">${date}</time>${draft ? ` ${draftTag(lang)}` : ''}`,
     notice: draft ? text.draft : '',
     tabs,
     bodyStart: `
@@ -377,7 +555,7 @@ function page(dir, app, doc, docs, lang) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 ${docHead(root)}
-${draft ? '  <meta name="robots" content="noindex">\n' : ''}  <meta name="description" content="${escape(doc.intro[lang].split('. ')[0])}.">
+${draft ? '  <meta name="robots" content="noindex">\n' : ''}  <meta name="description" content="${escape(doc.intro[lang].replace(/ \(<code>.*?<\/code>\)/, '').split('. ')[0])}.">
   <title>${doc.title[lang]} | AM0 Devs</title>
   <link rel="alternate" hreflang="${other}" href="${doc.file[other]}">
   <link rel="stylesheet" href="../style.css">

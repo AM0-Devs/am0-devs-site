@@ -519,6 +519,26 @@
    }
   ]
  },
+ "solma-privacy": {
+  "tr": [
+   {
+    "label": "Solma: Gizlilik politikası",
+    "href": "/solma/gizlilik.html"
+   }
+  ],
+  "en": [
+   {
+    "label": "Solma: Privacy policy",
+    "href": "/solma/privacy-policy.html"
+   }
+  ],
+  "de": [
+   {
+    "label": "Solma: Datenschutzerklärung",
+    "href": "/solma/privacy-policy.html"
+   }
+  ]
+ },
  "block-splash": {
   "tr": [
    {

@@ -10,6 +10,7 @@ export default {
     version: '0.3.0',
     ads: false,
     purchases: false,
+    policies: [['privacy', { tr: 'solma/gizlilik.html', en: 'solma/privacy-policy.html' }]],
     tech: ['Kotlin', 'Android', 'App Widgets', 'Firebase'],
     tr: 'Ana ekranında yaşayan piksel bir çiçek. Güneşliyse sula, yağmurluysa bırak, 21.00’de sonucu gör.',
     en: 'A pixel flower that lives on your home screen. Water it when it’s sunny, leave it when it rains, and see the result at 21:00.',
